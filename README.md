@@ -32,6 +32,7 @@ This database collects those facts in one machine-readable place, with a source 
 |---|---|
 | `campaigns/CW-C-NNNN.json` | One file per campaign. The source of truth. |
 | `indicators/` | Generated flat files: `domains.txt`, `contracts.txt`, `hashes.txt`, `keys.txt`, `markers.txt`, `indicators.json`. Never edit by hand. |
+| `guides/` | Plain-step guides for site owners, for example `guides/opencart-check-and-fix.md` (what to check and how to close the way in, for an OpenCart store you fear is compromised). General advice only. Built into the website. |
 | `schema/` | JSON Schema (draft 2020-12) for records, submissions and removal requests. |
 | `submissions/` | Proposed findings from contributors. |
 | `removals/` | Removal and correction requests. |
@@ -101,7 +102,7 @@ Known gaps: STIX has no object type for smart-contract addresses or code markers
 Every file in `indicators/` and `exports/` is generated (`node tools/build-indicators.mjs`, `node tools/build-exports.mjs`). CI fails when they are out of date.
 
 ## Downloads
-Versioned releases (`v0.1.0`, ...) attach every file above plus `SHA256SUMS`. Pin a release for stable results. Website: one page per campaign and per indicator, built by `tools/build-site.mjs` and published with GitHub Pages.
+Versioned releases (`v0.1.0`, ...) attach every file above plus `SHA256SUMS`. Pin a release for stable results. Website: one page per campaign, per indicator and per guide, built by `tools/build-site.mjs` and published with GitHub Pages.
 
 ## Licence
 Data and text: CC BY 4.0. Detection rules: DRL 1.1. Tools: Apache-2.0. See `LICENSE.md`.
