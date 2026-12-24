@@ -66,5 +66,39 @@
     "name": "tlp:clear"
    }
   ]
+ },
+ "75e03b54-22ab-434b-bea7-cbfe2ee333e5": {
+  "info": "CW-C-0006: WebRTC card skimmer loaded through third-party scripts and shop theme files",
+  "Orgc": {
+   "name": "Cairnwatch",
+   "uuid": "9255d0bb-1900-4bf2-80d6-b5f42be02fe8"
+  },
+  "analysis": "2",
+  "threat_level_id": "1",
+  "timestamp": "1798070400",
+  "date": "2026-06-01",
+  "published": true,
+  "Tag": [
+   {
+    "name": "tlp:clear"
+   }
+  ]
+ },
+ "f12aa6ec-7c05-4b4a-9268-443a80fa5846": {
+  "info": "CW-C-0007: WebRTC card skimmer loader presented as a chat library, served from shared scripts and public code hosting",
+  "Orgc": {
+   "name": "Cairnwatch",
+   "uuid": "9255d0bb-1900-4bf2-80d6-b5f42be02fe8"
+  },
+  "analysis": "2",
+  "threat_level_id": "1",
+  "timestamp": "1798070400",
+  "date": "2026-11-13",
+  "published": true,
+  "Tag": [
+   {
+    "name": "tlp:clear"
+   }
+  ]
  }
 }

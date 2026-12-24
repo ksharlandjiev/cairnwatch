@@ -1,0 +1,1416 @@
+{
+  "schema_version": 1,
+  "submitted": "2026-12-24",
+  "submitter": {
+    "kind": "agent",
+    "handle": "kirocrew-agent"
+  },
+  "campaign": {
+    "name": "WebRTC card skimmer loaded through third-party scripts and shop theme files",
+    "summary": "One group adds a short loader to scripts that vendors host for many shops, and to theme files on small shops. The loader acts only on chosen checkout pages, opens a WebRTC connection to the attacker, receives a card skimmer over it and returns the cards encrypted over the same connection. Request logs and Content Security Policy connect-src rules do not cover that traffic.",
+    "platforms": [
+      "opencart",
+      "prestashop",
+      "any"
+    ],
+    "entry_vector": "Changed third-party scripts and settings files hosted for many shops, or changed theme files on small shops. How access was gained is not established.",
+    "detection_hints": [
+      "A short block added at the end of an otherwise normal JavaScript file that loads another script from an unfamiliar six-letter host.",
+      "A page that opens a WebRTC peer connection with relay-only transport on checkout, in a shop with no video or call features.",
+      "Plain HTTPS requests to paths ending in _cf/ice and _cf/rel on a host you do not recognise.",
+      "A global object named quickfetch, or a message type named encrypted_form_data, in checkout JavaScript.",
+      "On small shops: theme files such as custom.js or theme.js that contain extra obfuscated code and post to a path beginning /pay/gateway/."
+    ],
+    "check_steps": [
+      "Compare every JavaScript file on the checkout path with a clean copy from the theme or vendor release, and look for appended code.",
+      "List every third-party script and settings file the checkout loads, and ask each vendor whether it changed one recently.",
+      "Search proxy, DNS and Content Security Policy logs for the listed domains and their subdomains.",
+      "In Chrome, open chrome://webrtc-internals on the payment page and look for connections the shop does not need."
+    ],
+    "fix_steps": [
+      "Close the way in first: rotate admin, hosting, deployment and cloud-storage credentials, and remove accounts and keys you do not recognise.",
+      "Restore the changed files from a clean source, then purge CDN and browser caches and change the file URL so cached copies are not reused.",
+      "Add Subresource Integrity to static scripts where the vendor allows it, and name script and connection hosts precisely in the Content Security Policy.",
+      "Block WebRTC on payment pages that do not need it, using the Content Security Policy where the browser supports it.",
+      "Tell your payment provider and follow their incident process if cards may have been exposed."
+    ],
+    "existing_id": "CW-C-0006"
+  },
+  "indicators": [
+    {
+      "type": "domain",
+      "value": "gop4y.xyz",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "gop4y.xyz"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "gfhiko.xyz",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "gfhiko.xyz"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "amoneg.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "amoneg.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "northbridgeads.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "northbridgeads.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "selusogrowh.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "selusogrowh.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "hgnklghtu.top",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "hgnklghtu.top"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "libgyjka.top",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "libgyjka.top"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "liveghotbfg.top",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "liveghotbfg.top"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "bigbullmarketing.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "bigbullmarketing.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "balrim.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "balrim.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "bofagu.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "bofagu.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "cepeje.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "cepeje.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "cuxjib.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "cuxjib.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "dadeno.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "dadeno.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "debubo.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "debubo.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "detuwi.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "detuwi.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "dovuwu.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "dovuwu.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "dowoji.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "dowoji.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "feheto.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "feheto.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "fizqor.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "fizqor.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "fogeri.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "fogeri.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "fozite.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "fozite.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "fupitu.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "fupitu.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "fuporo.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "fuporo.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "gamnas.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "gamnas.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "gazucu.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "gazucu.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "gehedo.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "gehedo.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "gilisu.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "gilisu.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "gizade.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "gizade.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "gufitu.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "gufitu.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "hekogu.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "hekogu.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "hiwifu.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "hiwifu.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "hoguvi.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "hoguvi.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "huhava.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "huhava.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "jadoje.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "jadoje.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "jakeve.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "jakeve.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "jehowo.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "jehowo.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "jesumu.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "jesumu.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "jevafe.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "jevafe.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "jexqiv.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "jexqiv.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "jifupe.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "jifupe.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "jihiha.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "jihiha.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "jipavu.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "jipavu.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "jqxvaz.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "jqxvaz.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "jqzwex.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "jqzwex.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "jvzxoq.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "jvzxoq.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "jzvqex.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "jzvqex.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "kumrek.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "kumrek.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "lahgev.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "lahgev.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "latket.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "latket.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "mankev.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "mankev.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "megudu.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "megudu.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "nakuwu.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "nakuwu.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "ninzov.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "ninzov.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "nipuli.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "nipuli.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "numumo.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "numumo.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "nuvuki.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "nuvuki.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "penkoc.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "penkoc.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "piwimi.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "piwimi.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "puhomu.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "puhomu.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "qevzum.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "qevzum.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "qirxul.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "qirxul.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "qjvuxi.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "qjvuxi.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "qvzxen.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "qvzxen.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "qwxjol.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "qwxjol.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "qxwvri.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "qxwvri.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "qzmxui.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "qzmxui.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "qzxjiv.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "qzxjiv.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "qzxvra.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "qzxvra.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "rafuhu.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "rafuhu.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "ratyat.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "ratyat.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "rimefo.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "rimefo.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "rojuso.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "rojuso.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "rudeve.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "rudeve.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "rugeja.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "rugeja.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "silubo.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "silubo.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "sisipe.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "sisipe.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "sohetw.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "sohetw.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "sugage.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "sugage.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "sutevu.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "sutevu.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "taruke.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "taruke.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "tasebe.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "tasebe.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "tasore.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "tasore.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "topadi.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "topadi.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "tupegu.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "tupegu.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "vafehi.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "vafehi.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "varece.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "varece.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "viwefu.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "viwefu.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "vjxqor.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "vjxqor.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "vonuti.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "vonuti.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "vugoju.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "vugoju.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "vuhiwu.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "vuhiwu.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "vuvemo.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "vuvemo.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "vuzqak.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "vuzqak.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "vzqxim.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "vzqxim.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "wexzup.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "wexzup.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "wivevi.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "wivevi.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "woriha.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "woriha.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "woshib.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "woshib.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "wqxzom.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "wqxzom.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "wusefa.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "wusefa.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "wvxqaz.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "wvxqaz.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "wxqzav.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "wxqzav.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "wzqvix.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "wzqvix.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "xjvqur.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "xjvqur.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "xjzqev.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "xjzqev.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "xojqer.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "xojqer.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "xqjvuz.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "xqjvuz.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "xqzmir.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "xqzmir.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "xvqnuz.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "xvqnuz.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "xvqzui.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "xvqzui.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "xzwqen.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "xzwqen.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "yegeca.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "yegeca.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "yomvul.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "yomvul.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "yovqem.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "yovqem.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "yuklac.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "yuklac.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "zafqom.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "zafqom.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "zjxqav.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "zjxqav.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "zjxwqa.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "zjxwqa.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "zqjxun.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "zqjxun.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "zqvjom.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "zqvjom.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "zqwvex.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "zqwvex.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "zvxqur.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "zvxqur.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "donorprefect.net",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "donorprefect.net"
+      }
+    },
+    {
+      "type": "marker",
+      "value": "CcrtcClient",
+      "role": "kit",
+      "source": {
+        "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+        "publisher": "Sansec",
+        "retrieved": "2026-12-24",
+        "quote": "CcrtcClient toolkit"
+      }
+    }
+  ]
+}

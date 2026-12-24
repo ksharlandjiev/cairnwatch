@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "submitted": "2026-12-24",
+  "submitter": {
+    "kind": "agent",
+    "handle": "kirocrew-agent"
+  },
+  "campaign": {
+    "name": "WebRTC card skimmer loader presented as a chat library, served from shared scripts and public code hosting",
+    "summary": "A roughly 12 KB loader that calls itself ChatSDK is planted in a shared jQuery file, a payment form hosted for many sites, or a fake library file served from public code hosting. On a card form it opens a WebRTC data channel to a hard-coded server, runs the skimmer it receives with eval, and sends card details back over the same channel. Researchers link the cases by shared code and servers, but have not shown a single operator.",
+    "platforms": [
+      "any"
+    ],
+    "entry_vector": "A changed shared script or hosted payment form, or a fake library file referenced from page markup. How write access was obtained is not established.",
+    "detection_hints": [
+      "A global object named ChatSDK on a checkout page that has no chat feature.",
+      "A file named like a popular library (jQuery, Vue, Bootstrap) of about 12 KB that holds no library code, loaded from a public code-hosting CDN path that points to an unfamiliar account and the main branch.",
+      "An RTCPeerConnection to a bare IP address on UDP port 40000, and a message handler that passes received text to eval.",
+      "A shared jQuery file whose hash differs from the vendor release and ends with an obfuscated block."
+    ],
+    "check_steps": [
+      "Compare the jQuery and other shared scripts your checkout loads with the vendor release hashes.",
+      "Search page templates, footers and hosted payment forms for script references to public code-hosting CDN paths you did not add.",
+      "Search page markup for image tags with an unexpected onload attribute that loads JavaScript.",
+      "In Chrome, open chrome://webrtc-internals on the payment page and look for data channels the shop does not need."
+    ],
+    "fix_steps": [
+      "Close the way in first: rotate credentials and keys for the storage, CDN account and payment-form host that serve the shared files.",
+      "Restore the changed files from a clean release, purge CDN caches, and serve them under a new URL.",
+      "Pin scripts to an exact version or commit with Subresource Integrity, and remove references to unreviewed code-hosting paths.",
+      "Enforce a Content Security Policy that blocks string evaluation and inline event handlers, and restricts WebRTC on payment pages.",
+      "Tell your payment provider and follow their incident process if cards may have been exposed."
+    ],
+    "existing_id": "CW-C-0007"
+  },
+  "indicators": [
+    {
+      "type": "marker",
+      "value": "__chatFormMessageTemplate",
+      "role": "kit",
+      "source": {
+        "url": "https://guard.io/labs/papercut---80-us-newspaper-websites-served-a-credit-card-stealer",
+        "publisher": "Guardio Labs",
+        "retrieved": "2026-12-24",
+        "quote": "global __chatFormMessageTemplate"
+      }
+    },
+    {
+      "type": "sha256",
+      "value": "6eb26be78a5dbf7c9d9e37009bdf1d6d599896c0ec76c5bc42bc23af34cbc1ed",
+      "role": "sample",
+      "source": {
+        "url": "https://guard.io/labs/papercut---80-us-newspaper-websites-served-a-credit-card-stealer",
+        "publisher": "Guardio Labs",
+        "retrieved": "2026-12-24",
+        "quote": "SHA-256 6eb26be78a5dbf7c9d9e37009bdf1d6d599896c0ec76c5bc42bc23af34cbc1ed (12,033 bytes)"
+      }
+    },
+    {
+      "type": "sha256",
+      "value": "bea71e248fc90b54bbd4db74570d1497a519b9323bbe6020332f533238f22e2d",
+      "role": "sample",
+      "source": {
+        "url": "https://guard.io/labs/papercut---80-us-newspaper-websites-served-a-credit-card-stealer",
+        "publisher": "Guardio Labs",
+        "retrieved": "2026-12-24",
+        "quote": "earlier build bea71e248fc90b54bbd4db74570d1497a519b9323bbe6020332f533238f22e2d"
+      }
+    },
+    {
+      "type": "sha256",
+      "value": "c6ec5da078e07a4895282a2a792caf1fe5f793a97894c64c43428b243a626a2b",
+      "role": "sample",
+      "source": {
+        "url": "https://guard.io/labs/papercut---80-us-newspaper-websites-served-a-credit-card-stealer",
+        "publisher": "Guardio Labs",
+        "retrieved": "2026-12-24",
+        "quote": "SHA-256 c6ec5da078e07a4895282a2a792caf1fe5f793a97894c64c43428b243a626a2b (2,667 bytes)"
+      }
+    }
+  ]
+}

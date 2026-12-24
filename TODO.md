@@ -10,3 +10,14 @@
 - [ ] Contribute critical indicators to abuse.ch ThreatFox; offer the MISP feed URL to the MISP community; YARA rules for kit markers (owner yes for each outside contact).
 - [ ] Automatic removal checker (DNS TXT / well-known file), run outside CI.
 - [ ] Monthly "what changed" note generated from the data.
+
+## Owner decisions
+- [ ] abuse.ch ThreatFox and URLhaus feeds are not ingested. They need the owner's Auth-Key, and their terms may require a paid subscription for commercial use. Decide whether to use them, after reading the current terms.
+- [ ] The 2026-12 campaigns (CW-C-0006, CW-C-0007) were added both as `submissions/` files (one per publisher, as intake record) and as merged campaign records. Decide whether accepted submissions stay in `submissions/` or are removed after merge.
+- [ ] Add the RSA key fingerprint that Sansec and Report URI both publish for the QuickFetch skimmers. There is no indicator type for a key hash yet (types: domain, eth_address, sha256, marker). Decide on a new type.
+
+## Data backlog (2026-12-24)
+- [ ] Find a second independent publisher for the SuperPixel indicators (CW-C-0003). Only Report URI was found.
+- [ ] Find the original Jscrambler post on the WebRTC skimmer (21 December). Only press coverage without indicators was found, so nothing was taken from it.
+- [ ] Source Defense "Fake analytics" (OpenCart theme file, exfiltration host) and the "jQuery library overlay" skimmer: the pages show no publication date, so they were skipped. Add them if a dated copy is found.
+- [ ] QuickFetch: a related SeatEngine-type skimmer host (separate code and key per Sansec) and three IP-only relays were left out (no IP type). Revisit when a second source exists.

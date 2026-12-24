@@ -55,6 +55,9 @@ Computed from the sources. Nobody sets it by hand, and the validator rejects any
 
 Publishers count as independent only if they have different names and different website hosts. Unknown, conflicting, victim or popular items are not published at all.
 
+## Current contents
+As of 2026-12-24: 7 campaigns, 184 published indicators (10 critical, 174 watch). The 2026-12 update added two WebRTC card-skimmer campaigns (CW-C-0006, CW-C-0007) from Sansec, Report URI, Source Defense, Reflectiz and Guardio Labs. Sources are credited per indicator in `campaigns/` and `indicators/indicators.json`. Counts come from `node tools/validate.mjs`.
+
 ## Verdict words
 Tools that use this database should use these four words and no others: **Affected**, **Exposed**, **No signs found**, **Unknown**. A match on a `critical` indicator supports "Affected". A match on `watch` supports "Exposed" or "Unknown". "No signs found" must always state what was checked and when. Never say safe or clean.
 
