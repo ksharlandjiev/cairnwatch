@@ -1,6 +1,7 @@
 # TODO (Cairnwatch)
 
 ## Recent changes
+- 2026-12-24: Added the guide `guides/opencart-check-and-fix.md` (generic, CC BY 4.0; no incident detail, no unfixed flaw). It links CW-C-0002, 0003, 0006, 0007 and the indicator files. `guides/` added to the LICENSE.md table and the README layout table. `tools/build-site.mjs` now renders `guides/*.md` as `guides/<name>.html` with a link on the home page (small built-in Markdown converter, all text escaped). Branch `docs/opencart-check-guide`, PR open, not merged. No rule changes, so AGENTS.md is unchanged.
 - 2026-12-24: Added the removal checker `tools/check-removals.mjs` (dry run by default, `--apply` writes; DNS TXT and well-known file proof, 7 day keep rule, 14 day silence expiry; network injectable, tests in `tests/check-removals.mjs` with fake lookups, run in CI without network). Added the indicator type `key_sha256` with role `key` (schemas, validator, `indicators/keys.txt`, STIX custom type `x-cairnwatch-key-sha256`, MISP text attribute, rule pack, tests, CONTRIBUTING role table, release workflow). Added the QuickFetch RSA key hash `789dbf42...66b3` to CW-C-0006 as critical: Sansec (2026-12-22) and Report URI (2026-12-17) both state it, read on 2026-12-24. Totals: 7 campaigns, 185 indicators (11 critical, 174 watch). Docs updated: README, CONTRIBUTING, MAINTAINING, AGENTS, removals/README, tests/README. Open owner decisions: see "Owner decisions".
 - 2026-12-24: Added two WebRTC card-skimmer campaigns, CW-C-0006 (QuickFetch loader and servers, 135 indicators) and CW-C-0007 (ChatSDK loader, 8 indicators). PR: https://github.com/ksharlandjiev/cairnwatch/pull/1 (CI passed, merged 2026-12-24, pages and validate passed on main). Totals: 7 campaigns, 184 indicators (10 critical, 174 watch). Sources: Sansec, Report URI, Source Defense, Reflectiz, Guardio Labs, all published 2026-11 to 2026-12. Each publisher also has a file in `submissions/`. abuse.ch ThreatFox and URLhaus were not ingested. Open owner decisions are listed under "Owner decisions" below. No rule changes, so AGENTS.md is unchanged.
 
@@ -16,6 +17,7 @@
 - [ ] Monthly "what changed" note generated from the data.
 
 ## Owner decisions
+- [ ] Publish a write-up of the Dec 2026 OpenCart incident before any of its indicators or sample hashes can enter the database.
 - [ ] abuse.ch ThreatFox and URLhaus feeds are not ingested. They need the owner's Auth-Key, and their terms may require a paid subscription for commercial use. Decide whether to use them, after reading the current terms.
 - [ ] The 2026-12 campaigns (CW-C-0006, CW-C-0007) were added both as `submissions/` files (one per publisher, as intake record) and as merged campaign records. Decide whether accepted submissions stay in `submissions/` or are removed after merge.
 - [x] RSA key fingerprint for the QuickFetch skimmers: type `key_sha256` added and the value listed (2026-12-24).

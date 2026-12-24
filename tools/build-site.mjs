@@ -33,7 +33,28 @@ Data CC BY 4.0, rules DRL 1.1, tools Apache-2.0. <a href="${REPO}">Source, downl
 const badge = (level) => `<span class="badge ${level === 'critical' ? 'critical' : 'watch'}">${esc(level)}</span>`;
 const list = (items) => `<ul>${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
 
-export function buildSite(campaigns) {
+// Minimal Markdown for the guides: headings, paragraphs, lists, fenced code, inline code. Escaped first. Campaign ids link to their pages.
+export function mdToHtml(md) {
+  const inline = (t) => esc(t).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\bCW-C-\d{4}\b/g, (id) => `<a href="../campaigns/${id}.html">${id}</a>`);
+  const out = [];
+  let list = null, code = null, para = [];
+  const flush = () => { if (para.length) out.push(`<p>${inline(para.join(' '))}</p>`); para = []; };
+  const close = () => { if (list) out.push(`</${list}>`); list = null; };
+  for (const line of md.split('\n')) {
+    if (code) { if (/^\s*```/.test(line)) { out.push(`<pre><code>${code.map(esc).join('\n')}</code></pre>`); code = null; } else code.push(line.replace(/^ {3}/, '')); continue; }
+    if (/^\s*```/.test(line)) { flush(); code = []; continue; }
+    let m;
+    if ((m = /^(#{1,3}) (.*)$/.exec(line))) { flush(); close(); out.push(`<h${m[1].length}>${inline(m[2])}</h${m[1].length}>`); continue; }
+    if ((m = /^(?:(\d+\.)|-) (.*)$/.exec(line))) { flush(); const tag = m[1] ? 'ol' : 'ul'; if (list !== tag) { close(); out.push(`<${tag}>`); list = tag; } out.push(`<li>${inline(m[2])}</li>`); continue; }
+    if (/^\s*$/.test(line)) { flush(); if (!code && list && !/^\s/.test(line)) { /* keep list open across indented blocks */ } continue; }
+    if (list && /^\s+/.test(line)) { out[out.length - 1] = out[out.length - 1].replace(/<\/li>$/, ` ${inline(line.trim())}</li>`); continue; }
+    close(); para.push(line.trim());
+  }
+  flush(); close();
+  return out.join('\n');
+}
+
+export function buildSite(campaigns, guides = []) {
   const files = {};
   const live = campaigns.filter((c) => c.status !== 'retired');
   const allInd = live.flatMap((c) => c.indicators.map((i) => ({ ...i, campaign: c })));
@@ -42,6 +63,7 @@ export function buildSite(campaigns) {
 <h1>Cairnwatch</h1>
 <p>Small shops and sites without a security team are hit by automated campaigns: card skimmers in checkout pages, loaders that hide their payload in blockchain contracts, fake "update your browser" and fake CAPTCHA lures, backdoors dropped through outdated plugins. Cairnwatch collects the facts that help find and fix them, with a source for every value.</p>
 <p><a href="indicators.html">All ${allInd.length} indicators</a> · <a href="${REPO}/releases/latest">Downloads (lists, STIX 2.1, MISP feed, rule pack)</a> · <a href="${REPO}/blob/main/CONTRIBUTING.md">Contribute</a> · <a href="${REPO}/blob/main/AGENTS.md">For AI agents</a></p>
+${guides.length ? `<h2>Guides</h2><ul>${guides.map((g) => `<li><a href="guides/${esc(g.slug)}.html">${esc(g.title)}</a></li>`).join('')}</ul>` : ''}
 <h2>Campaigns</h2>
 <table><tr><th>Id</th><th>Campaign</th><th>Platforms</th><th>Indicators</th></tr>
 ${live.map((c) => `<tr><td class="mono"><a href="campaigns/${esc(c.id)}.html">${esc(c.id)}</a></td><td>${esc(c.name)}</td><td>${esc(c.platforms.join(', '))}</td><td>${c.indicators.length}</td></tr>`).join('\n')}
@@ -74,6 +96,8 @@ ${c.indicators.length ? `<table><tr><th>Value</th><th>Type</th><th>Level</th><th
 <p class="muted">Do not visit this value to check it. It is attacker infrastructure.</p>`, 1);
   }
 
+  for (const g of guides) files[`guides/${g.slug}.html`] = page(g.title, mdToHtml(g.markdown), 1);
+
   files['indicators.html'] = page('All indicators', `
 <h1>All indicators</h1><p class="muted">${allInd.length} values. Plain lists and standard formats are in the <a href="${REPO}/releases/latest">downloads</a>.</p>
 <table><tr><th>Value</th><th>Type</th><th>Level</th><th>Campaign</th></tr>
@@ -84,7 +108,12 @@ ${allInd.map((i) => `<tr><td class="mono"><a href="i/${esc(slug(i.value))}.html"
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const files = buildSite(listJson(path.join(ROOT, 'campaigns')).map(readJson));
+  const gdir = path.join(ROOT, 'guides');
+  const guides = fs.existsSync(gdir) ? fs.readdirSync(gdir).filter((f) => f.endsWith('.md')).sort().map((f) => {
+    const markdown = fs.readFileSync(path.join(gdir, f), 'utf8');
+    return { slug: f.replace(/\.md$/, ''), title: /^# (.*)$/m.exec(markdown)?.[1] ?? f, markdown };
+  }) : [];
+  const files = buildSite(listJson(path.join(ROOT, 'campaigns')).map(readJson), guides);
   fs.rmSync(OUT, { recursive: true, force: true });
   for (const [rel, body] of Object.entries(files)) {
     const f = path.join(OUT, rel);

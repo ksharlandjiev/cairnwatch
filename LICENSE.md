@@ -4,7 +4,7 @@ Cairnwatch has three parts, each under its own licence. The full texts are in `L
 
 | Part | Files | Licence |
 |---|---|---|
-| Data and text | `campaigns/`, `indicators/`, `exports/`, the website | [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSES/CC-BY-4.0.txt) |
+| Data and text | `campaigns/`, `indicators/`, `exports/`, `guides/`, the website | [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSES/CC-BY-4.0.txt) |
 | Detection rules | the rule pack from `tools/to-ruleset.mjs` (and YARA or Sigma rules when added) | [Detection Rule License 1.1 (DRL 1.1)](LICENSES/DRL-1.1.md) |
 | Tools | `tools/`, `tests/`, `.github/` | [Apache License 2.0](LICENSES/Apache-2.0.txt) |
 
