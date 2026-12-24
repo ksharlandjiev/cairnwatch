@@ -15,6 +15,7 @@ Only these roles, only with a public source:
 | `domain` | `attacker_infra` (delivery, collection, relay, C2) |
 | `eth_address` | `contract` or `wallet` that attackers use |
 | `sha256` | `sample` (hash of a malicious sample) |
+| `key_sha256` | `key` (SHA-256 of the DER encoding of an RSA public key that a kit uses to encrypt stolen data; 64 lowercase hex characters) |
 | `marker` | `kit` (a name inside the malicious code, at least 8 characters, specific to the kit) |
 
 Never list: victim sites, popular sites, CDNs, analytics, cloud, big platforms, public RPC providers, shared hosting, domains you could not tie to an attacker role, or domains where sources disagree. `tools/allowlist.txt` blocks the obvious ones. Unknown means hold: if you are not sure, leave it out.
@@ -24,7 +25,7 @@ A submission is a JSON file in `submissions/` that matches `schema/submission.sc
 
 | Field | Rule |
 |---|---|
-| `type`, `value` | Normal form. Domains lowercase, no `[.]`, no `hxxp`. Addresses `0x` plus 40 hex. Hashes lowercase hex, 64 characters. |
+| `type`, `value` | Normal form. Domains lowercase, no `[.]`, no `hxxp`. Addresses `0x` plus 40 hex. Hashes and key hashes lowercase hex, 64 characters. |
 | `role` | One of the roles in the table above. |
 | `source.url` | `https` link to the public report. |
 | `source.publisher` | Name of the publisher (used for credit and for counting independent sources). |
@@ -66,7 +67,7 @@ A domain owner (or anyone) can ask for removal of a value that is wrong. This is
 
 1. **Open a request.** Add `removals/RM-NNNN.json` (see `removals/README.md`) in a pull request, or use the "Removal request" issue form. Choose a reason: `not_malicious`, `shared_or_popular_service`, `victim_not_attacker`, `wrong_campaign`, `other`. Do not include personal data.
 2. **Effect at once.** A valid request with status `open` or `suspended` removes the value from `indicators/` and from rule packs at the next build (target: within 1 working day). The validator and the generator apply this. No approval is needed first. Unknown means hold.
-3. **Ownership proof (optional, strongest).** For a domain, publish a DNS TXT record `cw-removal=<token>` or a file at `/.well-known/cw-removal.txt` containing the token from your request. An automated checker, run by the project, looks for it. It is not part of this repository's CI because CI makes no network calls.
+3. **Ownership proof (optional, strongest).** For a domain, publish a DNS TXT record `cw-removal=<token>` or a file at `/.well-known/cw-removal.txt` containing the token from your request. An automated checker (`tools/check-removals.mjs`, see `MAINTAINING.md`), run by the project, looks for it. It is not part of this repository's CI because CI makes no network calls.
 4. **Resolution by rule, within 7 days of the request:**
    - Proof found, or the value fails an allowlist or popularity rule: status `removed`. The value is deleted from `campaigns/`. It can be listed again only with a new independent source dated after the removal.
    - Value re-verified by the project's checker as attacker infrastructure and no proof given: status `kept` with `kept_basis`. The value returns to the generated files.

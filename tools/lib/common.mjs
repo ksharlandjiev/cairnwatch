@@ -47,7 +47,7 @@ export const hasDefang = (s) => refang(s) !== String(s);
 
 export function keyOf(type, value) {
   const v = String(value);
-  if (type === 'domain' || type === 'eth_address' || type === 'sha256') return `${type}:${v.toLowerCase()}`;
+  if (type === 'domain' || type === 'eth_address' || type === 'sha256' || type === 'key_sha256') return `${type}:${v.toLowerCase()}`;
   return `${type}:${v}`;
 }
 
@@ -102,6 +102,7 @@ const FILES = {
   'domains.txt': (r) => r.type === 'domain',
   'contracts.txt': (r) => r.type === 'eth_address',
   'hashes.txt': (r) => r.type === 'sha256',
+  'keys.txt': (r) => r.type === 'key_sha256',
   'markers.txt': (r) => r.type === 'marker',
 };
 const FLAT_VALUE = (r) => (r.type === 'marker' ? r.value : r.value.toLowerCase());

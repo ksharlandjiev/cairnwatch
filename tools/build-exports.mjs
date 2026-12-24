@@ -50,6 +50,7 @@ export function stixPattern(ind) {
     case 'sha256': return `[file:hashes.'SHA-256' = '${esc(ind.value.toLowerCase())}']`;
     // No STIX cyber-observable for smart-contract addresses or code markers: custom x- types, documented in README.
     case 'eth_address': return `[x-cairnwatch-eth-address:value = '${esc(ind.value)}']`;
+    case 'key_sha256': return `[x-cairnwatch-key-sha256:value = '${esc(ind.value.toLowerCase())}']`;
     case 'marker': return `[x-cairnwatch-code-marker:value = '${esc(ind.value)}']`;
     default: throw new Error(`no STIX pattern for type ${ind.type}`);
   }
@@ -109,6 +110,7 @@ const MISP_TYPE = {
   domain: { type: 'domain', category: 'Network activity' },
   sha256: { type: 'sha256', category: 'Payload delivery' },
   eth_address: { type: 'text', category: 'Other', comment: 'Smart-contract or wallet address used by the campaign (Ethereum or BNB chain).' },
+  key_sha256: { type: 'text', category: 'Other', comment: 'SHA-256 of the DER encoding of an RSA public key the skimmer uses to encrypt stolen data.' },
   marker: { type: 'pattern-in-file', category: 'Artifacts dropped', comment: 'Text found inside the malicious code.' },
 };
 const ORGC = { name: 'Cairnwatch', uuid: uuid5('org:cairnwatch') };

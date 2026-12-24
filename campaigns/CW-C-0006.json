@@ -1955,6 +1955,26 @@
           "quote": "SHA-256 29dc89246a8c1037735d668a982816f4ca3524a5d24f73faa187ff5d0c610c5a"
         }
       ]
+    },
+    {
+      "type": "key_sha256",
+      "value": "789dbf42834d7ec7a8a103be4e59830778ec925cebafdb5e911ee067634466b3",
+      "role": "key",
+      "confidence_level": "critical",
+      "sources": [
+        {
+          "publisher": "Sansec",
+          "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+          "retrieved": "2026-12-24",
+          "quote": "RSA public key (SHA-256 of the DER encoding) 789dbf42834d7ec7a8a103be4e59830778ec925cebafdb5e911ee067634466b3"
+        },
+        {
+          "publisher": "Report URI",
+          "url": "https://blog.report-uri.com/magecart-supply-chain-attack-userway-accessibility-widget-compromised/",
+          "retrieved": "2026-12-24",
+          "quote": "RSA key, DER SHA-256 789dbf42834d7ec7a8a103be4e59830778ec925cebafdb5e911ee067634466b3"
+        }
+      ]
     }
   ],
   "detection_hints": [

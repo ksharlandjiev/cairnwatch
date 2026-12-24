@@ -39,6 +39,8 @@ function run({ record = base(), expectExit, expectText, handEdit, ...opts }) {
   return { ok: exitOk && textOk, detail: exitOk && textOk ? '' : `exit ${v.status} (wanted ${expectExit}); wanted text: ${expectText}\n${out}` };
 }
 
+const keyInd = (value, extra = {}) => ({ type: 'key_sha256', value, role: 'key', confidence_level: 'watch',
+  sources: [{ url: 'https://publisher-one.test/report', publisher: 'Publisher One', retrieved: '2027-01-15', quote: 'RSA key, DER SHA-256 ' + value }], ...extra });
 const edit = (fn) => { const r = base(); fn(r); return r; };
 const cases = [
   ['accepts a valid record', { expectExit: 0, expectText: 'VALID' }],
@@ -96,6 +98,21 @@ const cases = [
         sources: [{ url: 'https://publisher-one.test/report', publisher: 'Publisher One', retrieved: '2027-01-15', quote: 'sample sha256 ' + 'b'.repeat(64) }] });
     }),
     expectExit: 1, expectText: 'the sources give "watch"' }],
+  ['accepts a key hash with role key', {
+    record: edit((r) => { r.indicators.push(keyInd('c'.repeat(64))); }),
+    expectExit: 0, expectText: 'VALID' }],
+  ['rejects a key hash with the wrong role', {
+    record: edit((r) => { r.indicators.push(keyInd('c'.repeat(64), { role: 'sample' })); }),
+    expectExit: 1, expectText: 'does not fit type key_sha256' }],
+  ['rejects a key hash that is not 64 lowercase hex characters', {
+    record: edit((r) => { r.indicators.push(keyInd('C'.repeat(64))); }),
+    expectExit: 1, expectText: 'is not a valid key_sha256' }],
+  ['rejects a key hash that is not in its quote', {
+    record: edit((r) => { const k = keyInd('c'.repeat(64)); k.sources[0].quote = 'RSA key, DER SHA-256 ' + 'd'.repeat(64); r.indicators.push(k); }),
+    expectExit: 1, expectText: 'not present in its quote' }],
+  ['rejects a sample hash with role key', {
+    record: edit((r) => { r.indicators.push({ ...keyInd('c'.repeat(64)), type: 'sha256' }); }),
+    expectExit: 1, expectText: 'does not fit type sha256' }],
 ];
 
 let failed = 0;
@@ -116,6 +133,21 @@ for (const [name, opts] of cases) {
   const ok = !domains.includes('delivery-fixture.test') && v.status === 0;
   console.log(`${ok ? 'PASS' : 'FAIL'}  an open removal request removes the value from generated files`);
   if (!ok) { failed++; console.log(domains, v.stdout, v.stderr); }
+  fs.rmSync(root, { recursive: true, force: true });
+}
+
+// A key hash goes to keys.txt only, and into the rule pack.
+{
+  const rec = base();
+  rec.indicators.push(keyInd('c'.repeat(64)));
+  const { root } = layout(rec);
+  node('build-indicators.mjs', ['--root', root]);
+  const keys = fs.readFileSync(path.join(root, 'indicators', 'keys.txt'), 'utf8');
+  const hashes = fs.readFileSync(path.join(root, 'indicators', 'hashes.txt'), 'utf8');
+  const pack = JSON.parse(node('to-ruleset.mjs', ['--root', root]).stdout);
+  const ok = keys.includes('c'.repeat(64) + '\tCW-C-9001\twatch') && !hashes.includes('c'.repeat(64)) && pack.rules.some((x) => x.patterns.includes('c'.repeat(64)));
+  console.log(`${ok ? 'PASS' : 'FAIL'}  a key hash is listed in keys.txt, not hashes.txt, and in the rule pack`);
+  if (!ok) { failed++; console.log(keys, hashes); }
   fs.rmSync(root, { recursive: true, force: true });
 }
 

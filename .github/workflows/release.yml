@@ -31,7 +31,7 @@ jobs:
           node tools/build-indicators.mjs
           node tools/build-exports.mjs
           node tools/to-ruleset.mjs > dist/cairnwatch-rules.json
-          cp indicators/indicators.json indicators/domains.txt indicators/contracts.txt indicators/hashes.txt indicators/markers.txt dist/
+          cp indicators/indicators.json indicators/domains.txt indicators/contracts.txt indicators/hashes.txt indicators/keys.txt indicators/markers.txt dist/
           cp exports/stix-2.1/cairnwatch.json dist/cairnwatch-stix-2.1.json
           tar -czf dist/cairnwatch-misp-feed.tar.gz -C exports misp
           (cd dist && sha256sum * > SHA256SUMS)

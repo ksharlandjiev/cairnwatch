@@ -1,6 +1,6 @@
 # removals/
 
-Request removal of a wrongly listed value by adding `RM-NNNN.json` here (next free number). It must match `schema/removal.schema.json`. A valid request takes effect at once. See `CONTRIBUTING.md`, section "Removal and corrections".
+Request removal of a wrongly listed value by adding `RM-NNNN.json` here (next free number). It must match `schema/removal.schema.json`. A valid request takes effect at once. See `CONTRIBUTING.md`, section "Removal and corrections". Maintainers settle requests with `tools/check-removals.mjs` (usage in `MAINTAINING.md`).
 
 ```json
 {

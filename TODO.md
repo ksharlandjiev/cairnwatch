@@ -1,6 +1,7 @@
 # TODO (Cairnwatch)
 
 ## Recent changes
+- 2026-12-24: Added the removal checker `tools/check-removals.mjs` (dry run by default, `--apply` writes; DNS TXT and well-known file proof, 7 day keep rule, 14 day silence expiry; network injectable, tests in `tests/check-removals.mjs` with fake lookups, run in CI without network). Added the indicator type `key_sha256` with role `key` (schemas, validator, `indicators/keys.txt`, STIX custom type `x-cairnwatch-key-sha256`, MISP text attribute, rule pack, tests, CONTRIBUTING role table, release workflow). Added the QuickFetch RSA key hash `789dbf42...66b3` to CW-C-0006 as critical: Sansec (2026-12-22) and Report URI (2026-12-17) both state it, read on 2026-12-24. Totals: 7 campaigns, 185 indicators (11 critical, 174 watch). Docs updated: README, CONTRIBUTING, MAINTAINING, AGENTS, removals/README, tests/README. Open owner decisions: see "Owner decisions".
 - 2026-12-24: Added two WebRTC card-skimmer campaigns, CW-C-0006 (QuickFetch loader and servers, 135 indicators) and CW-C-0007 (ChatSDK loader, 8 indicators). PR: https://github.com/ksharlandjiev/cairnwatch/pull/1 (CI passed, merged 2026-12-24, pages and validate passed on main). Totals: 7 campaigns, 184 indicators (10 critical, 174 watch). Sources: Sansec, Report URI, Source Defense, Reflectiz, Guardio Labs, all published 2026-11 to 2026-12. Each publisher also has a file in `submissions/`. abuse.ch ThreatFox and URLhaus were not ingested. Open owner decisions are listed under "Owner decisions" below. No rule changes, so AGENTS.md is unchanged.
 
 ## Before going public (owner)
@@ -11,13 +12,15 @@
 ## Next
 - [ ] Tag `v0.1.0` once public (the release workflow attaches the artifacts).
 - [ ] Contribute critical indicators to abuse.ch ThreatFox; offer the MISP feed URL to the MISP community; YARA rules for kit markers (owner yes for each outside contact).
-- [ ] Automatic removal checker (DNS TXT / well-known file), run outside CI.
+- [x] Automatic removal checker (DNS TXT / well-known file), run outside CI. Built 2026-12-24. Still to do: run it on a schedule on a maintainer machine once the repository is public (owner decides where).
 - [ ] Monthly "what changed" note generated from the data.
 
 ## Owner decisions
 - [ ] abuse.ch ThreatFox and URLhaus feeds are not ingested. They need the owner's Auth-Key, and their terms may require a paid subscription for commercial use. Decide whether to use them, after reading the current terms.
 - [ ] The 2026-12 campaigns (CW-C-0006, CW-C-0007) were added both as `submissions/` files (one per publisher, as intake record) and as merged campaign records. Decide whether accepted submissions stay in `submissions/` or are removed after merge.
-- [ ] Add the RSA key fingerprint that Sansec and Report URI both publish for the QuickFetch skimmers. There is no indicator type for a key hash yet (types: domain, eth_address, sha256, marker). Decide on a new type.
+- [x] RSA key fingerprint for the QuickFetch skimmers: type `key_sha256` added and the value listed (2026-12-24).
+- [ ] Removal checker `kept` rule: it sets `kept` (basis two independent publishers, no proof) after 7 days without asking a person. Confirm this is wanted, or change it so the checker only removes and a maintainer sets `kept` by hand.
+- [ ] Removal checker and dead hosts: when a request has a proof token and the listed host refuses connections or times out, the answer is treated as inconclusive, so the request expires (value removed) after 14 days instead of being kept. Confirm this safe default.
 
 ## Data backlog (2026-12-24)
 - [ ] Find a second independent publisher for the SuperPixel indicators (CW-C-0003). Only Report URI was found.

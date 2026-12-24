@@ -10,7 +10,7 @@
 ## Release
 1. All checks green on `main`.
 2. `git tag -s v0.X.Y -m "..." && git push origin v0.X.Y` (or an unsigned tag).
-3. The `release` workflow attaches: `indicators.json`, the four `.txt` lists, `cairnwatch-stix-2.1.json`, `cairnwatch-misp-feed.tar.gz`, `cairnwatch-rules.json`, `SHA256SUMS`.
+3. The `release` workflow attaches: `indicators.json`, the five `.txt` lists, `cairnwatch-stix-2.1.json`, `cairnwatch-misp-feed.tar.gz`, `cairnwatch-rules.json`, `SHA256SUMS`.
 Consumers pin a tag. Change the record format only with a `schema_version` bump and a release note.
 
 ## Website
@@ -18,3 +18,20 @@ Consumers pin a tag. Change the record format only with a `schema_version` bump 
 
 ## Removals
 See `removals/README.md`. A removal accepted by the validator takes effect in the next commit and the next release.
+
+### Removal checker
+`tools/check-removals.mjs` settles open and suspended requests by the rules in `CONTRIBUTING.md`. Run it by hand or from a scheduler on a maintainer machine. It is not run in CI, because it uses the network.
+1. Dry run (default, writes nothing): `node tools/check-removals.mjs`
+2. Write the resolutions: `node tools/check-removals.mjs --apply`
+3. Then `node tools/validate.mjs`, `node tools/build-indicators.mjs`, `node tools/build-exports.mjs`, `node tests/run.mjs`, commit with `git commit -s`.
+
+Options: `--root <dir>`, `--today YYYY-MM-DD`, `--popular <file>`, `--allowlist <file>`.
+
+What it decides, per request:
+- Domain on `tools/allowlist.txt` (or in the `--popular` list): `removed`, no lookup.
+- Proof found (DNS TXT `cw-removal=<token>` on the domain, or the token on a line of `https://<domain>/.well-known/cw-removal.txt`): `removed`. The value is deleted from `campaigns/`, and a campaign left without a critical indicator goes from `confirmed` to `watch`.
+- At least 7 days old, no proof, two or more independent publishers, and every lookup answered clearly: `kept` with `kept_basis` `two_independent_publishers_and_no_ownership_proof`. The checker never re-verifies a domain itself, so it never sets `re_verified_attacker_infrastructure`. Set that one by hand.
+- At least 14 days old and nothing else applied: `removed` (silence).
+- Otherwise it leaves the request as it is.
+
+Network use is limited to the proof lookup for the domain named in its own request, and only while that value is listed: one DNS TXT query and one HTTPS GET with a 10 second limit, no redirects and at most 4 KB read. A refused connection, timeout or certificate error counts as inconclusive, so it can lead to expiry but never to `kept`. It never visits an indicator for any other reason and downloads nothing else. Tests with fake lookups: `node tests/check-removals.mjs`.

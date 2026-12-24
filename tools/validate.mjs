@@ -41,6 +41,7 @@ const VALUE_FORMAT = {
   domain: /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/,
   eth_address: /^0x[0-9a-fA-F]{40}$/,
   sha256: /^[0-9a-f]{64}$/,
+  key_sha256: /^[0-9a-f]{64}$/,
   marker: /^[A-Za-z0-9_.:-]{8,64}$/,
 };
 
@@ -63,13 +64,14 @@ function checkIndicator(file, label, ind, sources) {
   const fmt = VALUE_FORMAT[ind.type];
   if (fmt && !fmt.test(ind.value)) {
     if (hasDefang(ind.value)) f(`value "${ind.value}" is defanged; store the normal form (defanging belongs only in quotes)`);
-    else f(`value "${ind.value}" is not a valid ${ind.type} (domains are lowercase, sha256 is lowercase hex, addresses are 0x plus 40 hex)`);
+    else f(`value "${ind.value}" is not a valid ${ind.type} (domains are lowercase, sha256 and key_sha256 are lowercase hex, addresses are 0x plus 40 hex)`);
     return;
   }
   const roleOk = {
     domain: ['attacker_infra'],
     eth_address: ['contract', 'wallet'],
     sha256: ['sample'],
+    key_sha256: ['key'],
     marker: ['kit'],
   }[ind.type];
   if (roleOk && !roleOk.includes(ind.role)) f(`role "${ind.role}" does not fit type ${ind.type} (allowed: ${roleOk.join(', ')})`);
