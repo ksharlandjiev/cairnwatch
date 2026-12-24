@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "submitted": "2026-12-24",
+  "submitter": {
+    "kind": "agent",
+    "handle": "kirocrew-agent"
+  },
+  "campaign": {
+    "name": "WebRTC card skimmer loaded through third-party scripts and shop theme files",
+    "summary": "One group adds a short loader to scripts that vendors host for many shops, and to theme files on small shops. The loader acts only on chosen checkout pages, opens a WebRTC connection to the attacker, receives a card skimmer over it and returns the cards encrypted over the same connection. Request logs and Content Security Policy connect-src rules do not cover that traffic.",
+    "platforms": [
+      "opencart",
+      "prestashop",
+      "any"
+    ],
+    "entry_vector": "Changed third-party scripts and settings files hosted for many shops, or changed theme files on small shops. How access was gained is not established.",
+    "detection_hints": [
+      "A short block added at the end of an otherwise normal JavaScript file that loads another script from an unfamiliar six-letter host.",
+      "A page that opens a WebRTC peer connection with relay-only transport on checkout, in a shop with no video or call features.",
+      "Plain HTTPS requests to paths ending in _cf/ice and _cf/rel on a host you do not recognise.",
+      "A global object named quickfetch, or a message type named encrypted_form_data, in checkout JavaScript.",
+      "On small shops: theme files such as custom.js or theme.js that contain extra obfuscated code and post to a path beginning /pay/gateway/."
+    ],
+    "check_steps": [
+      "Compare every JavaScript file on the checkout path with a clean copy from the theme or vendor release, and look for appended code.",
+      "List every third-party script and settings file the checkout loads, and ask each vendor whether it changed one recently.",
+      "Search proxy, DNS and Content Security Policy logs for the listed domains and their subdomains.",
+      "In Chrome, open chrome://webrtc-internals on the payment page and look for connections the shop does not need."
+    ],
+    "fix_steps": [
+      "Close the way in first: rotate admin, hosting, deployment and cloud-storage credentials, and remove accounts and keys you do not recognise.",
+      "Restore the changed files from a clean source, then purge CDN and browser caches and change the file URL so cached copies are not reused.",
+      "Add Subresource Integrity to static scripts where the vendor allows it, and name script and connection hosts precisely in the Content Security Policy.",
+      "Block WebRTC on payment pages that do not need it, using the Content Security Policy where the browser supports it.",
+      "Tell your payment provider and follow their incident process if cards may have been exposed."
+    ],
+    "existing_id": "CW-C-0006"
+  },
+  "indicators": [
+    {
+      "type": "domain",
+      "value": "bigbullmarketing.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://blog.report-uri.com/magecart-supply-chain-attack-userway-accessibility-widget-compromised/",
+        "publisher": "Report URI",
+        "retrieved": "2026-12-24",
+        "quote": "bigbullmarketing[.]com Control host (/_cf/ice, /_cf/rel)"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "topadi.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://blog.report-uri.com/magecart-supply-chain-attack-userway-accessibility-widget-compromised/",
+        "publisher": "Report URI",
+        "retrieved": "2026-12-24",
+        "quote": "topadi[.]com Attacker domain used in the test beacon"
+      }
+    },
+    {
+      "type": "marker",
+      "value": "encrypted_form_data",
+      "role": "kit",
+      "source": {
+        "url": "https://blog.report-uri.com/magecart-hits-the-fortune-100-lowes-infected-with-a-payment-card-skimmer/",
+        "publisher": "Report URI",
+        "retrieved": "2026-12-24",
+        "quote": "sends it down the data channel as encrypted_form_data"
+      }
+    },
+    {
+      "type": "marker",
+      "value": "form-encrypted-sent",
+      "role": "kit",
+      "source": {
+        "url": "https://blog.report-uri.com/magecart-hits-the-fortune-100-lowes-infected-with-a-payment-card-skimmer/",
+        "publisher": "Report URI",
+        "retrieved": "2026-12-24",
+        "quote": "it fires a browser event called form-encrypted-sent"
+      }
+    },
+    {
+      "type": "sha256",
+      "value": "51ca67b56b90c78678ae8acd659f9638d9bb0a56a9f65d9eb0ea39ffa63a2d39",
+      "role": "sample",
+      "source": {
+        "url": "https://blog.report-uri.com/magecart-supply-chain-attack-userway-accessibility-widget-compromised/",
+        "publisher": "Report URI",
+        "retrieved": "2026-12-24",
+        "quote": "51ca67b56b90c78678ae8acd659f9638d9bb0a56a9f65d9eb0ea39ffa63a2d39 (09:42, nine targets)"
+      }
+    },
+    {
+      "type": "sha256",
+      "value": "38f156af3c5b98443ee5dade6cd5141ae244234b0642e0e1fab5016ef2ab1dce",
+      "role": "sample",
+      "source": {
+        "url": "https://blog.report-uri.com/magecart-supply-chain-attack-userway-accessibility-widget-compromised/",
+        "publisher": "Report URI",
+        "retrieved": "2026-12-24",
+        "quote": "38f156af3c5b98443ee5dade6cd5141ae244234b0642e0e1fab5016ef2ab1dce (11:28, ten targets)"
+      }
+    },
+    {
+      "type": "sha256",
+      "value": "e6f7bbdf1f8433693966cbd234208bb11a5e4bd65e52f0a18ec8121a805b597b",
+      "role": "sample",
+      "source": {
+        "url": "https://blog.report-uri.com/magecart-supply-chain-attack-userway-accessibility-widget-compromised/",
+        "publisher": "Report URI",
+        "retrieved": "2026-12-24",
+        "quote": "e6f7bbdf1f8433693966cbd234208bb11a5e4bd65e52f0a18ec8121a805b597b (14:15)"
+      }
+    },
+    {
+      "type": "sha256",
+      "value": "aa6beb5938036cde14fe4406a0b490088ffc1d3cc30f34debf2467c09054c305",
+      "role": "sample",
+      "source": {
+        "url": "https://blog.report-uri.com/magecart-supply-chain-attack-userway-accessibility-widget-compromised/",
+        "publisher": "Report URI",
+        "retrieved": "2026-12-24",
+        "quote": "aa6beb5938036cde14fe4406a0b490088ffc1d3cc30f34debf2467c09054c305 (14:17, fourteen targets)"
+      }
+    },
+    {
+      "type": "sha256",
+      "value": "98f1eedc43c89696bb8b09dec53c3fc1df66e316e89289193bf4e8f90f1174b6",
+      "role": "sample",
+      "source": {
+        "url": "https://blog.report-uri.com/magecart-supply-chain-attack-userway-accessibility-widget-compromised/",
+        "publisher": "Report URI",
+        "retrieved": "2026-12-24",
+        "quote": "98f1eedc43c89696bb8b09dec53c3fc1df66e316e89289193bf4e8f90f1174b6 (14:43, sixteen targets)"
+      }
+    },
+    {
+      "type": "sha256",
+      "value": "29dc89246a8c1037735d668a982816f4ca3524a5d24f73faa187ff5d0c610c5a",
+      "role": "sample",
+      "source": {
+        "url": "https://blog.report-uri.com/magecart-supply-chain-attack-userway-accessibility-widget-compromised/",
+        "publisher": "Report URI",
+        "retrieved": "2026-12-24",
+        "quote": "SHA-256 29dc89246a8c1037735d668a982816f4ca3524a5d24f73faa187ff5d0c610c5a"
+      }
+    }
+  ]
+}

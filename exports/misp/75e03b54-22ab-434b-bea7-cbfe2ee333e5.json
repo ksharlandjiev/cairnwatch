@@ -1,0 +1,1237 @@
+{
+ "Event": {
+  "uuid": "75e03b54-22ab-434b-bea7-cbfe2ee333e5",
+  "info": "CW-C-0006: WebRTC card skimmer loaded through third-party scripts and shop theme files",
+  "Orgc": {
+   "name": "Cairnwatch",
+   "uuid": "9255d0bb-1900-4bf2-80d6-b5f42be02fe8"
+  },
+  "analysis": "2",
+  "threat_level_id": "1",
+  "timestamp": "1798070400",
+  "date": "2026-06-01",
+  "published": true,
+  "Tag": [
+   {
+    "name": "tlp:clear"
+   }
+  ],
+  "Attribute": [
+   {
+    "uuid": "68a971bf-b72d-4264-9f84-40999992ac9c",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "gop4y.xyz",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "eb9a6508-42b7-4ce9-874a-8b26bd24e955",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "gfhiko.xyz",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "1c17dfc5-5d2a-4e00-8959-f36653b3792c",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "amoneg.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "2ee03b33-da7e-4255-88a2-d00e6f4d0aef",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "northbridgeads.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "7616a95b-545f-407f-923d-abee35b9d940",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "selusogrowh.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "36ebe19f-e9d3-4a5e-8bbc-73b1b3b4e02f",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "hgnklghtu.top",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "ffb71eee-5cc4-427f-b337-42cd87584e3b",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "libgyjka.top",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "4b5606fc-c09a-401f-9fc6-539275fa27bc",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "liveghotbfg.top",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "c0409fdd-fb4e-4e79-b24b-b9ddc0ac93c8",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "bigbullmarketing.com",
+    "to_ids": true,
+    "timestamp": "1798070400",
+    "comment": "critical; sources: Sansec, Report URI, Reflectiz"
+   },
+   {
+    "uuid": "f45c1ebd-a4bd-491b-9b96-7e9b5a6aa8cc",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "balrim.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "03f39d54-0a1a-4207-b8f0-0bbc58ffd46d",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "bofagu.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "aed894f1-f7e6-4aba-a6f0-6901b1144623",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "cepeje.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "9b64bdbf-9b66-446c-b12a-0581be869bca",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "cuxjib.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "1ff84ce5-2f23-440a-829d-139e1cd4c2cd",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "dadeno.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "03b19820-de73-4199-a6b9-56ce21bfcb4d",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "debubo.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "3329ea83-7c0b-42cf-9da0-cb78777cd68a",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "detuwi.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "c4b0dde8-4857-422f-a27b-0245d4c8e510",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "dovuwu.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "7d6fefe4-b5e5-45d5-9a2e-310e6d303f6b",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "dowoji.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "bd57edd3-a34b-4691-bb42-bd60654726ae",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "feheto.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "96dcc452-4ee6-4399-ac74-20ce935a5d05",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "fizqor.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "3b59b2ad-0b0e-49db-a7a9-8b67c2ee51c7",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "fogeri.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "27ee9ea8-9ba4-4358-a359-ab9319c65cc9",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "fozite.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "504c06b3-0a40-46d2-b49e-e80aac93a50c",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "fupitu.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "5aa3855d-8724-4588-81e8-fa2c5dd09245",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "fuporo.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "cb4b8963-034f-4270-b177-ba2a27c27206",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "gamnas.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "81be411f-f0c9-4034-810b-018b0ec820ef",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "gazucu.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "ec9ff24b-db96-495a-a52e-ed9fd65608b6",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "gehedo.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "5f5554af-ae83-4d00-ac58-63ef56f7d95c",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "gilisu.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "8543b852-8415-4f0d-adde-3e808fd21063",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "gizade.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "323716f7-f2df-411e-a25b-f158e18fbda3",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "gufitu.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "3fa6b3d7-c617-4cf8-a00f-12466125cad1",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "hekogu.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "3dc09303-804c-4631-b14e-cfc4a6e3c397",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "hiwifu.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "653b2bb9-c3e2-45db-8326-e359dc6bb1ca",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "hoguvi.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "70dd24c2-ab59-4d77-bab5-2d6317054d84",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "huhava.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "9ca86522-3248-4659-aa41-be21f22cbe09",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "jadoje.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "29af7440-00a9-4af1-9837-9da16374e3fc",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "jakeve.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "2d1e673d-d1c6-41e5-a084-6cf87bd76aa1",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "jehowo.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "128c27f4-271e-4176-8e67-e94f90bfb3cf",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "jesumu.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "356fe41f-9825-46e4-922d-aa0cb65dbf12",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "jevafe.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "60d52dd2-d6d0-4bb9-99ac-71300c70b160",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "jexqiv.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "7dfed3c4-bcb3-4227-8526-6d8874095cc2",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "jifupe.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "016dff0f-1b4b-4d7b-81ad-6991af60333f",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "jihiha.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "068789af-05c3-4c63-83c7-6ee427a5c808",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "jipavu.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "3c45cd21-3ce4-408e-8674-707cb38bc6bd",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "jqxvaz.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "f77dcd58-3ebc-4500-bf3d-ee5e661df169",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "jqzwex.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "076da667-0489-44b7-854f-c4a902e0cd78",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "jvzxoq.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "923f86ef-8d94-44e0-849e-fbf5ccc11f7b",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "jzvqex.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "99c36a16-f2dd-4a95-a746-9caa775bdee5",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "kumrek.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "5175ef06-6093-4140-ba7e-db6cf5dded60",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "lahgev.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "d3c515ad-b72b-4bfd-a358-a6586300ba5f",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "latket.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "69736686-93bb-4f10-a014-9e7d11af4291",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "mankev.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "42845cb4-2a66-4985-b689-8efa018a0ac2",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "megudu.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "b703f612-d398-4b17-a53c-03e228bb7ab1",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "nakuwu.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "40fc550a-57d0-4fa4-acae-10235efb2b98",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "ninzov.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "49698ac5-673f-482e-a43a-e7e75c36c1d3",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "nipuli.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "bc5856b3-7ea6-4b05-9067-0baeec26575b",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "numumo.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "57af5a07-06bc-4963-897c-2f672c12eca5",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "nuvuki.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "5513e2dd-1640-4d6d-846e-d006a6d78017",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "penkoc.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "0a83ab51-fed3-423f-81a1-d383daf4d8ed",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "piwimi.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "ef239787-439e-4b63-bf62-5511b97386ca",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "puhomu.com",
+    "to_ids": true,
+    "timestamp": "1798070400",
+    "comment": "critical; sources: Sansec, Source Defense"
+   },
+   {
+    "uuid": "e09c1eb7-fcfb-4f3a-9a14-8e181b462797",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "qevzum.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "5a72a88b-4fc4-4e49-b70a-b3ceb517209a",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "qirxul.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "084cd928-091b-4ac1-b4a9-10db0107d70a",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "qjvuxi.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "c77874ab-c890-49c0-bd30-7e8938e3573d",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "qvzxen.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "8dbf8081-30c2-4779-88b0-31c670a94755",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "qwxjol.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "1b851b00-3152-4295-822b-9858d3da183b",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "qxwvri.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "c7e97a5a-1505-47e6-a6f0-e3507ead302d",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "qzmxui.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "dbce40c8-2e36-459c-8d91-02b8f2f9baf0",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "qzxjiv.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "57d324d6-b14d-4f0d-bce7-2f8f9626180e",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "qzxvra.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "4599333a-05c0-40e8-987f-43395b6f73c2",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "rafuhu.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "443f952a-be70-4ecf-836a-089736ba9a7a",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "ratyat.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "1798d36c-6e1a-4228-8bfc-d469215f0bc3",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "rimefo.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "aefc88a3-dd85-4592-a7f6-ee4f1edc0b17",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "rojuso.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "d2afe8c4-314f-4249-a193-295c837921a5",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "rudeve.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "9c893d26-b9bb-490f-80f0-1058bd53f322",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "rugeja.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "760312bb-6b9c-48a9-93b9-292c67ff0ce5",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "silubo.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "a392e10f-55f3-4ad4-8fc4-f9296d05758c",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "sisipe.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "b67a7cf5-0037-4f2e-8044-ef35fc4efdaf",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "sohetw.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "a8a9e84d-14f2-4528-b676-e73bfdcb41f7",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "sugage.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "d18567ae-dcf0-4030-b06b-996db2ed4e28",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "sutevu.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "61564d6a-b504-431e-96e8-5ec0877bfcfb",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "taruke.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "68855e03-d26e-4274-8f91-99c1cff8fa7c",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "tasebe.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "63b556ec-d90e-4126-82ca-1eec77e61cf5",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "tasore.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "c6f1561e-ca3e-4c04-996f-3038edab25bc",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "topadi.com",
+    "to_ids": true,
+    "timestamp": "1798070400",
+    "comment": "critical; sources: Sansec, Report URI"
+   },
+   {
+    "uuid": "4439e781-06dc-4e6d-a889-5d1ac8ae161f",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "tupegu.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "85561f1c-c021-4977-8885-d64b16534891",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "vafehi.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "99605d8f-348b-4328-8afb-13bb1d810dc8",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "varece.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "e6aa7ae2-d231-48fd-98ca-813beaf54686",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "viwefu.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "4d01f0e0-39b8-4fc3-9f33-b11a8f7bf166",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "vjxqor.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "971d8b59-006e-4cb5-98c1-978d8b30b206",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "vonuti.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "5be5f6b3-6380-4840-90e4-5d25fd3cbd4f",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "vugoju.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "60e81c68-e94a-405f-8900-7c4b11a8a959",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "vuhiwu.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "eedb382f-242c-4fee-bb8a-0c83873eecd5",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "vuvemo.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "a8317c17-b77c-46ec-8f8d-7371065d9c39",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "vuzqak.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "b6862019-1c0f-480c-854c-0c02e4be8043",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "vzqxim.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "d12b42ce-d757-49e9-8116-f54a9c795d86",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "wexzup.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "4fa26e57-3c75-47c0-81df-06947f1712a2",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "wivevi.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "eb7ed824-b951-40e8-99e3-c9878e8d477b",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "woriha.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "6cac6698-797e-47aa-ac23-9761e71ed5a6",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "woshib.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "5c927568-a04b-4823-be8c-fa673710328d",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "wqxzom.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "1dedd148-bef0-409e-842f-c1a28da65083",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "wusefa.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "2d4e776b-8f27-49b3-ba77-784a90f60aba",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "wvxqaz.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "e3fe5881-dd4e-4093-a055-53147dae730f",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "wxqzav.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "f966f839-983e-4e2e-87f2-342f4e559afa",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "wzqvix.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "2d9a97d2-2e3c-499a-9bd1-a499f805caa4",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "xjvqur.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "c1893fc5-b24a-4604-8e74-9e77191e97a5",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "xjzqev.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "14b54d2f-b4c0-422f-96ab-563f149083b4",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "xojqer.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "b25ee9ad-745d-4228-8a43-183bda298ec0",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "xqjvuz.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "c152a583-51d9-4132-865d-9d84bfa6433c",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "xqzmir.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "ec4555ae-1b54-4aef-9567-4ac8748e61c8",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "xvqnuz.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "dfcf31e4-2522-428b-b068-d55baeffc77b",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "xvqzui.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "159a4c5d-3b6b-4733-a8f1-4361aea03622",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "xzwqen.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "2a5c6708-fa40-4755-b347-e0d555fcc80b",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "yegeca.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "6bb50cec-1b12-453f-9f0c-969c8a14c883",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "yomvul.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "f17136f6-879d-4e85-97e6-aa1cc3407600",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "yovqem.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "e38558e2-b9d4-4431-be7e-ddce4d67dac5",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "yuklac.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "2669ee07-663c-4e55-b392-b7364d0dbe3a",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "zafqom.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "dc2c1e43-13f2-4425-924a-e4a3120db638",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "zjxqav.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "7fe84476-09fa-4a5c-9e0e-554b2005e3de",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "zjxwqa.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "707feddb-c728-493e-b371-26b5074eacda",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "zqjxun.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "6ed42870-d23e-42a5-a3b9-1aa6ae60a952",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "zqvjom.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "4292ed69-10f1-4df0-ba86-ad22e80a8241",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "zqwvex.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "ff5834c7-01b5-4108-ab88-b38a1af457d7",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "zvxqur.com",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "de432c24-e671-4f5e-84af-7844a9d7eec3",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "donorprefect.net",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "c9b71b89-949c-4687-8f32-218c9c265498",
+    "type": "pattern-in-file",
+    "category": "Artifacts dropped",
+    "comment": "Text found inside the malicious code. watch; sources: Sansec",
+    "value": "CcrtcClient",
+    "to_ids": false,
+    "timestamp": "1798070400"
+   },
+   {
+    "uuid": "2d716edc-cd2b-413f-82b0-eda91b4196ec",
+    "type": "pattern-in-file",
+    "category": "Artifacts dropped",
+    "comment": "Text found inside the malicious code. critical; sources: Report URI, Source Defense",
+    "value": "encrypted_form_data",
+    "to_ids": true,
+    "timestamp": "1798070400"
+   },
+   {
+    "uuid": "059dab04-872c-4643-8d89-b6e377baf1bc",
+    "type": "pattern-in-file",
+    "category": "Artifacts dropped",
+    "comment": "Text found inside the malicious code. watch; sources: Report URI",
+    "value": "form-encrypted-sent",
+    "to_ids": false,
+    "timestamp": "1798070400"
+   },
+   {
+    "uuid": "9bf08049-99d2-45d7-8419-74688b9ee46e",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "8048135b73831d35b970a3475e40329ac921d602b8be108fd365a8f8b8ff7771",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Source Defense"
+   },
+   {
+    "uuid": "c2f8f068-7afb-46d1-9edf-01d4d9bc1932",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "0606632a82730e1c9de47abe351a91ccf7e4e0e7e045746b14553189cb2c90af",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Source Defense"
+   },
+   {
+    "uuid": "e984d594-cc69-4589-8e22-8f1a7982fbe5",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "51ca67b56b90c78678ae8acd659f9638d9bb0a56a9f65d9eb0ea39ffa63a2d39",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Report URI"
+   },
+   {
+    "uuid": "5b550e2d-9933-4c3d-b1bb-8b98b88c4bfe",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "38f156af3c5b98443ee5dade6cd5141ae244234b0642e0e1fab5016ef2ab1dce",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Report URI"
+   },
+   {
+    "uuid": "851a0e4d-bea8-4d8f-a7e3-4deb82d758cd",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "e6f7bbdf1f8433693966cbd234208bb11a5e4bd65e52f0a18ec8121a805b597b",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Report URI"
+   },
+   {
+    "uuid": "a378ebeb-4960-4461-aeca-9bc621d1e90f",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "aa6beb5938036cde14fe4406a0b490088ffc1d3cc30f34debf2467c09054c305",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Report URI"
+   },
+   {
+    "uuid": "cea27036-f996-4d7d-b647-8144c1978230",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "98f1eedc43c89696bb8b09dec53c3fc1df66e316e89289193bf4e8f90f1174b6",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Report URI"
+   },
+   {
+    "uuid": "43f25a21-e127-4a9e-8d96-d8555fd0790c",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "29dc89246a8c1037735d668a982816f4ca3524a5d24f73faa187ff5d0c610c5a",
+    "to_ids": false,
+    "timestamp": "1798070400",
+    "comment": "watch; sources: Report URI"
+   }
+  ]
+ }
+}
