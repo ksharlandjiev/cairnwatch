@@ -1231,6 +1231,15 @@
     "to_ids": false,
     "timestamp": "1798070400",
     "comment": "watch; sources: Report URI"
+   },
+   {
+    "uuid": "5f6ebfa8-29f9-4ed8-a299-666602b5715a",
+    "type": "text",
+    "category": "Other",
+    "comment": "SHA-256 of the DER encoding of an RSA public key the skimmer uses to encrypt stolen data. critical; sources: Sansec, Report URI",
+    "value": "789dbf42834d7ec7a8a103be4e59830778ec925cebafdb5e911ee067634466b3",
+    "to_ids": true,
+    "timestamp": "1798070400"
    }
   ]
  }

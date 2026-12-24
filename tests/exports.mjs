@@ -31,6 +31,7 @@ t('the STIX bundle is deterministic and covers every indicator', () => {
 t('STIX patterns escape quotes and backslashes', () => {
   assert.equal(stixPattern({ type: 'domain', value: "a'b.top" }), "[domain-name:value = 'a\\'b.top']");
   assert.equal(stixPattern({ type: 'sha256', value: 'AB' }), "[file:hashes.'SHA-256' = 'ab']");
+  assert.equal(stixPattern({ type: 'key_sha256', value: 'AB' }), "[x-cairnwatch-key-sha256:value = 'ab']");
 });
 t('the MISP feed has one event per campaign with indicators, TLP:CLEAR, critical values marked for IDS', () => {
   const m = buildMisp(campaigns);
@@ -43,6 +44,12 @@ t('the MISP feed has one event per campaign with indicators, TLP:CLEAR, critical
   const all = Object.values(m.events).flatMap((e) => e.Event.Attribute);
   const crit = withInd.flatMap((c) => c.indicators).filter((i) => i.confidence_level === 'critical').map((i) => i.value).sort();
   assert.deepEqual(all.filter((a) => a.to_ids).map((a) => a.value).sort(), crit);
+});
+t('a key hash becomes a MISP text attribute', () => {
+  const c = { ...campaigns[0], indicators: [{ type: 'key_sha256', value: 'a'.repeat(64), role: 'key', confidence_level: 'watch', sources: [{ publisher: 'P', url: null, retrieved: '2027-01-01', quote: 'x' }] }] };
+  const a = Object.values(buildMisp([c]).events)[0].Event.Attribute[0];
+  assert.equal(a.type, 'text');
+  assert.equal(a.value, 'a'.repeat(64));
 });
 t('the committed exports are up to date', () => {
   const committed = fs.readFileSync(path.join(ROOT, 'exports', 'stix-2.1', 'cairnwatch.json'), 'utf8');
