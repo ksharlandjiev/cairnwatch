@@ -22,7 +22,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px
 function page(title, body, depth = 0) {
   const up = '../'.repeat(depth);
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title)} · Cairnwatch</title><meta name="description" content="${esc(title)}. Open database of website-compromise campaigns: indicators with sources, check and fix steps.">
+<title>${title === 'Cairnwatch' ? 'Cairnwatch: open database of website-compromise campaigns' : esc(title) + ' · Cairnwatch'}</title><meta name="description" content="${esc(title)}. Open database of website-compromise campaigns: indicators with sources, check and fix steps.">
 <style>${CSS}</style></head><body>
 <header><a href="${up}index.html"><b>Cairnwatch</b></a> <span class="muted">· markers on the trail for those who come after · open database of website-compromise campaigns</span></header>
 ${body}
