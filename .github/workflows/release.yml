@@ -1,0 +1,41 @@
+# On a version tag (v0.1.0, ...): build every artifact and attach it to a GitHub release.
+# Consumers pin a release; the URLs stay stable.
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+      - name: Validate and test
+        run: |
+          node tools/validate.mjs
+          node tests/run.mjs
+          node tests/exports.mjs
+      - name: Build artifacts
+        run: |
+          mkdir -p dist
+          node tools/build-indicators.mjs
+          node tools/build-exports.mjs
+          node tools/to-ruleset.mjs > dist/cairnwatch-rules.json
+          cp indicators/indicators.json indicators/domains.txt indicators/contracts.txt indicators/hashes.txt indicators/markers.txt dist/
+          cp exports/stix-2.1/cairnwatch.json dist/cairnwatch-stix-2.1.json
+          tar -czf dist/cairnwatch-misp-feed.tar.gz -C exports misp
+          (cd dist && sha256sum * > SHA256SUMS)
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --title "Cairnwatch $GITHUB_REF_NAME" --notes "Data CC BY 4.0, rules DRL 1.1, tools Apache-2.0. See README.md for what is in each file."

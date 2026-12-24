@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "CW-C-0005",
+  "name": "Injected loader reading payloads from BNB test network contracts (fake CAPTCHA and WebRTC stage)",
+  "summary": "Small business websites carry an injected script that reads its next stage from a smart contract on a BNB test network. The next stage is either a fake CAPTCHA that tells visitors to paste a command, or a script that opens a hidden WebRTC channel to the attacker. The report names no indicators that pass the database rules, so this record has none.",
+  "impact": [
+    "visitor_malware_clickfix"
+  ],
+  "first_seen": null,
+  "last_seen": "2026-09",
+  "platforms": [
+    "wordpress",
+    "prestashop"
+  ],
+  "attack": [
+    {
+      "id": "T1189",
+      "name": "Drive-by Compromise"
+    },
+    {
+      "id": "T1204.004",
+      "name": "User Execution: Malicious Copy and Paste"
+    },
+    {
+      "id": "T1102.001",
+      "name": "Web Service: Dead Drop Resolver"
+    },
+    {
+      "id": "T1608.004",
+      "name": "Stage Capabilities: Drive-by Target"
+    },
+    {
+      "id": "T1071",
+      "name": "Application Layer Protocol"
+    }
+  ],
+  "entry_vector": "unknown",
+  "indicators": [],
+  "detection_hints": [
+    "Site JavaScript makes a JSON-RPC eth_call to a public BNB test network endpoint. Most sites have no reason to do this.",
+    "An inline script appends a new script element built at run time, or a package that looks like a normal library does the same.",
+    "Visitors see a fake CAPTCHA overlay that asks them to open the Run dialog and paste a command."
+  ],
+  "check_steps": [
+    "Search every script your pages load for eth_call and for bsc-testnet.",
+    "List the inline scripts on your main pages and look for obfuscated blocks you did not add.",
+    "Compare your script files with your own release or backup."
+  ],
+  "fix_steps": [
+    "Close the way in first. Update the shop software and extensions, remove accounts and files you do not recognise, and change server, admin and database passwords.",
+    "Remove the injected code. Restore changed files from a known-good copy or a fresh release, not from a backup made after the infection.",
+    "Check templates, theme settings and custom HTML fields in the admin area and the database for the same code.",
+    "If the checkout was affected, tell your payment provider and acquirer, and treat card data entered during the exposure window as exposed.",
+    "Check again after 24 hours and watch the access log for new requests to files you did not deploy."
+  ],
+  "references": [
+    {
+      "publisher": "Netskope Threat Labs",
+      "url": "https://threatlabs.netskope.com/blog/2026/09/malware-on-the-blockchain-an-ongoing-campaigns-new-webrtc-twist",
+      "retrieved": "2026-12-23",
+      "published": "2026-09-03"
+    }
+  ],
+  "status": "watch",
+  "tlp": "CLEAR"
+}

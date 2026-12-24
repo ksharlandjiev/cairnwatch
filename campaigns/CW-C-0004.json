@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "id": "CW-C-0004",
+  "name": "Fake-update and fake-CAPTCHA lure staged from BNB test network contracts",
+  "aliases": [
+    "ClearFake"
+  ],
+  "summary": "Injected JavaScript asks smart contracts on a BNB test network which lure to show visitors. Separate contracts serve Windows and macOS versions, and another contract records whether the visitor followed the lure. The contracts share one deployer wallet.",
+  "impact": [
+    "visitor_malware_clickfix"
+  ],
+  "first_seen": "2025-05-26",
+  "last_seen": null,
+  "platforms": [
+    "any"
+  ],
+  "attack": [
+    {
+      "id": "T1189",
+      "name": "Drive-by Compromise"
+    },
+    {
+      "id": "T1204.004",
+      "name": "User Execution: Malicious Copy and Paste"
+    },
+    {
+      "id": "T1102.001",
+      "name": "Web Service: Dead Drop Resolver"
+    },
+    {
+      "id": "T1608.004",
+      "name": "Stage Capabilities: Drive-by Target"
+    }
+  ],
+  "entry_vector": "Injected loader on compromised legitimate sites. The way in is not detailed.",
+  "indicators": [
+    {
+      "type": "eth_address",
+      "value": "0x46790e2Ac7F3CA5a7D1bfCe312d11E91d23383Ff",
+      "role": "contract",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://www.trendaisecurity.com/en-us/resources-insights/trendai-security-blog/smart-contracts-for-command-and-control",
+          "publisher": "TrendAI (Trend Micro)",
+          "retrieved": "2026-12-23",
+          "quote": "Contract A . 0x46790e2Ac7F3CA5a7D1bfCe312d11E91d23383Ff"
+        }
+      ]
+    },
+    {
+      "type": "eth_address",
+      "value": "0x68DcE15C1002a2689E19D33A3aE509DD1fEb11A5",
+      "role": "contract",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://www.trendaisecurity.com/en-us/resources-insights/trendai-security-blog/smart-contracts-for-command-and-control",
+          "publisher": "TrendAI (Trend Micro)",
+          "retrieved": "2026-12-23",
+          "quote": "Contract B . 0x68DcE15C1002a2689E19D33A3aE509DD1fEb11A5"
+        }
+      ]
+    },
+    {
+      "type": "eth_address",
+      "value": "0xf4a32588b50a59a82fbA148d436081A48d80832A",
+      "role": "contract",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://www.trendaisecurity.com/en-us/resources-insights/trendai-security-blog/smart-contracts-for-command-and-control",
+          "publisher": "TrendAI (Trend Micro)",
+          "retrieved": "2026-12-23",
+          "quote": "Contract C . 0xf4a32588b50a59a82fbA148d436081A48d80832A"
+        }
+      ]
+    },
+    {
+      "type": "eth_address",
+      "value": "0xd71f4cdC84420d2bd07F50787B4F998b4c2d5290",
+      "role": "wallet",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://www.trendaisecurity.com/en-us/resources-insights/trendai-security-blog/smart-contracts-for-command-and-control",
+          "publisher": "TrendAI (Trend Micro)",
+          "retrieved": "2026-12-23",
+          "quote": "single deployer wallet: 0xd71f4cdC84420d2bd07F50787B4F998b4c2d5290"
+        }
+      ]
+    }
+  ],
+  "detection_hints": [
+    "Site JavaScript that makes JSON-RPC calls to a public BNB test network endpoint.",
+    "Visitors report a fake browser-update or fake verification page that asks them to copy and paste a command."
+  ],
+  "check_steps": [
+    "Search your site scripts and page source for eth_call and for the contract addresses in this record.",
+    "Load key pages in a clean browser profile and watch for a verification or update prompt that is not part of your site."
+  ],
+  "fix_steps": [
+    "Close the way in first. Update the shop software and extensions, remove accounts and files you do not recognise, and change server, admin and database passwords.",
+    "Remove the injected code. Restore changed files from a known-good copy or a fresh release, not from a backup made after the infection.",
+    "Check templates, theme settings and custom HTML fields in the admin area and the database for the same code.",
+    "If the checkout was affected, tell your payment provider and acquirer, and treat card data entered during the exposure window as exposed.",
+    "Check again after 24 hours and watch the access log for new requests to files you did not deploy."
+  ],
+  "references": [
+    {
+      "publisher": "TrendAI (Trend Micro)",
+      "url": "https://www.trendaisecurity.com/en-us/resources-insights/trendai-security-blog/smart-contracts-for-command-and-control",
+      "retrieved": "2026-12-23"
+    }
+  ],
+  "status": "watch",
+  "tlp": "CLEAR"
+}

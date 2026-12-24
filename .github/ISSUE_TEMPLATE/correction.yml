@@ -1,0 +1,27 @@
+name: Correction
+description: A record is wrong, out of date or unclear.
+title: "correction: "
+labels: ["correction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If a domain you own is listed by mistake, use the "Removal request" form instead. It acts faster.
+  - type: input
+    id: record
+    attributes:
+      label: Record id (for example CW-C-0001)
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong, in plain text
+    validations:
+      required: true
+  - type: input
+    id: evidence
+    attributes:
+      label: Public URL that supports the correction (https)
+    validations:
+      required: true

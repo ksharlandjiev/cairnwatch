@@ -1,0 +1,511 @@
+{
+  "schema_version": 1,
+  "id": "CW-C-0001",
+  "name": "Contract-driven card skimmer injected into checkout pages (Sepolia test network)",
+  "aliases": [
+    "ContractSkim"
+  ],
+  "summary": "Attackers inject a small loader into the pages of online shops. The loader asks a smart contract on a free Ethereum test network for a throwaway domain and loads a card skimmer from it. Reports describe many contracts that share one owner wallet, and new domains appear often.",
+  "impact": [
+    "card_skimming"
+  ],
+  "first_seen": "2026-03",
+  "last_seen": "2026-11-30",
+  "platforms": [
+    "woocommerce",
+    "wordpress",
+    "prestashop",
+    "magento"
+  ],
+  "attack": [
+    {
+      "id": "T1059.007",
+      "name": "Command and Scripting Interpreter: JavaScript"
+    },
+    {
+      "id": "T1056.003",
+      "name": "Input Capture: Web Portal Capture"
+    },
+    {
+      "id": "T1102.001",
+      "name": "Web Service: Dead Drop Resolver"
+    },
+    {
+      "id": "T1608.004",
+      "name": "Stage Capabilities: Drive-by Target"
+    }
+  ],
+  "entry_vector": "Server-side injection into the shop pages. How the attackers get in is not stated in the reports.",
+  "indicators": [
+    {
+      "type": "eth_address",
+      "value": "0x77fedd16e94a86d2797bfecc9b82199790188620",
+      "role": "contract",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+          "publisher": "Confiant",
+          "retrieved": "2026-12-23",
+          "quote": "Contract: 0x77fedd16e94a86d2797bfecc9b82199790188620"
+        }
+      ]
+    },
+    {
+      "type": "eth_address",
+      "value": "0x6bcf6ffce66317335d2928a31dc4e6efade765e6",
+      "role": "contract",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+          "publisher": "Confiant",
+          "retrieved": "2026-12-23",
+          "quote": "Contract: 0x6bcf6ffce66317335d2928a31dc4e6efade765e6"
+        }
+      ]
+    },
+    {
+      "type": "eth_address",
+      "value": "0x51e3f029209c210fa8946c219644394aae71224d",
+      "role": "contract",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+          "publisher": "Confiant",
+          "retrieved": "2026-12-23",
+          "quote": "Contract: 0x51e3f029209c210fa8946c219644394aae71224d"
+        }
+      ]
+    },
+    {
+      "type": "eth_address",
+      "value": "0xf8290bea4e7585302ba9984b76766d4f0e282c0e",
+      "role": "contract",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+          "publisher": "Confiant",
+          "retrieved": "2026-12-23",
+          "quote": "Contract: 0xf8290bea4e7585302ba9984b76766d4f0e282c0e"
+        }
+      ]
+    },
+    {
+      "type": "eth_address",
+      "value": "0xf56f2af13080ea86c718849139fbf404b5050558",
+      "role": "contract",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+          "publisher": "Confiant",
+          "retrieved": "2026-12-23",
+          "quote": "Contract: 0xf56f2af13080ea86c718849139fbf404b5050558"
+        }
+      ]
+    },
+    {
+      "type": "eth_address",
+      "value": "0x4b6170a49090fae965527e222515c2224fe73dd5",
+      "role": "contract",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+          "publisher": "Confiant",
+          "retrieved": "2026-12-23",
+          "quote": "Contract: 0x4b6170a49090fae965527e222515c2224fe73dd5"
+        }
+      ]
+    },
+    {
+      "type": "eth_address",
+      "value": "0x515cfebd53a860c311d583b74a8b02a78a7884e0",
+      "role": "contract",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+          "publisher": "Confiant",
+          "retrieved": "2026-12-23",
+          "quote": "Contract: 0x515cfebd53a860c311d583b74a8b02a78a7884e0"
+        }
+      ]
+    },
+    {
+      "type": "eth_address",
+      "value": "0xd641493ea15a3f3b3de327401c8cd63e36236bfb",
+      "role": "contract",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+          "publisher": "Confiant",
+          "retrieved": "2026-12-23",
+          "quote": "Contract: 0xd641493ea15a3f3b3de327401c8cd63e36236bfb"
+        }
+      ]
+    },
+    {
+      "type": "eth_address",
+      "value": "0x46e18e042e0aa3fd7a29df15058c8672c197c644",
+      "role": "contract",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+          "publisher": "Confiant",
+          "retrieved": "2026-12-23",
+          "quote": "Contract: 0x46e18e042e0aa3fd7a29df15058c8672c197c644"
+        }
+      ]
+    },
+    {
+      "type": "eth_address",
+      "value": "0xFF2ff2dE4BF5434A160b666a1a17559fb454eEE2",
+      "role": "contract",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+          "publisher": "Confiant",
+          "retrieved": "2026-12-23",
+          "quote": "Contract: 0xFF2ff2dE4BF5434A160b666a1a17559fb454eEE2"
+        }
+      ]
+    },
+    {
+      "type": "eth_address",
+      "value": "0x6ac4170a50f2b6E982069463C205277C13Bb391D",
+      "role": "contract",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+          "publisher": "Confiant",
+          "retrieved": "2026-12-23",
+          "quote": "Contract: 0x6ac4170a50f2b6E982069463C205277C13Bb391D"
+        }
+      ]
+    },
+    {
+      "type": "eth_address",
+      "value": "0xE0F9ACa9384Da7B7dd04fa9FE06Dfe51d816D9ec",
+      "role": "contract",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+          "publisher": "Confiant",
+          "retrieved": "2026-12-23",
+          "quote": "Contract: 0xE0F9ACa9384Da7B7dd04fa9FE06Dfe51d816D9ec"
+        }
+      ]
+    },
+    {
+      "type": "eth_address",
+      "value": "0x9F85277114091095D323a1d4FB18219A66b18538",
+      "role": "contract",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+          "publisher": "Confiant",
+          "retrieved": "2026-12-23",
+          "quote": "Contract: 0x9F85277114091095D323a1d4FB18219A66b18538"
+        }
+      ]
+    },
+    {
+      "type": "eth_address",
+      "value": "0xa10FD03d545F44C3287d5542ACFb4d74E6BB9906",
+      "role": "contract",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+          "publisher": "Confiant",
+          "retrieved": "2026-12-23",
+          "quote": "Contract: 0xa10FD03d545F44C3287d5542ACFb4d74E6BB9906"
+        }
+      ]
+    },
+    {
+      "type": "eth_address",
+      "value": "0x1cf9f972ffb05f8f8c32705dccb6548a7cbae496",
+      "role": "contract",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+          "publisher": "Confiant",
+          "retrieved": "2026-12-23",
+          "quote": "Contract: 0x1cf9f972ffb05f8f8c32705dccb6548a7cbae496"
+        }
+      ]
+    },
+    {
+      "type": "eth_address",
+      "value": "0x5ba5FfFC8b9376295cB98A93BDFbA975e1c9fDC9",
+      "role": "contract",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+          "publisher": "Confiant",
+          "retrieved": "2026-12-23",
+          "quote": "Contract: 0x5ba5FfFC8b9376295cB98A93BDFbA975e1c9fDC9"
+        }
+      ]
+    },
+    {
+      "type": "eth_address",
+      "value": "0xdec19e351fe4cbc5427a54ea34eaabbe2b58e671",
+      "role": "contract",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+          "publisher": "Confiant",
+          "retrieved": "2026-12-23",
+          "quote": "Contract: 0xdec19e351fe4cbc5427a54ea34eaabbe2b58e671"
+        }
+      ]
+    },
+    {
+      "type": "eth_address",
+      "value": "0xce14bcf47c302b8ca945fa00e66af0b480328bac",
+      "role": "contract",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+          "publisher": "Confiant",
+          "retrieved": "2026-12-23",
+          "quote": "Contract: 0xce14bcf47c302b8ca945fa00e66af0b480328bac"
+        }
+      ]
+    },
+    {
+      "type": "eth_address",
+      "value": "0x88361C914Bb0942da9a1b7Bb396a7513C1917aee",
+      "role": "wallet",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+          "publisher": "Confiant",
+          "retrieved": "2026-12-23",
+          "quote": "the same wallet: 0x88361C914Bb0942da9a1b7Bb396a7513C1917aee"
+        }
+      ]
+    },
+    {
+      "type": "sha256",
+      "value": "84a8e7a07890558fe82d53d4d0c8f65341fa4275b627b4466f61997ee2bbbbc5",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+          "publisher": "Confiant",
+          "retrieved": "2026-12-23",
+          "quote": "runtime bytecode, sha256 84a8e7a07890558fe82d53d4d0c8f65341fa4275b627b4466f61997ee2bbbbc5"
+        }
+      ]
+    },
+    {
+      "type": "domain",
+      "value": "ashenravenfort.top",
+      "role": "attacker_infra",
+      "confidence_level": "critical",
+      "sources": [
+        {
+          "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+          "publisher": "Confiant",
+          "retrieved": "2026-12-23",
+          "quote": "Delivery domains ashenravenfort[.]top"
+        },
+        {
+          "url": "https://threatmon.io/contractskim-a-blockchain-based-magecart-skimmer-campaign-and-cpp-analysis/",
+          "publisher": "ThreatMon",
+          "retrieved": "2026-12-23",
+          "quote": "detected examples: ashenravenfort[.]top"
+        }
+      ]
+    },
+    {
+      "type": "domain",
+      "value": "frozennebularhy.top",
+      "role": "attacker_infra",
+      "confidence_level": "critical",
+      "sources": [
+        {
+          "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+          "publisher": "Confiant",
+          "retrieved": "2026-12-23",
+          "quote": "frozennebularhy[.]top"
+        },
+        {
+          "url": "https://threatmon.io/contractskim-a-blockchain-based-magecart-skimmer-campaign-and-cpp-analysis/",
+          "publisher": "ThreatMon",
+          "retrieved": "2026-12-23",
+          "quote": "frozennebularhy[.]top"
+        }
+      ]
+    },
+    {
+      "type": "domain",
+      "value": "nightstalkerwatch.top",
+      "role": "attacker_infra",
+      "confidence_level": "critical",
+      "sources": [
+        {
+          "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+          "publisher": "Confiant",
+          "retrieved": "2026-12-23",
+          "quote": "nightstalkerwatch[.]top"
+        },
+        {
+          "url": "https://threatmon.io/contractskim-a-blockchain-based-magecart-skimmer-campaign-and-cpp-analysis/",
+          "publisher": "ThreatMon",
+          "retrieved": "2026-12-23",
+          "quote": "Nightstalkerwatch[.]top"
+        }
+      ]
+    },
+    {
+      "type": "domain",
+      "value": "ravenstonekeep.top",
+      "role": "attacker_infra",
+      "confidence_level": "critical",
+      "sources": [
+        {
+          "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+          "publisher": "Confiant",
+          "retrieved": "2026-12-23",
+          "quote": "ravenstonekeep[.]top"
+        },
+        {
+          "url": "https://threatmon.io/contractskim-a-blockchain-based-magecart-skimmer-campaign-and-cpp-analysis/",
+          "publisher": "ThreatMon",
+          "retrieved": "2026-12-23",
+          "quote": "https://ravenstonekeep[.]top"
+        }
+      ]
+    },
+    {
+      "type": "domain",
+      "value": "voidwalkerforge.top",
+      "role": "attacker_infra",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+          "publisher": "Confiant",
+          "retrieved": "2026-12-23",
+          "quote": "voidwalkerforge[.]top"
+        }
+      ]
+    },
+    {
+      "type": "domain",
+      "value": "styletimeset.com",
+      "role": "attacker_infra",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+          "publisher": "Confiant",
+          "retrieved": "2026-12-23",
+          "quote": "( styletimeset.com ,"
+        }
+      ]
+    },
+    {
+      "type": "domain",
+      "value": "voidravenstorm.top",
+      "role": "attacker_infra",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://threatmon.io/contractskim-a-blockchain-based-magecart-skimmer-campaign-and-cpp-analysis/",
+          "publisher": "ThreatMon",
+          "retrieved": "2026-12-23",
+          "quote": "voidravenstorm[.]top"
+        }
+      ]
+    },
+    {
+      "type": "domain",
+      "value": "xzx1.com",
+      "role": "attacker_infra",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://threatmon.io/contractskim-a-blockchain-based-magecart-skimmer-campaign-and-cpp-analysis/",
+          "publisher": "ThreatMon",
+          "retrieved": "2026-12-23",
+          "quote": "xzx1[.]com"
+        }
+      ]
+    },
+    {
+      "type": "domain",
+      "value": "allyouwant.online",
+      "role": "attacker_infra",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://threatmon.io/contractskim-a-blockchain-based-magecart-skimmer-campaign-and-cpp-analysis/",
+          "publisher": "ThreatMon",
+          "retrieved": "2026-12-23",
+          "quote": "collection infrastructure: allyouwant[.]online"
+        }
+      ]
+    }
+  ],
+  "detection_hints": [
+    "A checkout page that loads a web3 library or sends JSON-RPC calls to a public Ethereum test network endpoint has no normal reason to do so.",
+    "A block shaped like a tag manager snippet that carries a long encoded configuration string.",
+    "A domain or contract address from this record appears in page source, theme files or custom HTML fields.",
+    "Domain names built from strings of unrelated English words, often under the .top domain, are typical of the collection domains."
+  ],
+  "check_steps": [
+    "View the source of your checkout page and search for eth_call, ethers and sepolia.",
+    "Search theme files, templates and custom HTML fields in the admin area for any indicator in this record.",
+    "Open the checkout page in a private window with the browser network tab open. Look for calls to an Ethereum RPC endpoint.",
+    "Compare your files with your own release or backup. Look for files you did not change."
+  ],
+  "fix_steps": [
+    "Close the way in first. Update the shop software and extensions, remove accounts and files you do not recognise, and change server, admin and database passwords.",
+    "Remove the injected code. Restore changed files from a known-good copy or a fresh release, not from a backup made after the infection.",
+    "Check templates, theme settings and custom HTML fields in the admin area and the database for the same code.",
+    "If the checkout was affected, tell your payment provider and acquirer, and treat card data entered during the exposure window as exposed.",
+    "Check again after 24 hours and watch the access log for new requests to files you did not deploy."
+  ],
+  "references": [
+    {
+      "publisher": "Confiant",
+      "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+      "retrieved": "2026-12-23",
+      "published": "2026-08-28"
+    },
+    {
+      "publisher": "ThreatMon",
+      "url": "https://threatmon.io/contractskim-a-blockchain-based-magecart-skimmer-campaign-and-cpp-analysis/",
+      "retrieved": "2026-12-23",
+      "published": "2026-12-02"
+    },
+    {
+      "publisher": "Source Defense",
+      "url": "https://sourcedefense.com/resources/sd-research/magecart-expands-to-97-ethereum-contracts-and-adds-encryption/",
+      "retrieved": "2026-12-23"
+    }
+  ],
+  "status": "confirmed",
+  "tlp": "CLEAR"
+}

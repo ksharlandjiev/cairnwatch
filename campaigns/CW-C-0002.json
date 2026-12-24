@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "id": "CW-C-0002",
+  "name": "Fake checkout overlay disguised as an analytics snippet (OpenCart)",
+  "summary": "An inline snippet that looks like an analytics tag decodes a hidden string into a script address. The script covers the real payment fields on OpenCart checkouts and sends the card data to collection hosts.",
+  "impact": [
+    "card_skimming"
+  ],
+  "first_seen": "2025-07-15",
+  "last_seen": "2026-07-20",
+  "platforms": [
+    "opencart"
+  ],
+  "attack": [
+    {
+      "id": "T1059.007",
+      "name": "Command and Scripting Interpreter: JavaScript"
+    },
+    {
+      "id": "T1056.003",
+      "name": "Input Capture: Web Portal Capture"
+    },
+    {
+      "id": "T1036",
+      "name": "Masquerading"
+    }
+  ],
+  "entry_vector": "unknown",
+  "indicators": [
+    {
+      "type": "domain",
+      "value": "tagscart.shop",
+      "role": "attacker_infra",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://cside.com/blog/magecart-targeting-east-asian-e-commerce-websites-on-opencart",
+          "publisher": "cside",
+          "retrieved": "2026-12-23",
+          "quote": "Base64-decoded to /tagscart[.]shop"
+        }
+      ]
+    },
+    {
+      "type": "domain",
+      "value": "ultracart.shop",
+      "role": "attacker_infra",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://cside.com/blog/magecart-targeting-east-asian-e-commerce-websites-on-opencart",
+          "publisher": "cside",
+          "retrieved": "2026-12-23",
+          "quote": "data to both ultracart[.]shop and"
+        }
+      ]
+    },
+    {
+      "type": "domain",
+      "value": "hxjet.pics",
+      "role": "attacker_infra",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://cside.com/blog/magecart-targeting-east-asian-e-commerce-websites-on-opencart",
+          "publisher": "cside",
+          "retrieved": "2026-12-23",
+          "quote": "and hxjet.pics as dual C2."
+        }
+      ]
+    }
+  ],
+  "detection_hints": [
+    "An inline script that imitates an analytics snippet but decodes a base64 string and builds a script address from it.",
+    "On the checkout page the real payment fields are hidden or replaced by a look-alike form."
+  ],
+  "check_steps": [
+    "Search templates and custom HTML modules for an analytics-style snippet that also uses atob on a long encoded string.",
+    "Search page source and theme files for any indicator in this record.",
+    "Open the checkout in a private window and compare the payment form with the one you expect."
+  ],
+  "fix_steps": [
+    "Close the way in first. Update the shop software and extensions, remove accounts and files you do not recognise, and change server, admin and database passwords.",
+    "Remove the injected code. Restore changed files from a known-good copy or a fresh release, not from a backup made after the infection.",
+    "Check templates, theme settings and custom HTML fields in the admin area and the database for the same code.",
+    "If the checkout was affected, tell your payment provider and acquirer, and treat card data entered during the exposure window as exposed.",
+    "Check again after 24 hours and watch the access log for new requests to files you did not deploy."
+  ],
+  "references": [
+    {
+      "publisher": "cside",
+      "url": "https://cside.com/blog/magecart-targeting-east-asian-e-commerce-websites-on-opencart",
+      "retrieved": "2026-12-23",
+      "published": "2025-07-15"
+    }
+  ],
+  "status": "watch",
+  "tlp": "CLEAR"
+}

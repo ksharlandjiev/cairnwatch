@@ -1,0 +1,2616 @@
+{
+ "type": "bundle",
+ "id": "bundle--296179ae-e679-401a-840d-7f46f568ded4",
+ "objects": [
+  {
+   "type": "marking-definition",
+   "spec_version": "2.1",
+   "id": "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9",
+   "created": "2017-01-20T00:00:00.000Z",
+   "definition_type": "tlp",
+   "name": "TLP:WHITE",
+   "definition": {
+    "tlp": "white"
+   }
+  },
+  {
+   "type": "identity",
+   "spec_version": "2.1",
+   "id": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "name": "Cairnwatch",
+   "identity_class": "organization",
+   "description": "Open database of website-compromise campaigns.",
+   "contact_information": "https://github.com/ksharlandjiev/cairnwatch",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "extension-definition",
+   "spec_version": "2.1",
+   "id": "extension-definition--1372c9cb-38b1-4cef-9245-08b8fcd29766",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "name": "Cairnwatch campaign details",
+   "description": "Platforms affected, plain check steps and fix steps for site owners.",
+   "schema": "https://github.com/ksharlandjiev/cairnwatch/blob/main/schema/campaign.schema.json",
+   "version": "1.0.0",
+   "extension_types": [
+    "property-extension"
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "campaign",
+   "spec_version": "2.1",
+   "id": "campaign--73f33891-970b-4a1b-8d69-69190134aad1",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Contract-driven card skimmer injected into checkout pages (Sepolia test network)",
+   "description": "Attackers inject a small loader into the pages of online shops. The loader asks a smart contract on a free Ethereum test network for a throwaway domain and loads a card skimmer from it. Reports describe many contracts that share one owner wallet, and new domains appear often.",
+   "aliases": [
+    "ContractSkim"
+   ],
+   "first_seen": "2026-03-01T00:00:00.000Z",
+   "last_seen": "2026-11-30T00:00:00.000Z",
+   "external_references": [
+    {
+     "source_name": "cairnwatch",
+     "external_id": "CW-C-0001",
+     "url": "https://github.com/ksharlandjiev/cairnwatch/blob/main/campaigns/CW-C-0001.json"
+    },
+    {
+     "source_name": "Confiant",
+     "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart"
+    },
+    {
+     "source_name": "ThreatMon",
+     "url": "https://threatmon.io/contractskim-a-blockchain-based-magecart-skimmer-campaign-and-cpp-analysis/"
+    },
+    {
+     "source_name": "Source Defense",
+     "url": "https://sourcedefense.com/resources/sd-research/magecart-expands-to-97-ethereum-contracts-and-adds-encryption/"
+    }
+   ],
+   "extensions": {
+    "extension-definition--1372c9cb-38b1-4cef-9245-08b8fcd29766": {
+     "extension_type": "property-extension",
+     "platforms": [
+      "woocommerce",
+      "wordpress",
+      "prestashop",
+      "magento"
+     ],
+     "check_steps": [
+      "View the source of your checkout page and search for eth_call, ethers and sepolia.",
+      "Search theme files, templates and custom HTML fields in the admin area for any indicator in this record.",
+      "Open the checkout page in a private window with the browser network tab open. Look for calls to an Ethereum RPC endpoint.",
+      "Compare your files with your own release or backup. Look for files you did not change."
+     ],
+     "fix_steps": [
+      "Close the way in first. Update the shop software and extensions, remove accounts and files you do not recognise, and change server, admin and database passwords.",
+      "Remove the injected code. Restore changed files from a known-good copy or a fresh release, not from a backup made after the infection.",
+      "Check templates, theme settings and custom HTML fields in the admin area and the database for the same code.",
+      "If the checkout was affected, tell your payment provider and acquirer, and treat card data entered during the exposure window as exposed.",
+      "Check again after 24 hours and watch the access log for new requests to files you did not deploy."
+     ]
+    }
+   }
+  },
+  {
+   "type": "attack-pattern",
+   "spec_version": "2.1",
+   "id": "attack-pattern--4925e7d7-5037-4a09-b49c-4cbd12f162cf",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Command and Scripting Interpreter: JavaScript",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1059.007",
+     "url": "https://attack.mitre.org/techniques/T1059/007/"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--13204de2-8a06-49b6-87bb-b77265e7d4b8",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--73f33891-970b-4a1b-8d69-69190134aad1",
+   "target_ref": "attack-pattern--4925e7d7-5037-4a09-b49c-4cbd12f162cf"
+  },
+  {
+   "type": "attack-pattern",
+   "spec_version": "2.1",
+   "id": "attack-pattern--90d3e55d-f52a-4119-9d37-ec527a2c1a3f",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Input Capture: Web Portal Capture",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1056.003",
+     "url": "https://attack.mitre.org/techniques/T1056/003/"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--544165af-d910-4e30-b4a1-381df0876ccd",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--73f33891-970b-4a1b-8d69-69190134aad1",
+   "target_ref": "attack-pattern--90d3e55d-f52a-4119-9d37-ec527a2c1a3f"
+  },
+  {
+   "type": "attack-pattern",
+   "spec_version": "2.1",
+   "id": "attack-pattern--f2c59746-6b9d-4f1d-b20b-dac1baa32a27",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Web Service: Dead Drop Resolver",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1102.001",
+     "url": "https://attack.mitre.org/techniques/T1102/001/"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--ca05e3a9-09ea-40dd-9bf4-9713e601e635",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--73f33891-970b-4a1b-8d69-69190134aad1",
+   "target_ref": "attack-pattern--f2c59746-6b9d-4f1d-b20b-dac1baa32a27"
+  },
+  {
+   "type": "attack-pattern",
+   "spec_version": "2.1",
+   "id": "attack-pattern--41518e5d-f044-49e2-8c2e-92cf42ecc813",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Stage Capabilities: Drive-by Target",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1608.004",
+     "url": "https://attack.mitre.org/techniques/T1608/004/"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--69b389d0-7a7a-4042-b8d3-0926f9b96440",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--73f33891-970b-4a1b-8d69-69190134aad1",
+   "target_ref": "attack-pattern--41518e5d-f044-49e2-8c2e-92cf42ecc813"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--3edca1ca-4586-4434-995e-bac8fdce3dca",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "eth_address 0x77fedd16e94a86d2797bfecc9b82199790188620",
+   "description": "contract of campaign CW-C-0001 (Contract-driven card skimmer injected into checkout pages (Sepolia test network)). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[x-cairnwatch-eth-address:value = '0x77fedd16e94a86d2797bfecc9b82199790188620']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-contract"
+   ],
+   "external_references": [
+    {
+     "source_name": "Confiant",
+     "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+     "description": "retrieved 2026-12-23"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--e44ab6fa-e639-43f6-8b7e-75ddeb2580e3",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--3edca1ca-4586-4434-995e-bac8fdce3dca",
+   "target_ref": "campaign--73f33891-970b-4a1b-8d69-69190134aad1"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--52999356-856b-4994-b6d3-3ca5d6e4a656",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "eth_address 0x6bcf6ffce66317335d2928a31dc4e6efade765e6",
+   "description": "contract of campaign CW-C-0001 (Contract-driven card skimmer injected into checkout pages (Sepolia test network)). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[x-cairnwatch-eth-address:value = '0x6bcf6ffce66317335d2928a31dc4e6efade765e6']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-contract"
+   ],
+   "external_references": [
+    {
+     "source_name": "Confiant",
+     "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+     "description": "retrieved 2026-12-23"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--01f4ffc2-b6e9-4d95-b5f7-b56c66688bd6",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--52999356-856b-4994-b6d3-3ca5d6e4a656",
+   "target_ref": "campaign--73f33891-970b-4a1b-8d69-69190134aad1"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--91c98daa-44f2-4936-8a85-e0d65c255a7d",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "eth_address 0x51e3f029209c210fa8946c219644394aae71224d",
+   "description": "contract of campaign CW-C-0001 (Contract-driven card skimmer injected into checkout pages (Sepolia test network)). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[x-cairnwatch-eth-address:value = '0x51e3f029209c210fa8946c219644394aae71224d']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-contract"
+   ],
+   "external_references": [
+    {
+     "source_name": "Confiant",
+     "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+     "description": "retrieved 2026-12-23"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--26060172-0bb0-485f-a558-08c8197aee41",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--91c98daa-44f2-4936-8a85-e0d65c255a7d",
+   "target_ref": "campaign--73f33891-970b-4a1b-8d69-69190134aad1"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--246ef296-134f-47ef-a931-644068ddc1c6",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "eth_address 0xf8290bea4e7585302ba9984b76766d4f0e282c0e",
+   "description": "contract of campaign CW-C-0001 (Contract-driven card skimmer injected into checkout pages (Sepolia test network)). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[x-cairnwatch-eth-address:value = '0xf8290bea4e7585302ba9984b76766d4f0e282c0e']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-contract"
+   ],
+   "external_references": [
+    {
+     "source_name": "Confiant",
+     "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+     "description": "retrieved 2026-12-23"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--9d4bf951-2e2d-4f3c-b866-e6c685ace334",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--246ef296-134f-47ef-a931-644068ddc1c6",
+   "target_ref": "campaign--73f33891-970b-4a1b-8d69-69190134aad1"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--f144bfad-4795-47e9-b268-0bc1e9ff57c2",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "eth_address 0xf56f2af13080ea86c718849139fbf404b5050558",
+   "description": "contract of campaign CW-C-0001 (Contract-driven card skimmer injected into checkout pages (Sepolia test network)). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[x-cairnwatch-eth-address:value = '0xf56f2af13080ea86c718849139fbf404b5050558']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-contract"
+   ],
+   "external_references": [
+    {
+     "source_name": "Confiant",
+     "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+     "description": "retrieved 2026-12-23"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--9e6fcd10-be34-4f09-9daf-0856a93d830a",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--f144bfad-4795-47e9-b268-0bc1e9ff57c2",
+   "target_ref": "campaign--73f33891-970b-4a1b-8d69-69190134aad1"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--e36c24da-5f6c-4b40-b808-e4f0fe01baf0",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "eth_address 0x4b6170a49090fae965527e222515c2224fe73dd5",
+   "description": "contract of campaign CW-C-0001 (Contract-driven card skimmer injected into checkout pages (Sepolia test network)). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[x-cairnwatch-eth-address:value = '0x4b6170a49090fae965527e222515c2224fe73dd5']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-contract"
+   ],
+   "external_references": [
+    {
+     "source_name": "Confiant",
+     "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+     "description": "retrieved 2026-12-23"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--df55253d-82d5-4655-8b67-dce1c2f92514",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--e36c24da-5f6c-4b40-b808-e4f0fe01baf0",
+   "target_ref": "campaign--73f33891-970b-4a1b-8d69-69190134aad1"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--8905be78-9d5e-4633-89fa-7586289e6b21",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "eth_address 0x515cfebd53a860c311d583b74a8b02a78a7884e0",
+   "description": "contract of campaign CW-C-0001 (Contract-driven card skimmer injected into checkout pages (Sepolia test network)). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[x-cairnwatch-eth-address:value = '0x515cfebd53a860c311d583b74a8b02a78a7884e0']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-contract"
+   ],
+   "external_references": [
+    {
+     "source_name": "Confiant",
+     "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+     "description": "retrieved 2026-12-23"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--2ec6a797-01a2-47c5-8bd9-6d1eda4166cd",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--8905be78-9d5e-4633-89fa-7586289e6b21",
+   "target_ref": "campaign--73f33891-970b-4a1b-8d69-69190134aad1"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--fab8a82b-48b2-47d1-89ab-25939f986168",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "eth_address 0xd641493ea15a3f3b3de327401c8cd63e36236bfb",
+   "description": "contract of campaign CW-C-0001 (Contract-driven card skimmer injected into checkout pages (Sepolia test network)). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[x-cairnwatch-eth-address:value = '0xd641493ea15a3f3b3de327401c8cd63e36236bfb']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-contract"
+   ],
+   "external_references": [
+    {
+     "source_name": "Confiant",
+     "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+     "description": "retrieved 2026-12-23"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--47ef74df-827f-4aef-8cfe-a67759aa4c24",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--fab8a82b-48b2-47d1-89ab-25939f986168",
+   "target_ref": "campaign--73f33891-970b-4a1b-8d69-69190134aad1"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--0a1e268a-afe4-41ee-b15d-70e0885ec747",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "eth_address 0x46e18e042e0aa3fd7a29df15058c8672c197c644",
+   "description": "contract of campaign CW-C-0001 (Contract-driven card skimmer injected into checkout pages (Sepolia test network)). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[x-cairnwatch-eth-address:value = '0x46e18e042e0aa3fd7a29df15058c8672c197c644']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-contract"
+   ],
+   "external_references": [
+    {
+     "source_name": "Confiant",
+     "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+     "description": "retrieved 2026-12-23"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--00146532-43fa-4569-b998-6af6b3aaf284",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--0a1e268a-afe4-41ee-b15d-70e0885ec747",
+   "target_ref": "campaign--73f33891-970b-4a1b-8d69-69190134aad1"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--18754ad9-4bc3-4510-a6ee-49b6fc6073a1",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "eth_address 0xFF2ff2dE4BF5434A160b666a1a17559fb454eEE2",
+   "description": "contract of campaign CW-C-0001 (Contract-driven card skimmer injected into checkout pages (Sepolia test network)). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[x-cairnwatch-eth-address:value = '0xFF2ff2dE4BF5434A160b666a1a17559fb454eEE2']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-contract"
+   ],
+   "external_references": [
+    {
+     "source_name": "Confiant",
+     "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+     "description": "retrieved 2026-12-23"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--5f09fb03-36a2-420f-9218-5a3d19ee5ef0",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--18754ad9-4bc3-4510-a6ee-49b6fc6073a1",
+   "target_ref": "campaign--73f33891-970b-4a1b-8d69-69190134aad1"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--6a5f43db-cba2-453a-a3d5-e9f93efa6fb5",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "eth_address 0x6ac4170a50f2b6E982069463C205277C13Bb391D",
+   "description": "contract of campaign CW-C-0001 (Contract-driven card skimmer injected into checkout pages (Sepolia test network)). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[x-cairnwatch-eth-address:value = '0x6ac4170a50f2b6E982069463C205277C13Bb391D']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-contract"
+   ],
+   "external_references": [
+    {
+     "source_name": "Confiant",
+     "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+     "description": "retrieved 2026-12-23"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--a135be1f-c9b8-4992-937f-af04ef57644e",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--6a5f43db-cba2-453a-a3d5-e9f93efa6fb5",
+   "target_ref": "campaign--73f33891-970b-4a1b-8d69-69190134aad1"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--f9348cdb-4382-428f-a8a5-3091c42deca0",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "eth_address 0xE0F9ACa9384Da7B7dd04fa9FE06Dfe51d816D9ec",
+   "description": "contract of campaign CW-C-0001 (Contract-driven card skimmer injected into checkout pages (Sepolia test network)). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[x-cairnwatch-eth-address:value = '0xE0F9ACa9384Da7B7dd04fa9FE06Dfe51d816D9ec']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-contract"
+   ],
+   "external_references": [
+    {
+     "source_name": "Confiant",
+     "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+     "description": "retrieved 2026-12-23"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--4479f24f-92f4-4d0f-b6f1-984eb1aca836",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--f9348cdb-4382-428f-a8a5-3091c42deca0",
+   "target_ref": "campaign--73f33891-970b-4a1b-8d69-69190134aad1"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--32a5129c-2747-4e3b-8ab9-3b6231ace432",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "eth_address 0x9F85277114091095D323a1d4FB18219A66b18538",
+   "description": "contract of campaign CW-C-0001 (Contract-driven card skimmer injected into checkout pages (Sepolia test network)). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[x-cairnwatch-eth-address:value = '0x9F85277114091095D323a1d4FB18219A66b18538']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-contract"
+   ],
+   "external_references": [
+    {
+     "source_name": "Confiant",
+     "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+     "description": "retrieved 2026-12-23"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--1bc41f7b-5393-41ba-8cb7-c7f66ae45519",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--32a5129c-2747-4e3b-8ab9-3b6231ace432",
+   "target_ref": "campaign--73f33891-970b-4a1b-8d69-69190134aad1"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--a19b9e95-3791-4dac-a9d5-bb904e19fa57",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "eth_address 0xa10FD03d545F44C3287d5542ACFb4d74E6BB9906",
+   "description": "contract of campaign CW-C-0001 (Contract-driven card skimmer injected into checkout pages (Sepolia test network)). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[x-cairnwatch-eth-address:value = '0xa10FD03d545F44C3287d5542ACFb4d74E6BB9906']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-contract"
+   ],
+   "external_references": [
+    {
+     "source_name": "Confiant",
+     "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+     "description": "retrieved 2026-12-23"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--52fd30ce-2963-41d0-8cb4-20a1c465f941",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--a19b9e95-3791-4dac-a9d5-bb904e19fa57",
+   "target_ref": "campaign--73f33891-970b-4a1b-8d69-69190134aad1"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--5150e1ee-6be7-4342-b306-c9be2b1676ae",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "eth_address 0x1cf9f972ffb05f8f8c32705dccb6548a7cbae496",
+   "description": "contract of campaign CW-C-0001 (Contract-driven card skimmer injected into checkout pages (Sepolia test network)). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[x-cairnwatch-eth-address:value = '0x1cf9f972ffb05f8f8c32705dccb6548a7cbae496']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-contract"
+   ],
+   "external_references": [
+    {
+     "source_name": "Confiant",
+     "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+     "description": "retrieved 2026-12-23"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--3b29f5f2-6ec4-440b-9596-6173ef7ff69e",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--5150e1ee-6be7-4342-b306-c9be2b1676ae",
+   "target_ref": "campaign--73f33891-970b-4a1b-8d69-69190134aad1"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--5a8be1ba-3c3d-49c3-a9de-5dd0b587bdf9",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "eth_address 0x5ba5FfFC8b9376295cB98A93BDFbA975e1c9fDC9",
+   "description": "contract of campaign CW-C-0001 (Contract-driven card skimmer injected into checkout pages (Sepolia test network)). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[x-cairnwatch-eth-address:value = '0x5ba5FfFC8b9376295cB98A93BDFbA975e1c9fDC9']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-contract"
+   ],
+   "external_references": [
+    {
+     "source_name": "Confiant",
+     "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+     "description": "retrieved 2026-12-23"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--b37376a6-3539-407a-8279-1e4329ea0e53",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--5a8be1ba-3c3d-49c3-a9de-5dd0b587bdf9",
+   "target_ref": "campaign--73f33891-970b-4a1b-8d69-69190134aad1"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--60d98c28-31e2-4ed7-8448-fefdad186bb1",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "eth_address 0xdec19e351fe4cbc5427a54ea34eaabbe2b58e671",
+   "description": "contract of campaign CW-C-0001 (Contract-driven card skimmer injected into checkout pages (Sepolia test network)). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[x-cairnwatch-eth-address:value = '0xdec19e351fe4cbc5427a54ea34eaabbe2b58e671']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-contract"
+   ],
+   "external_references": [
+    {
+     "source_name": "Confiant",
+     "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+     "description": "retrieved 2026-12-23"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--2e3f29e3-38d3-4069-a67a-c683b19b22e4",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--60d98c28-31e2-4ed7-8448-fefdad186bb1",
+   "target_ref": "campaign--73f33891-970b-4a1b-8d69-69190134aad1"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--1a0c6699-a5bc-4f84-b924-00d4d5a16495",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "eth_address 0xce14bcf47c302b8ca945fa00e66af0b480328bac",
+   "description": "contract of campaign CW-C-0001 (Contract-driven card skimmer injected into checkout pages (Sepolia test network)). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[x-cairnwatch-eth-address:value = '0xce14bcf47c302b8ca945fa00e66af0b480328bac']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-contract"
+   ],
+   "external_references": [
+    {
+     "source_name": "Confiant",
+     "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+     "description": "retrieved 2026-12-23"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--0ef2e858-c7ab-474e-aa5d-58bc4db24dab",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--1a0c6699-a5bc-4f84-b924-00d4d5a16495",
+   "target_ref": "campaign--73f33891-970b-4a1b-8d69-69190134aad1"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--93a42bbd-e0d8-441f-bbfe-39f61d30d863",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "eth_address 0x88361C914Bb0942da9a1b7Bb396a7513C1917aee",
+   "description": "wallet of campaign CW-C-0001 (Contract-driven card skimmer injected into checkout pages (Sepolia test network)). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[x-cairnwatch-eth-address:value = '0x88361C914Bb0942da9a1b7Bb396a7513C1917aee']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-wallet"
+   ],
+   "external_references": [
+    {
+     "source_name": "Confiant",
+     "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+     "description": "retrieved 2026-12-23"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--3096ff1e-2be8-487c-9c2d-6d22b26386b8",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--93a42bbd-e0d8-441f-bbfe-39f61d30d863",
+   "target_ref": "campaign--73f33891-970b-4a1b-8d69-69190134aad1"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--f2cdeab0-3aa1-451e-b707-19a02db419be",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "sha256 84a8e7a07890558fe82d53d4d0c8f65341fa4275b627b4466f61997ee2bbbbc5",
+   "description": "sample of campaign CW-C-0001 (Contract-driven card skimmer injected into checkout pages (Sepolia test network)). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-256' = '84a8e7a07890558fe82d53d4d0c8f65341fa4275b627b4466f61997ee2bbbbc5']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Confiant",
+     "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+     "description": "retrieved 2026-12-23"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--55780a42-32da-4d6e-b991-d72adc6d829c",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--f2cdeab0-3aa1-451e-b707-19a02db419be",
+   "target_ref": "campaign--73f33891-970b-4a1b-8d69-69190134aad1"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--da20af29-f9fc-4fb9-950e-7cae97d610c4",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "domain ashenravenfort.top",
+   "description": "attacker infra of campaign CW-C-0001 (Contract-driven card skimmer injected into checkout pages (Sepolia test network)). Confidence critical: two or more independent publishers or a held sample.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[domain-name:value = 'ashenravenfort.top']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00.000Z",
+   "confidence": 85,
+   "labels": [
+    "cairnwatch-critical",
+    "role-attacker_infra"
+   ],
+   "external_references": [
+    {
+     "source_name": "Confiant",
+     "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+     "description": "retrieved 2026-12-23"
+    },
+    {
+     "source_name": "ThreatMon",
+     "url": "https://threatmon.io/contractskim-a-blockchain-based-magecart-skimmer-campaign-and-cpp-analysis/",
+     "description": "retrieved 2026-12-23"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--95311f2a-02d4-4756-9911-bf8691dfd431",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--da20af29-f9fc-4fb9-950e-7cae97d610c4",
+   "target_ref": "campaign--73f33891-970b-4a1b-8d69-69190134aad1"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--2134794b-4501-409c-ad0f-f0f78ed5dff2",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "domain frozennebularhy.top",
+   "description": "attacker infra of campaign CW-C-0001 (Contract-driven card skimmer injected into checkout pages (Sepolia test network)). Confidence critical: two or more independent publishers or a held sample.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[domain-name:value = 'frozennebularhy.top']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00.000Z",
+   "confidence": 85,
+   "labels": [
+    "cairnwatch-critical",
+    "role-attacker_infra"
+   ],
+   "external_references": [
+    {
+     "source_name": "Confiant",
+     "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+     "description": "retrieved 2026-12-23"
+    },
+    {
+     "source_name": "ThreatMon",
+     "url": "https://threatmon.io/contractskim-a-blockchain-based-magecart-skimmer-campaign-and-cpp-analysis/",
+     "description": "retrieved 2026-12-23"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--520495d3-c110-4f56-ad0a-57ccc65a8dcc",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--2134794b-4501-409c-ad0f-f0f78ed5dff2",
+   "target_ref": "campaign--73f33891-970b-4a1b-8d69-69190134aad1"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--de02abf9-6941-40eb-ab25-a8547ff829ff",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "domain nightstalkerwatch.top",
+   "description": "attacker infra of campaign CW-C-0001 (Contract-driven card skimmer injected into checkout pages (Sepolia test network)). Confidence critical: two or more independent publishers or a held sample.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[domain-name:value = 'nightstalkerwatch.top']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00.000Z",
+   "confidence": 85,
+   "labels": [
+    "cairnwatch-critical",
+    "role-attacker_infra"
+   ],
+   "external_references": [
+    {
+     "source_name": "Confiant",
+     "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+     "description": "retrieved 2026-12-23"
+    },
+    {
+     "source_name": "ThreatMon",
+     "url": "https://threatmon.io/contractskim-a-blockchain-based-magecart-skimmer-campaign-and-cpp-analysis/",
+     "description": "retrieved 2026-12-23"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--73165f19-a0b2-4e7d-b199-92e094244d77",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--de02abf9-6941-40eb-ab25-a8547ff829ff",
+   "target_ref": "campaign--73f33891-970b-4a1b-8d69-69190134aad1"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--616cd1af-3feb-40a0-9a7e-3f3390d59ada",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "domain ravenstonekeep.top",
+   "description": "attacker infra of campaign CW-C-0001 (Contract-driven card skimmer injected into checkout pages (Sepolia test network)). Confidence critical: two or more independent publishers or a held sample.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[domain-name:value = 'ravenstonekeep.top']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00.000Z",
+   "confidence": 85,
+   "labels": [
+    "cairnwatch-critical",
+    "role-attacker_infra"
+   ],
+   "external_references": [
+    {
+     "source_name": "Confiant",
+     "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+     "description": "retrieved 2026-12-23"
+    },
+    {
+     "source_name": "ThreatMon",
+     "url": "https://threatmon.io/contractskim-a-blockchain-based-magecart-skimmer-campaign-and-cpp-analysis/",
+     "description": "retrieved 2026-12-23"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--93386310-8941-4179-92ac-8228a2fb508a",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--616cd1af-3feb-40a0-9a7e-3f3390d59ada",
+   "target_ref": "campaign--73f33891-970b-4a1b-8d69-69190134aad1"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--b8342e48-8c1a-446f-a034-90fa93dc49e4",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "domain voidwalkerforge.top",
+   "description": "attacker infra of campaign CW-C-0001 (Contract-driven card skimmer injected into checkout pages (Sepolia test network)). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[domain-name:value = 'voidwalkerforge.top']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-attacker_infra"
+   ],
+   "external_references": [
+    {
+     "source_name": "Confiant",
+     "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+     "description": "retrieved 2026-12-23"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--1692d50c-367d-42b9-92b6-8ad0ceb6404c",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--b8342e48-8c1a-446f-a034-90fa93dc49e4",
+   "target_ref": "campaign--73f33891-970b-4a1b-8d69-69190134aad1"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--df44e3d2-bae8-4189-8f97-f880b5b35da8",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "domain styletimeset.com",
+   "description": "attacker infra of campaign CW-C-0001 (Contract-driven card skimmer injected into checkout pages (Sepolia test network)). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[domain-name:value = 'styletimeset.com']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-attacker_infra"
+   ],
+   "external_references": [
+    {
+     "source_name": "Confiant",
+     "url": "https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart",
+     "description": "retrieved 2026-12-23"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--ec691e2a-926d-4300-b7a4-3d7f456d93d8",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--df44e3d2-bae8-4189-8f97-f880b5b35da8",
+   "target_ref": "campaign--73f33891-970b-4a1b-8d69-69190134aad1"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--d38336a4-8d6e-4c4b-a334-acb069480297",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "domain voidravenstorm.top",
+   "description": "attacker infra of campaign CW-C-0001 (Contract-driven card skimmer injected into checkout pages (Sepolia test network)). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[domain-name:value = 'voidravenstorm.top']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-attacker_infra"
+   ],
+   "external_references": [
+    {
+     "source_name": "ThreatMon",
+     "url": "https://threatmon.io/contractskim-a-blockchain-based-magecart-skimmer-campaign-and-cpp-analysis/",
+     "description": "retrieved 2026-12-23"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--ae891586-aba4-4399-9f37-4058e4de5d75",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--d38336a4-8d6e-4c4b-a334-acb069480297",
+   "target_ref": "campaign--73f33891-970b-4a1b-8d69-69190134aad1"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--fc4695f7-3bfe-4cf9-af76-6781e72fad75",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "domain xzx1.com",
+   "description": "attacker infra of campaign CW-C-0001 (Contract-driven card skimmer injected into checkout pages (Sepolia test network)). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[domain-name:value = 'xzx1.com']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-attacker_infra"
+   ],
+   "external_references": [
+    {
+     "source_name": "ThreatMon",
+     "url": "https://threatmon.io/contractskim-a-blockchain-based-magecart-skimmer-campaign-and-cpp-analysis/",
+     "description": "retrieved 2026-12-23"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--16ad590a-c196-4f99-a18f-5d2525b27b87",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--fc4695f7-3bfe-4cf9-af76-6781e72fad75",
+   "target_ref": "campaign--73f33891-970b-4a1b-8d69-69190134aad1"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--ef05a0fa-48d6-46a0-8fae-ae6156023b56",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "domain allyouwant.online",
+   "description": "attacker infra of campaign CW-C-0001 (Contract-driven card skimmer injected into checkout pages (Sepolia test network)). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[domain-name:value = 'allyouwant.online']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-attacker_infra"
+   ],
+   "external_references": [
+    {
+     "source_name": "ThreatMon",
+     "url": "https://threatmon.io/contractskim-a-blockchain-based-magecart-skimmer-campaign-and-cpp-analysis/",
+     "description": "retrieved 2026-12-23"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--946346c4-5145-4d19-a451-aba73773af3e",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--ef05a0fa-48d6-46a0-8fae-ae6156023b56",
+   "target_ref": "campaign--73f33891-970b-4a1b-8d69-69190134aad1"
+  },
+  {
+   "type": "campaign",
+   "spec_version": "2.1",
+   "id": "campaign--e881cee1-f11e-4507-8cb1-37d78d3581c2",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Fake checkout overlay disguised as an analytics snippet (OpenCart)",
+   "description": "An inline snippet that looks like an analytics tag decodes a hidden string into a script address. The script covers the real payment fields on OpenCart checkouts and sends the card data to collection hosts.",
+   "first_seen": "2025-07-15T00:00:00.000Z",
+   "last_seen": "2026-07-20T00:00:00.000Z",
+   "external_references": [
+    {
+     "source_name": "cairnwatch",
+     "external_id": "CW-C-0002",
+     "url": "https://github.com/ksharlandjiev/cairnwatch/blob/main/campaigns/CW-C-0002.json"
+    },
+    {
+     "source_name": "cside",
+     "url": "https://cside.com/blog/magecart-targeting-east-asian-e-commerce-websites-on-opencart"
+    }
+   ],
+   "extensions": {
+    "extension-definition--1372c9cb-38b1-4cef-9245-08b8fcd29766": {
+     "extension_type": "property-extension",
+     "platforms": [
+      "opencart"
+     ],
+     "check_steps": [
+      "Search templates and custom HTML modules for an analytics-style snippet that also uses atob on a long encoded string.",
+      "Search page source and theme files for any indicator in this record.",
+      "Open the checkout in a private window and compare the payment form with the one you expect."
+     ],
+     "fix_steps": [
+      "Close the way in first. Update the shop software and extensions, remove accounts and files you do not recognise, and change server, admin and database passwords.",
+      "Remove the injected code. Restore changed files from a known-good copy or a fresh release, not from a backup made after the infection.",
+      "Check templates, theme settings and custom HTML fields in the admin area and the database for the same code.",
+      "If the checkout was affected, tell your payment provider and acquirer, and treat card data entered during the exposure window as exposed.",
+      "Check again after 24 hours and watch the access log for new requests to files you did not deploy."
+     ]
+    }
+   }
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--68d35e79-39c1-45a6-8b37-d65bd134308d",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--e881cee1-f11e-4507-8cb1-37d78d3581c2",
+   "target_ref": "attack-pattern--4925e7d7-5037-4a09-b49c-4cbd12f162cf"
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--388aea8c-71b3-4158-b6ff-064b27f9ded0",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--e881cee1-f11e-4507-8cb1-37d78d3581c2",
+   "target_ref": "attack-pattern--90d3e55d-f52a-4119-9d37-ec527a2c1a3f"
+  },
+  {
+   "type": "attack-pattern",
+   "spec_version": "2.1",
+   "id": "attack-pattern--799940d0-6a8a-4971-9f9b-9631d0e5835b",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Masquerading",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1036",
+     "url": "https://attack.mitre.org/techniques/T1036/"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--f32729b1-277a-4d77-820d-b9de2bc17d10",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--e881cee1-f11e-4507-8cb1-37d78d3581c2",
+   "target_ref": "attack-pattern--799940d0-6a8a-4971-9f9b-9631d0e5835b"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--eb41e702-d5dd-47ee-99be-f9b94aa409b0",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "domain tagscart.shop",
+   "description": "attacker infra of campaign CW-C-0002 (Fake checkout overlay disguised as an analytics snippet (OpenCart)). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[domain-name:value = 'tagscart.shop']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-attacker_infra"
+   ],
+   "external_references": [
+    {
+     "source_name": "cside",
+     "url": "https://cside.com/blog/magecart-targeting-east-asian-e-commerce-websites-on-opencart",
+     "description": "retrieved 2026-12-23"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--fd0dd245-dd1c-49f2-aa34-87ddf354412c",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--eb41e702-d5dd-47ee-99be-f9b94aa409b0",
+   "target_ref": "campaign--e881cee1-f11e-4507-8cb1-37d78d3581c2"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--97c30b2e-602d-4a24-b3e3-d2da5ad709b2",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "domain ultracart.shop",
+   "description": "attacker infra of campaign CW-C-0002 (Fake checkout overlay disguised as an analytics snippet (OpenCart)). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[domain-name:value = 'ultracart.shop']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-attacker_infra"
+   ],
+   "external_references": [
+    {
+     "source_name": "cside",
+     "url": "https://cside.com/blog/magecart-targeting-east-asian-e-commerce-websites-on-opencart",
+     "description": "retrieved 2026-12-23"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--1988ae5f-0658-4d41-b3e0-3c89d681772a",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--97c30b2e-602d-4a24-b3e3-d2da5ad709b2",
+   "target_ref": "campaign--e881cee1-f11e-4507-8cb1-37d78d3581c2"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--fc7a31ec-25ac-4882-bc0b-bc2a9f2bea85",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "domain hxjet.pics",
+   "description": "attacker infra of campaign CW-C-0002 (Fake checkout overlay disguised as an analytics snippet (OpenCart)). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[domain-name:value = 'hxjet.pics']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-attacker_infra"
+   ],
+   "external_references": [
+    {
+     "source_name": "cside",
+     "url": "https://cside.com/blog/magecart-targeting-east-asian-e-commerce-websites-on-opencart",
+     "description": "retrieved 2026-12-23"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--05586199-a04d-4efc-b8e7-8b5662fbd676",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--fc7a31ec-25ac-4882-bc0b-bc2a9f2bea85",
+   "target_ref": "campaign--e881cee1-f11e-4507-8cb1-37d78d3581c2"
+  },
+  {
+   "type": "campaign",
+   "spec_version": "2.1",
+   "id": "campaign--715bfc3d-b79c-4ba0-b2e4-42331fb58b10",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Card skimmer appended to a shop script, with settings read from a contract",
+   "description": "About 1 MB of obfuscated JavaScript is appended to a script the shop already serves, such as a copy of a common JavaScript library. On the checkout page it hides the real payment form and shows a fake one. The place to send the data is read from an Ethereum contract.",
+   "aliases": [
+    "SuperPixel"
+   ],
+   "first_seen": "2026-11-05T00:00:00.000Z",
+   "last_seen": "2026-11-05T00:00:00.000Z",
+   "external_references": [
+    {
+     "source_name": "cairnwatch",
+     "external_id": "CW-C-0003",
+     "url": "https://github.com/ksharlandjiev/cairnwatch/blob/main/campaigns/CW-C-0003.json"
+    },
+    {
+     "source_name": "Report URI",
+     "url": "https://blog.report-uri.com/superpixel-the-card-skimmer-hiding-inside-your-own-jquery/"
+    }
+   ],
+   "extensions": {
+    "extension-definition--1372c9cb-38b1-4cef-9245-08b8fcd29766": {
+     "extension_type": "property-extension",
+     "platforms": [
+      "opencart",
+      "prestashop",
+      "wordpress"
+     ],
+     "check_steps": [
+      "Compare the size and hash of your theme scripts and bundled JavaScript libraries with your release or repository copy.",
+      "Search script files for the markers in this record.",
+      "Open the checkout in a private window and check that the payment form is the one you configured."
+     ],
+     "fix_steps": [
+      "Close the way in first. Update the shop software and extensions, remove accounts and files you do not recognise, and change server, admin and database passwords.",
+      "Remove the injected code. Restore changed files from a known-good copy or a fresh release, not from a backup made after the infection.",
+      "Check templates, theme settings and custom HTML fields in the admin area and the database for the same code.",
+      "If the checkout was affected, tell your payment provider and acquirer, and treat card data entered during the exposure window as exposed.",
+      "Check again after 24 hours and watch the access log for new requests to files you did not deploy."
+     ]
+    }
+   }
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--01e580cc-1859-4afc-885c-aa2752ecf374",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--715bfc3d-b79c-4ba0-b2e4-42331fb58b10",
+   "target_ref": "attack-pattern--4925e7d7-5037-4a09-b49c-4cbd12f162cf"
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--842cb402-8d49-4492-87aa-7dc7b8944393",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--715bfc3d-b79c-4ba0-b2e4-42331fb58b10",
+   "target_ref": "attack-pattern--90d3e55d-f52a-4119-9d37-ec527a2c1a3f"
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--447972ff-b42d-4338-b5f0-a89e7741e176",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--715bfc3d-b79c-4ba0-b2e4-42331fb58b10",
+   "target_ref": "attack-pattern--f2c59746-6b9d-4f1d-b20b-dac1baa32a27"
+  },
+  {
+   "type": "attack-pattern",
+   "spec_version": "2.1",
+   "id": "attack-pattern--5fc5921c-3d7f-4ad8-91f1-954d5356c23b",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Obfuscated Files or Information",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1027",
+     "url": "https://attack.mitre.org/techniques/T1027/"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--763ba168-8501-4f86-a2ea-3e9324f407f1",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--715bfc3d-b79c-4ba0-b2e4-42331fb58b10",
+   "target_ref": "attack-pattern--5fc5921c-3d7f-4ad8-91f1-954d5356c23b"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--27d44e62-4f9f-4b38-99b7-bceb8c6247b6",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "domain metrics-onclick.com",
+   "description": "attacker infra of campaign CW-C-0003 (Card skimmer appended to a shop script, with settings read from a contract). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[domain-name:value = 'metrics-onclick.com']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-attacker_infra"
+   ],
+   "external_references": [
+    {
+     "source_name": "Report URI",
+     "url": "https://blog.report-uri.com/superpixel-the-card-skimmer-hiding-inside-your-own-jquery/",
+     "description": "retrieved 2026-12-23"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--1bd0688e-861a-45ea-8ae0-6936fe9cdaab",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--27d44e62-4f9f-4b38-99b7-bceb8c6247b6",
+   "target_ref": "campaign--715bfc3d-b79c-4ba0-b2e4-42331fb58b10"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--301e2f4c-b8ec-45d1-93fd-e78d6df82dcc",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "eth_address 0x4F3D0C43acdF8308B9258dfC9d8aA45DdF3E1D17",
+   "description": "contract of campaign CW-C-0003 (Card skimmer appended to a shop script, with settings read from a contract). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[x-cairnwatch-eth-address:value = '0x4F3D0C43acdF8308B9258dfC9d8aA45DdF3E1D17']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-contract"
+   ],
+   "external_references": [
+    {
+     "source_name": "Report URI",
+     "url": "https://blog.report-uri.com/superpixel-the-card-skimmer-hiding-inside-your-own-jquery/",
+     "description": "retrieved 2026-12-23"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--ba8e1ab1-c747-455e-bf39-c66c0f1eaffa",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--301e2f4c-b8ec-45d1-93fd-e78d6df82dcc",
+   "target_ref": "campaign--715bfc3d-b79c-4ba0-b2e4-42331fb58b10"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--2bbc7fa1-3407-4b8f-aacd-673c15eae259",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "eth_address 0x21f6dBC1E3Efb16014E5E6bd56F0A2f27da98934",
+   "description": "wallet of campaign CW-C-0003 (Card skimmer appended to a shop script, with settings read from a contract). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[x-cairnwatch-eth-address:value = '0x21f6dBC1E3Efb16014E5E6bd56F0A2f27da98934']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-wallet"
+   ],
+   "external_references": [
+    {
+     "source_name": "Report URI",
+     "url": "https://blog.report-uri.com/superpixel-the-card-skimmer-hiding-inside-your-own-jquery/",
+     "description": "retrieved 2026-12-23"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--387006d1-d12b-4b7b-9783-9e940bd2ca10",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--2bbc7fa1-3407-4b8f-aacd-673c15eae259",
+   "target_ref": "campaign--715bfc3d-b79c-4ba0-b2e4-42331fb58b10"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--1ce96650-56b9-4712-8536-b395952d15e9",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "marker __SuperPixelRunning",
+   "description": "kit of campaign CW-C-0003 (Card skimmer appended to a shop script, with settings read from a contract). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[x-cairnwatch-code-marker:value = '__SuperPixelRunning']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-kit"
+   ],
+   "external_references": [
+    {
+     "source_name": "Report URI",
+     "url": "https://blog.report-uri.com/superpixel-the-card-skimmer-hiding-inside-your-own-jquery/",
+     "description": "retrieved 2026-12-23"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--4f7a38fa-e003-44c2-9ac2-66a110640174",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--1ce96650-56b9-4712-8536-b395952d15e9",
+   "target_ref": "campaign--715bfc3d-b79c-4ba0-b2e4-42331fb58b10"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--e16dc24f-4099-4be5-aa8f-70196799ceb2",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "marker superpixel_rendered",
+   "description": "kit of campaign CW-C-0003 (Card skimmer appended to a shop script, with settings read from a contract). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[x-cairnwatch-code-marker:value = 'superpixel_rendered']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-kit"
+   ],
+   "external_references": [
+    {
+     "source_name": "Report URI",
+     "url": "https://blog.report-uri.com/superpixel-the-card-skimmer-hiding-inside-your-own-jquery/",
+     "description": "retrieved 2026-12-23"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--93cf8073-7328-4782-b145-07591f7ce662",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--e16dc24f-4099-4be5-aa8f-70196799ceb2",
+   "target_ref": "campaign--715bfc3d-b79c-4ba0-b2e4-42331fb58b10"
+  },
+  {
+   "type": "campaign",
+   "spec_version": "2.1",
+   "id": "campaign--470b828a-799e-46ce-b5a9-661fb650a199",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Fake-update and fake-CAPTCHA lure staged from BNB test network contracts",
+   "description": "Injected JavaScript asks smart contracts on a BNB test network which lure to show visitors. Separate contracts serve Windows and macOS versions, and another contract records whether the visitor followed the lure. The contracts share one deployer wallet.",
+   "aliases": [
+    "ClearFake"
+   ],
+   "first_seen": "2025-05-26T00:00:00.000Z",
+   "external_references": [
+    {
+     "source_name": "cairnwatch",
+     "external_id": "CW-C-0004",
+     "url": "https://github.com/ksharlandjiev/cairnwatch/blob/main/campaigns/CW-C-0004.json"
+    },
+    {
+     "source_name": "TrendAI (Trend Micro)",
+     "url": "https://www.trendaisecurity.com/en-us/resources-insights/trendai-security-blog/smart-contracts-for-command-and-control"
+    }
+   ],
+   "extensions": {
+    "extension-definition--1372c9cb-38b1-4cef-9245-08b8fcd29766": {
+     "extension_type": "property-extension",
+     "platforms": [
+      "any"
+     ],
+     "check_steps": [
+      "Search your site scripts and page source for eth_call and for the contract addresses in this record.",
+      "Load key pages in a clean browser profile and watch for a verification or update prompt that is not part of your site."
+     ],
+     "fix_steps": [
+      "Close the way in first. Update the shop software and extensions, remove accounts and files you do not recognise, and change server, admin and database passwords.",
+      "Remove the injected code. Restore changed files from a known-good copy or a fresh release, not from a backup made after the infection.",
+      "Check templates, theme settings and custom HTML fields in the admin area and the database for the same code.",
+      "If the checkout was affected, tell your payment provider and acquirer, and treat card data entered during the exposure window as exposed.",
+      "Check again after 24 hours and watch the access log for new requests to files you did not deploy."
+     ]
+    }
+   }
+  },
+  {
+   "type": "attack-pattern",
+   "spec_version": "2.1",
+   "id": "attack-pattern--3f2792c5-7673-43a6-8991-a1d00e8dfa1b",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Drive-by Compromise",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1189",
+     "url": "https://attack.mitre.org/techniques/T1189/"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--c727d10b-0847-4c8e-97bb-3437f1774dd1",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--470b828a-799e-46ce-b5a9-661fb650a199",
+   "target_ref": "attack-pattern--3f2792c5-7673-43a6-8991-a1d00e8dfa1b"
+  },
+  {
+   "type": "attack-pattern",
+   "spec_version": "2.1",
+   "id": "attack-pattern--ffe442ca-a65d-4681-9b81-b6b36afaf6bf",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "User Execution: Malicious Copy and Paste",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1204.004",
+     "url": "https://attack.mitre.org/techniques/T1204/004/"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--e136180f-afd6-413d-b959-708fe8a0f98c",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--470b828a-799e-46ce-b5a9-661fb650a199",
+   "target_ref": "attack-pattern--ffe442ca-a65d-4681-9b81-b6b36afaf6bf"
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--972cf46d-73ee-483f-b999-b54775be5de5",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--470b828a-799e-46ce-b5a9-661fb650a199",
+   "target_ref": "attack-pattern--f2c59746-6b9d-4f1d-b20b-dac1baa32a27"
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--1defdc14-3490-42d5-b442-22e566b413a4",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--470b828a-799e-46ce-b5a9-661fb650a199",
+   "target_ref": "attack-pattern--41518e5d-f044-49e2-8c2e-92cf42ecc813"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--8f19362d-93fb-420f-a4a6-6d4e8b166c3c",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "eth_address 0x46790e2Ac7F3CA5a7D1bfCe312d11E91d23383Ff",
+   "description": "contract of campaign CW-C-0004 (Fake-update and fake-CAPTCHA lure staged from BNB test network contracts). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[x-cairnwatch-eth-address:value = '0x46790e2Ac7F3CA5a7D1bfCe312d11E91d23383Ff']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-contract"
+   ],
+   "external_references": [
+    {
+     "source_name": "TrendAI (Trend Micro)",
+     "url": "https://www.trendaisecurity.com/en-us/resources-insights/trendai-security-blog/smart-contracts-for-command-and-control",
+     "description": "retrieved 2026-12-23"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--d066d5c8-14a2-468c-bc69-0842817d2d43",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--8f19362d-93fb-420f-a4a6-6d4e8b166c3c",
+   "target_ref": "campaign--470b828a-799e-46ce-b5a9-661fb650a199"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--53b5d221-d099-467a-8354-cca158c19d71",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "eth_address 0x68DcE15C1002a2689E19D33A3aE509DD1fEb11A5",
+   "description": "contract of campaign CW-C-0004 (Fake-update and fake-CAPTCHA lure staged from BNB test network contracts). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[x-cairnwatch-eth-address:value = '0x68DcE15C1002a2689E19D33A3aE509DD1fEb11A5']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-contract"
+   ],
+   "external_references": [
+    {
+     "source_name": "TrendAI (Trend Micro)",
+     "url": "https://www.trendaisecurity.com/en-us/resources-insights/trendai-security-blog/smart-contracts-for-command-and-control",
+     "description": "retrieved 2026-12-23"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--f31da0c4-01ec-4dfa-81e4-ba60df2dcc43",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--53b5d221-d099-467a-8354-cca158c19d71",
+   "target_ref": "campaign--470b828a-799e-46ce-b5a9-661fb650a199"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--ab7cc9e5-2b40-46a5-a42a-0df01a00b1a0",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "eth_address 0xf4a32588b50a59a82fbA148d436081A48d80832A",
+   "description": "contract of campaign CW-C-0004 (Fake-update and fake-CAPTCHA lure staged from BNB test network contracts). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[x-cairnwatch-eth-address:value = '0xf4a32588b50a59a82fbA148d436081A48d80832A']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-contract"
+   ],
+   "external_references": [
+    {
+     "source_name": "TrendAI (Trend Micro)",
+     "url": "https://www.trendaisecurity.com/en-us/resources-insights/trendai-security-blog/smart-contracts-for-command-and-control",
+     "description": "retrieved 2026-12-23"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--6c5b24ec-0cf0-4771-b031-2383c93d2851",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--ab7cc9e5-2b40-46a5-a42a-0df01a00b1a0",
+   "target_ref": "campaign--470b828a-799e-46ce-b5a9-661fb650a199"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--91c60fe7-d542-41a8-99ab-8a2a5146dc59",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "eth_address 0xd71f4cdC84420d2bd07F50787B4F998b4c2d5290",
+   "description": "wallet of campaign CW-C-0004 (Fake-update and fake-CAPTCHA lure staged from BNB test network contracts). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[x-cairnwatch-eth-address:value = '0xd71f4cdC84420d2bd07F50787B4F998b4c2d5290']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-wallet"
+   ],
+   "external_references": [
+    {
+     "source_name": "TrendAI (Trend Micro)",
+     "url": "https://www.trendaisecurity.com/en-us/resources-insights/trendai-security-blog/smart-contracts-for-command-and-control",
+     "description": "retrieved 2026-12-23"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--7cb222b2-7d03-41b0-af14-b5bf574c8672",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--91c60fe7-d542-41a8-99ab-8a2a5146dc59",
+   "target_ref": "campaign--470b828a-799e-46ce-b5a9-661fb650a199"
+  },
+  {
+   "type": "campaign",
+   "spec_version": "2.1",
+   "id": "campaign--8fda165e-ab3d-4436-a826-e4edd2bba773",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Injected loader reading payloads from BNB test network contracts (fake CAPTCHA and WebRTC stage)",
+   "description": "Small business websites carry an injected script that reads its next stage from a smart contract on a BNB test network. The next stage is either a fake CAPTCHA that tells visitors to paste a command, or a script that opens a hidden WebRTC channel to the attacker. The report names no indicators that pass the database rules, so this record has none.",
+   "last_seen": "2026-09-01T00:00:00.000Z",
+   "external_references": [
+    {
+     "source_name": "cairnwatch",
+     "external_id": "CW-C-0005",
+     "url": "https://github.com/ksharlandjiev/cairnwatch/blob/main/campaigns/CW-C-0005.json"
+    },
+    {
+     "source_name": "Netskope Threat Labs",
+     "url": "https://threatlabs.netskope.com/blog/2026/09/malware-on-the-blockchain-an-ongoing-campaigns-new-webrtc-twist"
+    }
+   ],
+   "extensions": {
+    "extension-definition--1372c9cb-38b1-4cef-9245-08b8fcd29766": {
+     "extension_type": "property-extension",
+     "platforms": [
+      "wordpress",
+      "prestashop"
+     ],
+     "check_steps": [
+      "Search every script your pages load for eth_call and for bsc-testnet.",
+      "List the inline scripts on your main pages and look for obfuscated blocks you did not add.",
+      "Compare your script files with your own release or backup."
+     ],
+     "fix_steps": [
+      "Close the way in first. Update the shop software and extensions, remove accounts and files you do not recognise, and change server, admin and database passwords.",
+      "Remove the injected code. Restore changed files from a known-good copy or a fresh release, not from a backup made after the infection.",
+      "Check templates, theme settings and custom HTML fields in the admin area and the database for the same code.",
+      "If the checkout was affected, tell your payment provider and acquirer, and treat card data entered during the exposure window as exposed.",
+      "Check again after 24 hours and watch the access log for new requests to files you did not deploy."
+     ]
+    }
+   }
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--f913f1f7-03e0-40e7-8d8c-de8a6e6b6664",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--8fda165e-ab3d-4436-a826-e4edd2bba773",
+   "target_ref": "attack-pattern--3f2792c5-7673-43a6-8991-a1d00e8dfa1b"
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--dff45072-39df-477a-8740-655f2ebb684d",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--8fda165e-ab3d-4436-a826-e4edd2bba773",
+   "target_ref": "attack-pattern--ffe442ca-a65d-4681-9b81-b6b36afaf6bf"
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--93fe9af0-5a0c-4467-9979-abf0a5f41da9",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--8fda165e-ab3d-4436-a826-e4edd2bba773",
+   "target_ref": "attack-pattern--f2c59746-6b9d-4f1d-b20b-dac1baa32a27"
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--6db61175-6993-4dea-98e6-4237c9bbe1ec",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--8fda165e-ab3d-4436-a826-e4edd2bba773",
+   "target_ref": "attack-pattern--41518e5d-f044-49e2-8c2e-92cf42ecc813"
+  },
+  {
+   "type": "attack-pattern",
+   "spec_version": "2.1",
+   "id": "attack-pattern--d57da733-ebc9-4269-a329-c78d8a1e9b4b",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Application Layer Protocol",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1071",
+     "url": "https://attack.mitre.org/techniques/T1071/"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--2d77c155-97ff-411b-9774-a142c1b314a6",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--8fda165e-ab3d-4436-a826-e4edd2bba773",
+   "target_ref": "attack-pattern--d57da733-ebc9-4269-a329-c78d8a1e9b4b"
+  }
+ ]
+}

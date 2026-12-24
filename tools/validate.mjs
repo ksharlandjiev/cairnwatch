@@ -1,0 +1,214 @@
+#!/usr/bin/env node
+// Validates the Cairnwatch database. Node 20+, no dependencies, no network.
+//
+//   node tools/validate.mjs [--root <dir>] [--popular <file>] [--allowlist <file>] [--held <file>]
+//
+// --popular is an OPTIONAL local popularity list (one domain per line, or "rank,domain").
+// Nothing is downloaded. Check the Tranco list licence before CI uses it (see README).
+// Exit code 0 = valid. 1 = at least one error. Errors name the file and the rule.
+import fs from 'node:fs';
+import path from 'node:path';
+import {
+  parseArgs, readJson, readLines, loadRoot, refang, hasDefang, keyOf, deriveLevel,
+  deriveOutputs, DEFAULT_ROOT, TOOLS_DIR, ACTIVE_REMOVAL_STATUS,
+} from './lib/common.mjs';
+import { validateSchema } from './lib/schema.mjs';
+import { scanString, makeAllowlist, makePopular } from './lib/rules.mjs';
+
+const args = parseArgs(process.argv.slice(2));
+const ROOT = path.resolve(args.root || DEFAULT_ROOT);
+const errors = [];
+const warnings = [];
+const rel = (f) => path.relative(ROOT, f) || f;
+const err = (file, msg) => errors.push(`${rel(file)}: ${msg}`);
+const warn = (file, msg) => warnings.push(`${rel(file)}: ${msg}`);
+
+const allowFile = args.allowlist ? path.resolve(String(args.allowlist)) : path.join(TOOLS_DIR, 'allowlist.txt');
+const heldFile = args.held ? path.resolve(String(args.held)) : path.join(TOOLS_DIR, 'held-samples.txt');
+const isAllowlisted = makeAllowlist(readLines(allowFile));
+const held = new Set(readLines(heldFile).map((l) => l.toLowerCase()));
+let popular = makePopular([]);
+if (args.popular) {
+  const pf = path.resolve(String(args.popular));
+  if (!fs.existsSync(pf)) { console.error(`--popular file not found: ${pf}`); process.exit(2); }
+  popular = makePopular(readLines(pf));
+}
+
+const schemas = {};
+for (const n of ['campaign', 'submission', 'removal']) schemas[n] = readJson(path.join(TOOLS_DIR, '..', 'schema', `${n}.schema.json`));
+
+const VALUE_FORMAT = {
+  domain: /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/,
+  eth_address: /^0x[0-9a-fA-F]{40}$/,
+  sha256: /^[0-9a-f]{64}$/,
+  marker: /^[A-Za-z0-9_.:-]{8,64}$/,
+};
+
+function escapeForSearch(v) { return v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+function quoteContains(quote, value) {
+  const q = refang(quote);
+  const re = new RegExp(`(?<![A-Za-z0-9_-])${escapeForSearch(value)}(?![A-Za-z0-9_-]|\\.[A-Za-z0-9])`, 'i');
+  return re.test(q) && (value.includes('.') ? new RegExp(`(?<![A-Za-z0-9_.-])${escapeForSearch(value)}`, 'i').test(q) : true);
+}
+
+function walkStrings(obj, fn, p = '$') {
+  if (typeof obj === 'string') fn(obj, p);
+  else if (Array.isArray(obj)) obj.forEach((v, i) => walkStrings(v, fn, `${p}[${i}]`));
+  else if (obj && typeof obj === 'object') for (const [k, v] of Object.entries(obj)) walkStrings(v, fn, `${p}.${k}`);
+}
+
+// Rules shared by campaigns and submissions. sources: array of {url,publisher,retrieved,quote}.
+function checkIndicator(file, label, ind, sources) {
+  const f = (m) => err(file, `${label}: ${m}`);
+  const fmt = VALUE_FORMAT[ind.type];
+  if (fmt && !fmt.test(ind.value)) {
+    if (hasDefang(ind.value)) f(`value "${ind.value}" is defanged; store the normal form (defanging belongs only in quotes)`);
+    else f(`value "${ind.value}" is not a valid ${ind.type} (domains are lowercase, sha256 is lowercase hex, addresses are 0x plus 40 hex)`);
+    return;
+  }
+  const roleOk = {
+    domain: ['attacker_infra'],
+    eth_address: ['contract', 'wallet'],
+    sha256: ['sample'],
+    marker: ['kit'],
+  }[ind.type];
+  if (roleOk && !roleOk.includes(ind.role)) f(`role "${ind.role}" does not fit type ${ind.type} (allowed: ${roleOk.join(', ')})`);
+
+  if (ind.type === 'domain') {
+    if (isAllowlisted(ind.value)) f(`domain ${ind.value} is on the allow-list (CDN, analytics, cloud or big platform); it can never be an indicator`);
+    const hit = popular.check(ind.value);
+    if (hit) f(`domain ${ind.value} is in the popularity list (${hit}); popular domains are never indicators`);
+    if (/^\d+\.\d+\.\d+\.\d+$/.test(ind.value)) f('IP addresses are not accepted');
+  }
+  sources.forEach((s, i) => {
+    const sl = `${label} source[${i}]`;
+    if (s.url === null || s.url === undefined) warn(file, `${sl}: url is null; the source needs a URL before it can be checked`);
+    if (!quoteContains(s.quote, ind.value)) err(file, `${sl}: the indicator value is not present in its quote (${ind.value})`);
+    for (const e of scanString(s.quote, { kind: 'quote', allowDomain: isAllowlisted, own: ind.type === 'domain' ? [ind.value.toLowerCase()] : [] })) err(file, `${sl} quote: ${e}`);
+    for (const e of scanString(s.publisher, { kind: 'text', allowDomain: () => false })) err(file, `${sl} publisher: ${e}`);
+    if (s.url) {
+      try {
+        const u = new URL(s.url);
+        if (u.protocol !== 'https:') err(file, `${sl}: url must be https`);
+        if (u.username || u.password) err(file, `${sl}: url must not contain credentials`);
+      } catch { err(file, `${sl}: url is not a valid URL`); }
+    }
+  });
+}
+
+function checkFreeText(file, rec, extraKeys = []) {
+  const textFields = [];
+  const push = (v, p) => { if (typeof v === 'string') textFields.push([v, p]); };
+  const c = rec;
+  push(c.name, 'name'); push(c.summary, 'summary'); push(c.entry_vector, 'entry_vector');
+  (c.aliases || []).forEach((v, i) => push(v, `aliases[${i}]`));
+  (c.detection_hints || []).forEach((v, i) => push(v, `detection_hints[${i}]`));
+  (c.check_steps || []).forEach((v, i) => push(v, `check_steps[${i}]`));
+  (c.fix_steps || []).forEach((v, i) => push(v, `fix_steps[${i}]`));
+  for (const k of extraKeys) push(c[k], k);
+  for (const [v, p] of textFields) {
+    for (const e of scanString(v, { kind: 'text', allowDomain: isAllowlisted })) err(file, `${p}: ${e}`);
+  }
+}
+
+const seenIds = new Map();
+const seenIndicators = new Map();
+const { campaigns, removals, submissions } = loadRoot(ROOT);
+
+for (const dir of ['campaigns', 'removals', 'submissions']) {
+  const d = path.join(ROOT, dir);
+  if (!fs.existsSync(d)) continue;
+  for (const f of fs.readdirSync(d)) {
+    if (!f.endsWith('.json') && f !== '.gitkeep' && f !== 'README.md') err(path.join(d, f), 'only .json files are accepted here');
+  }
+}
+
+// ---------- campaigns ----------
+let nCritical = 0, nWatch = 0;
+for (const { file, data: c } of campaigns) {
+  const se = validateSchema(schemas.campaign, c);
+  if (se.length) { se.forEach((e) => err(file, `schema ${e}`)); continue; }
+  if (path.basename(file) !== `${c.id}.json`) err(file, `file name must be ${c.id}.json`);
+  if (seenIds.has(c.id)) err(file, `duplicate id ${c.id} (also ${rel(seenIds.get(c.id))})`);
+  seenIds.set(c.id, file);
+  checkFreeText(file, c);
+  c.references.forEach((r, i) => {
+    for (const e of scanString(r.publisher, { kind: 'text' })) err(file, `references[${i}].publisher: ${e}`);
+    if (r.url) { try { if (new URL(r.url).protocol !== 'https:') err(file, `references[${i}].url must be https`); } catch { err(file, `references[${i}].url is not a valid URL`); } }
+    else warn(file, `references[${i}]: url is null; add the URL`);
+  });
+  let hasCritical = false;
+  c.indicators.forEach((ind, i) => {
+    const label = `indicators[${i}] ${ind.type}:${ind.value}`;
+    checkIndicator(file, label, ind, ind.sources);
+    const k = keyOf(ind.type, ind.value);
+    if (seenIndicators.has(k)) err(file, `${label}: also listed in ${seenIndicators.get(k)}; keep one record per indicator`);
+    seenIndicators.set(k, rel(file));
+    const want = deriveLevel(ind, held);
+    if (ind.confidence_level !== want) {
+      err(file, `${label}: confidence_level is "${ind.confidence_level}" but the sources give "${want}" ` +
+        '(critical needs 2 independent publishers or a sample the project holds; everything else is watch)');
+    }
+    if (want === 'critical') { hasCritical = true; nCritical++; } else nWatch++;
+  });
+  if (c.status === 'confirmed' && !hasCritical) err(file, 'status "confirmed" needs at least one critical indicator; use "watch"');
+  if (c.status === 'watch' && hasCritical) err(file, 'record has a critical indicator; status must be "confirmed"');
+}
+
+// ---------- submissions ----------
+for (const { file, data: s } of submissions) {
+  const se = validateSchema(schemas.submission, s);
+  if (se.length) { se.forEach((e) => err(file, `schema ${e}`)); continue; }
+  checkFreeText(file, s.campaign);
+  for (const e of scanString(s.submitter.handle, { kind: 'text' })) err(file, `submitter.handle: ${e}`);
+  s.indicators.forEach((ind, i) => checkIndicator(file, `indicators[${i}] ${ind.type}:${ind.value}`, ind, [ind.source]));
+  const sk = new Set();
+  s.indicators.forEach((ind) => {
+    const k = keyOf(ind.type, ind.value);
+    if (sk.has(k)) err(file, `duplicate indicator ${ind.value} in one submission`);
+    sk.add(k);
+  });
+}
+
+// ---------- removals ----------
+const removalIds = new Set();
+const campaignKeys = new Set(campaigns.flatMap(({ data }) => (data.indicators || []).map((i) => keyOf(i.type, i.value))));
+for (const { file, data: r } of removals) {
+  const se = validateSchema(schemas.removal, r);
+  if (se.length) { se.forEach((e) => err(file, `schema ${e}`)); continue; }
+  if (path.basename(file) !== `${r.id}.json`) err(file, `file name must be ${r.id}.json`);
+  if (removalIds.has(r.id)) err(file, `duplicate removal id ${r.id}`);
+  removalIds.add(r.id);
+  if (r.explanation) for (const e of scanString(r.explanation, { kind: 'text', allowDomain: isAllowlisted, own: r.type === 'domain' ? [r.value.toLowerCase()] : [] })) err(file, `explanation: ${e}`);
+  if (r.status !== 'open' && !r.status_date) err(file, 'status_date is required once the status is not "open"');
+  if (r.status === 'kept' && !r.kept_basis) err(file, 'status "kept" needs kept_basis');
+  if (r.proof && r.proof.method !== 'none' && !r.proof.token) err(file, 'proof.token is required for dns_txt and well_known_file');
+  if (r.status === 'removed' && campaignKeys.has(keyOf(r.type, r.value))) err(file, `status "removed" but ${r.value} is still in campaigns/; delete it there`);
+}
+
+// ---------- generated files must match campaigns/ ----------
+const outDir = path.join(ROOT, 'indicators');
+if (errors.length === 0) {
+  const { files, rows } = deriveOutputs(campaigns, removals, held);
+  for (const [name, expected] of Object.entries(files)) {
+    const p = path.join(outDir, name);
+    if (!fs.existsSync(p)) { err(p, 'missing; run node tools/build-indicators.mjs'); continue; }
+    if (fs.readFileSync(p, 'utf8') !== expected) err(p, 'does not match campaigns/ (hand-edited or stale). Never edit this file; run node tools/build-indicators.mjs');
+  }
+  if (fs.existsSync(outDir)) {
+    for (const f of fs.readdirSync(outDir)) if (!(f in files) && f !== '.gitkeep') err(path.join(outDir, f), 'unexpected file in indicators/');
+  }
+  if (!errors.length) {
+    console.log(`campaigns: ${campaigns.length}  indicators published: ${rows.length}  (critical ${nCritical}, watch ${nWatch})`);
+    console.log(`submissions: ${submissions.length}  removal requests: ${removals.length} (in effect: ${removals.filter((r) => ACTIVE_REMOVAL_STATUS.has(r.data.status)).length})`);
+  }
+}
+
+if (!args.popular) warnings.push('popularity check skipped (no --popular file). Allow-list and schema checks still ran.');
+for (const w of warnings) console.log(`warning: ${w}`);
+if (errors.length) {
+  for (const e of errors) console.error(`ERROR ${e}`);
+  console.error(`\nINVALID: ${errors.length} error(s)`);
+  process.exit(1);
+}
+console.log('VALID');

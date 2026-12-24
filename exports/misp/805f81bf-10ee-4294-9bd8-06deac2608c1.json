@@ -1,0 +1,49 @@
+{
+ "Event": {
+  "uuid": "805f81bf-10ee-4294-9bd8-06deac2608c1",
+  "info": "CW-C-0002: Fake checkout overlay disguised as an analytics snippet (OpenCart)",
+  "Orgc": {
+   "name": "Cairnwatch",
+   "uuid": "9255d0bb-1900-4bf2-80d6-b5f42be02fe8"
+  },
+  "analysis": "2",
+  "threat_level_id": "2",
+  "timestamp": "1797984000",
+  "date": "2025-07-15",
+  "published": true,
+  "Tag": [
+   {
+    "name": "tlp:clear"
+   }
+  ],
+  "Attribute": [
+   {
+    "uuid": "778db451-7e73-4053-a4fa-32b02139ac68",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "tagscart.shop",
+    "to_ids": false,
+    "timestamp": "1797984000",
+    "comment": "watch; sources: cside"
+   },
+   {
+    "uuid": "ce11ccca-a49a-4019-9ef7-4383de635516",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "ultracart.shop",
+    "to_ids": false,
+    "timestamp": "1797984000",
+    "comment": "watch; sources: cside"
+   },
+   {
+    "uuid": "cec8da75-3165-4831-9c32-bf6bb68bc9d0",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "hxjet.pics",
+    "to_ids": false,
+    "timestamp": "1797984000",
+    "comment": "watch; sources: cside"
+   }
+  ]
+ }
+}

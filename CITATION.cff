@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+title: "Cairnwatch: open database of website-compromise campaigns"
+message: "If you use this data, please credit it as below (CC BY 4.0)."
+type: dataset
+license: CC-BY-4.0
+repository-code: "https://github.com/ksharlandjiev/cairnwatch"
+authors:
+  - name: "Cairnwatch contributors"

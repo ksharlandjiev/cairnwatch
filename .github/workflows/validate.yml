@@ -1,0 +1,38 @@
+# Runs the deterministic checks on every pull request and push. No network calls besides installing the STIX validator.
+name: validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+      - name: Validate records, submissions, removals and generated files
+        run: node tools/validate.mjs
+      - name: Validator tests
+        run: node tests/run.mjs
+      - name: Generated files are up to date
+        run: |
+          node tools/build-indicators.mjs
+          node tools/build-exports.mjs
+          git diff --exit-code -- indicators/ exports/
+      - name: Export and website tests
+        run: node tests/exports.mjs
+      - name: STIX 2.1 bundle passes the OASIS validator
+        run: |
+          python3 -m pip install --quiet stix2-validator
+          stix2_validator exports/stix-2.1/cairnwatch.json | tee /tmp/stix.txt
+          grep -q 'STIX JSON: Valid' /tmp/stix.txt

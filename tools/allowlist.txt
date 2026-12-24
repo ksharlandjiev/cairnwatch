@@ -1,0 +1,135 @@
+# Domains that can never be published as indicators, including all their subdomains.
+# Reason: legitimate infrastructure that attackers imitate or abuse. Listing it would cause false alarms
+# and invites poisoning. A suffix match applies: "cdn.jsdelivr.net" is blocked because "jsdelivr.net" is listed.
+# Add a line by pull request. The validator and the tests read this file.
+
+# CDNs and package hosts
+jsdelivr.net
+cdnjs.com
+cdnjs.cloudflare.com
+unpkg.com
+cloudfront.net
+fastly.net
+akamaihd.net
+akamaized.net
+jquery.com
+npmjs.com
+bootstrapcdn.com
+staticfile.org
+
+# Analytics, tag managers, ads, fonts
+google-analytics.com
+googletagmanager.com
+googletagservices.com
+doubleclick.net
+googlesyndication.com
+googleadservices.com
+gstatic.com
+googleapis.com
+fonts.googleapis.com
+fonts.gstatic.com
+googleusercontent.com
+hotjar.com
+segment.com
+mixpanel.com
+clarity.ms
+facebook.net
+connect.facebook.net
+
+# Cloud, hosting and DNS providers
+cloudflare.com
+cloudflare.net
+amazonaws.com
+awsstatic.com
+azure.com
+azureedge.net
+windows.net
+microsoft.com
+live.com
+office.com
+googlecloud.com
+cloud.google.com
+appspot.com
+herokuapp.com
+vercel.app
+netlify.app
+pages.dev
+workers.dev
+digitalocean.com
+ovh.net
+godaddy.com
+namecheap.com
+
+# Big platforms and code hosts
+google.com
+youtube.com
+facebook.com
+instagram.com
+twitter.com
+x.com
+linkedin.com
+apple.com
+github.com
+githubusercontent.com
+github.io
+gitlab.com
+bitbucket.org
+wikipedia.org
+mozilla.org
+w3.org
+schema.org
+
+# Payment providers and commerce platforms
+paypal.com
+stripe.com
+stripe.network
+braintreegateway.com
+adyen.com
+klarna.com
+shopify.com
+myshopify.com
+wordpress.org
+wordpress.com
+wp.com
+opencart.com
+prestashop.com
+magento.com
+adobe.com
+woocommerce.com
+
+# Blockchain explorers, web3 libraries and public RPC providers (dual use: attackers call them, so do honest sites)
+ethers.org
+etherscan.io
+bscscan.com
+infura.io
+alchemy.com
+ankr.com
+publicnode.com
+1rpc.io
+0xrpc.io
+drpc.org
+llamarpc.com
+ethpandaops.io
+bnbchain.org
+binance.org
+polygon-rpc.com
+metamask.io
+walletconnect.com
+
+# Security research publishers (they quote indicators in their reports; they are not indicators)
+netskope.com
+report-uri.com
+cside.com
+sourcedefense.com
+confiant.com
+threatmon.io
+trendmicro.com
+trendaisecurity.com
+virustotal.com
+abuse.ch
+urlscan.io
+
+# Documentation and test names
+example.com
+example.org
+example.net

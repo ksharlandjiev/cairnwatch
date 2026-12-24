@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "id": "CW-C-0003",
+  "name": "Card skimmer appended to a shop script, with settings read from a contract",
+  "aliases": [
+    "SuperPixel"
+  ],
+  "summary": "About 1 MB of obfuscated JavaScript is appended to a script the shop already serves, such as a copy of a common JavaScript library. On the checkout page it hides the real payment form and shows a fake one. The place to send the data is read from an Ethereum contract.",
+  "impact": [
+    "card_skimming"
+  ],
+  "first_seen": "2026-11-05",
+  "last_seen": "2026-11-05",
+  "platforms": [
+    "opencart",
+    "prestashop",
+    "wordpress"
+  ],
+  "attack": [
+    {
+      "id": "T1059.007",
+      "name": "Command and Scripting Interpreter: JavaScript"
+    },
+    {
+      "id": "T1056.003",
+      "name": "Input Capture: Web Portal Capture"
+    },
+    {
+      "id": "T1102.001",
+      "name": "Web Service: Dead Drop Resolver"
+    },
+    {
+      "id": "T1027",
+      "name": "Obfuscated Files or Information"
+    }
+  ],
+  "entry_vector": "unknown. The report suggests the attackers had write access to the server.",
+  "indicators": [
+    {
+      "type": "domain",
+      "value": "metrics-onclick.com",
+      "role": "attacker_infra",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://blog.report-uri.com/superpixel-the-card-skimmer-hiding-inside-your-own-jquery/",
+          "publisher": "Report URI",
+          "retrieved": "2026-12-23",
+          "quote": "is set to https://metrics-onclick.com"
+        }
+      ]
+    },
+    {
+      "type": "eth_address",
+      "value": "0x4F3D0C43acdF8308B9258dfC9d8aA45DdF3E1D17",
+      "role": "contract",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://blog.report-uri.com/superpixel-the-card-skimmer-hiding-inside-your-own-jquery/",
+          "publisher": "Report URI",
+          "retrieved": "2026-12-23",
+          "quote": "Ethereum contract 0x4F3D0C43acdF8308B9258dfC9d8aA45DdF3E1D17"
+        }
+      ]
+    },
+    {
+      "type": "eth_address",
+      "value": "0x21f6dBC1E3Efb16014E5E6bd56F0A2f27da98934",
+      "role": "wallet",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://blog.report-uri.com/superpixel-the-card-skimmer-hiding-inside-your-own-jquery/",
+          "publisher": "Report URI",
+          "retrieved": "2026-12-23",
+          "quote": "Contract creator 0x21f6dBC1E3Efb16014E5E6bd56F0A2f27da98934"
+        }
+      ]
+    },
+    {
+      "type": "marker",
+      "value": "__SuperPixelRunning",
+      "role": "kit",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://blog.report-uri.com/superpixel-the-card-skimmer-hiding-inside-your-own-jquery/",
+          "publisher": "Report URI",
+          "retrieved": "2026-12-23",
+          "quote": "window.__SuperPixelRunning"
+        }
+      ]
+    },
+    {
+      "type": "marker",
+      "value": "superpixel_rendered",
+      "role": "kit",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://blog.report-uri.com/superpixel-the-card-skimmer-hiding-inside-your-own-jquery/",
+          "publisher": "Report URI",
+          "retrieved": "2026-12-23",
+          "quote": "browser storage superpixel_rendered"
+        }
+      ]
+    }
+  ],
+  "detection_hints": [
+    "A script file that is far larger than the release version, with a large obfuscated block at the end.",
+    "On the checkout page the real payment form is hidden and another form appears in its place."
+  ],
+  "check_steps": [
+    "Compare the size and hash of your theme scripts and bundled JavaScript libraries with your release or repository copy.",
+    "Search script files for the markers in this record.",
+    "Open the checkout in a private window and check that the payment form is the one you configured."
+  ],
+  "fix_steps": [
+    "Close the way in first. Update the shop software and extensions, remove accounts and files you do not recognise, and change server, admin and database passwords.",
+    "Remove the injected code. Restore changed files from a known-good copy or a fresh release, not from a backup made after the infection.",
+    "Check templates, theme settings and custom HTML fields in the admin area and the database for the same code.",
+    "If the checkout was affected, tell your payment provider and acquirer, and treat card data entered during the exposure window as exposed.",
+    "Check again after 24 hours and watch the access log for new requests to files you did not deploy."
+  ],
+  "references": [
+    {
+      "publisher": "Report URI",
+      "url": "https://blog.report-uri.com/superpixel-the-card-skimmer-hiding-inside-your-own-jquery/",
+      "retrieved": "2026-12-23",
+      "published": "2026-11-05"
+    }
+  ],
+  "status": "watch",
+  "tlp": "CLEAR"
+}

@@ -1,0 +1,283 @@
+{
+ "Event": {
+  "uuid": "a9f90586-2e65-49fa-a6dc-08359602465f",
+  "info": "CW-C-0001: Contract-driven card skimmer injected into checkout pages (Sepolia test network)",
+  "Orgc": {
+   "name": "Cairnwatch",
+   "uuid": "9255d0bb-1900-4bf2-80d6-b5f42be02fe8"
+  },
+  "analysis": "2",
+  "threat_level_id": "1",
+  "timestamp": "1797984000",
+  "date": "2026-03-01",
+  "published": true,
+  "Tag": [
+   {
+    "name": "tlp:clear"
+   }
+  ],
+  "Attribute": [
+   {
+    "uuid": "189e3b51-5cd2-45f6-ba73-02ec2de823f6",
+    "type": "text",
+    "category": "Other",
+    "comment": "Smart-contract or wallet address used by the campaign (Ethereum or BNB chain). watch; sources: Confiant",
+    "value": "0x77fedd16e94a86d2797bfecc9b82199790188620",
+    "to_ids": false,
+    "timestamp": "1797984000"
+   },
+   {
+    "uuid": "1c41c543-039c-4fd3-b442-64494b8cd5f4",
+    "type": "text",
+    "category": "Other",
+    "comment": "Smart-contract or wallet address used by the campaign (Ethereum or BNB chain). watch; sources: Confiant",
+    "value": "0x6bcf6ffce66317335d2928a31dc4e6efade765e6",
+    "to_ids": false,
+    "timestamp": "1797984000"
+   },
+   {
+    "uuid": "62ddd312-f662-4a29-9d1e-1454227d73fe",
+    "type": "text",
+    "category": "Other",
+    "comment": "Smart-contract or wallet address used by the campaign (Ethereum or BNB chain). watch; sources: Confiant",
+    "value": "0x51e3f029209c210fa8946c219644394aae71224d",
+    "to_ids": false,
+    "timestamp": "1797984000"
+   },
+   {
+    "uuid": "49e15b83-289a-4ae9-b6c4-298500958fda",
+    "type": "text",
+    "category": "Other",
+    "comment": "Smart-contract or wallet address used by the campaign (Ethereum or BNB chain). watch; sources: Confiant",
+    "value": "0xf8290bea4e7585302ba9984b76766d4f0e282c0e",
+    "to_ids": false,
+    "timestamp": "1797984000"
+   },
+   {
+    "uuid": "1c0f454f-0a5c-4810-b2cb-58ef62798cbd",
+    "type": "text",
+    "category": "Other",
+    "comment": "Smart-contract or wallet address used by the campaign (Ethereum or BNB chain). watch; sources: Confiant",
+    "value": "0xf56f2af13080ea86c718849139fbf404b5050558",
+    "to_ids": false,
+    "timestamp": "1797984000"
+   },
+   {
+    "uuid": "f12b89c7-d220-4eda-9c1c-87660ffebb3d",
+    "type": "text",
+    "category": "Other",
+    "comment": "Smart-contract or wallet address used by the campaign (Ethereum or BNB chain). watch; sources: Confiant",
+    "value": "0x4b6170a49090fae965527e222515c2224fe73dd5",
+    "to_ids": false,
+    "timestamp": "1797984000"
+   },
+   {
+    "uuid": "579da030-8a44-49b8-b7b7-91ce1157a16c",
+    "type": "text",
+    "category": "Other",
+    "comment": "Smart-contract or wallet address used by the campaign (Ethereum or BNB chain). watch; sources: Confiant",
+    "value": "0x515cfebd53a860c311d583b74a8b02a78a7884e0",
+    "to_ids": false,
+    "timestamp": "1797984000"
+   },
+   {
+    "uuid": "fdb4090a-b3c2-4882-87aa-18ce251c2a18",
+    "type": "text",
+    "category": "Other",
+    "comment": "Smart-contract or wallet address used by the campaign (Ethereum or BNB chain). watch; sources: Confiant",
+    "value": "0xd641493ea15a3f3b3de327401c8cd63e36236bfb",
+    "to_ids": false,
+    "timestamp": "1797984000"
+   },
+   {
+    "uuid": "93686252-3fc1-4b19-97c4-1c461542b573",
+    "type": "text",
+    "category": "Other",
+    "comment": "Smart-contract or wallet address used by the campaign (Ethereum or BNB chain). watch; sources: Confiant",
+    "value": "0x46e18e042e0aa3fd7a29df15058c8672c197c644",
+    "to_ids": false,
+    "timestamp": "1797984000"
+   },
+   {
+    "uuid": "39fdc604-0bab-4878-86ed-4ea96769b354",
+    "type": "text",
+    "category": "Other",
+    "comment": "Smart-contract or wallet address used by the campaign (Ethereum or BNB chain). watch; sources: Confiant",
+    "value": "0xFF2ff2dE4BF5434A160b666a1a17559fb454eEE2",
+    "to_ids": false,
+    "timestamp": "1797984000"
+   },
+   {
+    "uuid": "e33d8eb4-246f-4981-9360-b27b6b09a108",
+    "type": "text",
+    "category": "Other",
+    "comment": "Smart-contract or wallet address used by the campaign (Ethereum or BNB chain). watch; sources: Confiant",
+    "value": "0x6ac4170a50f2b6E982069463C205277C13Bb391D",
+    "to_ids": false,
+    "timestamp": "1797984000"
+   },
+   {
+    "uuid": "a4b1c634-0a03-4c9e-b3a9-5864a10f9b2d",
+    "type": "text",
+    "category": "Other",
+    "comment": "Smart-contract or wallet address used by the campaign (Ethereum or BNB chain). watch; sources: Confiant",
+    "value": "0xE0F9ACa9384Da7B7dd04fa9FE06Dfe51d816D9ec",
+    "to_ids": false,
+    "timestamp": "1797984000"
+   },
+   {
+    "uuid": "23408c9a-7436-4b18-b4dd-94b7bbd46eed",
+    "type": "text",
+    "category": "Other",
+    "comment": "Smart-contract or wallet address used by the campaign (Ethereum or BNB chain). watch; sources: Confiant",
+    "value": "0x9F85277114091095D323a1d4FB18219A66b18538",
+    "to_ids": false,
+    "timestamp": "1797984000"
+   },
+   {
+    "uuid": "6cc32110-177f-4c11-8ccc-ca314ac7a907",
+    "type": "text",
+    "category": "Other",
+    "comment": "Smart-contract or wallet address used by the campaign (Ethereum or BNB chain). watch; sources: Confiant",
+    "value": "0xa10FD03d545F44C3287d5542ACFb4d74E6BB9906",
+    "to_ids": false,
+    "timestamp": "1797984000"
+   },
+   {
+    "uuid": "2183e586-d925-414a-8ba9-6151ee5f0680",
+    "type": "text",
+    "category": "Other",
+    "comment": "Smart-contract or wallet address used by the campaign (Ethereum or BNB chain). watch; sources: Confiant",
+    "value": "0x1cf9f972ffb05f8f8c32705dccb6548a7cbae496",
+    "to_ids": false,
+    "timestamp": "1797984000"
+   },
+   {
+    "uuid": "6201f1dd-eec9-4657-80f2-a416aaa600d1",
+    "type": "text",
+    "category": "Other",
+    "comment": "Smart-contract or wallet address used by the campaign (Ethereum or BNB chain). watch; sources: Confiant",
+    "value": "0x5ba5FfFC8b9376295cB98A93BDFbA975e1c9fDC9",
+    "to_ids": false,
+    "timestamp": "1797984000"
+   },
+   {
+    "uuid": "580091d6-1b42-4387-a1ac-aeffbe8dc6d1",
+    "type": "text",
+    "category": "Other",
+    "comment": "Smart-contract or wallet address used by the campaign (Ethereum or BNB chain). watch; sources: Confiant",
+    "value": "0xdec19e351fe4cbc5427a54ea34eaabbe2b58e671",
+    "to_ids": false,
+    "timestamp": "1797984000"
+   },
+   {
+    "uuid": "84fef982-43dd-4832-82fb-af207a8e70f9",
+    "type": "text",
+    "category": "Other",
+    "comment": "Smart-contract or wallet address used by the campaign (Ethereum or BNB chain). watch; sources: Confiant",
+    "value": "0xce14bcf47c302b8ca945fa00e66af0b480328bac",
+    "to_ids": false,
+    "timestamp": "1797984000"
+   },
+   {
+    "uuid": "867ceffa-d5a4-4352-bef8-10dab2df18c5",
+    "type": "text",
+    "category": "Other",
+    "comment": "Smart-contract or wallet address used by the campaign (Ethereum or BNB chain). watch; sources: Confiant",
+    "value": "0x88361C914Bb0942da9a1b7Bb396a7513C1917aee",
+    "to_ids": false,
+    "timestamp": "1797984000"
+   },
+   {
+    "uuid": "e5e76e38-385c-4653-9912-e15e62b71220",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "84a8e7a07890558fe82d53d4d0c8f65341fa4275b627b4466f61997ee2bbbbc5",
+    "to_ids": false,
+    "timestamp": "1797984000",
+    "comment": "watch; sources: Confiant"
+   },
+   {
+    "uuid": "e51f99a7-1a86-488d-aef7-169c1bfb7c0a",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "ashenravenfort.top",
+    "to_ids": true,
+    "timestamp": "1797984000",
+    "comment": "critical; sources: Confiant, ThreatMon"
+   },
+   {
+    "uuid": "0966c470-d0ac-4cb0-af70-07d71dd4276d",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "frozennebularhy.top",
+    "to_ids": true,
+    "timestamp": "1797984000",
+    "comment": "critical; sources: Confiant, ThreatMon"
+   },
+   {
+    "uuid": "f3193507-e522-48f2-888f-6e22b99cc82c",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "nightstalkerwatch.top",
+    "to_ids": true,
+    "timestamp": "1797984000",
+    "comment": "critical; sources: Confiant, ThreatMon"
+   },
+   {
+    "uuid": "d6ccfc8c-fbeb-4fb3-b984-5a3812590d9c",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "ravenstonekeep.top",
+    "to_ids": true,
+    "timestamp": "1797984000",
+    "comment": "critical; sources: Confiant, ThreatMon"
+   },
+   {
+    "uuid": "c4dce999-bdf1-4122-8442-9d0711ed263a",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "voidwalkerforge.top",
+    "to_ids": false,
+    "timestamp": "1797984000",
+    "comment": "watch; sources: Confiant"
+   },
+   {
+    "uuid": "374a8c51-f289-450c-8343-bc85ef01de7a",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "styletimeset.com",
+    "to_ids": false,
+    "timestamp": "1797984000",
+    "comment": "watch; sources: Confiant"
+   },
+   {
+    "uuid": "9ab6cb01-c5d5-4cc4-939d-36e759e66e39",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "voidravenstorm.top",
+    "to_ids": false,
+    "timestamp": "1797984000",
+    "comment": "watch; sources: ThreatMon"
+   },
+   {
+    "uuid": "7edff15e-5ca8-4212-bc0f-986b2b81cf13",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "xzx1.com",
+    "to_ids": false,
+    "timestamp": "1797984000",
+    "comment": "watch; sources: ThreatMon"
+   },
+   {
+    "uuid": "47e82d49-e9fa-4fd1-9924-d78012a4366c",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "allyouwant.online",
+    "to_ids": false,
+    "timestamp": "1797984000",
+    "comment": "watch; sources: ThreatMon"
+   }
+  ]
+ }
+}

@@ -1,0 +1,3 @@
+# SHA-256 values of malware samples the project itself holds. One per line, lowercase.
+# A sha256 indicator with role "sample" may be critical from one publisher only if it is listed here.
+# Only the project's own pipeline adds lines. The file is empty at launch.

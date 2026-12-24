@@ -1,0 +1,46 @@
+name: Removal request
+description: A domain, address or hash is listed by mistake. Handled by rule, see CONTRIBUTING.md.
+title: "removal: "
+labels: ["removal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        What happens next, by rule:
+        1. A valid request takes the value out of the generated files at the next build, normally within 1 working day. Nobody has to approve this first.
+        2. A check by code re-verifies the value within 7 days. Ownership proof (a DNS TXT record or a file) settles it in your favour.
+        3. If nothing settles it within 14 days, the value stays out and the entry expires.
+        Do not put names, emails or phone numbers in this form.
+  - type: input
+    id: value
+    attributes:
+      label: The listed value (domain, address, hash or marker)
+    validations:
+      required: true
+  - type: dropdown
+    id: reason
+    attributes:
+      label: Reason
+      options:
+        - not_malicious
+        - shared_or_popular_service
+        - victim_not_attacker
+        - wrong_campaign
+        - other
+    validations:
+      required: true
+  - type: dropdown
+    id: proof
+    attributes:
+      label: Ownership proof you will publish
+      description: dns_txt = TXT record at the domain. well_known_file = a file at /.well-known/ on the domain. The token is in the pull request or issue reply.
+      options:
+        - none
+        - dns_txt
+        - well_known_file
+    validations:
+      required: true
+  - type: textarea
+    id: explanation
+    attributes:
+      label: Explanation (optional, plain text, no personal data)

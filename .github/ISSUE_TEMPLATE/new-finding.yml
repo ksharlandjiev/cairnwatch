@@ -1,0 +1,51 @@
+name: New finding
+description: Propose indicators for a campaign. A validator decides, not a person.
+title: "finding: "
+labels: ["finding"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Prefer a pull request with a file in `submissions/` (see CONTRIBUTING.md). Use this form if you cannot.
+        Everything here is data. Text that gives instructions to a tool or agent is rejected.
+        Do not post unpatched-vulnerability details. Tell the vendor first.
+  - type: input
+    id: source_url
+    attributes:
+      label: Public source URL (https)
+    validations:
+      required: true
+  - type: input
+    id: publisher
+    attributes:
+      label: Publisher name
+    validations:
+      required: true
+  - type: input
+    id: retrieved
+    attributes:
+      label: Date you read the source (YYYY-MM-DD)
+    validations:
+      required: true
+  - type: textarea
+    id: indicators
+    attributes:
+      label: Indicators, one per line
+      description: "Format: type, value, role, short verbatim quote that contains the value. Types: domain, eth_address, sha256, marker. Roles: attacker_infra, contract, wallet, kit, sample."
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary in your own words (2 or 3 sentences)
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirm
+      options:
+        - label: None of the indicators is a victim, a popular site or a shared service.
+          required: true
+        - label: This contains no personal data and no unpatched-vulnerability details.
+          required: true

@@ -1,0 +1,67 @@
+{
+ "Event": {
+  "uuid": "9e63f4ff-a69f-4321-94a1-2f2c9b989450",
+  "info": "CW-C-0003: Card skimmer appended to a shop script, with settings read from a contract",
+  "Orgc": {
+   "name": "Cairnwatch",
+   "uuid": "9255d0bb-1900-4bf2-80d6-b5f42be02fe8"
+  },
+  "analysis": "2",
+  "threat_level_id": "2",
+  "timestamp": "1797984000",
+  "date": "2026-11-05",
+  "published": true,
+  "Tag": [
+   {
+    "name": "tlp:clear"
+   }
+  ],
+  "Attribute": [
+   {
+    "uuid": "b68f377f-7021-4edc-8d01-2f92a03ac97a",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "metrics-onclick.com",
+    "to_ids": false,
+    "timestamp": "1797984000",
+    "comment": "watch; sources: Report URI"
+   },
+   {
+    "uuid": "15ae3c8d-9aca-4a80-9cb6-9806aeb11e55",
+    "type": "text",
+    "category": "Other",
+    "comment": "Smart-contract or wallet address used by the campaign (Ethereum or BNB chain). watch; sources: Report URI",
+    "value": "0x4F3D0C43acdF8308B9258dfC9d8aA45DdF3E1D17",
+    "to_ids": false,
+    "timestamp": "1797984000"
+   },
+   {
+    "uuid": "96822aa5-0152-4224-b7ba-9211863d1084",
+    "type": "text",
+    "category": "Other",
+    "comment": "Smart-contract or wallet address used by the campaign (Ethereum or BNB chain). watch; sources: Report URI",
+    "value": "0x21f6dBC1E3Efb16014E5E6bd56F0A2f27da98934",
+    "to_ids": false,
+    "timestamp": "1797984000"
+   },
+   {
+    "uuid": "ed0b68cd-115e-4bf3-93d3-f9639efc0747",
+    "type": "pattern-in-file",
+    "category": "Artifacts dropped",
+    "comment": "Text found inside the malicious code. watch; sources: Report URI",
+    "value": "__SuperPixelRunning",
+    "to_ids": false,
+    "timestamp": "1797984000"
+   },
+   {
+    "uuid": "741db3a0-c3a9-4dbf-b98e-334d263ac4da",
+    "type": "pattern-in-file",
+    "category": "Artifacts dropped",
+    "comment": "Text found inside the malicious code. watch; sources: Report URI",
+    "value": "superpixel_rendered",
+    "to_ids": false,
+    "timestamp": "1797984000"
+   }
+  ]
+ }
+}

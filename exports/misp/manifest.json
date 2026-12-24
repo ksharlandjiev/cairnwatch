@@ -1,0 +1,70 @@
+{
+ "a9f90586-2e65-49fa-a6dc-08359602465f": {
+  "info": "CW-C-0001: Contract-driven card skimmer injected into checkout pages (Sepolia test network)",
+  "Orgc": {
+   "name": "Cairnwatch",
+   "uuid": "9255d0bb-1900-4bf2-80d6-b5f42be02fe8"
+  },
+  "analysis": "2",
+  "threat_level_id": "1",
+  "timestamp": "1797984000",
+  "date": "2026-03-01",
+  "published": true,
+  "Tag": [
+   {
+    "name": "tlp:clear"
+   }
+  ]
+ },
+ "805f81bf-10ee-4294-9bd8-06deac2608c1": {
+  "info": "CW-C-0002: Fake checkout overlay disguised as an analytics snippet (OpenCart)",
+  "Orgc": {
+   "name": "Cairnwatch",
+   "uuid": "9255d0bb-1900-4bf2-80d6-b5f42be02fe8"
+  },
+  "analysis": "2",
+  "threat_level_id": "2",
+  "timestamp": "1797984000",
+  "date": "2025-07-15",
+  "published": true,
+  "Tag": [
+   {
+    "name": "tlp:clear"
+   }
+  ]
+ },
+ "9e63f4ff-a69f-4321-94a1-2f2c9b989450": {
+  "info": "CW-C-0003: Card skimmer appended to a shop script, with settings read from a contract",
+  "Orgc": {
+   "name": "Cairnwatch",
+   "uuid": "9255d0bb-1900-4bf2-80d6-b5f42be02fe8"
+  },
+  "analysis": "2",
+  "threat_level_id": "2",
+  "timestamp": "1797984000",
+  "date": "2026-11-05",
+  "published": true,
+  "Tag": [
+   {
+    "name": "tlp:clear"
+   }
+  ]
+ },
+ "51f32c71-5516-433c-b155-d4127399a7d4": {
+  "info": "CW-C-0004: Fake-update and fake-CAPTCHA lure staged from BNB test network contracts",
+  "Orgc": {
+   "name": "Cairnwatch",
+   "uuid": "9255d0bb-1900-4bf2-80d6-b5f42be02fe8"
+  },
+  "analysis": "2",
+  "threat_level_id": "2",
+  "timestamp": "1797984000",
+  "date": "2025-05-26",
+  "published": true,
+  "Tag": [
+   {
+    "name": "tlp:clear"
+   }
+  ]
+ }
+}

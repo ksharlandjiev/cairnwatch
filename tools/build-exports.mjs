@@ -1,0 +1,154 @@
+#!/usr/bin/env node
+// Generates standard exports from campaigns/. Never edit exports/ by hand; CI checks they are up to date.
+//   exports/stix-2.1/cairnwatch.json   STIX 2.1 bundle (OASIS): identity, TLP marking, campaigns, indicators,
+//                                     attack patterns (MITRE ATT&CK), relationships
+//   exports/misp/manifest.json        MISP feed: one event per campaign
+//   exports/misp/<uuid>.json
+// Ids are UUIDv5 from fixed names and timestamps come from the records, so the output only changes when the data does.
+// Node 20+, no dependencies.
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import { DEFAULT_ROOT, listJson, parseArgs, readJson } from './lib/common.mjs';
+
+const args = parseArgs(process.argv.slice(2));
+const ROOT = path.resolve(args.root ?? DEFAULT_ROOT);
+const OUT = path.resolve(args.out ?? path.join(ROOT, 'exports'));
+const PROJECT_URL = 'https://github.com/ksharlandjiev/cairnwatch';
+
+// Stable ids: a hash of a fixed name in a project namespace, formatted as a UUID version 4, which STIX 2.1 recommends
+// for objects. The same record always gets the same id, so exports only change when the data does.
+const NS = '6d0c9a1e-4b7f-5c2a-9e43-0f6a1c7b2e10';
+export function uuid5(name, ns = NS) {
+  const nsb = Buffer.from(ns.replace(/-/g, ''), 'hex');
+  const h = crypto.createHash('sha1').update(Buffer.concat([nsb, Buffer.from(name, 'utf8')])).digest();
+  h[6] = (h[6] & 0x0f) | 0x40;
+  h[8] = (h[8] & 0x3f) | 0x80;
+  const x = h.subarray(0, 16).toString('hex');
+  return `${x.slice(0, 8)}-${x.slice(8, 12)}-${x.slice(12, 16)}-${x.slice(16, 20)}-${x.slice(20)}`;
+}
+
+const ts = (d) => `${d}T00:00:00.000Z`;
+const esc = (v) => String(v).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+// TLP:WHITE in TLP 1.0 has a fixed STIX 2.1 id; it means the same as TLP:CLEAR in TLP 2.0.
+const TLP = {
+  type: 'marking-definition', spec_version: '2.1', id: 'marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9',
+  created: '2017-01-20T00:00:00.000Z', definition_type: 'tlp', name: 'TLP:WHITE', definition: { tlp: 'white' },
+};
+const IDENTITY_ID = `identity--${uuid5('identity:cairnwatch')}`;
+// Our extra campaign fields (platforms, check and fix steps) travel in a STIX 2.1 property extension.
+const EXT_ID = `extension-definition--${uuid5('extension:cairnwatch-campaign:1')}`;
+const EXTENSION = {
+  type: 'extension-definition', spec_version: '2.1', id: EXT_ID, created: '2026-12-23T00:00:00.000Z', modified: '2026-12-23T00:00:00.000Z',
+  created_by_ref: IDENTITY_ID, name: 'Cairnwatch campaign details', description: 'Platforms affected, plain check steps and fix steps for site owners.',
+  schema: `${PROJECT_URL}/blob/main/schema/campaign.schema.json`, version: '1.0.0', extension_types: ['property-extension'], object_marking_refs: [TLP.id],
+};
+
+export function stixPattern(ind) {
+  switch (ind.type) {
+    case 'domain': return `[domain-name:value = '${esc(ind.value)}']`;
+    case 'sha256': return `[file:hashes.'SHA-256' = '${esc(ind.value.toLowerCase())}']`;
+    // No STIX cyber-observable for smart-contract addresses or code markers: custom x- types, documented in README.
+    case 'eth_address': return `[x-cairnwatch-eth-address:value = '${esc(ind.value)}']`;
+    case 'marker': return `[x-cairnwatch-code-marker:value = '${esc(ind.value)}']`;
+    default: throw new Error(`no STIX pattern for type ${ind.type}`);
+  }
+}
+
+const srcRefs = (sources) => sources.map((s) => ({ source_name: s.publisher, ...(s.url ? { url: s.url } : {}), description: `retrieved ${s.retrieved}` }));
+const recordDate = (c) => [...c.references.map((r) => r.retrieved), ...c.indicators.flatMap((i) => i.sources.map((s) => s.retrieved))].filter(Boolean).sort().at(-1) ?? c.last_seen ?? c.first_seen;
+const active = (c) => c.status !== 'retired';
+
+export function buildStix(campaigns) {
+  const objects = [TLP, {
+    type: 'identity', spec_version: '2.1', id: IDENTITY_ID, created: '2026-12-23T00:00:00.000Z', modified: '2026-12-23T00:00:00.000Z',
+    name: 'Cairnwatch', identity_class: 'organization', description: 'Open database of website-compromise campaigns.', contact_information: PROJECT_URL,
+    object_marking_refs: [TLP.id],
+  }, EXTENSION];
+  const patterns = new Map();
+  for (const c of campaigns.filter(active)) {
+    const t = ts(recordDate(c));
+    const cid = `campaign--${uuid5(`campaign:${c.id}`)}`;
+    objects.push({
+      type: 'campaign', spec_version: '2.1', id: cid, created: t, modified: t, created_by_ref: IDENTITY_ID, object_marking_refs: [TLP.id],
+      name: c.name, description: c.summary, ...(c.aliases?.length ? { aliases: c.aliases } : {}),
+      ...(c.first_seen ? { first_seen: ts(c.first_seen.length === 7 ? `${c.first_seen}-01` : c.first_seen) } : {}),
+      ...(c.last_seen ? { last_seen: ts(c.last_seen.length === 7 ? `${c.last_seen}-01` : c.last_seen) } : {}),
+      external_references: [{ source_name: 'cairnwatch', external_id: c.id, url: `${PROJECT_URL}/blob/main/campaigns/${c.id}.json` }, ...c.references.map((r) => ({ source_name: r.publisher, ...(r.url ? { url: r.url } : {}) }))],
+      extensions: { [EXT_ID]: { extension_type: 'property-extension', platforms: c.platforms, check_steps: c.check_steps, fix_steps: c.fix_steps } },
+    });
+    for (const a of c.attack ?? []) {
+      const aid = `attack-pattern--${uuid5(`attack:${a.id}`)}`;
+      if (!patterns.has(aid)) {
+        patterns.set(aid, true);
+        objects.push({
+          type: 'attack-pattern', spec_version: '2.1', id: aid, created: '2026-12-23T00:00:00.000Z', modified: '2026-12-23T00:00:00.000Z', created_by_ref: IDENTITY_ID, object_marking_refs: [TLP.id],
+          name: a.name, external_references: [{ source_name: 'mitre-attack', external_id: a.id, url: `https://attack.mitre.org/techniques/${a.id.replace('.', '/')}/` }],
+        });
+      }
+      objects.push({ type: 'relationship', spec_version: '2.1', id: `relationship--${uuid5(`uses:${c.id}:${a.id}`)}`, created: t, modified: t, created_by_ref: IDENTITY_ID, object_marking_refs: [TLP.id], relationship_type: 'uses', source_ref: cid, target_ref: aid });
+    }
+    for (const ind of c.indicators) {
+      const first = ind.sources.map((s) => s.retrieved).sort()[0] ?? recordDate(c);
+      const iid = `indicator--${uuid5(`indicator:${c.id}:${ind.type}:${ind.value}`)}`;
+      objects.push({
+        type: 'indicator', spec_version: '2.1', id: iid, created: ts(first), modified: ts(first), created_by_ref: IDENTITY_ID, object_marking_refs: [TLP.id],
+        name: `${ind.type} ${ind.value}`,
+        description: `${ind.role.replace(/_/g, ' ')} of campaign ${c.id} (${c.name}). Confidence ${ind.confidence_level}: ${ind.confidence_level === 'critical' ? 'two or more independent publishers or a held sample' : 'one public source'}.`,
+        indicator_types: ['malicious-activity'], pattern: stixPattern(ind), pattern_type: 'stix', valid_from: ts(first),
+        confidence: ind.confidence_level === 'critical' ? 85 : 50, labels: [`cairnwatch-${ind.confidence_level}`, `role-${ind.role}`],
+        external_references: srcRefs(ind.sources),
+      });
+      objects.push({ type: 'relationship', spec_version: '2.1', id: `relationship--${uuid5(`indicates:${c.id}:${ind.type}:${ind.value}`)}`, created: ts(first), modified: ts(first), created_by_ref: IDENTITY_ID, object_marking_refs: [TLP.id], relationship_type: 'indicates', source_ref: iid, target_ref: cid });
+    }
+  }
+  return { type: 'bundle', id: `bundle--${uuid5(`bundle:${objects.map((o) => o.id + (o.modified ?? '')).join(',')}`)}`, objects };
+}
+
+const MISP_TYPE = {
+  domain: { type: 'domain', category: 'Network activity' },
+  sha256: { type: 'sha256', category: 'Payload delivery' },
+  eth_address: { type: 'text', category: 'Other', comment: 'Smart-contract or wallet address used by the campaign (Ethereum or BNB chain).' },
+  marker: { type: 'pattern-in-file', category: 'Artifacts dropped', comment: 'Text found inside the malicious code.' },
+};
+const ORGC = { name: 'Cairnwatch', uuid: uuid5('org:cairnwatch') };
+
+export function buildMisp(campaigns) {
+  const manifest = {};
+  const events = {};
+  // MISP events carry attributes; a campaign with no indicators (behaviour hints only) has nothing to put there.
+  for (const c of campaigns.filter(active).filter((x) => x.indicators.length)) {
+    const uuid = uuid5(`misp-event:${c.id}`);
+    const epoch = String(Math.floor(Date.parse(ts(recordDate(c))) / 1000));
+    const critical = c.indicators.some((i) => i.confidence_level === 'critical');
+    const date = (c.first_seen?.length === 7 ? `${c.first_seen}-01` : c.first_seen) ?? recordDate(c);
+    const head = { info: `${c.id}: ${c.name}`, Orgc: ORGC, analysis: '2', threat_level_id: critical ? '1' : '2', timestamp: epoch, date, published: true, Tag: [{ name: 'tlp:clear' }] };
+    manifest[uuid] = head;
+    events[uuid] = {
+      Event: {
+        uuid, ...head,
+        Attribute: c.indicators.map((i) => ({
+          uuid: uuid5(`misp-attr:${c.id}:${i.type}:${i.value}`), ...MISP_TYPE[i.type], value: i.value, to_ids: i.confidence_level === 'critical',
+          timestamp: epoch, comment: [MISP_TYPE[i.type].comment, `${i.confidence_level}; sources: ${i.sources.map((s) => s.publisher).join(', ')}`].filter(Boolean).join(' '),
+        })),
+      },
+    };
+  }
+  return { manifest, events };
+}
+
+function write(file, data) {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, JSON.stringify(data, null, 1) + '\n');
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const campaigns = listJson(path.join(ROOT, 'campaigns')).map(readJson);
+  const stix = buildStix(campaigns);
+  write(path.join(OUT, 'stix-2.1', 'cairnwatch.json'), stix);
+  const misp = buildMisp(campaigns);
+  fs.rmSync(path.join(OUT, 'misp'), { recursive: true, force: true });
+  write(path.join(OUT, 'misp', 'manifest.json'), misp.manifest);
+  for (const [u, e] of Object.entries(misp.events)) write(path.join(OUT, 'misp', `${u}.json`), e);
+  console.log(`exports: STIX ${stix.objects.length} objects, MISP ${Object.keys(misp.events).length} events -> ${path.relative(ROOT, OUT) || '.'}`);
+}

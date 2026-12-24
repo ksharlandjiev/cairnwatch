@@ -1,0 +1,58 @@
+{
+ "Event": {
+  "uuid": "51f32c71-5516-433c-b155-d4127399a7d4",
+  "info": "CW-C-0004: Fake-update and fake-CAPTCHA lure staged from BNB test network contracts",
+  "Orgc": {
+   "name": "Cairnwatch",
+   "uuid": "9255d0bb-1900-4bf2-80d6-b5f42be02fe8"
+  },
+  "analysis": "2",
+  "threat_level_id": "2",
+  "timestamp": "1797984000",
+  "date": "2025-05-26",
+  "published": true,
+  "Tag": [
+   {
+    "name": "tlp:clear"
+   }
+  ],
+  "Attribute": [
+   {
+    "uuid": "cd748fe7-2906-44a7-9cd2-c3521c081eae",
+    "type": "text",
+    "category": "Other",
+    "comment": "Smart-contract or wallet address used by the campaign (Ethereum or BNB chain). watch; sources: TrendAI (Trend Micro)",
+    "value": "0x46790e2Ac7F3CA5a7D1bfCe312d11E91d23383Ff",
+    "to_ids": false,
+    "timestamp": "1797984000"
+   },
+   {
+    "uuid": "0200dac4-8501-4a02-bc64-7a7607e137cb",
+    "type": "text",
+    "category": "Other",
+    "comment": "Smart-contract or wallet address used by the campaign (Ethereum or BNB chain). watch; sources: TrendAI (Trend Micro)",
+    "value": "0x68DcE15C1002a2689E19D33A3aE509DD1fEb11A5",
+    "to_ids": false,
+    "timestamp": "1797984000"
+   },
+   {
+    "uuid": "18a991f8-0ef5-48fd-90fb-cd6f7e794e61",
+    "type": "text",
+    "category": "Other",
+    "comment": "Smart-contract or wallet address used by the campaign (Ethereum or BNB chain). watch; sources: TrendAI (Trend Micro)",
+    "value": "0xf4a32588b50a59a82fbA148d436081A48d80832A",
+    "to_ids": false,
+    "timestamp": "1797984000"
+   },
+   {
+    "uuid": "7dcff6b7-efe9-4a5d-9e18-4e6df2d78d06",
+    "type": "text",
+    "category": "Other",
+    "comment": "Smart-contract or wallet address used by the campaign (Ethereum or BNB chain). watch; sources: TrendAI (Trend Micro)",
+    "value": "0xd71f4cdC84420d2bd07F50787B4F998b4c2d5290",
+    "to_ids": false,
+    "timestamp": "1797984000"
+   }
+  ]
+ }
+}

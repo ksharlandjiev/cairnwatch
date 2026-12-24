@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "removal.schema.json",
+  "title": "Removal or correction request",
+  "description": "A request to take one listed value out of the generated files. It takes effect at once. Silence is resolved by rule, see CONTRIBUTING.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "type", "value", "reason", "requested", "status"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"type": "string", "pattern": "^RM-[0-9]{4,}$"},
+    "type": {"enum": ["domain", "eth_address", "sha256", "marker"]},
+    "value": {"type": "string", "minLength": 3, "maxLength": 128},
+    "reason": {"enum": ["not_malicious", "shared_or_popular_service", "victim_not_attacker", "wrong_campaign", "other"]},
+    "explanation": {"type": "string", "maxLength": 500, "description": "Optional. Plain text. No personal data."},
+    "proof": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method"],
+      "properties": {
+        "method": {"enum": ["none", "dns_txt", "well_known_file"]},
+        "token": {"type": "string", "pattern": "^[A-Za-z0-9]{16,64}$"}
+      }
+    },
+    "requested": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "status": {"enum": ["open", "suspended", "removed", "kept"]},
+    "status_date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "kept_basis": {"enum": ["two_independent_publishers_and_no_ownership_proof", "re_verified_attacker_infrastructure"]}
+  }
+}
