@@ -1,5 +1,8 @@
 # TODO (Cairnwatch)
 
+## Recent changes
+- 2026-12-24: Added two WebRTC card-skimmer campaigns, CW-C-0006 (QuickFetch loader and servers, 135 indicators) and CW-C-0007 (ChatSDK loader, 8 indicators). PR: https://github.com/ksharlandjiev/cairnwatch/pull/1 (CI passed, not merged). Totals: 7 campaigns, 184 indicators (10 critical, 174 watch). Sources: Sansec, Report URI, Source Defense, Reflectiz, Guardio Labs, all published 2026-11 to 2026-12. Each publisher also has a file in `submissions/`. abuse.ch ThreatFox and URLhaus were not ingested. Open owner decisions are listed under "Owner decisions" below. No rule changes, so AGENTS.md is unchanged.
+
 ## Before going public (owner)
 - [ ] Owner reviews what will be exposed (see "What is published" in the session notes) and says "make it public".
 - [ ] Trademark search for "Cairnwatch" (UKIPO, EUIPO, USPTO).
