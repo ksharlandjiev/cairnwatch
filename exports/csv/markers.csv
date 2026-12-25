@@ -4,11 +4,14 @@ __hybridWs,marker,kit,CW-C-0010,critical,,,Ohey;Report URI,https://ohey.ca/resea
 __SuperPixelRunning,marker,kit,CW-C-0003,watch,,,Report URI,https://blog.report-uri.com/superpixel-the-card-skimmer-hiding-inside-your-own-jquery/
 _clar_ng,marker,kit,CW-C-0010,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/
 _gtag_ng,marker,kit,CW-C-0010,critical,,,Ohey;Report URI,https://ohey.ca/research/christmas-2026-checkout-skimmers/;https://report-uri.com/threat-intel/hybridws-websocket-loader
+07ca0686dde1,marker,kit,CW-C-0014,watch,,,Wordfence;Wordfence,https://www.wordfence.com/blog/2026/12/popup-maker-supply-chain-compromise/;https://www.wordfence.com/blog/2026/12/extendthemes-supply-chain-compromise/
 cache:bb4ca49b39,marker,kit,CW-C-0011,watch,,,CleanTalk,https://research.cleantalk.org/wp-siteground-control-malware/
 CcrtcClient,marker,kit,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
 CURLOPT_LF_TEST,marker,kit,CW-C-0011,watch,,,CleanTalk,https://research.cleantalk.org/wp-siteground-control-malware/
 encrypted_form_data,marker,kit,CW-C-0006,critical,,,Report URI;Source Defense,https://blog.report-uri.com/magecart-hits-the-fortune-100-lowes-infected-with-a-payment-card-skimmer/;https://sourcedefense.com/resources/sd-research/card-skimmer-on-spectrums-checkout-used-webrtc-to-steal-payment-data/
+Fiber.Program.dll,marker,kit,CW-C-0015,watch,,,Unit 42,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
 form-encrypted-sent,marker,kit,CW-C-0006,watch,,,Report URI,https://blog.report-uri.com/magecart-hits-the-fortune-100-lowes-infected-with-a-payment-card-skimmer/
+framework-triappment-xk30rc,marker,kit,CW-C-0018,watch,,,Wordfence,https://www.wordfence.com/blog/2026/11/machine-generated-fake-plugin-turns-wordpress-sites-into-javascript-delivery-points/
 GTM-5TZZM554,marker,kit,CW-C-0009,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/
 GTM-KJB8F6F5,marker,kit,CW-C-0009,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/
 GTM-NF4ZKC7M,marker,kit,CW-C-0009,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/
@@ -16,6 +19,20 @@ GTM-NM55SS96,marker,kit,CW-C-0009,watch,,,Ohey,https://ohey.ca/research/christma
 GTM-NSKCVNFJ,marker,kit,CW-C-0009,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/
 GTM-PLWPKNGV,marker,kit,CW-C-0009,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/
 GTM-WH6QLG33,marker,kit,CW-C-0009,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/
+IHCHKVJL,marker,kit,CW-C-0012,watch,,,Censys,https://censys.com/blog/agentic-offensive-framework-rom-game-mod-malware/
+joseph_quickapplicationful,marker,kit,CW-C-0018,watch,,,Wordfence,https://www.wordfence.com/blog/2026/11/machine-generated-fake-plugin-turns-wordpress-sites-into-javascript-delivery-points/
 lf_sync_mu_plugin_copy,marker,kit,CW-C-0011,watch,,,CleanTalk,https://research.cleantalk.org/wp-siteground-control-malware/
+microvueity_supercloudment,marker,kit,CW-C-0018,watch,,,Wordfence,https://www.wordfence.com/blog/2026/11/machine-generated-fake-plugin-turns-wordpress-sites-into-javascript-delivery-points/
+MSI_121350.png,marker,kit,CW-C-0015,watch,,,Unit 42,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+oxc-0.4.2-matrix,marker,kit,CW-C-0013,critical,,,JFrog;SafeDep,https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/;https://safedep.io/blog/malicious-agent-skills-skills-sh-infostealer
+oxc-tsconfig,marker,kit,CW-C-0013,watch,,,JFrog,https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/
+PH_FUNC_HANDLE_BOOTSTRAP,marker,kit,CW-C-0018,watch,,,Wordfence,https://www.wordfence.com/blog/2026/11/machine-generated-fake-plugin-turns-wordpress-sites-into-javascript-delivery-points/
+platformist-quadendpointer,marker,kit,CW-C-0018,watch,,,Wordfence,https://www.wordfence.com/blog/2026/11/machine-generated-fake-plugin-turns-wordpress-sites-into-javascript-delivery-points/
+PRESET_GRAMMAR,marker,kit,CW-C-0013,critical,,,JFrog;SafeDep,https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/;https://safedep.io/blog/malicious-agent-skills-skills-sh-infostealer
+pum-cache-repair-js,marker,kit,CW-C-0014,watch,,,Wordfence,https://www.wordfence.com/blog/2026/12/popup-maker-supply-chain-compromise/
+RuntimeBrokerAds,marker,kit,CW-C-0012,critical,,,Censys;JFrog,https://censys.com/blog/agentic-offensive-framework-rom-game-mod-malware/;https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/
 superpixel_rendered,marker,kit,CW-C-0003,watch,,,Report URI,https://blog.report-uri.com/superpixel-the-card-skimmer-hiding-inside-your-own-jquery/
 WP_SiteGround_Control,marker,kit,CW-C-0011,watch,,,CleanTalk,https://research.cleantalk.org/wp-siteground-control-malware/
+wp-object-cache-ext,marker,kit,CW-C-0014,watch,,,Wordfence,https://www.wordfence.com/blog/2026/12/extendthemes-supply-chain-compromise/
+wp-uploads-manager,marker,kit,CW-C-0014,watch,,,Wordfence,https://www.wordfence.com/blog/2026/12/popup-maker-supply-chain-compromise/
+X-Oxc-Client,marker,kit,CW-C-0013,critical,,,JFrog;SafeDep,https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/;https://safedep.io/blog/malicious-agent-skills-skills-sh-infostealer

@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "submitted": "2026-12-25",
+  "submitter": {
+    "kind": "agent",
+    "handle": "kirocrew-agent"
+  },
+  "campaign": {
+    "name": "Poisoned plugin-vendor notice feeds that load an administrator-session script and plant a rogue plugin and hidden administrators",
+    "summary": "Attackers altered remote notice feeds that two WordPress plugin vendors use to show messages in the dashboard. A poisoned notice loads a script from a look-alike domain when an administrator opens the dashboard. The script uses the administrator session to create administrator accounts, upload a fake plugin and send the new credentials to the operator. Both incidents use the same loader path and check-in path. Wordfence has no evidence that links them to one actor.",
+    "platforms": [
+      "wordpress"
+    ],
+    "entry_vector": "A vendor-controlled notice feed that the plugins fetch was altered. Updating the plugin or waiting for the cached notice to expire does not remove accounts or files that were already planted. How the feeds were reached is not established.",
+    "detection_hints": [
+      "A cached plugin notice in the options table that contains a script element or an image with an error handler that loads a script from an unfamiliar domain.",
+      "Requests to a path ending in wp-cron-health.php on an unfamiliar domain, from an administrator browser session.",
+      "Several administrator accounts created within seconds of an administrator opening the dashboard.",
+      "A plugin folder named wp-object-cache-ext or wp-uploads-manager, usually inactive or hidden from the plugin list.",
+      "A must-use plugin file with a generic name followed by a dash and six hexadecimal characters, whose modification time matches the main configuration file.",
+      "A request for a missing file named x in the admin folder, from every dashboard page view that shows the notice."
+    ],
+    "check_steps": [
+      "Check the list of administrators in the database, not only on the Users screen, because a must-use plugin can hide one.",
+      "List the plugin folder and the must-use folder from the command line or the hosting file manager, and look for the names in the hints.",
+      "Search the options table for the cached notice and for options with the generated names Wordfence lists.",
+      "Search web server logs for the loader and check-in paths in this record."
+    ],
+    "fix_steps": [
+      "Update the affected plugins from the hosting control panel or the command line, without opening the dashboard first, as the vendor advises.",
+      "Delete the cached notice, then remove rogue administrators, the fake plugin and the must-use plugin.",
+      "Rotate all administrator and hosting passwords, end all sessions and replace the WordPress keys and salts.",
+      "Repeat the database and file checks over the following days."
+    ]
+  },
+  "indicators": [
+    {
+      "type": "domain",
+      "value": "wpopupmakerr.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://www.wordfence.com/blog/2026/12/popup-maker-supply-chain-compromise/",
+        "publisher": "Wordfence",
+        "retrieved": "2026-12-25",
+        "quote": "wpopupmakerr[.]com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "kiingxross.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://www.wordfence.com/blog/2026/12/extendthemes-supply-chain-compromise/",
+        "publisher": "Wordfence",
+        "retrieved": "2026-12-25",
+        "quote": "kiingxross[.]com"
+      }
+    },
+    {
+      "type": "sha256",
+      "value": "b587b7d74b3d09e07f50fa413abdd6d16a73b3724bfac60cebc3cb80bc8f5589",
+      "role": "sample",
+      "source": {
+        "url": "https://www.wordfence.com/blog/2026/12/popup-maker-supply-chain-compromise/",
+        "publisher": "Wordfence",
+        "retrieved": "2026-12-25",
+        "quote": "b587b7d74b3d09e07f50fa413abdd6d16a73b3724bfac60cebc3cb80bc8f5589"
+      }
+    },
+    {
+      "type": "marker",
+      "value": "07ca0686dde1",
+      "role": "kit",
+      "source": {
+        "url": "https://www.wordfence.com/blog/2026/12/popup-maker-supply-chain-compromise/",
+        "publisher": "Wordfence",
+        "retrieved": "2026-12-25",
+        "quote": "07ca0686dde1"
+      }
+    },
+    {
+      "type": "marker",
+      "value": "pum-cache-repair-js",
+      "role": "kit",
+      "source": {
+        "url": "https://www.wordfence.com/blog/2026/12/popup-maker-supply-chain-compromise/",
+        "publisher": "Wordfence",
+        "retrieved": "2026-12-25",
+        "quote": "pum-cache-repair-js"
+      }
+    },
+    {
+      "type": "marker",
+      "value": "wp-uploads-manager",
+      "role": "kit",
+      "source": {
+        "url": "https://www.wordfence.com/blog/2026/12/popup-maker-supply-chain-compromise/",
+        "publisher": "Wordfence",
+        "retrieved": "2026-12-25",
+        "quote": "wp-uploads-manager"
+      }
+    },
+    {
+      "type": "marker",
+      "value": "wp-object-cache-ext",
+      "role": "kit",
+      "source": {
+        "url": "https://www.wordfence.com/blog/2026/12/extendthemes-supply-chain-compromise/",
+        "publisher": "Wordfence",
+        "retrieved": "2026-12-25",
+        "quote": "wp-object-cache-ext"
+      }
+    }
+  ]
+}

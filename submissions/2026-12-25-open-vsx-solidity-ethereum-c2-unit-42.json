@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "submitted": "2026-12-25",
+  "submitter": {
+    "kind": "agent",
+    "handle": "kirocrew-agent"
+  },
+  "campaign": {
+    "name": "Typosquatted Solidity editor extensions that read their payload address from an Ethereum contract",
+    "summary": "Sixteen extensions in an open extension marketplace copied the names of popular Solidity extensions and still worked as linters. They set up persistence on Windows, macOS and Linux, read the payload address from transactions sent to an Ethereum contract, and on Windows loaded a trojan hidden in an image file into memory. They had been removed before the investigation began in April 2026.",
+    "platforms": [
+      "any"
+    ],
+    "entry_vector": "Installation of a typosquatted extension from an open extension marketplace by a developer.",
+    "detection_hints": [
+      "An editor extension with a name that differs by one or two characters from a well-known extension, or from an unfamiliar publisher, with a very high install count.",
+      "A folder named solidity under the Public user folder on Windows holding a compiler script, started by a Registry Run key through cscript.",
+      "A folder named .solidity in the home folder on macOS or Linux, started by a LaunchAgent or a systemd user service.",
+      "A PowerShell download of an image file that is larger than expected and carries data after the end of the image.",
+      "Queries from an editor process to a public Ethereum node for the contract in this record."
+    ],
+    "check_steps": [
+      "List the extensions installed in every editor on developer machines and compare each publisher and name with the real one.",
+      "Check Registry Run keys, LaunchAgents and systemd user services for entries that start a script or binary from the folders above.",
+      "Search DNS and proxy logs for the domain in this record."
+    ],
+    "fix_steps": [
+      "Remove the extension and the persistence entries, then isolate the machine.",
+      "Assume that credentials, tokens and source code on the machine were exposed. Rotate secrets from a clean device.",
+      "Allow only extensions from publishers you have checked."
+    ]
+  },
+  "indicators": [
+    {
+      "type": "eth_address",
+      "value": "0xf8a900Db50b3331be6B768bA460BB59f3E40C344",
+      "role": "contract",
+      "source": {
+        "url": "https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/",
+        "publisher": "Unit 42",
+        "retrieved": "2026-12-25",
+        "quote": "0xf8a900Db50b3331be6B768bA460BB59f3E40C344"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "vault88x.secure-efficient2.su",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/",
+        "publisher": "Unit 42",
+        "retrieved": "2026-12-25",
+        "quote": "vault88x.secure-efficient2[.]su"
+      }
+    },
+    {
+      "type": "sha256",
+      "value": "c14a969fb2a07d76a88c8a258a989928680c7fed85472726137d9f00fe7a9c5e",
+      "role": "sample",
+      "source": {
+        "url": "https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/",
+        "publisher": "Unit 42",
+        "retrieved": "2026-12-25",
+        "quote": "c14a969fb2a07d76a88c8a258a989928680c7fed85472726137d9f00fe7a9c5e"
+      }
+    },
+    {
+      "type": "sha256",
+      "value": "60d54e63622e49921750f1720ed2e1ab52fe12e37412b5a4bf8e7d85defdef11",
+      "role": "sample",
+      "source": {
+        "url": "https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/",
+        "publisher": "Unit 42",
+        "retrieved": "2026-12-25",
+        "quote": "60d54e63622e49921750f1720ed2e1ab52fe12e37412b5a4bf8e7d85defdef11"
+      }
+    },
+    {
+      "type": "sha256",
+      "value": "80d2672e2599732d3c0ae2a4cd0d1e3fe4d555a60273ce33feb99db3f34d250f",
+      "role": "sample",
+      "source": {
+        "url": "https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/",
+        "publisher": "Unit 42",
+        "retrieved": "2026-12-25",
+        "quote": "80d2672e2599732d3c0ae2a4cd0d1e3fe4d555a60273ce33feb99db3f34d250f"
+      }
+    },
+    {
+      "type": "sha256",
+      "value": "fae61f31f00988fdc5cc9e7272b51e08af2e245d81003237875415930fd27358",
+      "role": "sample",
+      "source": {
+        "url": "https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/",
+        "publisher": "Unit 42",
+        "retrieved": "2026-12-25",
+        "quote": "fae61f31f00988fdc5cc9e7272b51e08af2e245d81003237875415930fd27358"
+      }
+    },
+    {
+      "type": "sha256",
+      "value": "b601776817363b96295119f7221338a122d5247a35a77a64b04f286e1bbcc565",
+      "role": "sample",
+      "source": {
+        "url": "https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/",
+        "publisher": "Unit 42",
+        "retrieved": "2026-12-25",
+        "quote": "b601776817363b96295119f7221338a122d5247a35a77a64b04f286e1bbcc565"
+      }
+    },
+    {
+      "type": "sha256",
+      "value": "9b73e7cd4e1425e770392549d8df46c706139ef476f4f7b9ac405165dc8d9696",
+      "role": "sample",
+      "source": {
+        "url": "https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/",
+        "publisher": "Unit 42",
+        "retrieved": "2026-12-25",
+        "quote": "9b73e7cd4e1425e770392549d8df46c706139ef476f4f7b9ac405165dc8d9696"
+      }
+    },
+    {
+      "type": "marker",
+      "value": "Fiber.Program.dll",
+      "role": "kit",
+      "source": {
+        "url": "https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/",
+        "publisher": "Unit 42",
+        "retrieved": "2026-12-25",
+        "quote": "Fiber.Program.dll"
+      }
+    },
+    {
+      "type": "marker",
+      "value": "MSI_121350.png",
+      "role": "kit",
+      "source": {
+        "url": "https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/",
+        "publisher": "Unit 42",
+        "retrieved": "2026-12-25",
+        "quote": "MSI_121350.png"
+      }
+    }
+  ]
+}

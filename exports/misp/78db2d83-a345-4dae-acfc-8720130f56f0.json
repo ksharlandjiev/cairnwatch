@@ -1,0 +1,112 @@
+{
+ "Event": {
+  "uuid": "78db2d83-a345-4dae-acfc-8720130f56f0",
+  "info": "CW-C-0015: Typosquatted Solidity editor extensions that read their payload address from an Ethereum contract",
+  "Orgc": {
+   "name": "Cairnwatch",
+   "uuid": "9255d0bb-1900-4bf2-80d6-b5f42be02fe8"
+  },
+  "analysis": "2",
+  "threat_level_id": "2",
+  "timestamp": "1798156800",
+  "date": "2026-12-25",
+  "published": true,
+  "Tag": [
+   {
+    "name": "tlp:clear"
+   }
+  ],
+  "Attribute": [
+   {
+    "uuid": "1cca59ac-8506-463f-afd8-1e542f9e6722",
+    "type": "text",
+    "category": "Other",
+    "comment": "Smart-contract or wallet address used by the campaign (Ethereum or BNB chain). watch; sources: Unit 42",
+    "value": "0xf8a900Db50b3331be6B768bA460BB59f3E40C344",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "b64851ae-9054-4006-af64-616210f86876",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "vault88x.secure-efficient2.su",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Unit 42"
+   },
+   {
+    "uuid": "be62a702-940a-4db4-af5c-1ca8b8e96a68",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "c14a969fb2a07d76a88c8a258a989928680c7fed85472726137d9f00fe7a9c5e",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Unit 42"
+   },
+   {
+    "uuid": "081b1cce-387f-4ff7-b426-aeac9bc9b333",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "60d54e63622e49921750f1720ed2e1ab52fe12e37412b5a4bf8e7d85defdef11",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Unit 42"
+   },
+   {
+    "uuid": "c1381530-9c04-4723-b61b-d65702aef610",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "80d2672e2599732d3c0ae2a4cd0d1e3fe4d555a60273ce33feb99db3f34d250f",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Unit 42"
+   },
+   {
+    "uuid": "6dd9afe8-f687-493d-81cb-a027fdccad39",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "fae61f31f00988fdc5cc9e7272b51e08af2e245d81003237875415930fd27358",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Unit 42"
+   },
+   {
+    "uuid": "5cc2018a-9181-41f2-bcfb-67ff63db2ff6",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "b601776817363b96295119f7221338a122d5247a35a77a64b04f286e1bbcc565",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Unit 42"
+   },
+   {
+    "uuid": "9090d2a7-a5dd-491d-bfd2-dbe5c8d50fd8",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "9b73e7cd4e1425e770392549d8df46c706139ef476f4f7b9ac405165dc8d9696",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Unit 42"
+   },
+   {
+    "uuid": "ac1388da-30d5-4979-abb9-5470a7dbf9a0",
+    "type": "pattern-in-file",
+    "category": "Artifacts dropped",
+    "comment": "Text found inside the malicious code. watch; sources: Unit 42",
+    "value": "Fiber.Program.dll",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "2ed023f4-375e-496b-9231-27c1f2895739",
+    "type": "pattern-in-file",
+    "category": "Artifacts dropped",
+    "comment": "Text found inside the malicious code. watch; sources: Unit 42",
+    "value": "MSI_121350.png",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   }
+  ]
+ }
+}

@@ -21,6 +21,7 @@ cuxjib.com	CW-C-0006	watch
 dadeno.com	CW-C-0006	watch		
 debubo.com	CW-C-0006	watch		
 detuwi.com	CW-C-0006	watch		
+dl.deployreport.io	CW-C-0016	watch		
 donorprefect.net	CW-C-0006	critical		
 dovuwu.com	CW-C-0006	watch		
 dowoji.com	CW-C-0006	watch		
@@ -29,11 +30,13 @@ evenue.site	CW-C-0008	watch
 fastcdn.ink	CW-C-0008	watch		
 feheto.com	CW-C-0006	watch		
 fizqor.com	CW-C-0006	watch		
+fl4vour.onl	CW-C-0013	watch		
 fogeri.com	CW-C-0006	watch		
 fontuse.com	CW-C-0009	critical		
 foxistog.com	CW-C-0009	critical		
 fozite.com	CW-C-0006	watch		
 frozennebularhy.top	CW-C-0001	critical		
+fruit9.wiki	CW-C-0013	watch		
 fupitu.com	CW-C-0006	watch		
 fuporo.com	CW-C-0006	watch		
 gamnas.com	CW-C-0006	watch		
@@ -53,6 +56,7 @@ hoguvi.com	CW-C-0006	watch
 huhava.com	CW-C-0006	watch		
 hxjet.pics	CW-C-0002	watch		
 imgindexer.com	CW-C-0010	watch		
+intelij.cv	CW-C-0012	critical		
 jadoje.com	CW-C-0006	watch		
 jakeve.com	CW-C-0006	watch		
 jehowo.com	CW-C-0006	watch		
@@ -67,21 +71,29 @@ jqxvaz.com	CW-C-0006	watch
 jqzwex.com	CW-C-0006	watch		
 jscdn.shop	CW-C-0008	critical		
 jsdeliver.site	CW-C-0008	watch		
+juioprtexi.com	CW-C-0018	watch		
 jvzxoq.com	CW-C-0006	watch		
 jzvqex.com	CW-C-0006	watch		
 kalnapolis.com	CW-C-0009	critical		
+kiingxross.com	CW-C-0014	watch	2026-12-06	2027-06-04
+kiloporotolimo.com	CW-C-0018	watch		
 kumrek.com	CW-C-0006	critical		
 lahgev.com	CW-C-0006	watch		
 latket.com	CW-C-0006	watch		
 lepointdevente.site	CW-C-0008	critical		
 libgyjka.top	CW-C-0006	critical		
+linearprocesshost.com	CW-C-0018	watch		
 liveghotbfg.top	CW-C-0006	critical		
+m1xed.onl	CW-C-0013	critical		
 magadisi.com	CW-C-0009	watch		
 maintenancesupply.online	CW-C-0008	watch		
 mankev.com	CW-C-0006	watch		
 megudu.com	CW-C-0006	watch		
 metrics-onclick.com	CW-C-0003	watch		
 miccostumes.online	CW-C-0008	watch		
+moooooooooooops.cv	CW-C-0012	critical	2026-12-22	2027-06-20
+mops.to	CW-C-0012	critical	2026-12-18	2027-06-16
+msicenterservice.com	CW-C-0012	critical		
 nakuwu.com	CW-C-0006	critical		
 nightstalkerwatch.top	CW-C-0001	critical		
 niinjapost.com	CW-C-0009	critical		
@@ -117,6 +129,7 @@ s3-aws.site	CW-C-0008	watch
 sallexyhub.com	CW-C-0009	critical		
 selusogrowh.com	CW-C-0006	critical		
 setativve.com	CW-C-0009	critical		
+sfqt6.com	CW-C-0016	watch		
 shoesforcrews.ink	CW-C-0008	watch		
 silubo.com	CW-C-0006	watch		
 sisipe.com	CW-C-0006	watch		
@@ -140,6 +153,7 @@ tupegu.com	CW-C-0006	watch
 ultracart.shop	CW-C-0002	watch		
 vafehi.com	CW-C-0006	watch		
 varece.com	CW-C-0006	critical		
+vault88x.secure-efficient2.su	CW-C-0015	watch		
 vevorcdn.site	CW-C-0008	critical		
 viwefu.com	CW-C-0006	watch		
 vjxqor.com	CW-C-0006	watch		
@@ -158,6 +172,7 @@ willer-travel.site	CW-C-0008	watch
 wivevi.com	CW-C-0006	watch		
 woriha.com	CW-C-0006	critical		
 woshib.com	CW-C-0006	critical		
+wpopupmakerr.com	CW-C-0014	watch	2026-12-14	2027-06-12
 wqxzom.com	CW-C-0006	watch		
 wusefa.com	CW-C-0006	watch		
 wvxqaz.com	CW-C-0006	watch		

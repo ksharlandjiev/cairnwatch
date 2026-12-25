@@ -1,0 +1,59 @@
+{
+ "Event": {
+  "uuid": "6be76749-2e05-4913-b4b3-5270fa0f4781",
+  "info": "CW-C-0016: Compromised maintainer repositories that publish a trojanised Python package and a Windows loader as release files",
+  "Orgc": {
+   "name": "Cairnwatch",
+   "uuid": "9255d0bb-1900-4bf2-80d6-b5f42be02fe8"
+  },
+  "analysis": "2",
+  "threat_level_id": "2",
+  "timestamp": "1798156800",
+  "date": "2026-11-01",
+  "published": true,
+  "Tag": [
+   {
+    "name": "tlp:clear"
+   }
+  ],
+  "Attribute": [
+   {
+    "uuid": "cf975db4-f0a3-46d3-ac2b-eb1e5e6d1f9d",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "dl.deployreport.io",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Socket"
+   },
+   {
+    "uuid": "910237ce-42cf-4299-a178-0db92493e2f2",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "sfqt6.com",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Socket"
+   },
+   {
+    "uuid": "57cfe315-8b85-4b2f-89bb-278ac3776fbf",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "acebd909a7cdc6d7de86522ba34866af2c2d45c2b99d87bec9bee9205192b002",
+    "to_ids": false,
+    "last_seen": "2026-12-23T00:00:00.000Z",
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Socket"
+   },
+   {
+    "uuid": "314f39a7-c4f4-440b-a2a2-342b4965327a",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "a8d400fce073cf570b3224f672fcbded5f9204547fe6e2b70fd2f14f5a820f04",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Socket"
+   }
+  ]
+ }
+}

@@ -1,0 +1,114 @@
+{
+ "Event": {
+  "uuid": "161b824e-3ff4-446d-b83e-c59674785e9c",
+  "info": "CW-C-0012: Download substitution on software, game-mod and ROM sites by an AI-driven operator, installing a remote-control bot",
+  "Orgc": {
+   "name": "Cairnwatch",
+   "uuid": "9255d0bb-1900-4bf2-80d6-b5f42be02fe8"
+  },
+  "analysis": "2",
+  "threat_level_id": "1",
+  "timestamp": "1798156800",
+  "date": "2026-10-01",
+  "published": true,
+  "Tag": [
+   {
+    "name": "tlp:clear"
+   }
+  ],
+  "Attribute": [
+   {
+    "uuid": "f5b698b8-e8e3-4dc8-bd9e-4fadc8b8ee29",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "moooooooooooops.cv",
+    "to_ids": true,
+    "last_seen": "2026-12-22T00:00:00.000Z",
+    "timestamp": "1798156800",
+    "comment": "critical; sources: Censys, JFrog"
+   },
+   {
+    "uuid": "ac132df2-4338-4056-af5f-9c3d13f830d2",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "intelij.cv",
+    "to_ids": true,
+    "timestamp": "1798156800",
+    "comment": "critical; sources: Censys, JFrog"
+   },
+   {
+    "uuid": "4da5a53f-a1ec-46b0-b5c2-7f40caafbf62",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "msicenterservice.com",
+    "to_ids": true,
+    "timestamp": "1798156800",
+    "comment": "critical; sources: Censys, JFrog"
+   },
+   {
+    "uuid": "f3f66840-446d-4228-8378-c12f6af61a10",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "mops.to",
+    "to_ids": true,
+    "last_seen": "2026-12-18T00:00:00.000Z",
+    "timestamp": "1798156800",
+    "comment": "critical; sources: Censys, JFrog"
+   },
+   {
+    "uuid": "d8da3454-6ca7-4775-a9d7-dc7252c8e5a8",
+    "type": "pattern-in-file",
+    "category": "Artifacts dropped",
+    "comment": "Text found inside the malicious code. critical; sources: Censys, JFrog",
+    "value": "RuntimeBrokerAds",
+    "to_ids": true,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "bc20d87a-6ab6-45d7-92ab-f2abdc899a3b",
+    "type": "pattern-in-file",
+    "category": "Artifacts dropped",
+    "comment": "Text found inside the malicious code. watch; sources: Censys",
+    "value": "IHCHKVJL",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "40583d84-b32b-4fb6-854f-608e1d1e53c9",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "246359a93a19e01aa6e340a8de4aa7991a92a38b7218824d8c975a28f2cfd211",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Censys"
+   },
+   {
+    "uuid": "725b84a2-3762-4c3e-9076-938e7fd16475",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "989b42a71e0c0f89a5cfe84918886491036f8edbfb54b9a461e118cc70c6f520",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Censys"
+   },
+   {
+    "uuid": "9f3f285d-b006-4d13-befa-f945a905ee2a",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "00a2f269ee554abe0a844dbae383d1280242723b3a250c8f9c65e849c15cf3ed",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Censys"
+   },
+   {
+    "uuid": "a3b253aa-966d-4b0d-afbe-7ec6ea11854e",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "ab5b768a75e2d45bb3c4256e2ab81bb2e9e4a80ca1c50b5838e022b09e01b6af",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: JFrog"
+   }
+  ]
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "Event": {
+  "uuid": "e2655f87-0095-4dd7-bd0d-f998e48b4c0b",
+  "info": "CW-C-0018: Machine-named fake WordPress plugin that serves attacker JavaScript to signed-out visitors through the site own domain",
+  "Orgc": {
+   "name": "Cairnwatch",
+   "uuid": "9255d0bb-1900-4bf2-80d6-b5f42be02fe8"
+  },
+  "analysis": "2",
+  "threat_level_id": "2",
+  "timestamp": "1798156800",
+  "date": "2026-01-01",
+  "published": true,
+  "Tag": [
+   {
+    "name": "tlp:clear"
+   }
+  ],
+  "Attribute": [
+   {
+    "uuid": "419a1b18-ee74-414a-b4dc-8b9605608bb0",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "kiloporotolimo.com",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Wordfence"
+   },
+   {
+    "uuid": "d2795f03-3b46-4bdb-8dd5-dc91aacc2613",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "linearprocesshost.com",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Wordfence"
+   },
+   {
+    "uuid": "4f9cf1c9-b790-4f35-84c2-8c293828eee5",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "juioprtexi.com",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Wordfence"
+   },
+   {
+    "uuid": "0b8ac454-a77f-48ec-b496-770914edaf50",
+    "type": "pattern-in-file",
+    "category": "Artifacts dropped",
+    "comment": "Text found inside the malicious code. watch; sources: Wordfence",
+    "value": "platformist-quadendpointer",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "64203195-4f42-4688-80e9-6db2b6f43a2f",
+    "type": "pattern-in-file",
+    "category": "Artifacts dropped",
+    "comment": "Text found inside the malicious code. watch; sources: Wordfence",
+    "value": "PH_FUNC_HANDLE_BOOTSTRAP",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "0c78f79d-1f55-428c-aedc-a1767944d894",
+    "type": "pattern-in-file",
+    "category": "Artifacts dropped",
+    "comment": "Text found inside the malicious code. watch; sources: Wordfence",
+    "value": "joseph_quickapplicationful",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "95b36d92-64c0-43f9-8153-83ce32dd74f6",
+    "type": "pattern-in-file",
+    "category": "Artifacts dropped",
+    "comment": "Text found inside the malicious code. watch; sources: Wordfence",
+    "value": "framework-triappment-xk30rc",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "6dfe68c7-7ee6-4fdc-bc50-20b65036d53a",
+    "type": "pattern-in-file",
+    "category": "Artifacts dropped",
+    "comment": "Text found inside the malicious code. watch; sources: Wordfence",
+    "value": "microvueity_supercloudment",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   }
+  ]
+ }
+}
