@@ -113,6 +113,12 @@ ${allInd.map((i) => `<tr><td class="mono"><a href="i/${esc(slug(i.value))}.html"
   return files;
 }
 
+// Optional `--base <url>` changes the absolute URLs inside the static TAXII files (used to test against a local server).
+function argBase() {
+  const i = process.argv.indexOf('--base');
+  return i > 0 && process.argv[i + 1] ? process.argv[i + 1].replace(/\/+$/, '') : undefined;
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   const gdir = path.join(ROOT, 'guides');
   const guides = fs.existsSync(gdir) ? fs.readdirSync(gdir).filter((f) => f.endsWith('.md')).sort().map((f) => {
@@ -121,7 +127,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   }) : [];
   const camps = listJson(path.join(ROOT, 'campaigns')).map(readJson);
   const rems = listJson(path.join(ROOT, 'removals')).map(readJson);
-  const files = { ...buildSite(camps, guides, rems), ...buildTaxii(buildStix(camps, rems)) };
+  const files = { ...buildSite(camps, guides, rems), ...buildTaxii(buildStix(camps, rems), argBase()) };
   fs.rmSync(OUT, { recursive: true, force: true });
   for (const [rel, body] of Object.entries(files)) {
     const f = path.join(OUT, rel);
