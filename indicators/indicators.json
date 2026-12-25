@@ -8,6 +8,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0001",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "ThreatMon",
@@ -21,6 +23,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -34,6 +38,8 @@
       "role": "attacker_infra",
       "confidence_level": "critical",
       "campaign": "CW-C-0001",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Confiant",
@@ -51,6 +57,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -64,6 +72,8 @@
       "role": "attacker_infra",
       "confidence_level": "critical",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -85,6 +95,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -98,6 +110,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -111,6 +125,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -124,6 +140,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -137,6 +155,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -150,6 +170,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -163,6 +185,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -176,6 +200,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -189,6 +215,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -202,6 +230,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -215,6 +245,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -228,6 +260,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -241,6 +275,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -254,6 +290,8 @@
       "role": "attacker_infra",
       "confidence_level": "critical",
       "campaign": "CW-C-0001",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Confiant",
@@ -271,6 +309,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -284,6 +324,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -297,6 +339,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -310,6 +354,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -323,6 +369,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -336,6 +384,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -349,6 +399,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -362,6 +414,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -375,6 +429,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -388,6 +444,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -401,6 +459,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -414,6 +474,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -427,6 +489,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -440,6 +504,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -453,6 +519,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -466,6 +534,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0002",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "cside",
@@ -479,6 +549,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -492,6 +564,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -505,6 +579,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -518,6 +594,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -531,6 +609,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -544,6 +624,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -557,6 +639,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -570,6 +654,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -583,6 +669,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -596,6 +684,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -609,6 +699,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -622,6 +714,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -635,6 +729,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -648,6 +744,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -661,6 +759,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -674,6 +774,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -687,6 +789,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -700,6 +804,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -713,6 +819,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -726,6 +834,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -739,6 +849,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0003",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Report URI",
@@ -752,6 +864,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -765,6 +879,8 @@
       "role": "attacker_infra",
       "confidence_level": "critical",
       "campaign": "CW-C-0001",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Confiant",
@@ -782,6 +898,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -795,6 +913,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -808,6 +928,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -821,6 +943,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -834,6 +958,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -847,6 +973,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -860,6 +988,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -873,6 +1003,8 @@
       "role": "attacker_infra",
       "confidence_level": "critical",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -890,6 +1022,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -903,6 +1037,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -916,6 +1052,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -929,6 +1067,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -942,6 +1082,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -955,6 +1097,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -968,6 +1112,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -981,6 +1127,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -994,6 +1142,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1007,6 +1157,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1020,6 +1172,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1033,6 +1187,8 @@
       "role": "attacker_infra",
       "confidence_level": "critical",
       "campaign": "CW-C-0001",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Confiant",
@@ -1050,6 +1206,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1063,6 +1221,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1076,6 +1236,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1089,6 +1251,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1102,6 +1266,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1115,6 +1281,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1128,6 +1296,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1141,6 +1311,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1154,6 +1326,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0001",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Confiant",
@@ -1167,6 +1341,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1180,6 +1356,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1193,6 +1371,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0002",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "cside",
@@ -1206,6 +1386,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1219,6 +1401,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1232,6 +1416,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1245,6 +1431,8 @@
       "role": "attacker_infra",
       "confidence_level": "critical",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1262,6 +1450,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1275,6 +1465,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0002",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "cside",
@@ -1288,6 +1480,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1301,6 +1495,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1314,6 +1510,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1327,6 +1525,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1340,6 +1540,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0001",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "ThreatMon",
@@ -1353,6 +1555,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0001",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Confiant",
@@ -1366,6 +1570,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1379,6 +1585,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1392,6 +1600,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1405,6 +1615,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1418,6 +1630,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1431,6 +1645,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1444,6 +1660,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1457,6 +1675,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1470,6 +1690,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1483,6 +1705,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1496,6 +1720,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1509,6 +1735,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1522,6 +1750,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1535,6 +1765,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1548,6 +1780,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1561,6 +1795,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1574,6 +1810,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1587,6 +1825,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1600,6 +1840,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1613,6 +1855,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1626,6 +1870,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1639,6 +1885,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1652,6 +1900,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1665,6 +1915,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0001",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "ThreatMon",
@@ -1678,6 +1930,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1691,6 +1945,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1704,6 +1960,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1717,6 +1975,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1730,6 +1990,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1743,6 +2005,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1756,6 +2020,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1769,6 +2035,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1782,6 +2050,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1795,6 +2065,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1808,6 +2080,8 @@
       "role": "attacker_infra",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -1821,6 +2095,8 @@
       "role": "contract",
       "confidence_level": "watch",
       "campaign": "CW-C-0001",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Confiant",
@@ -1834,6 +2110,8 @@
       "role": "wallet",
       "confidence_level": "watch",
       "campaign": "CW-C-0003",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Report URI",
@@ -1847,6 +2125,8 @@
       "role": "contract",
       "confidence_level": "watch",
       "campaign": "CW-C-0004",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "TrendAI (Trend Micro)",
@@ -1860,6 +2140,8 @@
       "role": "contract",
       "confidence_level": "watch",
       "campaign": "CW-C-0001",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Confiant",
@@ -1873,6 +2155,8 @@
       "role": "contract",
       "confidence_level": "watch",
       "campaign": "CW-C-0001",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Confiant",
@@ -1886,6 +2170,8 @@
       "role": "contract",
       "confidence_level": "watch",
       "campaign": "CW-C-0003",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Report URI",
@@ -1899,6 +2185,8 @@
       "role": "contract",
       "confidence_level": "watch",
       "campaign": "CW-C-0001",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Confiant",
@@ -1912,6 +2200,8 @@
       "role": "contract",
       "confidence_level": "watch",
       "campaign": "CW-C-0001",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Confiant",
@@ -1925,6 +2215,8 @@
       "role": "contract",
       "confidence_level": "watch",
       "campaign": "CW-C-0001",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Confiant",
@@ -1938,6 +2230,8 @@
       "role": "contract",
       "confidence_level": "watch",
       "campaign": "CW-C-0004",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "TrendAI (Trend Micro)",
@@ -1951,6 +2245,8 @@
       "role": "contract",
       "confidence_level": "watch",
       "campaign": "CW-C-0001",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Confiant",
@@ -1964,6 +2260,8 @@
       "role": "contract",
       "confidence_level": "watch",
       "campaign": "CW-C-0001",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Confiant",
@@ -1977,6 +2275,8 @@
       "role": "contract",
       "confidence_level": "watch",
       "campaign": "CW-C-0001",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Confiant",
@@ -1990,6 +2290,8 @@
       "role": "wallet",
       "confidence_level": "watch",
       "campaign": "CW-C-0001",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Confiant",
@@ -2003,6 +2305,8 @@
       "role": "contract",
       "confidence_level": "watch",
       "campaign": "CW-C-0001",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Confiant",
@@ -2016,6 +2320,8 @@
       "role": "contract",
       "confidence_level": "watch",
       "campaign": "CW-C-0001",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Confiant",
@@ -2029,6 +2335,8 @@
       "role": "contract",
       "confidence_level": "watch",
       "campaign": "CW-C-0001",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Confiant",
@@ -2042,6 +2350,8 @@
       "role": "contract",
       "confidence_level": "watch",
       "campaign": "CW-C-0001",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Confiant",
@@ -2055,6 +2365,8 @@
       "role": "wallet",
       "confidence_level": "watch",
       "campaign": "CW-C-0004",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "TrendAI (Trend Micro)",
@@ -2068,6 +2380,8 @@
       "role": "contract",
       "confidence_level": "watch",
       "campaign": "CW-C-0001",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Confiant",
@@ -2081,6 +2395,8 @@
       "role": "contract",
       "confidence_level": "watch",
       "campaign": "CW-C-0001",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Confiant",
@@ -2094,6 +2410,8 @@
       "role": "contract",
       "confidence_level": "watch",
       "campaign": "CW-C-0004",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "TrendAI (Trend Micro)",
@@ -2107,6 +2425,8 @@
       "role": "contract",
       "confidence_level": "watch",
       "campaign": "CW-C-0001",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Confiant",
@@ -2120,6 +2440,8 @@
       "role": "contract",
       "confidence_level": "watch",
       "campaign": "CW-C-0001",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Confiant",
@@ -2133,6 +2455,8 @@
       "role": "contract",
       "confidence_level": "watch",
       "campaign": "CW-C-0001",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Confiant",
@@ -2146,6 +2470,8 @@
       "role": "key",
       "confidence_level": "critical",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -2163,6 +2489,8 @@
       "role": "kit",
       "confidence_level": "critical",
       "campaign": "CW-C-0007",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Guardio Labs",
@@ -2180,6 +2508,8 @@
       "role": "kit",
       "confidence_level": "watch",
       "campaign": "CW-C-0003",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Report URI",
@@ -2193,6 +2523,8 @@
       "role": "kit",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -2206,6 +2538,8 @@
       "role": "kit",
       "confidence_level": "critical",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Report URI",
@@ -2223,6 +2557,8 @@
       "role": "kit",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Report URI",
@@ -2236,6 +2572,8 @@
       "role": "kit",
       "confidence_level": "watch",
       "campaign": "CW-C-0003",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Report URI",
@@ -2249,6 +2587,8 @@
       "role": "sample",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Source Defense",
@@ -2262,6 +2602,8 @@
       "role": "sample",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Report URI",
@@ -2275,6 +2617,8 @@
       "role": "sample",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Report URI",
@@ -2288,6 +2632,8 @@
       "role": "sample",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Report URI",
@@ -2301,6 +2647,8 @@
       "role": "sample",
       "confidence_level": "watch",
       "campaign": "CW-C-0007",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Guardio Labs",
@@ -2314,6 +2662,8 @@
       "role": "sample",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Source Defense",
@@ -2327,6 +2677,8 @@
       "role": "sample",
       "confidence_level": "watch",
       "campaign": "CW-C-0001",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Confiant",
@@ -2340,6 +2692,8 @@
       "role": "sample",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Report URI",
@@ -2353,6 +2707,8 @@
       "role": "sample",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Report URI",
@@ -2366,6 +2722,8 @@
       "role": "sample",
       "confidence_level": "watch",
       "campaign": "CW-C-0007",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Guardio Labs",
@@ -2379,6 +2737,8 @@
       "role": "sample",
       "confidence_level": "watch",
       "campaign": "CW-C-0007",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Guardio Labs",
@@ -2392,6 +2752,8 @@
       "role": "sample",
       "confidence_level": "critical",
       "campaign": "CW-C-0007",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Reflectiz",
@@ -2409,6 +2771,8 @@
       "role": "sample",
       "confidence_level": "watch",
       "campaign": "CW-C-0007",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -2422,6 +2786,8 @@
       "role": "sample",
       "confidence_level": "watch",
       "campaign": "CW-C-0007",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",
@@ -2435,6 +2801,8 @@
       "role": "sample",
       "confidence_level": "watch",
       "campaign": "CW-C-0006",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Report URI",
@@ -2448,6 +2816,8 @@
       "role": "sample",
       "confidence_level": "watch",
       "campaign": "CW-C-0007",
+      "last_seen": null,
+      "valid_until": null,
       "sources": [
         {
           "publisher": "Sansec",

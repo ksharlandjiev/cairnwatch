@@ -3,7 +3,8 @@
 // Output goes to _site/ (not committed). Node 20+, no dependencies. Every value is HTML-escaped: it is data.
 import fs from 'node:fs';
 import path from 'node:path';
-import { DEFAULT_ROOT, listJson, parseArgs, readJson } from './lib/common.mjs';
+import { buildStix, buildTaxii } from './build-exports.mjs';
+import { DEFAULT_ROOT, listJson, lifecycleIndex, parseArgs, readJson } from './lib/common.mjs';
 
 const args = parseArgs(process.argv.slice(2));
 const ROOT = path.resolve(args.root ?? DEFAULT_ROOT);
@@ -54,7 +55,10 @@ export function mdToHtml(md) {
   return out.join('\n');
 }
 
-export function buildSite(campaigns, guides = []) {
+export function buildSite(campaigns, guides = [], removals = []) {
+  const life = lifecycleIndex(removals);
+  const seen = (i) => life(i).last_seen ?? 'not recorded';
+  const until = (i) => life(i).valid_until ?? 'not set';
   const files = {};
   const live = campaigns.filter((c) => c.status !== 'retired');
   const allInd = live.flatMap((c) => c.indicators.map((i) => ({ ...i, campaign: c })));
@@ -62,7 +66,7 @@ export function buildSite(campaigns, guides = []) {
   files['index.html'] = page('Cairnwatch', `
 <h1>Cairnwatch</h1>
 <p>Small shops and sites without a security team are hit by automated campaigns: card skimmers in checkout pages, loaders that hide their payload in blockchain contracts, fake "update your browser" and fake CAPTCHA lures, backdoors dropped through outdated plugins. Cairnwatch collects the facts that help find and fix them, with a source for every value.</p>
-<p><a href="indicators.html">All ${allInd.length} indicators</a> · <a href="${REPO}/releases/latest">Downloads (lists, STIX 2.1, MISP feed, rule pack)</a> · <a href="${REPO}/blob/main/CONTRIBUTING.md">Contribute</a> · <a href="${REPO}/blob/main/AGENTS.md">For AI agents</a></p>
+<p><a href="indicators.html">All ${allInd.length} indicators</a> · <a href="${REPO}/releases/latest">Downloads (lists, CSV, STIX 2.1, MISP feed, rule pack)</a> · <a href="taxii2/api/collections/">Static TAXII 2.1 files</a> · <a href="${REPO}/blob/main/CONTRIBUTING.md">Contribute</a> · <a href="${REPO}/blob/main/AGENTS.md">For AI agents</a></p>
 ${guides.length ? `<h2>Guides</h2><ul>${guides.map((g) => `<li><a href="guides/${esc(g.slug)}.html">${esc(g.title)}</a></li>`).join('')}</ul>` : ''}
 <h2>Campaigns</h2>
 <table><tr><th>Id</th><th>Campaign</th><th>Platforms</th><th>Indicators</th></tr>
@@ -76,11 +80,12 @@ ${live.map((c) => `<tr><td class="mono"><a href="campaigns/${esc(c.id)}.html">${
 ${c.aliases?.length ? `<p class="muted">Also known as: ${esc(c.aliases.join(', '))}</p>` : ''}
 <p><b>Platforms:</b> ${esc(c.platforms.join(', '))}. <b>Entry:</b> ${esc(c.entry_vector)}</p>
 ${c.attack?.length ? `<p><b>MITRE ATT&amp;CK:</b> ${c.attack.map((a) => `<a href="https://attack.mitre.org/techniques/${esc(a.id.replace('.', '/'))}/">${esc(a.id)}</a> ${esc(a.name)}`).join('; ')}</p>` : ''}
+<p><b>Survives a file restore:</b> ${esc({ true: 'yes', false: 'no' }[String(c.survives_file_restore?.value)] ?? 'unknown')}. ${esc(c.survives_file_restore?.note ?? 'No public source in this record says. Check the database and any external script settings as well as the files.')}${c.survives_file_restore?.source ? ` <a href="${esc(c.survives_file_restore.source)}">Source</a>` : ''}</p>
 <h2>Check your site</h2>${list(c.check_steps)}
 <h2>Fix it</h2>${list(c.fix_steps)}
 ${c.detection_hints?.length ? `<h2>What it looks like</h2>${list(c.detection_hints)}` : ''}
 <h2>Indicators (${c.indicators.length})</h2>
-${c.indicators.length ? `<table><tr><th>Value</th><th>Type</th><th>Level</th><th>Source</th></tr>${c.indicators.map((i) => `<tr><td class="mono"><a href="../i/${esc(slug(i.value))}.html">${esc(i.value)}</a></td><td>${esc(i.type)}</td><td>${badge(i.confidence_level)}</td><td>${i.sources.map((s) => (s.url ? `<a href="${esc(s.url)}">${esc(s.publisher)}</a>` : esc(s.publisher))).join(', ')}</td></tr>`).join('')}</table>` : '<p class="muted">No indicators yet; see what it looks like above.</p>'}
+${c.indicators.length ? `<table><tr><th>Value</th><th>Type</th><th>Level</th><th>Last seen</th><th>Review by</th><th>Source</th></tr>${c.indicators.map((i) => `<tr><td class="mono"><a href="../i/${esc(slug(i.value))}.html">${esc(i.value)}</a></td><td>${esc(i.type)}</td><td>${badge(i.confidence_level)}</td><td>${esc(seen(i))}</td><td>${esc(until(i))}</td><td>${i.sources.map((s) => (s.url ? `<a href="${esc(s.url)}">${esc(s.publisher)}</a>` : esc(s.publisher))).join(', ')}</td></tr>`).join('')}</table>` : '<p class="muted">No indicators yet; see what it looks like above.</p>'}
 <h2>Sources</h2><ul>${c.references.map((r) => `<li>${r.url ? `<a href="${esc(r.url)}">${esc(r.publisher)}</a>` : esc(r.publisher)}${r.published ? `, published ${esc(r.published)}` : ''}, read ${esc(r.retrieved)}</li>`).join('')}</ul>
 <p class="muted"><a href="${REPO}/blob/main/campaigns/${esc(c.id)}.json">This record as JSON</a></p>`, 1);
   }
@@ -91,6 +96,7 @@ ${c.indicators.length ? `<table><tr><th>Value</th><th>Type</th><th>Level</th><th
 <h1 class="mono">${esc(i.value)}</h1>
 <p>${badge(i.confidence_level)} ${esc(i.type)} · ${esc(i.role.replace(/_/g, ' '))} · campaign <a href="../campaigns/${esc(c.id)}.html">${esc(c.id)}: ${esc(c.name)}</a></p>
 <p>${i.confidence_level === 'critical' ? 'Two or more independent publishers report this value.' : 'One public source reports this value. Treat a match as "possible", not as proof.'}</p>
+<p class="muted">Last seen: ${esc(seen(i))}. Review by: ${esc(until(i))}. "Not recorded" and "not set" mean no public source or re-check gives a date; they do not mean the value is current.</p>
 <h2>If you found this on your site or in your logs</h2>${list(c.check_steps)}
 <h2>Sources</h2><ul>${i.sources.map((s) => `<li>${s.url ? `<a href="${esc(s.url)}">${esc(s.publisher)}</a>` : esc(s.publisher)}, read ${esc(s.retrieved)}: <span class="mono">"${esc(s.quote ?? '')}"</span></li>`).join('')}</ul>
 <p class="muted">Do not visit this value to check it. It is attacker infrastructure.</p>`, 1);
@@ -113,7 +119,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const markdown = fs.readFileSync(path.join(gdir, f), 'utf8');
     return { slug: f.replace(/\.md$/, ''), title: /^# (.*)$/m.exec(markdown)?.[1] ?? f, markdown };
   }) : [];
-  const files = buildSite(listJson(path.join(ROOT, 'campaigns')).map(readJson), guides);
+  const camps = listJson(path.join(ROOT, 'campaigns')).map(readJson);
+  const rems = listJson(path.join(ROOT, 'removals')).map(readJson);
+  const files = { ...buildSite(camps, guides, rems), ...buildTaxii(buildStix(camps, rems)) };
   fs.rmSync(OUT, { recursive: true, force: true });
   for (const [rel, body] of Object.entries(files)) {
     const f = path.join(OUT, rel);

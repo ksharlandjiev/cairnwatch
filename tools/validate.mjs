@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   parseArgs, readJson, readLines, loadRoot, refang, hasDefang, keyOf, deriveLevel,
-  deriveOutputs, DEFAULT_ROOT, TOOLS_DIR, ACTIVE_REMOVAL_STATUS,
+  deriveOutputs, isDate, DEFAULT_ROOT, TOOLS_DIR, ACTIVE_REMOVAL_STATUS,
 } from './lib/common.mjs';
 import { validateSchema } from './lib/schema.mjs';
 import { scanString, makeAllowlist, makePopular } from './lib/rules.mjs';
@@ -139,10 +139,20 @@ for (const { file, data: c } of campaigns) {
     if (r.url) { try { if (new URL(r.url).protocol !== 'https:') err(file, `references[${i}].url must be https`); } catch { err(file, `references[${i}].url is not a valid URL`); } }
     else warn(file, `references[${i}]: url is null; add the URL`);
   });
+  if (c.survives_file_restore) {
+    const sr = c.survives_file_restore;
+    for (const e of scanString(sr.note, { kind: 'text', allowDomain: isAllowlisted })) err(file, `survives_file_restore.note: ${e}`);
+    if (sr.value !== 'unknown') {
+      if (!sr.source) err(file, `survives_file_restore: "${sr.value}" needs a source URL; use "unknown" when no public source says`);
+      else if (!c.references.some((r) => r.url === sr.source)) err(file, 'survives_file_restore.source must be the URL of one of the references');
+    }
+  }
   let hasCritical = false;
   c.indicators.forEach((ind, i) => {
     const label = `indicators[${i}] ${ind.type}:${ind.value}`;
     checkIndicator(file, label, ind, ind.sources);
+    for (const f of ['last_seen', 'valid_until']) if (ind[f] !== undefined && !isDate(ind[f])) err(file, `${label}: ${f} "${ind[f]}" is not a real date (YYYY-MM-DD)`);
+    if (isDate(ind.last_seen) && isDate(ind.valid_until) && ind.valid_until < ind.last_seen) err(file, `${label}: valid_until is before last_seen`);
     const k = keyOf(ind.type, ind.value);
     if (seenIndicators.has(k)) err(file, `${label}: also listed in ${seenIndicators.get(k)}; keep one record per indicator`);
     seenIndicators.set(k, rel(file));

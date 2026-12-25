@@ -125,10 +125,12 @@ After you restore files or change extensions, rebuild the modification cache so 
 ## 13. Match against the Cairnwatch records
 Some card skimmers and loaders in the database affect OpenCart stores. Each record has check steps, fix steps and a list of indicators with public sources:
 
-- `CW-C-0002`: a fake checkout overlay that looks like an analytics snippet on OpenCart checkouts. Record: `campaigns/CW-C-0002.json`.
-- `CW-C-0003`: a skimmer appended to a shop script, with settings read from a contract (OpenCart, PrestaShop, WordPress). Record: `campaigns/CW-C-0003.json`.
-- `CW-C-0006`: a WebRTC card skimmer loaded through third-party scripts and shop theme files (OpenCart, PrestaShop and others). Record: `campaigns/CW-C-0006.json`.
-- `CW-C-0007`: a WebRTC skimmer loader presented as a chat library. Record: `campaigns/CW-C-0007.json`.
+- `CW-C-0002`: a fake checkout overlay that looks like an analytics snippet on OpenCart checkouts. Record: `campaigns/CW-C-0002.json`. Survives a file restore: unknown.
+- `CW-C-0003`: a skimmer appended to a shop script, with settings read from a contract (OpenCart, PrestaShop, WordPress). Record: `campaigns/CW-C-0003.json`. Survives a file restore: unknown.
+- `CW-C-0006`: a WebRTC card skimmer loaded through third-party scripts and shop theme files (OpenCart, PrestaShop and others). Record: `campaigns/CW-C-0006.json`. Survives a file restore: unknown.
+- `CW-C-0007`: a WebRTC skimmer loader presented as a chat library. Record: `campaigns/CW-C-0007.json`. Survives a file restore: unknown.
+
+"Survives a file restore" says whether the record's public sources show that the code can come back after you restore the files. "Unknown" means no source says, so check the database and external script settings anyway (section 10). Each campaign page on the website shows the same field.
 
 Search your theme files, templates, custom HTML fields, header and footer code, and the database dump for each value in the indicator files `indicators/domains.txt`, `indicators/contracts.txt`, `indicators/hashes.txt`, `indicators/keys.txt` and `indicators/markers.txt`, or read `indicators/indicators.json`. Do not visit the domains or call the addresses. They belong to attackers. Match them against your own data instead.
 

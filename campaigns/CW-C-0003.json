@@ -132,5 +132,9 @@
     }
   ],
   "status": "watch",
-  "tlp": "CLEAR"
+  "tlp": "CLEAR",
+  "survives_file_restore": {
+    "value": "unknown",
+    "note": "No public source in this record says. Check the database and any external script settings as well as the files."
+  }
 }

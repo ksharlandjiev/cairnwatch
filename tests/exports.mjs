@@ -4,11 +4,14 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildMisp, buildStix, stixPattern, uuid5 } from '../tools/build-exports.mjs';
+import { buildCsv, buildMisp, buildStix, buildTaxii, CSV_FILES, TAXII_COLLECTION_ID, stixPattern, uuid5 } from '../tools/build-exports.mjs';
+import { deriveOutputs } from '../tools/lib/common.mjs';
 import { buildSite } from '../tools/build-site.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const campaigns = fs.readdirSync(path.join(ROOT, 'campaigns')).filter((f) => f.endsWith('.json')).sort().map((f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'campaigns', f), 'utf8')));
+const removalsDir = path.join(ROOT, 'removals');
+const removals = fs.readdirSync(removalsDir).filter((f) => f.endsWith('.json')).sort().map((f) => JSON.parse(fs.readFileSync(path.join(removalsDir, f), 'utf8')));
 let n = 0;
 const t = (name, fn) => { fn(); n++; console.log(`ok - ${name}`); };
 
@@ -53,7 +56,7 @@ t('a key hash becomes a MISP text attribute', () => {
 });
 t('the committed exports are up to date', () => {
   const committed = fs.readFileSync(path.join(ROOT, 'exports', 'stix-2.1', 'cairnwatch.json'), 'utf8');
-  assert.equal(committed, JSON.stringify(buildStix(campaigns), null, 1) + '\n', 'run: node tools/build-exports.mjs');
+  assert.equal(committed, JSON.stringify(buildStix(campaigns, removals), null, 1) + '\n', 'run: node tools/build-exports.mjs');
 });
 t('the website escapes every value and has a page per campaign and per indicator', () => {
   const evil = { ...campaigns[0], id: 'CW-C-9999', summary: '<script>alert(1)</script>', indicators: [{ ...campaigns[0].indicators[0], value: 'x"><img src=x>.top' }] };
@@ -67,5 +70,110 @@ t('the website escapes every value and has a page per campaign and per indicator
   assert.equal(Object.keys(site).filter((f) => f.startsWith('campaigns/')).length, live.length);
   assert.ok(Object.keys(site).filter((f) => f.startsWith('i/')).length >= 1);
   assert.ok(!Object.values(site).some((h) => /<script/i.test(h)), 'no scripts on the site');
+});
+// ---- lifecycle: last_seen and valid_until ----
+const sample = (extra) => ({ ...campaigns[0], indicators: [{ ...campaigns[0].indicators[0], ...extra }] });
+const stixInd = (c, rem = []) => buildStix([c], rem).objects.find((o) => o.type === 'indicator');
+t('no date is invented: an indicator with no last_seen has no valid_until in STIX', () => {
+  const o = stixInd(sample({ last_seen: undefined, valid_until: undefined }));
+  assert.equal(o.valid_until, undefined);
+  assert.ok(o.valid_from && o.confidence);
+});
+t('an explicit last_seen gives valid_until 180 days later, and valid_from and confidence stay', () => {
+  const o = stixInd(sample({ last_seen: '2027-01-10', valid_until: undefined }));
+  assert.equal(o.valid_until, '2027-07-09T00:00:00.000Z');
+  assert.ok(o.valid_from < o.valid_until);
+  assert.ok([50, 85].includes(o.confidence));
+  assert.match(o.description, /Last seen 2027-01-10/);
+});
+t('an explicit valid_until wins over the 180 day rule', () => {
+  assert.equal(stixInd(sample({ last_seen: '2027-01-10', valid_until: '2027-03-01' })).valid_until, '2027-03-01T00:00:00.000Z');
+});
+t('removal checker data: a kept request re-verified on a date sets last_seen', () => {
+  const ind = campaigns[0].indicators[0];
+  const rm = { schema_version: 1, id: 'RM-0001', type: ind.type, value: ind.value, reason: 'not_malicious', requested: '2027-01-01', status: 'kept', status_date: '2027-02-01', kept_basis: 're_verified_attacker_infrastructure' };
+  assert.equal(stixInd(sample({ last_seen: undefined }), [rm]).valid_until, '2027-07-31T00:00:00.000Z');
+  const other = { ...rm, kept_basis: 'two_independent_publishers_and_no_ownership_proof' };
+  assert.equal(stixInd(sample({ last_seen: undefined }), [other]).valid_until, undefined, 'only a re-verification counts as seen');
+});
+t('MISP attributes carry last_seen only when known', () => {
+  const a = Object.values(buildMisp([sample({ last_seen: '2027-01-10' })]).events)[0].Event.Attribute[0];
+  assert.equal(a.last_seen, '2027-01-10T00:00:00.000Z');
+  assert.equal(Object.values(buildMisp([sample({ last_seen: undefined })]).events)[0].Event.Attribute[0].last_seen, undefined);
+});
+t('the site shows last seen and review by dates, and says so when they are not recorded', () => {
+  const withDate = Object.values(buildSite([sample({ last_seen: '2027-01-10' })])).join('\n');
+  assert.ok(withDate.includes('2027-01-10') && withDate.includes('2027-07-09'));
+  assert.ok(Object.values(buildSite([sample({ last_seen: undefined })])).join('\n').includes('not recorded'));
+});
+// ---- CSV and static TAXII ----
+const rowsOf = (cs) => deriveOutputs(cs.map((data) => ({ data })), [], new Set()).rows;
+t('CSV: one file per type, header first, CRLF, every row present, committed files up to date', () => {
+  const rows = rowsOf(campaigns);
+  const csv = buildCsv(rows);
+  assert.deepEqual(Object.keys(csv), Object.keys(CSV_FILES));
+  let total = 0;
+  for (const [name, text] of Object.entries(csv)) {
+    const lines = text.split('\r\n');
+    assert.equal(lines.at(-1), '');
+    assert.equal(lines[0], 'value,type,role,campaign,confidence_level,last_seen,valid_until,publishers,source_urls');
+    total += lines.length - 2;
+    for (const l of lines.slice(1, -1)) assert.ok(l.split(',')[1] === CSV_FILES[name], `${name}: ${l}`);
+    assert.equal(fs.readFileSync(path.join(ROOT, 'exports', 'csv', name), 'utf8'), text, `run: node tools/build-exports.mjs (${name})`);
+  }
+  assert.equal(total, rows.length);
+});
+t('CSV quotes commas and quotes, and guards formula starts', () => {
+  const row = { type: 'marker', value: '=cmd', role: 'kit', campaign: 'CW-C-1', confidence_level: 'watch', last_seen: '2027-01-10', valid_until: null, sources: [{ publisher: 'A, "B"', url: null }] };
+  const line = buildCsv([row])['markers.csv'].split('\r\n')[1];
+  assert.equal(line, "'=cmd,marker,kit,CW-C-1,watch,2027-01-10,,\"A, \"\"B\"\"\",");
+});
+t('static TAXII 2.1: discovery, API root, collections, manifest and objects agree with the STIX bundle', () => {
+  const bundle = buildStix(campaigns, removals);
+  const f = buildTaxii(bundle, 'https://example.test/site');
+  const j = (p) => JSON.parse(f[p]);
+  const disc = j('taxii2/index.json');
+  assert.equal(disc.default, 'https://example.test/site/taxii2/api/');
+  assert.deepEqual(disc.api_roots, [disc.default]);
+  assert.deepEqual(j('taxii2/api/index.json').versions, ['application/taxii+json;version=2.1']);
+  const cols = j('taxii2/api/collections/index.json').collections;
+  assert.equal(cols.length, 1);
+  assert.equal(cols[0].id, TAXII_COLLECTION_ID);
+  assert.equal(cols[0].can_read, true);
+  assert.equal(cols[0].can_write, false);
+  assert.deepEqual(j(`taxii2/api/collections/${TAXII_COLLECTION_ID}/index.json`), cols[0]);
+  const objs = j(`taxii2/api/collections/${TAXII_COLLECTION_ID}/objects/index.json`);
+  assert.equal(objs.more, false);
+  assert.deepEqual(objs.objects, bundle.objects);
+  const man = j(`taxii2/api/collections/${TAXII_COLLECTION_ID}/manifest/index.json`);
+  assert.deepEqual(man.objects.map((o) => o.id), bundle.objects.map((o) => o.id));
+  for (const o of man.objects) { assert.match(o.date_added, /^\d{4}-\d{2}-\d{2}T/); assert.equal(o.media_type, 'application/stix+json;version=2.1'); }
+  for (const p of Object.keys(f).filter((x) => x.endsWith('index.json'))) assert.equal(f[p], f[p.replace(/json$/, 'html')], 'trailing-slash copy matches');
+  assert.equal(Object.keys(f).length, 12);
+});
+// ---- survives_file_restore ----
+t('every campaign states survives_file_restore, and true or false always has a source from its references', () => {
+  for (const c of campaigns) {
+    const sr = c.survives_file_restore;
+    assert.ok(sr && [true, false, 'unknown'].includes(sr.value), c.id);
+    if (sr.value !== 'unknown') assert.ok(c.references.some((r) => r.url === sr.source), c.id);
+  }
+});
+t('the campaign page and the STIX extension carry survives_file_restore', () => {
+  const c = { ...campaigns[0], survives_file_restore: { value: true, note: 'The loader sits in a database setting.', source: campaigns[0].references[0].url } };
+  const html = buildSite([c])[`campaigns/${c.id}.html`];
+  assert.ok(html.includes('Survives a file restore:</b> yes. The loader sits in a database setting.'));
+  assert.ok(buildSite([{ ...c, survives_file_restore: undefined }])[`campaigns/${c.id}.html`].includes('Survives a file restore:</b> unknown.'));
+  const ext = Object.values(buildStix([c]).objects.find((o) => o.type === 'campaign').extensions)[0];
+  assert.equal(ext.survives_file_restore, true);
+  assert.equal(ext.survives_file_restore_note, 'The loader sits in a database setting.');
+});
+t('the OpenCart guide shows the same survives_file_restore answer as each OpenCart campaign record', () => {
+  const guide = fs.readFileSync(path.join(ROOT, 'guides', 'opencart-check-and-fix.md'), 'utf8');
+  for (const c of campaigns.filter((x) => x.platforms.includes('opencart') && guide.includes(`\`${x.id}\``))) {
+    const word = { true: 'yes', false: 'no' }[String(c.survives_file_restore.value)] ?? 'unknown';
+    const line = guide.split('\n').find((l) => l.startsWith(`- \`${c.id}\``));
+    assert.ok(line && line.includes(`Survives a file restore: ${word}.`), c.id);
+  }
 });
 console.log(`all ${n} export and site tests passed`);

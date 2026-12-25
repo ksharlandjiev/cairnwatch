@@ -20,6 +20,8 @@ Only these roles, only with a public source:
 
 Never list: victim sites, popular sites, CDNs, analytics, cloud, big platforms, public RPC providers, shared hosting, domains you could not tie to an attacker role, or domains where sources disagree. `tools/allowlist.txt` blocks the obvious ones. Unknown means hold: if you are not sure, leave it out.
 
+Contract and wallet addresses are their own indicator type (`eth_address`, role `contract` or `wallet`). Only an address that attackers deploy or control is listed. The address of a public RPC provider or any other shared node is never listed, so a shared node is not blocked by mistake. List the attacker's contract, never the endpoint used to reach it.
+
 ## Required fields
 A submission is a JSON file in `submissions/` that matches `schema/submission.schema.json`. For each indicator:
 
@@ -27,12 +29,17 @@ A submission is a JSON file in `submissions/` that matches `schema/submission.sc
 |---|---|
 | `type`, `value` | Normal form. Domains lowercase, no `[.]`, no `hxxp`. Addresses `0x` plus 40 hex. Hashes and key hashes lowercase hex, 64 characters. |
 | `role` | One of the roles in the table above. |
+| `last_seen` | Optional. Date (YYYY-MM-DD) a public source shows the value still in use. Never guess it. |
+| `valid_until` | Optional. Stale date after which the value needs review. Not before `last_seen`. |
 | `source.url` | `https` link to the public report. |
 | `source.publisher` | Name of the publisher (used for credit and for counting independent sources). |
 | `source.retrieved` | Date you read it, `YYYY-MM-DD`. |
 | `source.quote` | A short verbatim excerpt (240 characters at most) that contains the value. Defanged forms such as `example[.]com` are fine here. Quote only the part around **one** value. If the excerpt names any other domain, it is rejected. This is what keeps victim domains out. |
 
 For the campaign: a descriptive `name` (no vendor or victim names), a `summary` in your own words (no copied text), `platforms`, a generic `entry_vector` (`unknown` is fine), and optionally detection hints, check steps and fix steps. Steps must be plain and safe to follow: close the way in first, then clean.
+
+## Campaign field: survives a file restore
+A campaign record can carry `survives_file_restore` with `value` (`true`, `false` or `"unknown"`), a short `note` and, for `true` or `false`, a `source` that is the URL of one of the record's references. Use `true` only when a public source says part of the code lives outside the files (for example in the database or in an external script setting). Use `false` only when a public source says the changes are in files only. Otherwise use `unknown`. The field is shown on the campaign page and in the OpenCart guide.
 
 ## Rules every submission must pass
 1. Matches the schema. Unknown fields are rejected.

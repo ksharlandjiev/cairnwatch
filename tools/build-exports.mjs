@@ -4,12 +4,14 @@
 //                                     attack patterns (MITRE ATT&CK), relationships
 //   exports/misp/manifest.json        MISP feed: one event per campaign
 //   exports/misp/<uuid>.json
+//   exports/csv/<type>.csv            plain CSV, one file per indicator type
+// The static TAXII 2.1 layout is built from the STIX bundle by buildTaxii() and written into the website by tools/build-site.mjs.
 // Ids are UUIDv5 from fixed names and timestamps come from the records, so the output only changes when the data does.
 // Node 20+, no dependencies.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { DEFAULT_ROOT, listJson, parseArgs, readJson } from './lib/common.mjs';
+import { DEFAULT_ROOT, TOOLS_DIR, deriveOutputs, lifecycleIndex, listJson, loadRoot, parseArgs, readJson, readLines } from './lib/common.mjs';
 
 const args = parseArgs(process.argv.slice(2));
 const ROOT = path.resolve(args.root ?? DEFAULT_ROOT);
@@ -40,7 +42,7 @@ const IDENTITY_ID = `identity--${uuid5('identity:cairnwatch')}`;
 const EXT_ID = `extension-definition--${uuid5('extension:cairnwatch-campaign:1')}`;
 const EXTENSION = {
   type: 'extension-definition', spec_version: '2.1', id: EXT_ID, created: '2026-12-23T00:00:00.000Z', modified: '2026-12-23T00:00:00.000Z',
-  created_by_ref: IDENTITY_ID, name: 'Cairnwatch campaign details', description: 'Platforms affected, plain check steps and fix steps for site owners.',
+  created_by_ref: IDENTITY_ID, name: 'Cairnwatch campaign details', description: 'Platforms affected, plain check steps and fix steps for site owners, and whether the code survives a file restore (true, false or unknown).',
   schema: `${PROJECT_URL}/blob/main/schema/campaign.schema.json`, version: '1.0.0', extension_types: ['property-extension'], object_marking_refs: [TLP.id],
 };
 
@@ -60,7 +62,8 @@ const srcRefs = (sources) => sources.map((s) => ({ source_name: s.publisher, ...
 const recordDate = (c) => [...c.references.map((r) => r.retrieved), ...c.indicators.flatMap((i) => i.sources.map((s) => s.retrieved))].filter(Boolean).sort().at(-1) ?? c.last_seen ?? c.first_seen;
 const active = (c) => c.status !== 'retired';
 
-export function buildStix(campaigns) {
+export function buildStix(campaigns, removals = []) {
+  const life = lifecycleIndex(removals);
   const objects = [TLP, {
     type: 'identity', spec_version: '2.1', id: IDENTITY_ID, created: '2026-12-23T00:00:00.000Z', modified: '2026-12-23T00:00:00.000Z',
     name: 'Cairnwatch', identity_class: 'organization', description: 'Open database of website-compromise campaigns.', contact_information: PROJECT_URL,
@@ -76,7 +79,7 @@ export function buildStix(campaigns) {
       ...(c.first_seen ? { first_seen: ts(c.first_seen.length === 7 ? `${c.first_seen}-01` : c.first_seen) } : {}),
       ...(c.last_seen ? { last_seen: ts(c.last_seen.length === 7 ? `${c.last_seen}-01` : c.last_seen) } : {}),
       external_references: [{ source_name: 'cairnwatch', external_id: c.id, url: `${PROJECT_URL}/blob/main/campaigns/${c.id}.json` }, ...c.references.map((r) => ({ source_name: r.publisher, ...(r.url ? { url: r.url } : {}) }))],
-      extensions: { [EXT_ID]: { extension_type: 'property-extension', platforms: c.platforms, check_steps: c.check_steps, fix_steps: c.fix_steps } },
+      extensions: { [EXT_ID]: { extension_type: 'property-extension', platforms: c.platforms, check_steps: c.check_steps, fix_steps: c.fix_steps, ...(c.survives_file_restore ? { survives_file_restore: c.survives_file_restore.value, survives_file_restore_note: c.survives_file_restore.note } : {}) } },
     });
     for (const a of c.attack ?? []) {
       const aid = `attack-pattern--${uuid5(`attack:${a.id}`)}`;
@@ -92,11 +95,14 @@ export function buildStix(campaigns) {
     for (const ind of c.indicators) {
       const first = ind.sources.map((s) => s.retrieved).sort()[0] ?? recordDate(c);
       const iid = `indicator--${uuid5(`indicator:${c.id}:${ind.type}:${ind.value}`)}`;
+      const { last_seen, valid_until } = life(ind);
+      // STIX needs valid_until to be later than valid_from; a date that is not later is left out rather than changed.
+      const until = valid_until && ts(valid_until) > ts(first) ? { valid_until: ts(valid_until) } : {};
       objects.push({
         type: 'indicator', spec_version: '2.1', id: iid, created: ts(first), modified: ts(first), created_by_ref: IDENTITY_ID, object_marking_refs: [TLP.id],
         name: `${ind.type} ${ind.value}`,
-        description: `${ind.role.replace(/_/g, ' ')} of campaign ${c.id} (${c.name}). Confidence ${ind.confidence_level}: ${ind.confidence_level === 'critical' ? 'two or more independent publishers or a held sample' : 'one public source'}.`,
-        indicator_types: ['malicious-activity'], pattern: stixPattern(ind), pattern_type: 'stix', valid_from: ts(first),
+        description: `${ind.role.replace(/_/g, ' ')} of campaign ${c.id} (${c.name}). Confidence ${ind.confidence_level}: ${ind.confidence_level === 'critical' ? 'two or more independent publishers or a held sample' : 'one public source'}.${last_seen ? ` Last seen ${last_seen}.` : ''}`,
+        indicator_types: ['malicious-activity'], pattern: stixPattern(ind), pattern_type: 'stix', valid_from: ts(first), ...until,
         confidence: ind.confidence_level === 'critical' ? 85 : 50, labels: [`cairnwatch-${ind.confidence_level}`, `role-${ind.role}`],
         external_references: srcRefs(ind.sources),
       });
@@ -115,7 +121,8 @@ const MISP_TYPE = {
 };
 const ORGC = { name: 'Cairnwatch', uuid: uuid5('org:cairnwatch') };
 
-export function buildMisp(campaigns) {
+export function buildMisp(campaigns, removals = []) {
+  const life = lifecycleIndex(removals);
   const manifest = {};
   const events = {};
   // MISP events carry attributes; a campaign with no indicators (behaviour hints only) has nothing to put there.
@@ -131,12 +138,69 @@ export function buildMisp(campaigns) {
         uuid, ...head,
         Attribute: c.indicators.map((i) => ({
           uuid: uuid5(`misp-attr:${c.id}:${i.type}:${i.value}`), ...MISP_TYPE[i.type], value: i.value, to_ids: i.confidence_level === 'critical',
-          timestamp: epoch, comment: [MISP_TYPE[i.type].comment, `${i.confidence_level}; sources: ${i.sources.map((s) => s.publisher).join(', ')}`].filter(Boolean).join(' '),
+          ...(life(i).last_seen ? { last_seen: ts(life(i).last_seen) } : {}), timestamp: epoch, comment: [MISP_TYPE[i.type].comment, `${i.confidence_level}; sources: ${i.sources.map((s) => s.publisher).join(', ')}`].filter(Boolean).join(' '),
         })),
       },
     };
   }
   return { manifest, events };
+}
+
+// ---------- CSV, one file per indicator type ----------
+export const CSV_FILES = { 'domains.csv': 'domain', 'contracts.csv': 'eth_address', 'hashes.csv': 'sha256', 'keys.csv': 'key_sha256', 'markers.csv': 'marker' };
+const CSV_HEADER = ['value', 'type', 'role', 'campaign', 'confidence_level', 'last_seen', 'valid_until', 'publishers', 'source_urls'];
+// RFC 4180 quoting. A cell that starts with = + - @ or a control character gets a leading apostrophe so a spreadsheet does
+// not read it as a formula. The validator already limits values to safe characters; the guard is a second layer.
+const cell = (v) => {
+  let t = v === null || v === undefined ? '' : String(v);
+  if (/^[=+\-@\t\r]/.test(t)) t = `'${t}`;
+  return /[",\r\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t;
+};
+export function buildCsv(rows) {
+  const out = {};
+  for (const [name, type] of Object.entries(CSV_FILES)) {
+    const lines = rows.filter((r) => r.type === type).map((r) => [
+      type === 'marker' ? r.value : r.value.toLowerCase(), r.type, r.role, r.campaign, r.confidence_level, r.last_seen, r.valid_until,
+      r.sources.map((x) => x.publisher).join(';'), r.sources.map((x) => x.url).filter(Boolean).join(';'),
+    ].map(cell).join(','));
+    out[name] = [CSV_HEADER.join(','), ...lines].join('\r\n') + '\r\n';
+  }
+  return out;
+}
+
+// ---------- static TAXII 2.1 layout ----------
+// Plain JSON files, no server. A TAXII 2.1 client reads: discovery -> API root -> collections -> collection -> objects.
+// Every endpoint is written twice, as <path>/index.json and <path>/index.html with the same JSON body, so that the URL with a
+// trailing slash works on GitHub Pages. Pages ignores query strings, so filters (match[], added_after, limit) have no effect and
+// the whole collection is returned. Pages also sends application/json, not application/taxii+json;version=2.1, so a client that
+// checks the media type strictly will refuse it; use the STIX bundle or the CSV files instead.
+export const SITE_URL = 'https://ksharlandjiev.github.io/cairnwatch';
+export const TAXII_COLLECTION_ID = uuid5('taxii-collection:cairnwatch');
+export function buildTaxii(bundle, base = SITE_URL) {
+  const root = `${base}/taxii2/api/`;
+  const collection = {
+    id: TAXII_COLLECTION_ID, title: 'Cairnwatch indicators and campaigns',
+    description: 'Campaigns, indicators and ATT&CK links from the Cairnwatch open database. TLP:CLEAR. Read only.',
+    can_read: true, can_write: false, media_types: ['application/stix+json;version=2.1'],
+  };
+  const dateAdded = (o) => o.created ?? '2026-12-23T00:00:00.000Z';
+  const files = {
+    'taxii2': { title: 'Cairnwatch', description: 'Static TAXII 2.1 files for the Cairnwatch open database. No server; see the project README.', contact: PROJECT_URL, default: root, api_roots: [root] },
+    'taxii2/api': { title: 'Cairnwatch API root', description: 'One read-only collection.', versions: ['application/taxii+json;version=2.1'], max_content_length: 104857600 },
+    'taxii2/api/collections': { collections: [collection] },
+    [`taxii2/api/collections/${TAXII_COLLECTION_ID}`]: collection,
+    [`taxii2/api/collections/${TAXII_COLLECTION_ID}/manifest`]: {
+      more: false, objects: bundle.objects.map((o) => ({ id: o.id, date_added: dateAdded(o), version: o.modified ?? o.created ?? '2017-01-20T00:00:00.000Z', media_type: 'application/stix+json;version=2.1' })),
+    },
+    [`taxii2/api/collections/${TAXII_COLLECTION_ID}/objects`]: { more: false, objects: bundle.objects },
+  };
+  const out = {};
+  for (const [dir, body] of Object.entries(files)) {
+    const text = JSON.stringify(body, null, 1) + '\n';
+    out[`${dir}/index.json`] = text;
+    out[`${dir}/index.html`] = text;
+  }
+  return out;
 }
 
 function write(file, data) {
@@ -146,11 +210,19 @@ function write(file, data) {
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const campaigns = listJson(path.join(ROOT, 'campaigns')).map(readJson);
-  const stix = buildStix(campaigns);
+  const removals = listJson(path.join(ROOT, 'removals')).map(readJson);
+  const stix = buildStix(campaigns, removals);
   write(path.join(OUT, 'stix-2.1', 'cairnwatch.json'), stix);
-  const misp = buildMisp(campaigns);
+  const misp = buildMisp(campaigns, removals);
   fs.rmSync(path.join(OUT, 'misp'), { recursive: true, force: true });
   write(path.join(OUT, 'misp', 'manifest.json'), misp.manifest);
   for (const [u, e] of Object.entries(misp.events)) write(path.join(OUT, 'misp', `${u}.json`), e);
+  const held = new Set(readLines(path.join(TOOLS_DIR, 'held-samples.txt')).map((l) => l.toLowerCase()));
+  const { campaigns: loaded, removals: loadedRemovals } = loadRoot(ROOT);
+  fs.rmSync(path.join(OUT, 'csv'), { recursive: true, force: true });
+  for (const [name, text] of Object.entries(buildCsv(deriveOutputs(loaded, loadedRemovals, held).rows))) {
+    fs.mkdirSync(path.join(OUT, 'csv'), { recursive: true });
+    fs.writeFileSync(path.join(OUT, 'csv', name), text);
+  }
   console.log(`exports: STIX ${stix.objects.length} objects, MISP ${Object.keys(misp.events).length} events -> ${path.relative(ROOT, OUT) || '.'}`);
 }

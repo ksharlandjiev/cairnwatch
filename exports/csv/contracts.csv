@@ -1,0 +1,26 @@
+value,type,role,campaign,confidence_level,last_seen,valid_until,publishers,source_urls
+0x1cf9f972ffb05f8f8c32705dccb6548a7cbae496,eth_address,contract,CW-C-0001,watch,,,Confiant,https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart
+0x21f6dbc1e3efb16014e5e6bd56f0a2f27da98934,eth_address,wallet,CW-C-0003,watch,,,Report URI,https://blog.report-uri.com/superpixel-the-card-skimmer-hiding-inside-your-own-jquery/
+0x46790e2ac7f3ca5a7d1bfce312d11e91d23383ff,eth_address,contract,CW-C-0004,watch,,,TrendAI (Trend Micro),https://www.trendaisecurity.com/en-us/resources-insights/trendai-security-blog/smart-contracts-for-command-and-control
+0x46e18e042e0aa3fd7a29df15058c8672c197c644,eth_address,contract,CW-C-0001,watch,,,Confiant,https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart
+0x4b6170a49090fae965527e222515c2224fe73dd5,eth_address,contract,CW-C-0001,watch,,,Confiant,https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart
+0x4f3d0c43acdf8308b9258dfc9d8aa45ddf3e1d17,eth_address,contract,CW-C-0003,watch,,,Report URI,https://blog.report-uri.com/superpixel-the-card-skimmer-hiding-inside-your-own-jquery/
+0x515cfebd53a860c311d583b74a8b02a78a7884e0,eth_address,contract,CW-C-0001,watch,,,Confiant,https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart
+0x51e3f029209c210fa8946c219644394aae71224d,eth_address,contract,CW-C-0001,watch,,,Confiant,https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart
+0x5ba5fffc8b9376295cb98a93bdfba975e1c9fdc9,eth_address,contract,CW-C-0001,watch,,,Confiant,https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart
+0x68dce15c1002a2689e19d33a3ae509dd1feb11a5,eth_address,contract,CW-C-0004,watch,,,TrendAI (Trend Micro),https://www.trendaisecurity.com/en-us/resources-insights/trendai-security-blog/smart-contracts-for-command-and-control
+0x6ac4170a50f2b6e982069463c205277c13bb391d,eth_address,contract,CW-C-0001,watch,,,Confiant,https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart
+0x6bcf6ffce66317335d2928a31dc4e6efade765e6,eth_address,contract,CW-C-0001,watch,,,Confiant,https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart
+0x77fedd16e94a86d2797bfecc9b82199790188620,eth_address,contract,CW-C-0001,watch,,,Confiant,https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart
+0x88361c914bb0942da9a1b7bb396a7513c1917aee,eth_address,wallet,CW-C-0001,watch,,,Confiant,https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart
+0x9f85277114091095d323a1d4fb18219a66b18538,eth_address,contract,CW-C-0001,watch,,,Confiant,https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart
+0xa10fd03d545f44c3287d5542acfb4d74e6bb9906,eth_address,contract,CW-C-0001,watch,,,Confiant,https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart
+0xce14bcf47c302b8ca945fa00e66af0b480328bac,eth_address,contract,CW-C-0001,watch,,,Confiant,https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart
+0xd641493ea15a3f3b3de327401c8cd63e36236bfb,eth_address,contract,CW-C-0001,watch,,,Confiant,https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart
+0xd71f4cdc84420d2bd07f50787b4f998b4c2d5290,eth_address,wallet,CW-C-0004,watch,,,TrendAI (Trend Micro),https://www.trendaisecurity.com/en-us/resources-insights/trendai-security-blog/smart-contracts-for-command-and-control
+0xdec19e351fe4cbc5427a54ea34eaabbe2b58e671,eth_address,contract,CW-C-0001,watch,,,Confiant,https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart
+0xe0f9aca9384da7b7dd04fa9fe06dfe51d816d9ec,eth_address,contract,CW-C-0001,watch,,,Confiant,https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart
+0xf4a32588b50a59a82fba148d436081a48d80832a,eth_address,contract,CW-C-0004,watch,,,TrendAI (Trend Micro),https://www.trendaisecurity.com/en-us/resources-insights/trendai-security-blog/smart-contracts-for-command-and-control
+0xf56f2af13080ea86c718849139fbf404b5050558,eth_address,contract,CW-C-0001,watch,,,Confiant,https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart
+0xf8290bea4e7585302ba9984b76766d4f0e282c0e,eth_address,contract,CW-C-0001,watch,,,Confiant,https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart
+0xff2ff2de4bf5434a160b666a1a17559fb454eee2,eth_address,contract,CW-C-0001,watch,,,Confiant,https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart

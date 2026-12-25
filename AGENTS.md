@@ -4,7 +4,7 @@ This repository is written to be read and contributed to by software as well as 
 
 ## Reading
 - Indicators, one object each with campaign id, type, role and confidence level: `indicators/indicators.json`.
-- Plain lists for blocklists and grep: `indicators/domains.txt`, `contracts.txt`, `hashes.txt`, `keys.txt`, `markers.txt` (tab-separated: value, campaign, level).
+- Plain lists for blocklists and grep: `indicators/domains.txt`, `contracts.txt`, `hashes.txt`, `keys.txt`, `markers.txt` (tab-separated: value, campaign, level, last_seen, valid_until; the last two are empty when not known).
 - A rule pack for scanners (regular expressions, severity by confidence): `node tools/to-ruleset.mjs > rules.json`.
 - One file per campaign with narrative, check steps and fix steps: `campaigns/CW-C-NNNN.json`. Schema: `schema/campaign.schema.json`.
 - Confidence: `critical` means at least two independent publishers or a held sample. `watch` means one source. Do not tell a site owner they are "Affected" on a `watch` indicator alone; say "possible".
