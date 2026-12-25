@@ -9,8 +9,8 @@ import { deriveOutputs } from '../tools/lib/common.mjs';
 import { buildSite } from '../tools/build-site.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const campaigns = fs.readdirSync(path.join(ROOT, 'campaigns')).filter((f) => f.endsWith('.json')).sort().map((f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'campaigns', f), 'utf8')));
-const removalsDir = path.join(ROOT, 'removals');
+const campaigns = fs.readdirSync(path.join(ROOT, 'data', 'campaigns')).filter((f) => f.endsWith('.json')).sort().map((f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'campaigns', f), 'utf8')));
+const removalsDir = path.join(ROOT, 'data', 'removals');
 const removals = fs.readdirSync(removalsDir).filter((f) => f.endsWith('.json')).sort().map((f) => JSON.parse(fs.readFileSync(path.join(removalsDir, f), 'utf8')));
 let n = 0;
 const t = (name, fn) => { fn(); n++; console.log(`ok - ${name}`); };
@@ -245,7 +245,7 @@ t('a key hash becomes a MISP text attribute', () => {
   assert.equal(a.value, 'a'.repeat(64));
 });
 t('the committed exports are up to date', () => {
-  const committed = fs.readFileSync(path.join(ROOT, 'exports', 'stix-2.1', 'cairnwatch.json'), 'utf8');
+  const committed = fs.readFileSync(path.join(ROOT, 'feeds', 'stix-2.1', 'cairnwatch.json'), 'utf8');
   assert.equal(committed, JSON.stringify(buildStix(campaigns, removals), null, 1) + '\n', 'run: node tools/build-exports.mjs');
 });
 t('the website escapes every value and has a page per campaign and per indicator', () => {
@@ -309,7 +309,7 @@ t('CSV: one file per type, header first, CRLF, every row present, committed file
     assert.ok(lines[0].startsWith('value,type,role,campaign,confidence_level,last_seen,valid_until,publishers,source_urls'));
     total += lines.length - 2;
     for (const l of lines.slice(1, -1)) assert.ok(l.split(',')[1] === CSV_FILES[name], `${name}: ${l}`);
-    assert.equal(fs.readFileSync(path.join(ROOT, 'exports', 'csv', name), 'utf8'), text, `run: node tools/build-exports.mjs (${name})`);
+    assert.equal(fs.readFileSync(path.join(ROOT, 'feeds', 'csv', name), 'utf8'), text, `run: node tools/build-exports.mjs (${name})`);
   }
   assert.equal(total, rows.length);
 });
@@ -368,9 +368,9 @@ t('the OpenCart guide shows the same survives_file_restore answer as each OpenCa
 });
 t('the site lists the detection packs and blocklist as links only, when there are any', () => {
   assert.ok(!('exports.html' in buildSite(campaigns)));
-  const site = buildSite(campaigns, [], removals, ['detections/sigma/a.yml', 'blocklist/<x>.txt']);
-  assert.ok(site['exports.html'].includes('href="https://github.com/ksharlandjiev/cairnwatch/blob/main/exports/detections/sigma/a.yml"'));
-  assert.ok(site['exports.html'].includes('blocklist/&lt;x&gt;.txt') && !site['exports.html'].includes('<x>'));
+  const site = buildSite(campaigns, [], removals, ['detections/sigma/a.yml', 'blocklists/<x>.txt']);
+  assert.ok(site['exports.html'].includes('href="https://github.com/ksharlandjiev/cairnwatch/blob/main/feeds/detections/sigma/a.yml"'));
+  assert.ok(site['exports.html'].includes('blocklists/&lt;x&gt;.txt') && !site['exports.html'].includes('<x>'));
   assert.ok(site['index.html'].includes('href="exports.html"'));
 });
 console.log(`all ${n} export and site tests passed`);

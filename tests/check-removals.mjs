@@ -15,10 +15,10 @@ const t = async (name, fn) => { await fn(); n++; console.log(`ok - ${name}`); };
 // A fixture campaign with a two-publisher domain (delivery-fixture.test) and a one-publisher contract.
 function layout(removals) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cw-rm-'));
-  fs.mkdirSync(path.join(root, 'campaigns'));
-  fs.mkdirSync(path.join(root, 'removals'));
-  fs.copyFileSync(path.join(HERE, 'fixtures', 'valid.json'), path.join(root, 'campaigns', 'CW-C-9001.json'));
-  for (const r of removals) fs.writeFileSync(path.join(root, 'removals', `${r.id}.json`), JSON.stringify(r, null, 2) + '\n');
+  fs.mkdirSync(path.join(root, 'data', 'campaigns'), { recursive: true });
+  fs.mkdirSync(path.join(root, 'data', 'removals'), { recursive: true });
+  fs.copyFileSync(path.join(HERE, 'fixtures', 'valid.json'), path.join(root, 'data', 'campaigns', 'CW-C-9001.json'));
+  for (const r of removals) fs.writeFileSync(path.join(root, 'data', 'removals', `${r.id}.json`), JSON.stringify(r, null, 2) + '\n');
   return root;
 }
 const req = (o = {}) => ({ schema_version: 1, id: 'RM-0001', type: 'domain', value: 'delivery-fixture.test', reason: 'not_malicious', requested: '2027-01-16', status: 'open', ...o });
@@ -28,8 +28,8 @@ const deps = ({ txt = [], file = null, txtError = null, fileError = null } = {})
   resolveTxt: async (d) => { calls.push(['txt', d]); if (txtError) throw txtError; return txt; },
   fetchText: async (u) => { calls.push(['get', u]); if (fileError) throw fileError; return file ?? { status: 404, body: '' }; },
 });
-const readReq = (root, id = 'RM-0001') => JSON.parse(fs.readFileSync(path.join(root, 'removals', `${id}.json`), 'utf8'));
-const campaign = (root) => JSON.parse(fs.readFileSync(path.join(root, 'campaigns', 'CW-C-9001.json'), 'utf8'));
+const readReq = (root, id = 'RM-0001') => JSON.parse(fs.readFileSync(path.join(root, 'data', 'removals', `${id}.json`), 'utf8'));
+const campaign = (root) => JSON.parse(fs.readFileSync(path.join(root, 'data', 'campaigns', 'CW-C-9001.json'), 'utf8'));
 const run = (root, today, d, apply = false) => checkRemovals({ root, today, apply, deps: d });
 const enotfound = Object.assign(new Error('x'), { code: 'ENOTFOUND' });
 
@@ -37,10 +37,10 @@ await t('day counting', () => assert.equal(daysBetween('2027-01-16', '2027-01-23
 
 await t('dry run writes nothing, even when proof is found', async () => {
   const root = layout([req({ proof: proof('dns_txt') })]);
-  const before = fs.readFileSync(path.join(root, 'removals', 'RM-0001.json'), 'utf8');
+  const before = fs.readFileSync(path.join(root, 'data', 'removals', 'RM-0001.json'), 'utf8');
   const [r] = await run(root, '2027-01-17', deps({ txt: [[`cw-removal=${TOKEN}`]] }));
   assert.equal(r.action, 'removed');
-  assert.equal(fs.readFileSync(path.join(root, 'removals', 'RM-0001.json'), 'utf8'), before);
+  assert.equal(fs.readFileSync(path.join(root, 'data', 'removals', 'RM-0001.json'), 'utf8'), before);
   assert.equal(campaign(root).indicators.length, 2);
 });
 
@@ -139,7 +139,7 @@ await t('requests that are already resolved are ignored', async () => {
 const src = (quote) => ({ url: 'https://publisher-one.test/report', publisher: 'Publisher One', retrieved: '2027-01-15', quote });
 function layoutTypes(removals) {
   const root = layout(removals);
-  const f = path.join(root, 'campaigns', 'CW-C-9001.json');
+  const f = path.join(root, 'data', 'campaigns', 'CW-C-9001.json');
   const c = JSON.parse(fs.readFileSync(f, 'utf8'));
   c.indicators.push(
     { type: 'package', value: 'npm:fixture-bad-pkg', role: 'attacker_infra', confidence_level: 'watch', sources: [src('the package fixture-bad-pkg steals data')] },
@@ -166,7 +166,7 @@ await t('package: a registry page that shows the token and names the package rem
 
 await t('package: a security advisory page on the registry domain works too', async () => {
   const root = layoutTypes([pkgReq({ proof: { method: 'registry_statement', token: TOKEN, url: 'https://blog.pypi.org/posts/fixture-bad-pkg-advisory/' }, type: 'package', value: 'pypi:fixture-bad-pkg' })]);
-  const f = path.join(root, 'campaigns', 'CW-C-9001.json');
+  const f = path.join(root, 'data', 'campaigns', 'CW-C-9001.json');
   const c = JSON.parse(fs.readFileSync(f, 'utf8'));
   c.indicators.find((i) => i.type === 'package').value = 'pypi:fixture-bad-pkg';
   fs.writeFileSync(f, JSON.stringify(c, null, 2));

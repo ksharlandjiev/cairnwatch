@@ -1,4 +1,4 @@
-# Package registries and the hosts of their own domains. One line per host: ecosystem<TAB>host. See MAINTAINING.md.
+# Package registries and the hosts of their own domains. One line per host: ecosystem<TAB>host. See docs/MAINTAINING.md.
 # A removal request for a package may be proven by a page on one of these hosts that shows the proof token (proof.method
 # registry_statement). The host must match exactly, with https and no port. A host that serves user content on a shared
 # domain (for example a code host) is never listed. skills-registry and mcp have no registry domain here, so they have no proof method.

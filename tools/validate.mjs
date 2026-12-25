@@ -4,7 +4,7 @@
 //   node tools/validate.mjs [--root <dir>] [--popular <file>] [--allowlist <file>] [--held <file>]
 //
 // --popular is an OPTIONAL local popularity list (one domain per line, or "rank,domain").
-// Nothing is downloaded. Check the Tranco list licence before CI uses it (see README).
+// Nothing is downloaded. Check the Tranco list licence before CI uses it (see docs/REFERENCE.md).
 // Exit code 0 = valid. 1 = at least one error. Errors name the file and the rule.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -239,7 +239,7 @@ const seenIds = new Map();
 const seenIndicators = new Map();
 const { campaigns, removals, submissions } = loadRoot(ROOT);
 
-for (const dir of ['campaigns', 'removals', 'submissions']) {
+for (const dir of ['data/campaigns', 'data/removals', 'data/submissions']) {
   const d = path.join(ROOT, dir);
   if (!fs.existsSync(d)) continue;
   for (const f of fs.readdirSync(d)) {
@@ -353,20 +353,20 @@ for (const { file, data: r } of removals) {
     if (m === 'dns_txt' && r.type !== 'domain') err(file, 'proof.method dns_txt is only for type domain');
     if (r.proof.domain && isAllowlisted(r.proof.domain)) err(file, `proof.domain ${r.proof.domain} is on the allow-list; a shared service cannot give proof`);
   }
-  if (r.status === 'removed' && campaignKeys.has(keyOf(r.type, r.value))) err(file, `status "removed" but ${r.value} is still in campaigns/; delete it there`);
+  if (r.status === 'removed' && campaignKeys.has(keyOf(r.type, r.value))) err(file, `status "removed" but ${r.value} is still in data/campaigns/; delete it there`);
 }
 
-// ---------- generated files must match campaigns/ ----------
-const outDir = path.join(ROOT, 'indicators');
+// ---------- generated files must match data/campaigns/ ----------
+const outDir = path.join(ROOT, 'feeds', 'indicators');
 if (errors.length === 0) {
   const { files, rows } = deriveOutputs(campaigns, removals, held);
   for (const [name, expected] of Object.entries(files)) {
     const p = path.join(outDir, name);
     if (!fs.existsSync(p)) { err(p, 'missing; run node tools/build-indicators.mjs'); continue; }
-    if (fs.readFileSync(p, 'utf8') !== expected) err(p, 'does not match campaigns/ (hand-edited or stale). Never edit this file; run node tools/build-indicators.mjs');
+    if (fs.readFileSync(p, 'utf8') !== expected) err(p, 'does not match data/campaigns/ (hand-edited or stale). Never edit this file; run node tools/build-indicators.mjs');
   }
   if (fs.existsSync(outDir)) {
-    for (const f of fs.readdirSync(outDir)) if (!(f in files) && f !== '.gitkeep') err(path.join(outDir, f), 'unexpected file in indicators/');
+    for (const f of fs.readdirSync(outDir)) if (!(f in files) && f !== '.gitkeep') err(path.join(outDir, f), 'unexpected file in feeds/indicators/');
   }
   if (!errors.length) {
     console.log(`campaigns: ${campaigns.length}  indicators published: ${rows.length}  (critical ${nCritical}, watch ${nWatch})`);

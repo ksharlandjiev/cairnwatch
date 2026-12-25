@@ -67,7 +67,7 @@ Code stored in the database survives a file restore.
 Some plugin and theme vendors show notices or load settings from a remote address that the vendor controls. If that address or the vendor's account is taken over, every site that trusts it receives the attacker's content. You cannot detect this by reading your own files alone.
 
 1. [T1195.002] List the plugins and themes you run and mark those that load remote notices, banners, licence checks or "news". Check the vendor's own security notices for each one. A vendor that has published a notice about a feed or update channel compromise tells you which versions and dates to check.
-2. [T1189] Check the admin pages for unexpected script behaviour: new browser pop-ups, redirects after login, and requests from the admin area to domains you do not know. Open the browser developer tools on the dashboard and read the network list. Compare the domains with `indicators/domains.txt`. Do not visit them.
+2. [T1189] Check the admin pages for unexpected script behaviour: new browser pop-ups, redirects after login, and requests from the admin area to domains you do not know. Open the browser developer tools on the dashboard and read the network list. Compare the domains with `feeds/indicators/domains.txt`. Do not visit them.
 3. [T1059.007] If a vendor says a feed delivered script to administrator sessions, treat every administrator session in that period as exposed: revoke all sessions, reset passwords, and check for new accounts and new plugins created in that period (sections 1 and 3). [T1539]
 4. [T1554] Remove plugins and themes you do not use. Each one is a path the vendor can change on your site.
 5. [T1195.002] Keep automatic updates on for security releases, and read what changed in a major update from a vendor that has had an incident.
@@ -81,7 +81,7 @@ Some plugin and theme vendors show notices or load settings from a remote addres
 ## 8. Look in the logs
 1. [T1190] Search the web server access log for requests to PHP files in the uploads folder, to `mu-plugins`, and to files you did not deploy. A POST request to a file that normally takes only GET is worth reading.
 2. [T1078] Search the log for requests to `wp-login.php` and `xmlrpc.php` with many attempts, and for a successful login that follows many failures.
-3. [T1071.001] If you can read outbound connections, look for the server calling domains you do not know. Compare with `indicators/domains.txt`. Do not visit the domains.
+3. [T1071.001] If you can read outbound connections, look for the server calling domains you do not know. Compare with `feeds/indicators/domains.txt`. Do not visit the domains.
 4. [T1190] Keep the log lines you find. They are evidence (section 11).
 
 ## 9. Close the way in, then clean or rebuild
@@ -102,7 +102,7 @@ Steps for either path:
 8. [T1685] Do not turn off or replace security tools to make a cleaning run faster.
 
 ## 10. Check the data
-Search your files, templates, database dump and custom HTML fields for each value in `indicators/domains.txt`, `indicators/hashes.txt`, `indicators/markers.txt`, `indicators/contracts.txt` and `indicators/keys.txt`, or read `indicators/indicators.json`. Do not visit the domains or call the addresses. They belong to attackers. Match them against your own data instead.
+Search your files, templates, database dump and custom HTML fields for each value in `feeds/indicators/domains.txt`, `feeds/indicators/hashes.txt`, `feeds/indicators/markers.txt`, `feeds/indicators/contracts.txt` and `feeds/indicators/keys.txt`, or read `feeds/indicators/indicators.json`. Do not visit the domains or call the addresses. They belong to attackers. Match them against your own data instead.
 
 A match on a `critical` indicator supports the verdict "Affected". A match on a `watch` indicator supports "Exposed" or "Unknown". No match proves nothing, because the database lists only known, public campaigns.
 

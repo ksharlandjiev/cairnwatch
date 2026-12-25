@@ -8,7 +8,7 @@ import { buildStix } from '../tools/build-exports.mjs';
 import { ATTACK_NAMES, attackName } from '../tools/lib/attack-names.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const base = JSON.parse(fs.readFileSync(path.join(ROOT, 'campaigns', 'CW-C-0001.json'), 'utf8'));
+const base = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'campaigns', 'CW-C-0001.json'), 'utf8'));
 let n = 0;
 const t = (name, fn) => { fn(); n++; console.log(`ok - ${name}`); };
 const camp = (id, extra = {}) => ({ ...base, id, indicators: [], attack: undefined, attack_techniques: undefined, related: undefined, ...extra });
@@ -51,7 +51,7 @@ t('the attack field name wins over the table and ids are stable', () => {
   assert.equal(JSON.parse(a).objects.find((o) => o.type === 'attack-pattern').name, 'Own name');
 });
 t('the committed bundle has no IP address in any attack-pattern or relationship', () => {
-  const b = JSON.parse(fs.readFileSync(path.join(ROOT, 'exports', 'stix-2.1', 'cairnwatch.json'), 'utf8'));
+  const b = JSON.parse(fs.readFileSync(path.join(ROOT, 'feeds', 'stix-2.1', 'cairnwatch.json'), 'utf8'));
   const text = JSON.stringify(b.objects.filter((o) => o.type === 'attack-pattern' || o.type === 'relationship'));
   assert.ok(!/\b\d{1,3}(\.\d{1,3}){3}\b/.test(text));
 });

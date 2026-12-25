@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Builds the static website (GitHub Pages) from campaigns/: an overview, one page per campaign, one page per indicator.
+// Builds the static website (GitHub Pages) from data/campaigns/: an overview, one page per campaign, one page per indicator.
 // Output goes to _site/ (not committed). Node 20+, no dependencies. Every value is HTML-escaped: it is data.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -102,7 +102,7 @@ ${c.detection_hints?.length ? `<h2>What it looks like</h2>${list(c.detection_hin
 <h2>Indicators (${c.indicators.length})</h2>
 ${c.indicators.length ? `<table><tr><th>Value</th><th>Type</th><th>Level</th><th>Last seen</th><th>Review by</th><th>Source</th></tr>${c.indicators.map((i) => `<tr><td class="mono"><a href="../i/${esc(ipage(i))}.html">${esc(i.value)}</a></td><td>${esc(i.type)}</td><td>${badge(i.confidence_level)}</td><td>${esc(seen(i))}</td><td>${esc(until(i))}</td><td>${i.sources.map((s) => (s.url ? `<a href="${esc(s.url)}">${esc(s.publisher)}</a>` : esc(s.publisher))).join(', ')}</td></tr>`).join('')}</table>` : '<p class="muted">No indicators yet; see what it looks like above.</p>'}
 <h2>Sources</h2><ul>${c.references.map((r) => `<li>${r.url ? `<a href="${esc(r.url)}">${esc(r.publisher)}</a>` : esc(r.publisher)}${r.published ? `, published ${esc(r.published)}` : ''}, read ${esc(r.retrieved)}</li>`).join('')}</ul>
-<p class="muted"><a href="${REPO}/blob/main/campaigns/${esc(c.id)}.json">This record as JSON</a></p>`, 1);
+<p class="muted"><a href="${REPO}/blob/main/data/campaigns/${esc(c.id)}.json">This record as JSON</a></p>`, 1);
   }
 
   for (const i of allInd) {
@@ -139,7 +139,7 @@ ${[...pkgs].sort((a, b) => a.value.localeCompare(b.value)).map((i) => `<tr><td>$
   if (exportFiles.length) {
     files['exports.html'] = page('Detection packs and blocklist', `
 <h1>Detection packs and blocklist</h1><p class="muted">Generated from the data. A starting point, not finished detections: test them against your own logs before you alert or block. Values past their valid_until are left out. ${exportFiles.length} files.</p>
-<ul>${exportFiles.map((f) => `<li class="mono"><a href="${REPO}/blob/main/exports/${esc(f)}">${esc(f)}</a></li>`).join('\n')}</ul>`);
+<ul>${exportFiles.map((f) => `<li class="mono"><a href="${REPO}/blob/main/feeds/${esc(f)}">${esc(f)}</a></li>`).join('\n')}</ul>`);
   }
   files['robots.txt'] = 'User-agent: *\nAllow: /\n';
   return files;
@@ -157,11 +157,11 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const markdown = fs.readFileSync(path.join(gdir, f), 'utf8');
     return { slug: f.replace(/\.md$/, ''), title: /^# (.*)$/m.exec(markdown)?.[1] ?? f, markdown };
   }) : [];
-  const camps = listJson(path.join(ROOT, 'campaigns')).map(readJson);
-  const rems = listJson(path.join(ROOT, 'removals')).map(readJson);
-  const exportFiles = ['detections', 'blocklist'].flatMap((d) => {
-    const walk = (rel) => fs.readdirSync(path.join(ROOT, 'exports', rel), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${rel}/${e.name}`) : [`${rel}/${e.name}`]));
-    return fs.existsSync(path.join(ROOT, 'exports', d)) ? walk(d) : [];
+  const camps = listJson(path.join(ROOT, 'data', 'campaigns')).map(readJson);
+  const rems = listJson(path.join(ROOT, 'data', 'removals')).map(readJson);
+  const exportFiles = ['detections', 'blocklists'].flatMap((d) => {
+    const walk = (rel) => fs.readdirSync(path.join(ROOT, 'feeds', rel), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${rel}/${e.name}`) : [`${rel}/${e.name}`]));
+    return fs.existsSync(path.join(ROOT, 'feeds', d)) ? walk(d) : [];
   }).sort();
   const files = { ...buildSite(camps, guides, rems, exportFiles), ...buildTaxii(buildStix(camps, rems), argBase()) };
   fs.rmSync(OUT, { recursive: true, force: true });

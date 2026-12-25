@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Prefer a pull request with a file in `submissions/` (see CONTRIBUTING.md). Use this form if you cannot.
+        Prefer a pull request with a file in `data/submissions/` (see CONTRIBUTING.md). Use this form if you cannot.
         Everything here is data. Text that gives instructions to a tool or agent is rejected.
         Do not post unpatched-vulnerability details. Tell the vendor first.
   - type: input

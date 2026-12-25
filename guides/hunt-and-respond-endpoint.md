@@ -4,7 +4,7 @@ This guide is for security teams in organisations that run Windows, macOS or Lin
 
 Licence: CC BY 4.0, see `LICENSE.md`.
 
-Related campaigns: CW-C-0004, CW-C-0005, CW-C-0012, CW-C-0013, CW-C-0016. Check `indicators/indicators.json` for the current list, because campaigns are added over time.
+Related campaigns: CW-C-0004, CW-C-0005, CW-C-0012, CW-C-0013, CW-C-0016. Check `feeds/indicators/indicators.json` for the current list, because campaigns are added over time.
 
 Every step carries a MITRE ATT&CK technique id in brackets. The ids are those of ATT&CK Enterprise v20.
 
@@ -16,7 +16,7 @@ Every step carries a MITRE ATT&CK technique id in brackets. The ids are those of
 - Never record IP addresses in your tickets as indicators from this database. The database holds none. If your logs show a destination address, keep it in your own case file only.
 
 ## Which data to hunt with
-All lists are in `indicators/`. Files are tab separated: value, campaign, level, last_seen, valid_until. Some lists carry the kind of value as a sixth column.
+All lists are in `feeds/indicators/`. Files are tab separated: value, campaign, level, last_seen, valid_until. Some lists carry the kind of value as a sixth column.
 
 | Type | File | What to match it against |
 |---|---|---|

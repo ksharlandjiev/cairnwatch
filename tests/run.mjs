@@ -15,11 +15,11 @@ const node = (script, args) => spawnSync(process.execPath, [path.join(TOOLS, scr
 
 function layout(record, { removals = [], popularList = null, heldList = null, others = [] } = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cw-test-'));
-  fs.mkdirSync(path.join(root, 'campaigns'));
-  for (const r of [record, ...others]) fs.writeFileSync(path.join(root, 'campaigns', `${r.id}.json`), JSON.stringify(r, null, 2));
+  fs.mkdirSync(path.join(root, 'data', 'campaigns'), { recursive: true });
+  for (const r of [record, ...others]) fs.writeFileSync(path.join(root, 'data', 'campaigns', `${r.id}.json`), JSON.stringify(r, null, 2));
   if (removals.length) {
-    fs.mkdirSync(path.join(root, 'removals'));
-    for (const r of removals) fs.writeFileSync(path.join(root, 'removals', `${r.id}.json`), JSON.stringify(r, null, 2));
+    fs.mkdirSync(path.join(root, 'data', 'removals'), { recursive: true });
+    for (const r of removals) fs.writeFileSync(path.join(root, 'data', 'removals', `${r.id}.json`), JSON.stringify(r, null, 2));
   }
   const extra = [];
   if (popularList) { const p = path.join(root, 'popular.txt'); fs.writeFileSync(p, popularList.join('\n') + '\n'); extra.push('--popular', p); }
@@ -110,8 +110,8 @@ const cases = [
     record: edit((r) => { r.indicators[0].role = 'victim'; }),
     expectExit: 1, expectText: 'must be one of attacker_infra' }],
   ['rejects a hand-edited indicators file', {
-    handEdit: (root) => fs.appendFileSync(path.join(root, 'indicators', 'domains.txt'), 'sneaked-in.test\tCW-C-9001\tcritical\t\t\n'),
-    expectExit: 1, expectText: 'does not match campaigns/' }],
+    handEdit: (root) => fs.appendFileSync(path.join(root, 'feeds', 'indicators', 'domains.txt'), 'sneaked-in.test\tCW-C-9001\tcritical\t\t\n'),
+    expectExit: 1, expectText: 'does not match data/campaigns/' }],
   ['accepts a held sample hash as critical with one publisher', {
     record: edit((r) => {
       r.indicators.push({ type: 'sha256', value: 'a'.repeat(64), role: 'sample', confidence_level: 'critical',
@@ -578,7 +578,7 @@ for (const [name, opts] of cases) {
   const removal = { schema_version: 1, id: 'RM-0001', type: 'domain', value: 'delivery-fixture.test', reason: 'not_malicious', requested: '2027-01-16', status: 'open' };
   const { root } = layout(rec, { removals: [removal] });
   node('build-indicators.mjs', ['--root', root]);
-  const domains = fs.readFileSync(path.join(root, 'indicators', 'domains.txt'), 'utf8');
+  const domains = fs.readFileSync(path.join(root, 'feeds', 'indicators', 'domains.txt'), 'utf8');
   const v = node('validate.mjs', ['--root', root]);
   const ok = !domains.includes('delivery-fixture.test') && v.status === 0;
   console.log(`${ok ? 'PASS' : 'FAIL'}  an open removal request removes the value from generated files`);
@@ -592,9 +592,9 @@ for (const [name, opts] of cases) {
   rec.indicators[0].last_seen = '2027-01-10';
   const { root } = layout(rec);
   node('build-indicators.mjs', ['--root', root]);
-  const dom = fs.readFileSync(path.join(root, 'indicators', 'domains.txt'), 'utf8');
-  const con = fs.readFileSync(path.join(root, 'indicators', 'contracts.txt'), 'utf8');
-  const json = JSON.parse(fs.readFileSync(path.join(root, 'indicators', 'indicators.json'), 'utf8'));
+  const dom = fs.readFileSync(path.join(root, 'feeds', 'indicators', 'domains.txt'), 'utf8');
+  const con = fs.readFileSync(path.join(root, 'feeds', 'indicators', 'contracts.txt'), 'utf8');
+  const json = JSON.parse(fs.readFileSync(path.join(root, 'feeds', 'indicators', 'indicators.json'), 'utf8'));
   const d = json.indicators.find((x) => x.type === 'domain');
   const c = json.indicators.find((x) => x.type === 'eth_address');
   const ok = dom.includes('\t2027-01-10\t2027-07-09') && /0x1111\w*\tCW-C-9001\twatch\t\t\n/.test(con) && d.last_seen === '2027-01-10' && d.valid_until === '2027-07-09' && c.last_seen === null && c.valid_until === null;
@@ -609,8 +609,8 @@ for (const [name, opts] of cases) {
   rec.indicators.push(keyInd('c'.repeat(64)));
   const { root } = layout(rec);
   node('build-indicators.mjs', ['--root', root]);
-  const keys = fs.readFileSync(path.join(root, 'indicators', 'keys.txt'), 'utf8');
-  const hashes = fs.readFileSync(path.join(root, 'indicators', 'hashes.txt'), 'utf8');
+  const keys = fs.readFileSync(path.join(root, 'feeds', 'indicators', 'keys.txt'), 'utf8');
+  const hashes = fs.readFileSync(path.join(root, 'feeds', 'indicators', 'hashes.txt'), 'utf8');
   const pack = JSON.parse(node('to-ruleset.mjs', ['--root', root]).stdout);
   const ok = keys.includes('c'.repeat(64) + '\tCW-C-9001\twatch\t\t') && !hashes.includes('c'.repeat(64)) && pack.rules.some((x) => x.patterns.includes('c'.repeat(64)));
   console.log(`${ok ? 'PASS' : 'FAIL'}  a key hash is listed in keys.txt, not hashes.txt, and in the rule pack`);
@@ -624,8 +624,8 @@ for (const [name, opts] of cases) {
   rec.indicators.push(pkgInd('npm:@fixture-scope/loader', { version_range: '>=1.2.0 <1.4.1' }));
   const { root } = layout(rec);
   node('build-indicators.mjs', ['--root', root]);
-  const txt = fs.readFileSync(path.join(root, 'indicators', 'packages.txt'), 'utf8');
-  const json = JSON.parse(fs.readFileSync(path.join(root, 'indicators', 'indicators.json'), 'utf8'));
+  const txt = fs.readFileSync(path.join(root, 'feeds', 'indicators', 'packages.txt'), 'utf8');
+  const json = JSON.parse(fs.readFileSync(path.join(root, 'feeds', 'indicators', 'indicators.json'), 'utf8'));
   const pack = JSON.parse(node('to-ruleset.mjs', ['--root', root]).stdout);
   const row = json.indicators.find((x) => x.type === 'package');
   const ok = txt.includes('npm:@fixture-scope/loader\tCW-C-9001\twatch\t\t\n') && row.version_range === '>=1.2.0 <1.4.1' && !JSON.stringify(pack).includes('fixture-scope');
@@ -640,9 +640,9 @@ for (const [name, opts] of cases) {
   rec.indicators.push(promptInd(H('e')));
   const { root } = layout(rec);
   node('build-indicators.mjs', ['--root', root]);
-  const txt = fs.readFileSync(path.join(root, 'indicators', 'prompt-hashes.txt'), 'utf8');
-  const hashes = fs.readFileSync(path.join(root, 'indicators', 'hashes.txt'), 'utf8');
-  const json = JSON.parse(fs.readFileSync(path.join(root, 'indicators', 'indicators.json'), 'utf8'));
+  const txt = fs.readFileSync(path.join(root, 'feeds', 'indicators', 'prompt-hashes.txt'), 'utf8');
+  const hashes = fs.readFileSync(path.join(root, 'feeds', 'indicators', 'hashes.txt'), 'utf8');
+  const json = JSON.parse(fs.readFileSync(path.join(root, 'feeds', 'indicators', 'indicators.json'), 'utf8'));
   const pack = JSON.parse(node('to-ruleset.mjs', ['--root', root]).stdout);
   const ok = txt.includes(H('e') + '\tCW-C-9001\twatch\t\t\n') && !hashes.includes(H('e')) && json.indicators.find((x) => x.type === 'prompt_sha256').description.startsWith('Asks an agent') && !JSON.stringify(pack).includes(H('e'));
   console.log(`${ok ? 'PASS' : 'FAIL'}  a prompt hash is listed in prompt-hashes.txt with its description in indicators.json, and not in hashes.txt or the rule pack`);
@@ -670,7 +670,7 @@ for (const [name, opts] of cases) {
   rec.indicators.push(h, weakInd('sha1', SHA1));
   const { root } = layout(rec);
   node('build-indicators.mjs', ['--root', root]);
-  const rd = (n) => fs.readFileSync(path.join(root, 'indicators', n), 'utf8');
+  const rd = (n) => fs.readFileSync(path.join(root, 'feeds', 'indicators', n), 'utf8');
   const ok = rd('md5.txt').includes(MD5 + '\tCW-C-9001\twatch\t\t\n') && rd('sha1.txt').includes(SHA1 + '\tCW-C-9001\twatch') && !rd('hashes.txt').includes(MD5) && !rd('hashes.txt').includes(SHA1);
   console.log(`${ok ? 'PASS' : 'FAIL'}  md5 and sha1 hashes are listed in md5.txt and sha1.txt, as watch even with two publishers`);
   if (!ok) { failed++; console.log(rd('md5.txt'), rd('sha1.txt')); }

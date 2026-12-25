@@ -14,9 +14,9 @@ const t = (name, fn) => { fn(); n++; console.log(`ok - ${name}`); };
 const base = () => JSON.parse(fs.readFileSync(path.join(HERE, 'fixtures', 'valid.json'), 'utf8'));
 function layout(records, removals = []) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cw-qr-'));
-  fs.mkdirSync(path.join(root, 'campaigns'));
-  for (const c of records) fs.writeFileSync(path.join(root, 'campaigns', `${c.id}.json`), JSON.stringify(c));
-  if (removals.length) { fs.mkdirSync(path.join(root, 'removals')); for (const r of removals) fs.writeFileSync(path.join(root, 'removals', `${r.id}.json`), JSON.stringify(r)); }
+  fs.mkdirSync(path.join(root, 'data', 'campaigns'), { recursive: true });
+  for (const c of records) fs.writeFileSync(path.join(root, 'data', 'campaigns', `${c.id}.json`), JSON.stringify(c));
+  if (removals.length) { fs.mkdirSync(path.join(root, 'data', 'removals'), { recursive: true }); for (const r of removals) fs.writeFileSync(path.join(root, 'data', 'removals', `${r.id}.json`), JSON.stringify(r)); }
   return root;
 }
 const report = (root, ...more) => JSON.parse(spawnSync(process.execPath, [TOOL, '--root', root, '--today', '2027-03-01', '--json', ...more], { encoding: 'utf8' }).stdout);

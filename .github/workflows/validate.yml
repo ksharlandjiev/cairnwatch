@@ -27,8 +27,10 @@ jobs:
       - name: Generated files are up to date
         run: |
           node tools/build-indicators.mjs
-          node tools/build-exports.mjs --as-of "$(cat exports/as-of.txt)"
-          git diff --exit-code -- indicators/ exports/
+          node tools/build-exports.mjs --as-of "$(cat feeds/as-of.txt)"
+          git diff --exit-code -- feeds/
+      - name: README numbers match the data
+        run: node tests/readme.mjs
       - name: Export and website tests
         run: node tests/exports.mjs
       - name: Detection pack and blocklist tests
@@ -52,7 +54,7 @@ jobs:
       - name: STIX 2.1 bundle passes the OASIS validator
         run: |
           python3 -m pip install --quiet stix2-validator
-          stix2_validator exports/stix-2.1/cairnwatch.json | tee /tmp/stix.txt
+          stix2_validator feeds/stix-2.1/cairnwatch.json | tee /tmp/stix.txt
           grep -q 'STIX JSON: Valid' /tmp/stix.txt
       - name: STIX 2.1 bundle built from the all-types fixture passes the OASIS validator
         run: |

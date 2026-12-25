@@ -31,7 +31,7 @@ A prompt hash is the SHA-256 of the prompt after Unicode NFKC, lower casing, col
 | `impact` | Adds `supply_chain`, `infostealer`, `loader_or_bot`, `agent_driven` |
 | `automation` | Optional. `none`, `llm_assisted` or `agentic` |
 | `tooling` | Optional. Up to ten names of frameworks or tools. Scanned like all text |
-| `related` | Optional. Up to ten campaign ids. Each must exist in `campaigns/`, none is the record itself |
+| `related` | Optional. Up to ten campaign ids. Each must exist in `data/campaigns/`, none is the record itself |
 | `scope` | Optional. One or more of `web`, `endpoint`, `cloud_identity`, `software_supply_chain`, `ai_agent`, `network`, `any` |
 | `targets` | Optional. One or more of `windows`, `macos`, `linux`, `android`, `ios`, `aws`, `azure`, `gcp`, `entra`, `okta`, `ci_cd`, `container`, `network_device`, `ot_ics`, `ai_agent`, and the web platforms (`opencart`, `prestashop`, `magento`, `woocommerce`, `wordpress`, `shopify`, `joomla`, `drupal`, `shopware`, `generic-php`) |
 | `attack_techniques` | Optional. Up to 20 MITRE ATT&CK ids, pattern `T####` or `T####.###` |

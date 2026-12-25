@@ -4,7 +4,7 @@ This guide is for software teams and security teams that use open source package
 
 Licence: CC BY 4.0, see `LICENSE.md`.
 
-Related campaigns: CW-C-0013, CW-C-0015, CW-C-0016, CW-C-0017 and, for vendor feeds that reach many sites, CW-C-0014. Check `indicators/indicators.json` for the current list.
+Related campaigns: CW-C-0013, CW-C-0015, CW-C-0016, CW-C-0017 and, for vendor feeds that reach many sites, CW-C-0014. Check `feeds/indicators/indicators.json` for the current list.
 
 Every step carries a MITRE ATT&CK technique id in brackets. The ids are those of ATT&CK Enterprise v20.
 
@@ -17,7 +17,7 @@ Every step carries a MITRE ATT&CK technique id in brackets. The ids are those of
 
 ## 1. Triage: were we exposed?
 1. [T1195.001] Collect every place that your code, tools and builds take dependencies from: lock files, manifests, container image layers, build caches, editor extension lists and plugin lists, and the global package folders on developer machines and build runners.
-2. [T1195.002] Match the names in `indicators/packages.txt` (format `ecosystem:name`) against the lock files, not the manifests. The lock file shows the version that was installed. Examples of what to search:
+2. [T1195.002] Match the names in `feeds/indicators/packages.txt` (format `ecosystem:name`) against the lock files, not the manifests. The lock file shows the version that was installed. Examples of what to search:
 
    - npm: `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`
    - Python: `poetry.lock`, `Pipfile.lock`, `requirements.txt` with hashes, and `pip freeze` output from images
@@ -70,7 +70,7 @@ Every step carries a MITRE ATT&CK technique id in brackets. The ids are those of
 2. [T1078] If a maintainer account was taken over, tell the registry and the maintainer through a channel you trust, for example the maintainer's published security contact, not the address in the package alone.
 3. [T1195.002] If your own package was affected, publish a security notice with the affected versions, the fixed versions, the dates, what the payload could reach, and what users must do (update, rotate secrets, check logs).
 4. [T1195.002] If a reported package is already in the Cairnwatch data and you have a new public source, follow `CONTRIBUTING.md`. Submit the name and `version_range` only. Do not submit a list of victims.
-5. [T1195.002] If a value in the data is wrong, for example a package name that is legitimate and not affected, follow the removal process in `removals/README.md`. A registry statement is the strongest proof.
+5. [T1195.002] If a value in the data is wrong, for example a package name that is legitimate and not affected, follow the removal process in `data/removals/README.md`. A registry statement is the strongest proof.
 
 ## 7. What to preserve as evidence
 - The lock files, manifests, SBOMs and image digests as they were at the time of exposure, copied to a read-only location.

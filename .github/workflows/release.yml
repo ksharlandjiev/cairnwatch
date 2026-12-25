@@ -31,12 +31,12 @@ jobs:
           node tools/build-indicators.mjs
           node tools/build-exports.mjs
           node tools/to-ruleset.mjs > dist/cairnwatch-rules.json
-          cp indicators/indicators.json indicators/domains.txt indicators/contracts.txt indicators/hashes.txt indicators/md5.txt indicators/sha1.txt indicators/keys.txt indicators/markers.txt indicators/packages.txt indicators/prompt-hashes.txt indicators/urls.txt indicators/host-artifacts.txt indicators/cmdline-patterns.txt indicators/user-agents.txt indicators/tls-fingerprints.txt dist/
-          cp exports/stix-2.1/cairnwatch.json dist/cairnwatch-stix-2.1.json
-          cp exports/csv/*.csv dist/
-          tar -czf dist/cairnwatch-misp-feed.tar.gz -C exports misp
+          cp feeds/indicators/indicators.json feeds/indicators/domains.txt feeds/indicators/contracts.txt feeds/indicators/hashes.txt feeds/indicators/md5.txt feeds/indicators/sha1.txt feeds/indicators/keys.txt feeds/indicators/markers.txt feeds/indicators/packages.txt feeds/indicators/prompt-hashes.txt feeds/indicators/urls.txt feeds/indicators/host-artifacts.txt feeds/indicators/cmdline-patterns.txt feeds/indicators/user-agents.txt feeds/indicators/tls-fingerprints.txt dist/
+          cp feeds/stix-2.1/cairnwatch.json dist/cairnwatch-stix-2.1.json
+          cp feeds/csv/*.csv dist/
+          tar -czf dist/cairnwatch-misp-feed.tar.gz -C feeds misp
           (cd dist && sha256sum * > SHA256SUMS)
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/* --title "Cairnwatch $GITHUB_REF_NAME" --notes "Data CC BY 4.0, rules DRL 1.1, tools Apache-2.0. See README.md for what is in each file."
+        run: gh release create "$GITHUB_REF_NAME" dist/* --title "Cairnwatch $GITHUB_REF_NAME" --notes "Data CC BY 4.0, rules DRL 1.1, tools Apache-2.0. See docs/REFERENCE.md for what is in each file."
