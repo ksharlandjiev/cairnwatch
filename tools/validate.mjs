@@ -45,10 +45,16 @@ const VALUE_FORMAT = {
   marker: /^[A-Za-z0-9_.:-]{8,64}$/,
   package: /^(?:npm|pypi|openvsx|vscode|rubygems|crates|composer|wordpress-plugin|wordpress-theme|skills-registry|mcp):[a-z0-9@][a-z0-9._~@/+-]{0,100}$/,
 };
+// A path marker may hold "/" and "~". Everything else a marker can be keeps the plain marker format.
+const PATH_FORMAT = /^[A-Za-z0-9_.~@+/-]{8,128}$/;
 const PACKAGE_HINT = 'ecosystem:name in lowercase, ecosystem one of npm, pypi, openvsx, vscode, rubygems, crates, composer, wordpress-plugin, wordpress-theme, skills-registry, mcp';
 
 // Extra shape rules that a single regular expression cannot state.
 function valueProblem(ind) {
+  if (ind.type === 'marker' && ind.kind === 'path') {
+    if (!ind.value.includes('/')) return 'a path marker needs at least one "/"';
+    if (ind.value.includes('//') || ind.value.includes('..')) return 'a path marker must not contain "//" or ".."';
+  }
   if (ind.type === 'package') {
     const name = ind.value.slice(ind.value.indexOf(':') + 1);
     if (/^\d+\.\d+\.\d+\.\d+$/.test(name)) return 'a package name must not be an IP address';
@@ -61,7 +67,11 @@ function valueProblem(ind) {
 // Text of the value that a source quote must contain. A package value is ecosystem:name; the quote names the package.
 const quotedPart = (ind) => (ind.type === 'package' ? ind.value.slice(ind.value.indexOf(':') + 1) : ind.value);
 // Dotted names (socket.io, foo.bar) are not domains. Tokens of the value itself are exempt from the domain rule in quotes.
-const ownTokens = (ind) => (ind.type === 'package' ? [quotedPart(ind), ...quotedPart(ind).split('/')].map((x) => x.toLowerCase()) : ind.type === 'domain' ? [ind.value.toLowerCase()] : []);
+const FILE_LIKE_KINDS = new Set(['path', 'host_artifact']);
+const ownTokens = (ind) => {
+  if (ind.type === 'package' || (ind.type === 'marker' && FILE_LIKE_KINDS.has(ind.kind))) return [quotedPart(ind), ...quotedPart(ind).split('/')].map((x) => x.toLowerCase());
+  return ind.type === 'domain' ? [ind.value.toLowerCase()] : [];
+};
 
 function escapeForSearch(v) { return v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
 function quoteContains(quote, value) {
@@ -79,10 +89,10 @@ function walkStrings(obj, fn, p = '$') {
 // Rules shared by campaigns and submissions. sources: array of {url,publisher,retrieved,quote}.
 function checkIndicator(file, label, ind, sources) {
   const f = (m) => err(file, `${label}: ${m}`);
-  const fmt = VALUE_FORMAT[ind.type];
+  const fmt = ind.type === 'marker' && ind.kind === 'path' ? PATH_FORMAT : VALUE_FORMAT[ind.type];
   if (fmt && !fmt.test(ind.value)) {
     if (hasDefang(ind.value)) f(`value "${ind.value}" is defanged; store the normal form (defanging belongs only in quotes)`);
-    else f(`value "${ind.value}" is not a valid ${ind.type} (domains are lowercase, sha256 and key_sha256 are lowercase hex, addresses are 0x plus 40 hex, packages are ${PACKAGE_HINT})`);
+    else f(`value "${ind.value}" is not a valid ${ind.type}${ind.kind ? ` of kind ${ind.kind}` : ''} (domains are lowercase, sha256 and key_sha256 are lowercase hex, addresses are 0x plus 40 hex, packages are ${PACKAGE_HINT})`);
     return;
   }
   const problem = valueProblem(ind);
@@ -92,7 +102,7 @@ function checkIndicator(file, label, ind, sources) {
     eth_address: ['contract', 'wallet'],
     sha256: ['sample'],
     key_sha256: ['key'],
-    marker: ['kit'],
+    marker: ['kit', 'persistence'],
     package: ['attacker_infra', 'kit'],
   }[ind.type];
   if (roleOk && !roleOk.includes(ind.role)) f(`role "${ind.role}" does not fit type ${ind.type} (allowed: ${roleOk.join(', ')})`);
@@ -103,6 +113,7 @@ function checkIndicator(file, label, ind, sources) {
     if (hit) f(`domain ${ind.value} is in the popularity list (${hit}); popular domains are never indicators`);
     if (/^\d+\.\d+\.\d+\.\d+$/.test(ind.value)) f('IP addresses are not accepted');
   }
+  if (ind.kind !== undefined && ind.type !== 'marker') f('kind is only for type marker');
   if (ind.version_range !== undefined && ind.type !== 'package') f('version_range is only for type package');
   sources.forEach((s, i) => {
     const sl = `${label} source[${i}]`;

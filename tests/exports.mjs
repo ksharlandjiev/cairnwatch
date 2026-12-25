@@ -59,6 +59,30 @@ t('packages.csv has the version_range column and other CSV files keep their colu
   assert.equal(lines[1], 'npm:@fixture/loader,package,attacker_infra,CW-C-9100,watch,,,P,,>=1.0.0 <2.0.0');
   assert.equal(csv['domains.csv'].split('\r\n')[0], 'value,type,role,campaign,confidence_level,last_seen,valid_until,publishers,source_urls');
 });
+// ---- marker kinds ----
+const withMarker = (extra) => ({ ...campaigns[0], id: 'CW-C-9101', indicators: [{ type: 'marker', value: '/var/tmp/.fixture-dropper', role: 'persistence', confidence_level: 'watch', sources: pkgSrc, ...extra }] });
+t('a marker kind picks the MISP attribute type; a marker with no kind keeps pattern-in-file', () => {
+  const attr = (extra) => Object.values(buildMisp([withMarker(extra)]).events)[0].Event.Attribute[0];
+  assert.equal(attr({ kind: 'path' }).type, 'filename');
+  assert.equal(attr({ kind: 'host_artifact' }).type, 'filename');
+  assert.equal(attr({ kind: 'option_or_cron' }).category, 'Persistence mechanism');
+  assert.equal(attr({ kind: 'http_marker' }).category, 'Network activity');
+  assert.equal(attr({ kind: 'code_string' }).type, 'pattern-in-file');
+  assert.equal(attr({ kind: undefined }).type, 'pattern-in-file');
+  assert.match(attr({ kind: 'path' }).comment, /Used to stay on the host\./);
+});
+t('a marker kind and the persistence role become STIX labels', () => {
+  const o = buildStix([withMarker({ kind: 'option_or_cron' })]).objects.find((x) => x.type === 'indicator');
+  assert.ok(o.labels.includes('marker-kind-option-or-cron') && o.labels.includes('role-persistence'));
+  assert.ok(!buildStix([withMarker({ kind: undefined })]).objects.find((x) => x.type === 'indicator').labels.some((l) => l.startsWith('marker-kind')));
+});
+t('markers.csv has a kind column that is empty when the record sets none', () => {
+  const row = (kind) => ({ type: 'marker', value: 'abc_marker', role: 'kit', campaign: 'CW-C-1', confidence_level: 'watch', last_seen: null, valid_until: null, ...(kind ? { kind } : {}), sources: [{ publisher: 'P', url: null }] });
+  const lines = buildCsv([row('path'), row()])['markers.csv'].split('\r\n');
+  assert.ok(lines[0].endsWith(',source_urls,kind'));
+  assert.ok(lines[1].endsWith(',P,,path'));
+  assert.ok(lines[2].endsWith(',P,,'));
+});
 t('the site has a packages page, a package indicator page with ecosystem and versions, and no page name clash', () => {
   const c = withPkg({ version_range: '>=1.0.0' });
   c.indicators.push({ ...c.indicators[0], value: 'npm:fixture-loader' }, { ...c.indicators[0], value: 'npm:@fixture-loader' });
@@ -162,7 +186,7 @@ t('CSV: one file per type, header first, CRLF, every row present, committed file
 t('CSV quotes commas and quotes, and guards formula starts', () => {
   const row = { type: 'marker', value: '=cmd', role: 'kit', campaign: 'CW-C-1', confidence_level: 'watch', last_seen: '2027-01-10', valid_until: null, sources: [{ publisher: 'A, "B"', url: null }] };
   const line = buildCsv([row])['markers.csv'].split('\r\n')[1];
-  assert.equal(line, "'=cmd,marker,kit,CW-C-1,watch,2027-01-10,,\"A, \"\"B\"\"\",");
+  assert.equal(line, "'=cmd,marker,kit,CW-C-1,watch,2027-01-10,,\"A, \"\"B\"\"\",,");
 });
 t('static TAXII 2.1: discovery, API root, collections, manifest and objects agree with the STIX bundle', () => {
   const bundle = buildStix(campaigns, removals);

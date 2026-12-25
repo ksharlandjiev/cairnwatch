@@ -105,7 +105,7 @@ export function buildStix(campaigns, removals = []) {
         name: `${ind.type} ${ind.value}`,
         description: `${ind.role.replace(/_/g, ' ')} of campaign ${c.id} (${c.name}). Confidence ${ind.confidence_level}: ${ind.confidence_level === 'critical' ? 'two or more independent publishers or a held sample' : 'one public source'}.${ind.version_range ? ` Affected versions: ${ind.version_range}.` : ''}${last_seen ? ` Last seen ${last_seen}.` : ''}`,
         indicator_types: ['malicious-activity'], pattern: stixPattern(ind), pattern_type: 'stix', valid_from: ts(first), ...until,
-        confidence: ind.confidence_level === 'critical' ? 85 : 50, labels: [`cairnwatch-${ind.confidence_level}`, `role-${ind.role}`],
+        confidence: ind.confidence_level === 'critical' ? 85 : 50, labels: [`cairnwatch-${ind.confidence_level}`, `role-${ind.role}`, ...(ind.kind ? [`marker-kind-${ind.kind.replace(/_/g, '-')}`] : [])],
         external_references: srcRefs(ind.sources),
       });
       objects.push({ type: 'relationship', spec_version: '2.1', id: `relationship--${uuid5(`indicates:${c.id}:${ind.type}:${ind.value}`)}`, created: ts(first), modified: ts(first), created_by_ref: IDENTITY_ID, object_marking_refs: [TLP.id], relationship_type: 'indicates', source_ref: iid, target_ref: cid });
@@ -122,6 +122,14 @@ const MISP_TYPE = {
   marker: { type: 'pattern-in-file', category: 'Artifacts dropped', comment: 'Text found inside the malicious code.' },
   package: { type: 'text', category: 'Payload delivery', comment: 'Malicious or abused software package, written ecosystem:name (for example npm:name).' },
 };
+// MISP attribute for a marker, by kind. code_string (the default) keeps the type used since the first release.
+const MISP_MARKER_KIND = {
+  path: { type: 'filename', category: 'Artifacts dropped', comment: 'File path on the host.' },
+  host_artifact: { type: 'filename', category: 'Artifacts dropped', comment: 'File, service or account name on the host.' },
+  option_or_cron: { type: 'text', category: 'Persistence mechanism', comment: 'Database option name or scheduled task name.' },
+  http_marker: { type: 'text', category: 'Network activity', comment: 'HTTP header or similar request or response marker.' },
+};
+export const mispTypeOf = (i) => (i.type === 'marker' && MISP_MARKER_KIND[i.kind]) || MISP_TYPE[i.type];
 const ORGC = { name: 'Cairnwatch', uuid: uuid5('org:cairnwatch') };
 
 export function buildMisp(campaigns, removals = []) {
@@ -140,8 +148,8 @@ export function buildMisp(campaigns, removals = []) {
       Event: {
         uuid, ...head,
         Attribute: c.indicators.map((i) => ({
-          uuid: uuid5(`misp-attr:${c.id}:${i.type}:${i.value}`), ...MISP_TYPE[i.type], value: i.value, to_ids: i.confidence_level === 'critical',
-          ...(life(i).last_seen ? { last_seen: ts(life(i).last_seen) } : {}), timestamp: epoch, comment: [MISP_TYPE[i.type].comment, i.version_range ? `Affected versions: ${i.version_range}.` : '', `${i.confidence_level}; sources: ${i.sources.map((s) => s.publisher).join(', ')}`].filter(Boolean).join(' '),
+          uuid: uuid5(`misp-attr:${c.id}:${i.type}:${i.value}`), ...mispTypeOf(i), value: i.value, to_ids: i.confidence_level === 'critical',
+          ...(life(i).last_seen ? { last_seen: ts(life(i).last_seen) } : {}), timestamp: epoch, comment: [mispTypeOf(i).comment, i.role === 'persistence' ? 'Used to stay on the host.' : '', i.version_range ? `Affected versions: ${i.version_range}.` : '', `${i.confidence_level}; sources: ${i.sources.map((s) => s.publisher).join(', ')}`].filter(Boolean).join(' '),
         })),
       },
     };
@@ -152,7 +160,7 @@ export function buildMisp(campaigns, removals = []) {
 // ---------- CSV, one file per indicator type ----------
 export const CSV_FILES = { 'domains.csv': 'domain', 'contracts.csv': 'eth_address', 'hashes.csv': 'sha256', 'keys.csv': 'key_sha256', 'markers.csv': 'marker', 'packages.csv': 'package' };
 // Columns after the common ones, for the types that carry more. Added at the end so existing readers keep working.
-const CSV_EXTRA = { package: ['version_range'] };
+const CSV_EXTRA = { package: ['version_range'], marker: ['kind'] };
 const CSV_HEADER = ['value', 'type', 'role', 'campaign', 'confidence_level', 'last_seen', 'valid_until', 'publishers', 'source_urls'];
 // RFC 4180 quoting. A cell that starts with = + - @ or a control character gets a leading apostrophe so a spreadsheet does
 // not read it as a formula. The validator already limits values to safe characters; the guard is a second layer.

@@ -152,6 +152,7 @@ export function deriveOutputs(campaigns, removals, heldSamples = new Set()) {
         confidence_level: deriveLevel(ind, heldSamples),
         campaign: c.id,
         ...life(ind),
+        ...(ind.kind ? { kind: ind.kind } : {}),
         ...(ind.version_range ? { version_range: ind.version_range } : {}),
         sources: (ind.sources || []).map((s) => ({ publisher: s.publisher, url: s.url ?? null })),
       });
