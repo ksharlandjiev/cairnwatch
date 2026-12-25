@@ -16,14 +16,14 @@ import { deriveOutputs, listJson, readJson } from '../tools/lib/common.mjs';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SRC = path.join(HERE, 'fixtures', 'all-types');
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cw-all-'));
-fs.cpSync(path.join(SRC, 'campaigns'), path.join(root, 'campaigns'), { recursive: true });
+fs.cpSync(path.join(SRC, 'campaigns'), path.join(root, 'data', 'campaigns'), { recursive: true });
 const tool = (name) => spawnSync(process.execPath, [path.join(HERE, '..', 'tools', name), '--root', root], { encoding: 'utf8' });
 let n = 0;
 const t = (name, fn) => { fn(); n++; console.log(`ok - ${name}`); };
 
 try {
   assert.equal(tool('build-indicators.mjs').status, 0);
-  const campaigns = listJson(path.join(root, 'campaigns')).map(readJson);
+  const campaigns = listJson(path.join(root, 'data', 'campaigns')).map(readJson);
   const types = new Set(campaigns.flatMap((c) => c.indicators.map((i) => i.type)));
 
   t('the validator accepts the fixture and warns about the weak hashes', () => {

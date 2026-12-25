@@ -2,7 +2,7 @@
 // Example: build Splunk lookup files from the Cairnwatch indicator list.
 //   node connectors/splunk/build-lookup.mjs --dry-run                  print what would be written, write nothing
 //   node connectors/splunk/build-lookup.mjs --out <dir>                write the CSV lookups into <dir>
-// Options: --file <indicators.json> (default indicators/indicators.json)  --as-of YYYY-MM-DD (default today)
+// Options: --file <indicators.json> (default feeds/indicators/indicators.json)  --as-of YYYY-MM-DD (default today)
 // Writes cairnwatch_domains.csv (each domain and a *.domain row, for a WILDCARD(domain) lookup), cairnwatch_sha256.csv and
 // cairnwatch_user_agents.csv. Columns: the value, then campaign, confidence_level, last_seen, valid_until. Expired values
 // (valid_until before the as-of date) are left out, so rebuild the files on a schedule. No network, no credentials.
@@ -40,7 +40,7 @@ export function run(argv, log = console.log) {
   if (!isDate(asOf)) throw new Error('--as-of must be a date YYYY-MM-DD');
   const dry = argv.includes('--dry-run');
   if (!dry && !opt('--out')) throw new Error('give --out <dir> to write the files, or --dry-run');
-  const file = path.resolve(opt('--file') ?? path.join(ROOT, 'indicators', 'indicators.json'));
+  const file = path.resolve(opt('--file') ?? path.join(ROOT, 'feeds', 'indicators', 'indicators.json'));
   const { files, counts } = buildLookups(JSON.parse(fs.readFileSync(file, 'utf8')).indicators, asOf);
   log(`${dry ? 'dry run' : 'write'}: ${counts.domains} domains, ${counts.sha256} sha256 values, ${counts.user_agents} user agents; as of ${asOf}`);
   if (!dry) {

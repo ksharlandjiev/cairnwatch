@@ -66,8 +66,8 @@ t('git history: the tool reads campaigns at month boundaries from a temporary re
     const g = (...a) => execFileSync('git', ['-C', dir, ...a], { stdio: 'pipe', env: { ...process.env, GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@example.invalid', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@example.invalid' } });
     const commit = (date, msg) => { g('add', '-A'); execFileSync('git', ['-C', dir, 'commit', '-q', '-m', msg], { env: { ...process.env, GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@example.invalid', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@example.invalid', GIT_AUTHOR_DATE: date, GIT_COMMITTER_DATE: date } }); };
     g('init', '-q');
-    fs.mkdirSync(path.join(dir, 'campaigns'));
-    const write = (id, inds) => fs.writeFileSync(path.join(dir, 'campaigns', `${id}.json`), JSON.stringify({ id, name: `Campaign ${id}`, indicators: inds }));
+    fs.mkdirSync(path.join(dir, 'data', 'campaigns'), { recursive: true });
+    const write = (id, inds) => fs.writeFileSync(path.join(dir, 'data', 'campaigns', `${id}.json`), JSON.stringify({ id, name: `Campaign ${id}`, indicators: inds }));
     write('CW-C-0001', [dom('one.test', [src('A', 'a.test')])]);
     commit('2026-11-10T10:00:00Z', 'nov');
     write('CW-C-0001', [dom('one.test', [src('A', 'a.test')]), dom('two.test', [src('A', 'a.test')])]);
@@ -85,8 +85,8 @@ t('git history: the tool reads campaigns at month boundaries from a temporary re
     assert.throws(() => buildChangelog(dir, '2026-13'), /month/);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
-t('committed notes in changes/ pass the output guard and have the expected heading', () => {
-  const dir = path.join(ROOT, 'changes');
+t('committed notes in feeds/changes/ pass the output guard and have the expected heading', () => {
+  const dir = path.join(ROOT, 'feeds', 'changes');
   if (!fs.existsSync(dir)) return;
   for (const f of fs.readdirSync(dir).filter((x) => /^\d{4}-\d{2}\.md$/.test(x))) {
     const text = fs.readFileSync(path.join(dir, f), 'utf8');

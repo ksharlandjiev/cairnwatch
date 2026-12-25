@@ -67,8 +67,8 @@ await t('Sentinel refuses a payload with an IP address', () => {
 await t('the Sentinel script holds no credential and the real bundle yields only matchable indicators', () => {
   const code = fs.readFileSync(path.join(ROOT, 'connectors', 'sentinel', 'upload-indicators.mjs'), 'utf8');
   assert.ok(!/Bearer [A-Za-z0-9._-]{20,}/.test(code) && !/eyJ[A-Za-z0-9_-]{10,}/.test(code));
-  const real = JSON.parse(fs.readFileSync(path.join(ROOT, 'exports', 'stix-2.1', 'cairnwatch.json'), 'utf8'));
-  const { kept } = selectIndicators(real, fs.readFileSync(path.join(ROOT, 'exports', 'as-of.txt'), 'utf8').trim());
+  const real = JSON.parse(fs.readFileSync(path.join(ROOT, 'feeds', 'stix-2.1', 'cairnwatch.json'), 'utf8'));
+  const { kept } = selectIndicators(real, fs.readFileSync(path.join(ROOT, 'feeds', 'as-of.txt'), 'utf8').trim());
   assert.ok(kept.length > 0 && kept.every((o) => !/x-cairnwatch-/.test(o.pattern)));
 });
 await t('the Sentinel script runs from the command line in dry run mode', () => {
@@ -109,7 +109,7 @@ await t('the real indicator list builds Splunk lookups without an expired value'
   const { files } = splunk(['--dry-run', '--as-of', '2099-01-01'], () => {});
   assert.ok(files['cairnwatch_domains.csv'].split('\r\n').length >= 1);
   const today = new Date().toISOString().slice(0, 10);
-  const real = JSON.parse(fs.readFileSync(path.join(ROOT, 'indicators', 'indicators.json'), 'utf8')).indicators.filter((r) => r.type === 'domain' && r.valid_until && r.valid_until < today);
+  const real = JSON.parse(fs.readFileSync(path.join(ROOT, 'feeds', 'indicators', 'indicators.json'), 'utf8')).indicators.filter((r) => r.type === 'domain' && r.valid_until && r.valid_until < today);
   const now = splunk(['--dry-run'], () => {}).files['cairnwatch_domains.csv'];
   for (const r of real) assert.ok(!now.includes(`${r.value.toLowerCase()},`));
 });

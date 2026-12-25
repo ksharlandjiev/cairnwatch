@@ -1,3 +1,18 @@
 # tests
 
-`node tests/run.mjs` builds a temporary copy of the layout for each fixture, runs the real tools on it, and checks the exit code and the error text. It needs only Node 20+. The fixtures use reserved `.test` and `.invalid` names. It makes no network calls. `node tests/check-removals.mjs` tests the removal checker with fake DNS and HTTPS lookups, and `node tests/exports.mjs` tests the exports (STIX, MISP, CSV, static TAXII), the lifecycle dates and the website. `node tests/all-types.mjs` builds a fixture that uses every indicator type, marker kind and optional campaign field (`tests/fixtures/all-types/`) and checks the validator, lists, CSV, STIX, MISP and website; given a file name it also writes the fixture's STIX bundle, which CI runs through the OASIS validator. `node tests/taxii.mjs` checks the static TAXII 2.1 layout (required fields, ids, manifest against objects, references) without a network. `node tests/changelog.mjs` tests the monthly change note tool with fake snapshots and a temporary git repository. `node tests/exports-stix.mjs` tests the STIX attack-pattern objects and the `uses` and `related-to` relationships. `node tests/exports-detections.mjs` tests the generated Sigma, Suricata, KQL and SPL packs, the lookup files and the domain blocklist (headers, expiry, no IP addresses, format checks) and that the committed files match a rebuild for the date in `exports/as-of.txt`. `node tests/connectors.mjs` tests the Sentinel, Splunk and OpenCTI examples in dry-run mode and with a fake HTTP function, without a network. The source tier rules and the removal proof rules are cases in `tests/run.mjs`. `node tests/check-removals.mjs` also covers the registry statement for packages and the well-known file for URLs and host artifacts, with fake lookups. `node tests/expire.mjs` tests the stale value tool (dry run, `--apply`, `--retire`, `--out`) in temporary directories, and `node tests/quality-report.mjs` tests the quality report.
+Node 20+, no dependencies, no network calls. Fixtures use the reserved `.test` and `.invalid` names. Run one file with `node tests/<name>.mjs`. CI runs all of them (`.github/workflows/validate.yml`).
+
+| File | What it checks |
+|---|---|
+| `run.mjs` | Builds a temporary copy of the layout (`data/`, `feeds/`) for each fixture, runs the real tools on it and checks the exit code and the error text. Includes the source tier rules and the removal proof rules. |
+| `exports.mjs` | STIX, MISP, CSV, static TAXII, lifecycle dates and the website. |
+| `exports-stix.mjs` | STIX attack-pattern objects and the `uses` and `related-to` relationships. |
+| `exports-detections.mjs` | Sigma, Suricata, KQL and SPL packs, lookups and the domain blocklist: headers, expiry, no IP addresses, format, and that committed files match a rebuild for the date in `feeds/as-of.txt`. |
+| `all-types.mjs` | A fixture (`tests/fixtures/all-types/`) that uses every indicator type, marker kind and optional field. Given a file name, it writes the fixture's STIX bundle, which CI runs through the OASIS validator. |
+| `taxii.mjs` | The static TAXII 2.1 layout: required fields, ids, manifest against objects, references. |
+| `changelog.mjs` | The monthly change note tool, with fake snapshots and a temporary git repository. |
+| `check-removals.mjs` | The removal checker with fake DNS and HTTPS lookups, including the registry statement for packages and the well-known file for URLs and host artifacts. |
+| `expire.mjs` | The stale value tool: dry run, `--apply`, `--retire`, `--out`. |
+| `quality-report.mjs` | The quality report. |
+| `connectors.mjs` | The Sentinel, Splunk and OpenCTI examples in dry-run mode and with a fake HTTP function. |
+| `readme.mjs` | The numbers in `README.md` match the data, and the README is at most 80 lines. |

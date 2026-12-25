@@ -2,7 +2,7 @@
 // Example: upload Cairnwatch indicators to Microsoft Sentinel threat intelligence with the Upload Indicators (STIX objects) API.
 //   node connectors/sentinel/upload-indicators.mjs                     dry run (the default): no network, no credentials needed
 //   node connectors/sentinel/upload-indicators.mjs --send              send the batches
-// Options: --file <stix bundle> (default exports/stix-2.1/cairnwatch.json)  --as-of YYYY-MM-DD (default today)  --out <file> write the first batch as JSON
+// Options: --file <stix bundle> (default feeds/stix-2.1/cairnwatch.json)  --as-of YYYY-MM-DD (default today)  --out <file> write the first batch as JSON
 // Environment for --send (nothing is stored in this file):
 //   SENTINEL_WORKSPACE_ID    the Log Analytics workspace id (a GUID)
 //   SENTINEL_ACCESS_TOKEN    a Microsoft Entra bearer token for the audience https://management.azure.com (scope https://management.azure.com/.default).
@@ -46,7 +46,7 @@ export async function run(argv, env = {}, fetchFn = globalThis.fetch, log = cons
   const send = argv.includes('--send');
   const asOf = opt('--as-of') ?? today();
   if (!isDate(asOf)) throw new Error('--as-of must be a date YYYY-MM-DD');
-  const file = path.resolve(opt('--file') ?? path.join(ROOT, 'exports', 'stix-2.1', 'cairnwatch.json'));
+  const file = path.resolve(opt('--file') ?? path.join(ROOT, 'feeds', 'stix-2.1', 'cairnwatch.json'));
   const { kept, skipped } = selectIndicators(JSON.parse(fs.readFileSync(file, 'utf8')), asOf);
   const parts = batches(kept);
   log(`${send ? 'send' : 'dry run'}: ${kept.length} indicators in ${parts.length} request(s); skipped ${skipped.expired} expired and ${skipped.custom_pattern} with a Cairnwatch custom pattern; as of ${asOf}`);

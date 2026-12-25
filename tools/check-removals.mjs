@@ -9,7 +9,7 @@
 //      answer: status kept, kept_basis two_independent_publishers_and_no_ownership_proof.
 //   4. 14 days or more old and nothing settled it: status removed (silence; the safe default is not to list).
 // A request with reason "expired" (written by tools/expire.mjs) is skipped: a maintainer settles it by hand.
-// "removed" also deletes the value from campaigns/, because the validator requires it.
+// "removed" also deletes the value from data/campaigns/, because the validator requires it.
 // The only network access is the proof lookup named in its own request: for a domain one DNS TXT query and one HTTPS GET of
 // /.well-known/cw-removal.txt (no redirects, 4 KB at most, never executed); for a url the same GET on the host of the URL; for a
 // host artifact the same GET on proof.domain; for a package one HTTPS GET of proof.url, which must be a page on the registry's own
@@ -122,11 +122,11 @@ export async function checkRemovals({ root, today, apply = false, deps, allowlis
   const isAllowlisted = makeAllowlist(readLines(allowlistFile ?? path.join(TOOLS_DIR, 'allowlist.txt')));
   const popular = makePopular(popularLines);
   const held = new Set(readLines(heldFile ?? path.join(TOOLS_DIR, 'held-samples.txt')).map((l) => l.toLowerCase()));
-  const campaigns = listJson(path.join(root, 'campaigns')).map((file) => ({ file, data: readJson(file) }));
+  const campaigns = listJson(path.join(root, 'data', 'campaigns')).map((file) => ({ file, data: readJson(file) }));
   const byKey = new Map();
   for (const c of campaigns) for (const i of c.data.indicators || []) byKey.set(keyOf(i.type, i.value), i);
   const results = [];
-  for (const file of listJson(path.join(root, 'removals'))) {
+  for (const file of listJson(path.join(root, 'data', 'removals'))) {
     const req = readJson(file);
     if (!['open', 'suspended'].includes(req.status)) continue;
     if (req.reason === 'expired') continue; // flagged by tools/expire.mjs: a maintainer settles it by hand (kept after re-verifying, or removed)

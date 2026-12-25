@@ -7,8 +7,8 @@ import { buildStix, buildTaxii, TAXII_COLLECTION_ID } from '../tools/build-expor
 import { listJson, readJson } from '../tools/lib/common.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const campaigns = listJson(path.join(ROOT, 'campaigns')).map(readJson);
-const removals = listJson(path.join(ROOT, 'removals')).map(readJson);
+const campaigns = listJson(path.join(ROOT, 'data', 'campaigns')).map(readJson);
+const removals = listJson(path.join(ROOT, 'data', 'removals')).map(readJson);
 const bundle = buildStix(campaigns, removals);
 const BASE = 'https://example.test/site';
 const files = buildTaxii(bundle, BASE);

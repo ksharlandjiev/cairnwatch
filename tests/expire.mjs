@@ -16,16 +16,16 @@ const node = (script, args) => spawnSync(process.execPath, [path.join(TOOLS, scr
 // The fixture has two values (a critical domain and a watch contract); every source was read on 2027-01-15.
 function layout(edit = () => {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cw-exp-'));
-  fs.mkdirSync(path.join(root, 'campaigns'));
+  fs.mkdirSync(path.join(root, 'data', 'campaigns'), { recursive: true });
   const c = JSON.parse(fs.readFileSync(path.join(HERE, 'fixtures', 'valid.json'), 'utf8'));
   edit(c);
-  fs.writeFileSync(path.join(root, 'campaigns', `${c.id}.json`), JSON.stringify(c, null, 2) + '\n');
+  fs.writeFileSync(path.join(root, 'data', 'campaigns', `${c.id}.json`), JSON.stringify(c, null, 2) + '\n');
   node('build-indicators.mjs', ['--root', root]);
   return root;
 }
 const exp = (root, today, ...more) => node('expire.mjs', ['--root', root, '--today', today, ...more]);
-const rms = (root) => (fs.existsSync(path.join(root, 'removals')) ? fs.readdirSync(path.join(root, 'removals')).filter((f) => f.endsWith('.json')).sort() : []);
-const campaign = (root) => JSON.parse(fs.readFileSync(path.join(root, 'campaigns', 'CW-C-9001.json'), 'utf8'));
+const rms = (root) => (fs.existsSync(path.join(root, 'data', 'removals')) ? fs.readdirSync(path.join(root, 'data', 'removals')).filter((f) => f.endsWith('.json')).sort() : []);
+const campaign = (root) => JSON.parse(fs.readFileSync(path.join(root, 'data', 'campaigns', 'CW-C-9001.json'), 'utf8'));
 
 await t('nothing is stale inside the window', () => {
   const root = layout();
@@ -68,7 +68,7 @@ await t('--apply writes suspended requests, keeps the campaign data, and the res
   const r = exp(root, '2027-08-01', '--apply');
   assert.equal(r.status, 0);
   assert.deepEqual(rms(root), ['RM-0001.json', 'RM-0002.json']);
-  const rm = JSON.parse(fs.readFileSync(path.join(root, 'removals', 'RM-0001.json'), 'utf8'));
+  const rm = JSON.parse(fs.readFileSync(path.join(root, 'data', 'removals', 'RM-0001.json'), 'utf8'));
   assert.equal(rm.reason, 'expired');
   assert.equal(rm.status, 'suspended');
   assert.equal(rm.status_date, '2027-08-01');
@@ -76,7 +76,7 @@ await t('--apply writes suspended requests, keeps the campaign data, and the res
   assert.equal(node('build-indicators.mjs', ['--root', root]).status, 0);
   const v = node('validate.mjs', ['--root', root]);
   assert.equal(v.status, 0, v.stdout + v.stderr);
-  assert.doesNotMatch(fs.readFileSync(path.join(root, 'indicators', 'domains.txt'), 'utf8'), /delivery-fixture/);
+  assert.doesNotMatch(fs.readFileSync(path.join(root, 'feeds', 'indicators', 'domains.txt'), 'utf8'), /delivery-fixture/);
 });
 
 await t('a flagged value is not flagged twice, and ids continue after the last one', () => {
@@ -89,7 +89,7 @@ await t('a flagged value is not flagged twice, and ids continue after the last o
 await t('a value re-verified as kept gets a new last_seen and is not flagged', () => {
   const root = layout();
   exp(root, '2027-08-01', '--apply');
-  const f = path.join(root, 'removals', 'RM-0001.json');
+  const f = path.join(root, 'data', 'removals', 'RM-0001.json');
   const rm = JSON.parse(fs.readFileSync(f, 'utf8'));
   Object.assign(rm, { status: 'kept', kept_basis: 're_verified_attacker_infrastructure', status_date: '2027-08-05' });
   fs.writeFileSync(f, JSON.stringify(rm, null, 2));
@@ -129,7 +129,7 @@ await t('flagged values appear in no generated file: lists, CSV, STIX, MISP, TAX
   const leaks = ['indicators', 'exports', '_site'].filter((d) => fs.existsSync(path.join(root, d))).flatMap((d) => walk(path.join(root, d)))
     .filter((f) => /delivery-fixture\.test|0x1111111111111111111111111111111111111111/i.test(fs.readFileSync(f, 'utf8')));
   assert.deepEqual(leaks, []);
-  assert.ok(fs.existsSync(path.join(root, 'exports', 'stix-2.1', 'cairnwatch.json')));
+  assert.ok(fs.existsSync(path.join(root, 'feeds', 'stix-2.1', 'cairnwatch.json')));
 });
 
 await t('the removal checker leaves requests with reason expired alone', async () => {
@@ -137,7 +137,7 @@ await t('the removal checker leaves requests with reason expired alone', async (
   exp(root, '2027-08-01', '--apply');
   const results = await checkRemovals({ root, today: '2028-01-01', apply: true, deps: { resolveTxt: async () => { throw new Error('no network'); }, fetchText: async () => { throw new Error('no network'); } } });
   assert.deepEqual(results, []);
-  assert.equal(JSON.parse(fs.readFileSync(path.join(root, 'removals', 'RM-0001.json'), 'utf8')).status, 'suspended');
+  assert.equal(JSON.parse(fs.readFileSync(path.join(root, 'data', 'removals', 'RM-0001.json'), 'utf8')).status, 'suspended');
 });
 
 console.log(`all ${n} expire tests passed`);

@@ -6,7 +6,7 @@
 //   1. its valid_until (its own, or last_seen plus 180 days) is before today, or
 //   2. it has no last_seen and no valid_until, and its newest source was read more than --days days ago (default 180).
 // --apply flags each stale value through the normal removal mechanism: a request RM-NNNN with reason "expired" and status
-// "suspended". A suspended request takes the value out of the generated files at once, and nothing is deleted from campaigns/
+// "suspended". A suspended request takes the value out of the generated files at once, and nothing is deleted from data/campaigns/
 // or from git history. A maintainer then settles the request by hand: "kept" with kept_basis re_verified_attacker_infrastructure
 // (its status_date becomes the new last_seen) or "removed" (and the value is deleted from the campaign). tools/check-removals.mjs
 // leaves requests with reason "expired" alone.
@@ -57,7 +57,7 @@ export function applyStale({ root, today, stale, retire = [], removals, campaign
   let n = nextId(removals);
   const written = [];
   const skipped = [];
-  const dir = path.join(root, 'removals');
+  const dir = path.join(root, 'data', 'removals');
   for (const s of stale) {
     if (s.value.length > 128) { skipped.push(s); continue; }
     const id = `RM-${String(n++).padStart(4, '0')}`;
@@ -88,7 +88,7 @@ export function toMarkdown({ stale, retire }, { today, days }) {
     '| Campaign | Type | Value | Why |', '| --- | --- | --- | --- |',
     ...stale.map((s) => `| ${s.campaign} | ${s.type} | \`${s.value.replace(/[`|\\]/g, '')}\` | ${s.detail} |`),
     '',
-    'A maintainer runs `node tools/expire.mjs --apply` to flag them (suspended removal requests, no history deleted), then re-verifies or removes each one. See MAINTAINING.md.',
+    'A maintainer runs `node tools/expire.mjs --apply` to flag them (suspended removal requests, no history deleted), then re-verifies or removes each one. See docs/MAINTAINING.md.',
   ];
   if (retire.length) lines.push('', `Campaigns where every value is stale: ${retire.join(', ')} (\`--retire\` retires them).`);
   return lines.join('\n') + '\n';

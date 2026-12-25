@@ -67,7 +67,7 @@ Never list: victim sites, popular sites, CDNs, analytics, cloud, big platforms, 
 Contract and wallet addresses are their own indicator type (`eth_address`, role `contract` or `wallet`). Only an address that attackers deploy or control is listed. The address of a public RPC provider or any other shared node is never listed, so a shared node is not blocked by mistake. List the attacker's contract, never the endpoint used to reach it.
 
 ## Required fields
-A submission is a JSON file in `submissions/` that matches `schema/submission.schema.json`. For each indicator:
+A submission is a JSON file in `data/submissions/` that matches `schema/submission.schema.json`. For each indicator:
 
 | Field | Rule |
 |---|---|
@@ -119,7 +119,7 @@ Websites and web applications: skimmers, injected loaders, backdoors in shops an
 - A report that names the host and shows how the script reaches the page.
 - Not enough on its own: a forum post, a social media thread, or a list of sites without evidence about the attacker.
 
-**Worked example** (`submissions/YYYY-MM-DD-short-slug.json`)
+**Worked example** (`data/submissions/YYYY-MM-DD-short-slug.json`)
 ```json
 {
   "schema_version": 1,
@@ -173,7 +173,7 @@ Servers, workstations and mobile devices: malware, persistence and hands-on-keyb
 - Incident reports with evidence from the host, such as The DFIR Report, vendor research teams and national CERT advisories.
 - A report that gives the artifact name and says what created it.
 
-**Worked example** (`submissions/YYYY-MM-DD-short-slug.json`)
+**Worked example** (`data/submissions/YYYY-MM-DD-short-slug.json`)
 ```json
 {
   "schema_version": 1,
@@ -237,7 +237,7 @@ Cloud accounts, identity providers, tokens and keys: account takeover and abuse 
 - Identity provider and cloud vendor incident reports, threat intelligence teams and national CERTs.
 - A report that ties the domain to the campaign and says what the domain does.
 
-**Worked example** (`submissions/YYYY-MM-DD-short-slug.json`)
+**Worked example** (`data/submissions/YYYY-MM-DD-short-slug.json`)
 ```json
 {
   "schema_version": 1,
@@ -289,7 +289,7 @@ Packages, build systems, update channels and plugins.
 - Registry security teams, package scanning vendors and the maintainers of the package.
 - A report that names the exact versions.
 
-**Worked example** (`submissions/YYYY-MM-DD-short-slug.json`)
+**Worked example** (`data/submissions/YYYY-MM-DD-short-slug.json`)
 ```json
 {
   "schema_version": 1,
@@ -342,7 +342,7 @@ AI agents, their tools, prompts and model supply chain.
 - Reports that publish the hash or the package name. A report that only shows the prompt text cannot be used for a prompt hash. Describe the behaviour in `detection_hints` instead.
 - Registry operators and security research teams.
 
-**Worked example** (`submissions/YYYY-MM-DD-short-slug.json`)
+**Worked example** (`data/submissions/YYYY-MM-DD-short-slug.json`)
 ```json
 {
   "schema_version": 1,
@@ -406,7 +406,7 @@ Network devices and traffic: edge appliances and command and control.
 - Vendor advisories for the device, national CERT advisories and network security research teams.
 - A report that gives the fingerprint and says which implant presents it.
 
-**Worked example** (`submissions/YYYY-MM-DD-short-slug.json`)
+**Worked example** (`data/submissions/YYYY-MM-DD-short-slug.json`)
 ```json
 {
   "schema_version": 1,
@@ -456,7 +456,7 @@ Network devices and traffic: edge appliances and command and control.
 7. No claim that a site is safe or clean.
 8. No lists of infected sites.
 9. One record per indicator. A value listed in two campaigns is rejected.
-10. Files in `indicators/` are generated. If you change them by hand, CI fails.
+10. Files in `feeds/indicators/` are generated. If you change them by hand, CI fails.
 
 ## How confidence is decided
 Code decides. You do not choose it.
@@ -477,11 +477,11 @@ This database is for known, public campaigns. It must not become a how-to for at
 ## Removal and corrections
 A domain owner (or anyone) can ask for removal of a value that is wrong. This is automatic by rule. No analyst reads it.
 
-1. **Open a request.** Add `removals/RM-NNNN.json` (see `removals/README.md`) in a pull request, or use the "Removal request" issue form. Choose a reason: `not_malicious`, `shared_or_popular_service`, `victim_not_attacker`, `wrong_campaign`, `other`. Do not include personal data.
-2. **Effect at once.** A valid request with status `open` or `suspended` removes the value from `indicators/` and from rule packs at the next build (target: within 1 working day). The validator and the generator apply this. No approval is needed first. Unknown means hold.
-3. **Ownership proof (optional, strongest).** For a domain, publish a DNS TXT record `cw-removal=<token>` or a file at `/.well-known/cw-removal.txt` containing the token from your request. An automated checker (`tools/check-removals.mjs`, see `MAINTAINING.md`), run by the project, looks for it. It is not part of this repository's CI because CI makes no network calls.
+1. **Open a request.** Add `data/removals/RM-NNNN.json` (see `data/removals/README.md`) in a pull request, or use the "Removal request" issue form. Choose a reason: `not_malicious`, `shared_or_popular_service`, `victim_not_attacker`, `wrong_campaign`, `other`. Do not include personal data.
+2. **Effect at once.** A valid request with status `open` or `suspended` removes the value from `feeds/indicators/` and from rule packs at the next build (target: within 1 working day). The validator and the generator apply this. No approval is needed first. Unknown means hold.
+3. **Ownership proof (optional, strongest).** For a domain, publish a DNS TXT record `cw-removal=<token>` or a file at `/.well-known/cw-removal.txt` containing the token from your request. An automated checker (`tools/check-removals.mjs`, see `docs/MAINTAINING.md`), run by the project, looks for it. It is not part of this repository's CI because CI makes no network calls.
 4. **Resolution by rule, within 7 days of the request:**
-   - Proof found, or the value fails an allowlist or popularity rule: status `removed`. The value is deleted from `campaigns/`. It can be listed again only with a new independent source dated after the removal.
+   - Proof found, or the value fails an allowlist or popularity rule: status `removed`. The value is deleted from `data/campaigns/`. It can be listed again only with a new independent source dated after the removal.
    - Value re-verified by the project's checker as attacker infrastructure and no proof given: status `kept` with `kept_basis`. The value returns to the generated files.
 5. **Silence.** If nothing settles the request within 14 days, the value stays out and the entry expires. The safe default is not to list.
 6. **Mistakes in text.** Open a correction issue or a pull request. The same validator rules apply.
@@ -490,7 +490,7 @@ A domain owner (or anyone) can ask for removal of a value that is wrong. This is
 By contributing you confirm you have the right to submit the material and you license it under the terms in `LICENSE.md` (data CC BY 4.0, rules DRL 1.1, tools Apache-2.0). Sign each commit with `git commit -s` (Developer Certificate of Origin).
 
 ## Making a pull request
-1. Add one file in `submissions/` (or `removals/`). Do not touch `indicators/`.
+1. Add one file in `data/submissions/` (or `data/removals/`). Do not touch `feeds/indicators/`.
 2. Run `node tools/validate.mjs` (Node 20 or later, no installs).
 3. Open the pull request. Read the CI result. Fix what it names.
 

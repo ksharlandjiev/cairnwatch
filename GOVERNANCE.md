@@ -22,7 +22,7 @@ Code decides whether a record is valid and how confident it is. People decide th
 2. The pull request carries a written rationale: what problem it solves, what it costs, which alternatives were rejected, and what happens to existing data.
 3. The `schema_version` rule:
    - A change that only adds optional fields, optional values or new indicator types keeps `schema_version` as it is. Existing records stay valid without any edit.
-   - A change that removes a field, renames a field, changes what a field means, makes an optional field required, or makes an existing record invalid raises `schema_version`. It also needs a migration note in `MAINTAINING.md` and an entry in the monthly change note.
+   - A change that removes a field, renames a field, changes what a field means, makes an optional field required, or makes an existing record invalid raises `schema_version`. It also needs a migration note in `docs/MAINTAINING.md` and an entry in the monthly change note.
 4. A maintainer other than the author approves the pull request. While there is a single maintainer, the pull request stays open for at least 7 days for public comment before it is merged.
 5. Rules that protect people are not changed to make data easier to add. These are the honesty rules below, the ban on IP addresses, the ban on victim names and shared services, and the ban on details of unpatched vulnerabilities. A change to one of them needs the owner's written approval in the pull request.
 
@@ -36,7 +36,7 @@ A dispute is a claim that a record is wrong or unfair, for example a wrong attri
 5. A value that is a plain false positive, for example a domain that is not attacker infrastructure, does not need a dispute. Use the removal flow.
 
 ## Removals
-The removal flow in `CONTRIBUTING.md` and `removals/README.md` applies as written. Code decides:
+The removal flow in `CONTRIBUTING.md` and `data/removals/README.md` applies as written. Code decides:
 
 - A valid request takes effect at the next build.
 - Proof, an allow-list rule or a popularity rule leads to `removed`. A re-verified attacker value with no proof leads to `kept`, with the basis written in the record.

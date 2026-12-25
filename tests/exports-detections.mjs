@@ -62,7 +62,7 @@ t('expired values never appear in any file; a value expiring on the as-of date i
     assert.ok(!body.includes('gone.test'), rel);
     assert.ok(!body.includes('b'.repeat(64)), rel);
   }
-  assert.ok(text('blocklist/domains.txt').includes('edge.test'));
+  assert.ok(text('blocklists/domains.txt').includes('edge.test'));
   const later = build(full, '2027-01-11');
   for (const [rel, body] of Object.entries(later)) assert.ok(!body.includes('edge.test'), rel);
 });
@@ -130,13 +130,13 @@ t('sha256 and package lists are plain lookup files with a header and only active
   assert.ok(pkg.includes('npm:@fixture/loader\tCW-C-9301\twatch'));
 });
 t('the blocklist has only active attacker_infra domains and never a shared service', () => {
-  const plain = text('blocklist/domains.txt').split('\n').filter((l) => l && !l.startsWith('#'));
+  const plain = text('blocklists/domains.txt').split('\n').filter((l) => l && !l.startsWith('#'));
   assert.deepEqual(plain, ['edge.test', 'live-one.test', 'live-two.test']);
-  assert.deepEqual(text('blocklist/domains-critical.txt').split('\n').filter((l) => l && !l.startsWith('#')), ['live-two.test']);
-  const zone = text('blocklist/rpz.zone').split('\n').filter((l) => l && !l.startsWith(';'));
+  assert.deepEqual(text('blocklists/domains-critical.txt').split('\n').filter((l) => l && !l.startsWith('#')), ['live-two.test']);
+  const zone = text('blocklists/rpz.zone').split('\n').filter((l) => l && !l.startsWith(';'));
   assert.ok(zone[0].startsWith('$TTL') && zone[1].includes('SOA') && zone[2].includes(' NS '));
   assert.deepEqual(zone.slice(3), ['edge.test CNAME .', '*.edge.test CNAME .', 'live-one.test CNAME .', '*.live-one.test CNAME .', 'live-two.test CNAME .', '*.live-two.test CNAME .']);
-  assert.ok(!text('blocklist/domains.txt').includes('jsdelivr') && !text('blocklist/domains.txt').includes('sample-role'));
+  assert.ok(!text('blocklists/domains.txt').includes('jsdelivr') && !text('blocklists/domains.txt').includes('sample-role'));
 });
 t('a campaign with nothing usable gets no pack file, and the output is deterministic', () => {
   const some = build([row('domain', 'x.test', { valid_until: '2020-01-01' })]);
@@ -144,16 +144,16 @@ t('a campaign with nothing usable gets no pack file, and the output is determini
   assert.equal(JSON.stringify(build(full)), JSON.stringify(build(full)));
 });
 // ---- committed files ----
-const asOfFile = path.join(ROOT, 'exports', 'as-of.txt');
-t('the committed packs match a rebuild for the date in exports/as-of.txt', () => {
+const asOfFile = path.join(ROOT, 'feeds', 'as-of.txt');
+t('the committed packs match a rebuild for the date in feeds/as-of.txt', () => {
   const asOf = fs.readFileSync(asOfFile, 'utf8').trim();
   const { campaigns, removals } = loadRoot(ROOT);
   const held = new Set(readLines(path.join(ROOT, 'tools', 'held-samples.txt')).map((l) => l.toLowerCase()));
   const built = buildDetections(deriveOutputs(campaigns, removals, held).rows, campaigns.map((c) => c.data), asOf, ALLOW);
-  for (const [rel, body] of Object.entries(built)) assert.equal(fs.readFileSync(path.join(ROOT, 'exports', rel), 'utf8'), body, rel);
+  for (const [rel, body] of Object.entries(built)) assert.equal(fs.readFileSync(path.join(ROOT, 'feeds', rel), 'utf8'), body, rel);
   const onDisk = [];
-  const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).forEach((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : onDisk.push(path.relative(path.join(ROOT, 'exports'), path.join(d, e.name)))));
-  walk(path.join(ROOT, 'exports', 'detections')); walk(path.join(ROOT, 'exports', 'blocklist'));
+  const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).forEach((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : onDisk.push(path.relative(path.join(ROOT, 'feeds'), path.join(d, e.name)))));
+  walk(path.join(ROOT, 'feeds', 'detections')); walk(path.join(ROOT, 'feeds', 'blocklists'));
   assert.deepEqual(onDisk.sort(), Object.keys(built).sort());
 });
 t('no committed pack or blocklist holds a value that has expired as of today', () => {
@@ -161,7 +161,7 @@ t('no committed pack or blocklist holds a value that has expired as of today', (
   const { campaigns, removals } = loadRoot(ROOT);
   const rows = deriveOutputs(campaigns, removals, new Set()).rows.filter((r) => r.valid_until && r.valid_until < today);
   const dir = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? dir(path.join(d, e.name)) : [path.join(d, e.name)]));
-  const bodies = [...dir(path.join(ROOT, 'exports', 'detections')), ...dir(path.join(ROOT, 'exports', 'blocklist'))].map((f) => [f, fs.readFileSync(f, 'utf8')]);
+  const bodies = [...dir(path.join(ROOT, 'feeds', 'detections')), ...dir(path.join(ROOT, 'feeds', 'blocklists'))].map((f) => [f, fs.readFileSync(f, 'utf8')]);
   for (const r of rows) for (const [f, b] of bodies) assert.ok(!b.toLowerCase().includes(r.value.toLowerCase()), `${r.value} expired ${r.valid_until} but is in ${f}; rebuild with node tools/build-exports.mjs`);
 });
 t('the real data builds all pack types without an IP address', () => {

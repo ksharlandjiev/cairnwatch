@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// Generates standard exports from campaigns/. Never edit exports/ by hand; CI checks they are up to date.
-//   exports/stix-2.1/cairnwatch.json   STIX 2.1 bundle (OASIS): identity, TLP marking, campaigns, indicators,
+// Generates standard exports from data/campaigns/. Never edit feeds/ by hand; CI checks they are up to date.
+//   feeds/stix-2.1/cairnwatch.json   STIX 2.1 bundle (OASIS): identity, TLP marking, campaigns, indicators,
 //                                     attack patterns (MITRE ATT&CK), relationships
-//   exports/misp/manifest.json        MISP feed: one event per campaign
-//   exports/misp/<uuid>.json
-//   exports/csv/<type>.csv            plain CSV, one file per indicator type
-//   exports/detections/, exports/blocklist/   generated Sigma, Suricata, KQL and SPL packs, lookups, domain blocklist (tools/build-exports-detections.mjs)
-//   exports/as-of.txt                 the date used to decide what has expired; rebuild with --as-of <that date> for a repeatable result
+//   feeds/misp/manifest.json        MISP feed: one event per campaign
+//   feeds/misp/<uuid>.json
+//   feeds/csv/<type>.csv            plain CSV, one file per indicator type
+//   feeds/detections/, feeds/blocklists/   generated Sigma, Suricata, KQL and SPL packs, lookups, domain blocklist (tools/build-exports-detections.mjs)
+//   feeds/as-of.txt                 the date used to decide what has expired; rebuild with --as-of <that date> for a repeatable result
 // The static TAXII 2.1 layout is built from the STIX bundle by buildTaxii() and written into the website by tools/build-site.mjs.
 // Ids are UUIDv5 from fixed names and timestamps come from the records, so the output only changes when the data does.
 // Node 20+, no dependencies.
@@ -19,7 +19,7 @@ import { CASE_KEPT_TYPES, DEFAULT_ROOT, escapeRegex, isDate, TOOLS_DIR, deriveOu
 
 const args = parseArgs(process.argv.slice(2));
 const ROOT = path.resolve(args.root ?? DEFAULT_ROOT);
-const OUT = path.resolve(args.out ?? path.join(ROOT, 'exports'));
+const OUT = path.resolve(args.out ?? path.join(ROOT, 'feeds'));
 const PROJECT_URL = 'https://github.com/ksharlandjiev/cairnwatch';
 
 // Stable ids: a hash of a fixed name in a project namespace, formatted as a UUID version 4, which STIX 2.1 recommends
@@ -72,7 +72,7 @@ export function stixPattern(ind) {
   switch (ind.type) {
     case 'domain': return `[domain-name:value = '${esc(ind.value)}']`;
     case 'sha256': return `[file:hashes.'SHA-256' = '${esc(ind.value.toLowerCase())}']`;
-    // No STIX cyber-observable for smart-contract addresses or code markers: custom x- types, documented in README.
+    // No STIX cyber-observable for smart-contract addresses or code markers: custom x- types, documented in docs/REFERENCE.md.
     case 'md5': return `[file:hashes.MD5 = '${esc(ind.value.toLowerCase())}']`;
     case 'sha1': return `[file:hashes.'SHA-1' = '${esc(ind.value.toLowerCase())}']`;
     case 'eth_address': return `[x-cairnwatch-eth-address:value = '${esc(ind.value)}']`;
@@ -113,7 +113,7 @@ export function buildStix(allCampaigns, removals = []) {
       name: c.name, description: c.summary, ...(c.aliases?.length ? { aliases: c.aliases } : {}),
       ...(c.first_seen ? { first_seen: ts(c.first_seen.length === 7 ? `${c.first_seen}-01` : c.first_seen) } : {}),
       ...(c.last_seen ? { last_seen: ts(c.last_seen.length === 7 ? `${c.last_seen}-01` : c.last_seen) } : {}),
-      external_references: [{ source_name: 'cairnwatch', external_id: c.id, url: `${PROJECT_URL}/blob/main/campaigns/${c.id}.json` }, ...c.references.map((r) => ({ source_name: r.publisher, ...(r.url ? { url: r.url } : {}) })), ...(c.detections ?? []).map((d) => ({ source_name: `${d.kind} detection`, url: d.url, description: d.quote }))],
+      external_references: [{ source_name: 'cairnwatch', external_id: c.id, url: `${PROJECT_URL}/blob/main/data/campaigns/${c.id}.json` }, ...c.references.map((r) => ({ source_name: r.publisher, ...(r.url ? { url: r.url } : {}) })), ...(c.detections ?? []).map((d) => ({ source_name: `${d.kind} detection`, url: d.url, description: d.quote }))],
       extensions: { [EXT_ID]: { extension_type: 'property-extension', platforms: c.platforms, check_steps: c.check_steps, fix_steps: c.fix_steps, ...(c.survives_file_restore ? { survives_file_restore: c.survives_file_restore.value, survives_file_restore_note: c.survives_file_restore.note } : {}), ...(c.automation ? { automation: c.automation } : {}), ...(c.scope?.length ? { scope: c.scope } : {}), ...(c.targets?.length ? { targets: c.targets } : {}), ...(c.tooling?.length ? { tooling: c.tooling } : {}) } },
     });
     // related campaigns: a STIX related-to relationship, only when the other record is in the same bundle
@@ -301,8 +301,8 @@ function write(file, data) {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const campaigns = listJson(path.join(ROOT, 'campaigns')).map(readJson);
-  const removals = listJson(path.join(ROOT, 'removals')).map(readJson);
+  const campaigns = listJson(path.join(ROOT, 'data', 'campaigns')).map(readJson);
+  const removals = listJson(path.join(ROOT, 'data', 'removals')).map(readJson);
   const stix = buildStix(campaigns, removals);
   write(path.join(OUT, 'stix-2.1', 'cairnwatch.json'), stix);
   const misp = buildMisp(campaigns, removals);
@@ -317,11 +317,11 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     fs.writeFileSync(path.join(OUT, 'csv', name), text);
   }
   // Generated detection packs and the domain blocklist. The as-of date decides what has expired. It defaults to today (UTC) and is
-  // written to exports/as-of.txt; CI rebuilds with the date in that file, so the check does not change from one day to the next.
+  // written to feeds/as-of.txt; CI rebuilds with the date in that file, so the check does not change from one day to the next.
   const asOf = typeof args['as-of'] === 'string' ? args['as-of'] : new Date().toISOString().slice(0, 10);
   if (!isDate(asOf)) throw new Error(`--as-of must be a date YYYY-MM-DD, got ${asOf}`);
   fs.rmSync(path.join(OUT, 'detections'), { recursive: true, force: true });
-  fs.rmSync(path.join(OUT, 'blocklist'), { recursive: true, force: true });
+  fs.rmSync(path.join(OUT, 'blocklists'), { recursive: true, force: true });
   const packs = buildDetections(deriveOutputs(loaded, loadedRemovals, held).rows, campaigns, asOf, path.join(TOOLS_DIR, 'allowlist.txt'));
   for (const [rel, text] of Object.entries(packs)) {
     fs.mkdirSync(path.dirname(path.join(OUT, rel)), { recursive: true });

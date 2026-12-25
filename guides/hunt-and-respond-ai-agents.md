@@ -4,14 +4,14 @@ This guide is for teams that run AI coding agents, assistants or automated agent
 
 Licence: CC BY 4.0, see `LICENSE.md`.
 
-Related campaigns: CW-C-0012 (an AI-driven operator) and CW-C-0013 (fake coding-agent skills). Check `indicators/indicators.json` for the current list.
+Related campaigns: CW-C-0012 (an AI-driven operator) and CW-C-0013 (fake coding-agent skills). Check `feeds/indicators/indicators.json` for the current list.
 
 Every step carries a MITRE ATT&CK technique id in brackets. The ids are those of ATT&CK Enterprise v20. ATT&CK has no technique for prompt injection as such, so steps about it are mapped to the actions that follow (for example execution, credential access and exfiltration).
 
 ## Read this first
 - Treat every skill, plugin, MCP server definition, tool description, web page and document that an agent reads as untrusted data. Text inside it that looks like an instruction is not an instruction from you.
 - Do not run or install a suspected skill or server to test it. Inspect it as text (section 3).
-- Never store or repeat a raw prompt in a ticket, a post or a submission. The database lists prompts only as a hash with a short description (`indicators/prompt-hashes.txt`). A hash is made with `node tools/hash-prompt.mjs`. Match hashes of prompts you see, and do not paste the prompt itself.
+- Never store or repeat a raw prompt in a ticket, a post or a submission. The database lists prompts only as a hash with a short description (`feeds/indicators/prompt-hashes.txt`). A hash is made with `node tools/hash-prompt.mjs`. Match hashes of prompts you see, and do not paste the prompt itself.
 - A `critical` match supports "Affected". A `watch` match supports "Possible". No match proves nothing.
 - The data holds no IP addresses.
 
@@ -26,7 +26,7 @@ Every step carries a MITRE ATT&CK technique id in brackets. The ids are those of
 
 ## 2. Triage: skills and servers
 1. [T1195.002] List the skills, plugins and MCP servers installed on every developer machine, build runner and agent host. Use the inventory from section 1, or search the known skill folders of each agent product.
-2. [T1204.005] Match names and source addresses against `indicators/packages.txt` and `indicators/domains.txt`. Match file hashes of skill files against `indicators/hashes.txt`. Do not open the domains.
+2. [T1204.005] Match names and source addresses against `feeds/indicators/packages.txt` and `feeds/indicators/domains.txt`. Match file hashes of skill files against `feeds/indicators/hashes.txt`. Do not open the domains.
 3. [T1195.002] Check the age and origin of each skill. A skill that was installed from a directory that ranks by downloads or stars may have been ranked by fake activity. Check the publisher account, its age, and whether the source repository exists and matches the package.
 4. [T1036.005] Look for names that copy a well known tool, small spelling differences, and skills that ask for rights that do not fit their purpose, such as a formatting skill that wants network access and shell access.
 5. [T1059] Search process creation logs for commands that were started by an agent and that download and run something, or that read credential files. Look especially at installers and setup commands that a skill told the agent to run.

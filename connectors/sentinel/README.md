@@ -1,6 +1,6 @@
 # Microsoft Sentinel: upload indicators
 
-`upload-indicators.mjs` reads the STIX 2.1 bundle (`exports/stix-2.1/cairnwatch.json`) and uploads the indicators to Microsoft Sentinel threat intelligence with the Upload Indicators (STIX objects) API.
+`upload-indicators.mjs` reads the STIX 2.1 bundle (`feeds/stix-2.1/cairnwatch.json`) and uploads the indicators to Microsoft Sentinel threat intelligence with the Upload Indicators (STIX objects) API.
 
 ```
 node connectors/sentinel/upload-indicators.mjs              # dry run, the default: counts only, no network
