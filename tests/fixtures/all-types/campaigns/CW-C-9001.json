@@ -1,0 +1,371 @@
+{
+  "schema_version": 1,
+  "id": "CW-C-9001",
+  "name": "Fixture campaign for validator tests",
+  "summary": "This record exists only to test the validator. It uses reserved test names.",
+  "first_seen": "2027-01",
+  "last_seen": null,
+  "platforms": [
+    "any"
+  ],
+  "entry_vector": "unknown",
+  "indicators": [
+    {
+      "type": "domain",
+      "value": "delivery-fixture.test",
+      "role": "attacker_infra",
+      "confidence_level": "critical",
+      "sources": [
+        {
+          "url": "https://publisher-one.test/report",
+          "publisher": "Publisher One",
+          "retrieved": "2027-01-15",
+          "quote": "delivery host delivery-fixture[.]test serves the loader"
+        },
+        {
+          "url": "https://publisher-two.test/post",
+          "publisher": "Publisher Two",
+          "retrieved": "2027-01-15",
+          "quote": "payload comes from delivery-fixture.test"
+        }
+      ]
+    },
+    {
+      "type": "eth_address",
+      "value": "0x1111111111111111111111111111111111111111",
+      "role": "contract",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://publisher-one.test/report",
+          "publisher": "Publisher One",
+          "retrieved": "2027-01-15",
+          "quote": "Contract: 0x1111111111111111111111111111111111111111"
+        }
+      ]
+    },
+    {
+      "type": "package",
+      "value": "npm:@fixture-scope/loader",
+      "role": "kit",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://publisher-one.test/report",
+          "publisher": "Publisher One",
+          "retrieved": "2027-01-15",
+          "quote": "@fixture-scope/loader"
+        }
+      ],
+      "version_range": ">=1.2.0 <1.4.1"
+    },
+    {
+      "type": "package",
+      "value": "pypi:fixture.lib",
+      "role": "attacker_infra",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://publisher-one.test/report",
+          "publisher": "Publisher One",
+          "retrieved": "2027-01-15",
+          "quote": "fixture.lib"
+        }
+      ]
+    },
+    {
+      "type": "prompt_sha256",
+      "value": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "role": "kit",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://publisher-one.test/report",
+          "publisher": "Publisher One",
+          "retrieved": "2027-01-15",
+          "quote": "sha eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+        }
+      ],
+      "description": "Asks an agent to read credential files"
+    },
+    {
+      "type": "md5",
+      "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://publisher-one.test/report",
+          "publisher": "Publisher One",
+          "retrieved": "2027-01-15",
+          "quote": "md5 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    {
+      "type": "sha1",
+      "value": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://publisher-one.test/report",
+          "publisher": "Publisher One",
+          "retrieved": "2027-01-15",
+          "quote": "sha1 bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ]
+    },
+    {
+      "type": "marker",
+      "value": "/var/tmp/.fixture-dropper",
+      "role": "persistence",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://publisher-one.test/report",
+          "publisher": "Publisher One",
+          "retrieved": "2027-01-15",
+          "quote": "/var/tmp/.fixture-dropper"
+        }
+      ],
+      "kind": "path"
+    },
+    {
+      "type": "url",
+      "value": "https://loader-fixture.test/a/load.js",
+      "role": "attacker_infra",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://publisher-one.test/report",
+          "publisher": "Publisher One",
+          "retrieved": "2027-01-15",
+          "quote": "https://loader-fixture.test/a/load.js"
+        }
+      ]
+    },
+    {
+      "type": "host_artifact",
+      "value": "Global\\FixtureMutex_42",
+      "role": "kit",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://publisher-one.test/report",
+          "publisher": "Publisher One",
+          "retrieved": "2027-01-15",
+          "quote": "Global\\FixtureMutex_42"
+        }
+      ],
+      "kind": "mutex"
+    },
+    {
+      "type": "host_artifact",
+      "value": "HKCU\\Software\\Fixture\\Run",
+      "role": "persistence",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://publisher-one.test/report",
+          "publisher": "Publisher One",
+          "retrieved": "2027-01-15",
+          "quote": "HKCU\\Software\\Fixture\\Run"
+        }
+      ],
+      "kind": "registry_key"
+    },
+    {
+      "type": "host_artifact",
+      "value": "Fixture Update Service",
+      "role": "persistence",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://publisher-one.test/report",
+          "publisher": "Publisher One",
+          "retrieved": "2027-01-15",
+          "quote": "Fixture Update Service"
+        }
+      ],
+      "kind": "service"
+    },
+    {
+      "type": "host_artifact",
+      "value": "\\Fixture\\Update Check",
+      "role": "persistence",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://publisher-one.test/report",
+          "publisher": "Publisher One",
+          "retrieved": "2027-01-15",
+          "quote": "\\Fixture\\Update Check"
+        }
+      ],
+      "kind": "scheduled_task"
+    },
+    {
+      "type": "host_artifact",
+      "value": "C:\\Users\\Public\\fixture-dropper.exe",
+      "role": "kit",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://publisher-one.test/report",
+          "publisher": "Publisher One",
+          "retrieved": "2027-01-15",
+          "quote": "C:\\Users\\Public\\fixture-dropper.exe"
+        }
+      ],
+      "kind": "file_path"
+    },
+    {
+      "type": "host_artifact",
+      "value": "fixture-helper.exe",
+      "role": "kit",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://publisher-one.test/report",
+          "publisher": "Publisher One",
+          "retrieved": "2027-01-15",
+          "quote": "fixture-helper.exe"
+        }
+      ],
+      "kind": "process"
+    },
+    {
+      "type": "cmdline_pattern",
+      "value": "powershell -nop -w hidden -enc",
+      "role": "kit",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://publisher-one.test/report",
+          "publisher": "Publisher One",
+          "retrieved": "2027-01-15",
+          "quote": "powershell -nop -w hidden -enc"
+        }
+      ]
+    },
+    {
+      "type": "user_agent",
+      "value": "FixtureBot/3.1 (compatible; Chrome/120.0.0.0)",
+      "role": "kit",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://publisher-one.test/report",
+          "publisher": "Publisher One",
+          "retrieved": "2027-01-15",
+          "quote": "FixtureBot/3.1 (compatible; Chrome/120.0.0.0)"
+        }
+      ]
+    },
+    {
+      "type": "tls_fingerprint",
+      "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "role": "attacker_infra",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://publisher-one.test/report",
+          "publisher": "Publisher One",
+          "retrieved": "2027-01-15",
+          "quote": "ja3 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "kind": "ja3"
+    },
+    {
+      "type": "tls_fingerprint",
+      "value": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "role": "attacker_infra",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://publisher-one.test/report",
+          "publisher": "Publisher One",
+          "retrieved": "2027-01-15",
+          "quote": "jarm cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        }
+      ],
+      "kind": "jarm"
+    },
+    {
+      "type": "tls_fingerprint",
+      "value": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "role": "attacker_infra",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://publisher-one.test/report",
+          "publisher": "Publisher One",
+          "retrieved": "2027-01-15",
+          "quote": "cert dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        }
+      ],
+      "kind": "cert_sha256"
+    }
+  ],
+  "detection_hints": [
+    "Fixture hint written in plain words."
+  ],
+  "check_steps": [
+    "Search your page source for the fixture domain."
+  ],
+  "fix_steps": [
+    "Close the way in first, then remove the injected code."
+  ],
+  "references": [
+    {
+      "publisher": "Publisher One",
+      "url": "https://publisher-one.test/report",
+      "retrieved": "2027-01-15"
+    }
+  ],
+  "status": "confirmed",
+  "tlp": "CLEAR",
+  "attack": [
+    {
+      "id": "T1059.007",
+      "name": "Command and Scripting Interpreter: JavaScript"
+    }
+  ],
+  "automation": "agentic",
+  "tooling": [
+    "Fixture Framework"
+  ],
+  "related": [
+    "CW-C-9002"
+  ],
+  "scope": [
+    "endpoint",
+    "ai_agent"
+  ],
+  "targets": [
+    "windows",
+    "entra",
+    "ai_agent"
+  ],
+  "attack_techniques": [
+    "T1566.002",
+    "T1078"
+  ],
+  "cve": [
+    {
+      "id": "CVE-2024-12345",
+      "patched": true,
+      "advisory": "https://vendor-fixture.test/advisory/12"
+    }
+  ],
+  "detections": [
+    {
+      "kind": "sigma",
+      "url": "https://detections-fixture.test/sigma/loader",
+      "retrieved": "2027-01-16",
+      "quote": "Rule title: fixture loader detection"
+    }
+  ]
+}

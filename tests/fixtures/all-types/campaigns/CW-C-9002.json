@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "CW-C-9002",
+  "name": "Fixture campaign for validator tests",
+  "summary": "This record exists only to test the validator. It uses reserved test names.",
+  "first_seen": "2027-01",
+  "last_seen": null,
+  "platforms": [
+    "any"
+  ],
+  "entry_vector": "unknown",
+  "indicators": [],
+  "detection_hints": [
+    "Fixture hint written in plain words."
+  ],
+  "check_steps": [
+    "Search your page source for the fixture domain."
+  ],
+  "fix_steps": [
+    "Close the way in first, then remove the injected code."
+  ],
+  "references": [
+    {
+      "publisher": "Publisher One",
+      "url": "https://publisher-one.test/report",
+      "retrieved": "2027-01-15"
+    }
+  ],
+  "status": "watch",
+  "tlp": "CLEAR",
+  "attack": [
+    {
+      "id": "T1059.007",
+      "name": "Command and Scripting Interpreter: JavaScript"
+    }
+  ],
+  "automation": "agentic",
+  "tooling": [
+    "Fixture Framework"
+  ]
+}

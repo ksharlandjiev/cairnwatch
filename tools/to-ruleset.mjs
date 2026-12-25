@@ -15,7 +15,11 @@ const { campaigns, removals } = loadRoot(ROOT);
 const { rows } = deriveOutputs(campaigns, removals, held);
 
 const byCampaign = new Map();
+// A package is matched by name in a lock file or manifest, not by a text pattern in page content: it is left out of the
+// rule pack and listed in packages.txt. A prompt hash cannot appear in content either.
+const NOT_PATTERNS = new Set(['package', 'prompt_sha256']);
 for (const r of rows) {
+  if (NOT_PATTERNS.has(r.type)) continue;
   if (!byCampaign.has(r.campaign)) byCampaign.set(r.campaign, { critical: [], watch: [] });
   byCampaign.get(r.campaign)[r.confidence_level].push(r);
 }

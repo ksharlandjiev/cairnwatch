@@ -29,6 +29,13 @@ export function listJson(dir) {
   return fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort().map((f) => path.join(dir, f));
 }
 
+// A prompt is never stored. Its fingerprint is the SHA-256 of the prompt after this normalisation, so the same prompt gives
+// the same value however it was spaced or capitalised: Unicode NFKC, lower case, every run of white space (including line
+// breaks) becomes one space, leading and trailing white space removed, then UTF-8. tools/hash-prompt.mjs applies it.
+export function normalisePrompt(text) {
+  return String(text).normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim();
+}
+
 export function readLines(file) {
   if (!file || !fs.existsSync(file)) return [];
   return fs.readFileSync(file, 'utf8').split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
@@ -45,9 +52,12 @@ export function refang(s) {
 
 export const hasDefang = (s) => refang(s) !== String(s);
 
+// Types whose values are compared in lower case.
+const LOWER_TYPES = new Set(['domain', 'eth_address', 'sha256', 'md5', 'sha1', 'key_sha256', 'package', 'prompt_sha256', 'tls_fingerprint']);
+
 export function keyOf(type, value) {
   const v = String(value);
-  if (type === 'domain' || type === 'eth_address' || type === 'sha256' || type === 'key_sha256') return `${type}:${v.toLowerCase()}`;
+  if (LOWER_TYPES.has(type)) return `${type}:${v.toLowerCase()}`;
   return `${type}:${v}`;
 }
 
@@ -71,9 +81,17 @@ export function independentPublisherCount(sources) {
   return new Set(sources.map((_, i) => find(i))).size;
 }
 
+// md5 and sha1 are weak: different files can share a value, so a match is a lead, never proof. They never rise above watch,
+// however many publishers list them. sha256 is the preferred hash type.
+export const WEAK_HASH_TYPES = new Set(['md5', 'sha1']);
+// JA3, JA3S and JARM values are shared by many unrelated clients and servers that use the same TLS library, so they are leads too.
+// A certificate hash (cert_sha256) identifies one certificate and can reach critical like any other hash.
+export const isCappedAtWatch = (ind) => WEAK_HASH_TYPES.has(ind.type) || (ind.type === 'tls_fingerprint' && ind.kind !== 'cert_sha256');
+
 // Confidence is computed, never claimed.
 export function deriveLevel(indicator, heldSamples) {
   const sources = indicator.sources || [];
+  if (isCappedAtWatch(indicator)) return 'watch';
   if (independentPublisherCount(sources) >= 2) return 'critical';
   if (indicator.type === 'sha256' && indicator.role === 'sample' && heldSamples.has(String(indicator.value).toLowerCase())) return 'critical';
   return 'watch';
@@ -127,10 +145,23 @@ const FILES = {
   'domains.txt': (r) => r.type === 'domain',
   'contracts.txt': (r) => r.type === 'eth_address',
   'hashes.txt': (r) => r.type === 'sha256',
+  'md5.txt': (r) => r.type === 'md5',
+  'sha1.txt': (r) => r.type === 'sha1',
   'keys.txt': (r) => r.type === 'key_sha256',
   'markers.txt': (r) => r.type === 'marker',
+  'packages.txt': (r) => r.type === 'package',
+  'prompt-hashes.txt': (r) => r.type === 'prompt_sha256',
+  'urls.txt': (r) => r.type === 'url',
+  'host-artifacts.txt': (r) => r.type === 'host_artifact',
+  'cmdline-patterns.txt': (r) => r.type === 'cmdline_pattern',
+  'user-agents.txt': (r) => r.type === 'user_agent',
+  'tls-fingerprints.txt': (r) => r.type === 'tls_fingerprint',
 };
-const FLAT_VALUE = (r) => (r.type === 'marker' ? r.value : r.value.toLowerCase());
+// Types whose value is kept exactly as written (the path of a URL, a marker, a command line are case sensitive).
+export const CASE_KEPT_TYPES = new Set(['marker', 'url', 'host_artifact', 'cmdline_pattern', 'user_agent']);
+// Lists whose lines carry the kind as a sixth column, because the same value means different things by kind.
+const KIND_LISTS = new Set(['host-artifacts.txt', 'tls-fingerprints.txt']);
+const FLAT_VALUE = (r) => (CASE_KEPT_TYPES.has(r.type) ? r.value : r.value.toLowerCase());
 
 // Pure function: campaigns + removals + held samples -> exact file contents.
 export function deriveOutputs(campaigns, removals, heldSamples = new Set()) {
@@ -148,6 +179,9 @@ export function deriveOutputs(campaigns, removals, heldSamples = new Set()) {
         confidence_level: deriveLevel(ind, heldSamples),
         campaign: c.id,
         ...life(ind),
+        ...(ind.kind ? { kind: ind.kind } : {}),
+        ...(ind.description ? { description: ind.description } : {}),
+        ...(ind.version_range ? { version_range: ind.version_range } : {}),
         sources: (ind.sources || []).map((s) => ({ publisher: s.publisher, url: s.url ?? null })),
       });
     }
@@ -155,8 +189,9 @@ export function deriveOutputs(campaigns, removals, heldSamples = new Set()) {
   rows.sort((a, b) => (a.type + a.value.toLowerCase()).localeCompare(b.type + b.value.toLowerCase()));
   const out = {};
   for (const [name, pick] of Object.entries(FILES)) {
-    const lines = rows.filter(pick).map((r) => `${FLAT_VALUE(r)}\t${r.campaign}\t${r.confidence_level}\t${r.last_seen ?? ''}\t${r.valid_until ?? ''}`);
-    out[name] = `# value<TAB>campaign<TAB>confidence_level<TAB>last_seen<TAB>valid_until (the last two are empty when not known). Generated by tools/build-indicators.mjs. Do not edit.\n` +
+    const withKind = KIND_LISTS.has(name);
+    const lines = rows.filter(pick).map((r) => `${FLAT_VALUE(r)}\t${r.campaign}\t${r.confidence_level}\t${r.last_seen ?? ''}\t${r.valid_until ?? ''}${withKind ? `\t${r.kind ?? ''}` : ''}`);
+    out[name] = `# value<TAB>campaign<TAB>confidence_level<TAB>last_seen<TAB>valid_until${withKind ? '<TAB>kind' : ''} (last_seen and valid_until are empty when not known). Generated by tools/build-indicators.mjs. Do not edit.\n` +
       lines.join('\n') + (lines.length ? '\n' : '');
   }
   out['indicators.json'] = JSON.stringify({

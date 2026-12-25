@@ -31,6 +31,8 @@ jobs:
           git diff --exit-code -- indicators/ exports/
       - name: Export and website tests
         run: node tests/exports.mjs
+      - name: All indicator types and optional fields (fixture)
+        run: node tests/all-types.mjs "$RUNNER_TEMP/all-types-stix.json"
       - name: Static TAXII 2.1 layout tests (no network)
         run: node tests/taxii.mjs
       - name: Monthly change note tests (temporary git repository, no network)
@@ -42,3 +44,7 @@ jobs:
           python3 -m pip install --quiet stix2-validator
           stix2_validator exports/stix-2.1/cairnwatch.json | tee /tmp/stix.txt
           grep -q 'STIX JSON: Valid' /tmp/stix.txt
+      - name: STIX 2.1 bundle built from the all-types fixture passes the OASIS validator
+        run: |
+          stix2_validator "$RUNNER_TEMP/all-types-stix.json" | tee /tmp/stix-fixture.txt
+          grep -q 'STIX JSON: Valid' /tmp/stix-fixture.txt

@@ -11,7 +11,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { DEFAULT_ROOT, TOOLS_DIR, deriveOutputs, lifecycleIndex, listJson, loadRoot, parseArgs, readJson, readLines } from './lib/common.mjs';
+import { CASE_KEPT_TYPES, DEFAULT_ROOT, escapeRegex, TOOLS_DIR, deriveOutputs, lifecycleIndex, listJson, loadRoot, parseArgs, readJson, readLines } from './lib/common.mjs';
 
 const args = parseArgs(process.argv.slice(2));
 const ROOT = path.resolve(args.root ?? DEFAULT_ROOT);
@@ -42,18 +42,47 @@ const IDENTITY_ID = `identity--${uuid5('identity:cairnwatch')}`;
 const EXT_ID = `extension-definition--${uuid5('extension:cairnwatch-campaign:1')}`;
 const EXTENSION = {
   type: 'extension-definition', spec_version: '2.1', id: EXT_ID, created: '2026-12-23T00:00:00.000Z', modified: '2026-12-23T00:00:00.000Z',
-  created_by_ref: IDENTITY_ID, name: 'Cairnwatch campaign details', description: 'Platforms affected, plain check steps and fix steps for site owners, and whether the code survives a file restore (true, false or unknown).',
-  schema: `${PROJECT_URL}/blob/main/schema/campaign.schema.json`, version: '1.0.0', extension_types: ['property-extension'], object_marking_refs: [TLP.id],
+  created_by_ref: IDENTITY_ID, name: 'Cairnwatch campaign details', description: 'Platforms affected, plain check steps and fix steps for site owners, whether the code survives a file restore (true, false or unknown), and, when a public source states them, how far AI automates the campaign (none, llm_assisted, agentic) and the agent frameworks or tools it uses.',
+  schema: `${PROJECT_URL}/blob/main/schema/campaign.schema.json`, version: '1.1.0', extension_types: ['property-extension'], object_marking_refs: [TLP.id],
 };
+
+// STIX has objects for most host artifacts. A scheduled task has none, so it is a custom type.
+function hostArtifactPattern(ind) {
+  const v = ind.value;
+  switch (ind.kind) {
+    case 'mutex': return `[mutex:name = '${esc(v)}']`;
+    case 'process': return `[process:image_ref.name = '${esc(v)}']`;
+    case 'registry_key': return `[windows-registry-key:key = '${esc(v)}']`;
+    case 'service': return `[process:extensions.'windows-service-ext'.service_name = '${esc(v)}']`;
+    case 'scheduled_task': return `[x-cairnwatch-scheduled-task:value = '${esc(v)}']`;
+    case 'file_path': {
+      const cut = Math.max(v.lastIndexOf('\\'), v.lastIndexOf('/'));
+      const dir = cut > 0 ? v.slice(0, cut) : '';
+      return `[file:name = '${esc(v.slice(cut + 1))}'${dir ? ` AND file:parent_directory_ref.path = '${esc(dir)}'` : ''}]`;
+    }
+    default: throw new Error(`no STIX pattern for host_artifact kind ${ind.kind}`);
+  }
+}
 
 export function stixPattern(ind) {
   switch (ind.type) {
     case 'domain': return `[domain-name:value = '${esc(ind.value)}']`;
     case 'sha256': return `[file:hashes.'SHA-256' = '${esc(ind.value.toLowerCase())}']`;
     // No STIX cyber-observable for smart-contract addresses or code markers: custom x- types, documented in README.
+    case 'md5': return `[file:hashes.MD5 = '${esc(ind.value.toLowerCase())}']`;
+    case 'sha1': return `[file:hashes.'SHA-1' = '${esc(ind.value.toLowerCase())}']`;
     case 'eth_address': return `[x-cairnwatch-eth-address:value = '${esc(ind.value)}']`;
     case 'key_sha256': return `[x-cairnwatch-key-sha256:value = '${esc(ind.value.toLowerCase())}']`;
     case 'marker': return `[x-cairnwatch-code-marker:value = '${esc(ind.value)}']`;
+    // A package is a STIX software object (name) plus one custom property for the ecosystem.
+    case 'host_artifact': return hostArtifactPattern(ind);
+    // A command line pattern is a literal piece of a command line: escaped, then matched anywhere in it.
+    case 'cmdline_pattern': return `[process:command_line MATCHES '${esc(`.*${escapeRegex(ind.value)}.*`)}']`;
+    case 'tls_fingerprint': return ind.kind === 'cert_sha256' ? `[x509-certificate:hashes.'SHA-256' = '${esc(ind.value.toLowerCase())}']` : `[x-cairnwatch-tls-${ind.kind}:value = '${esc(ind.value.toLowerCase())}']`;
+    case 'user_agent': return `[network-traffic:extensions.'http-request-ext'.request_header.'User-Agent' = '${esc(ind.value)}']`;
+    case 'url': return `[url:value = '${esc(ind.value)}']`;
+    case 'prompt_sha256': return `[x-cairnwatch-prompt-sha256:value = '${esc(ind.value.toLowerCase())}']`;
+    case 'package': { const [eco, ...name] = ind.value.split(':'); return `[software:name = '${esc(name.join(':'))}' AND software:x_cairnwatch_ecosystem = '${esc(eco)}']`; }
     default: throw new Error(`no STIX pattern for type ${ind.type}`);
   }
 }
@@ -70,6 +99,7 @@ export function buildStix(campaigns, removals = []) {
     object_marking_refs: [TLP.id],
   }, EXTENSION];
   const patterns = new Map();
+  const vulns = new Map();
   for (const c of campaigns.filter(active)) {
     const t = ts(recordDate(c));
     const cid = `campaign--${uuid5(`campaign:${c.id}`)}`;
@@ -78,10 +108,15 @@ export function buildStix(campaigns, removals = []) {
       name: c.name, description: c.summary, ...(c.aliases?.length ? { aliases: c.aliases } : {}),
       ...(c.first_seen ? { first_seen: ts(c.first_seen.length === 7 ? `${c.first_seen}-01` : c.first_seen) } : {}),
       ...(c.last_seen ? { last_seen: ts(c.last_seen.length === 7 ? `${c.last_seen}-01` : c.last_seen) } : {}),
-      external_references: [{ source_name: 'cairnwatch', external_id: c.id, url: `${PROJECT_URL}/blob/main/campaigns/${c.id}.json` }, ...c.references.map((r) => ({ source_name: r.publisher, ...(r.url ? { url: r.url } : {}) }))],
-      extensions: { [EXT_ID]: { extension_type: 'property-extension', platforms: c.platforms, check_steps: c.check_steps, fix_steps: c.fix_steps, ...(c.survives_file_restore ? { survives_file_restore: c.survives_file_restore.value, survives_file_restore_note: c.survives_file_restore.note } : {}) } },
+      external_references: [{ source_name: 'cairnwatch', external_id: c.id, url: `${PROJECT_URL}/blob/main/campaigns/${c.id}.json` }, ...c.references.map((r) => ({ source_name: r.publisher, ...(r.url ? { url: r.url } : {}) })), ...(c.detections ?? []).map((d) => ({ source_name: `${d.kind} detection`, url: d.url, description: d.quote }))],
+      extensions: { [EXT_ID]: { extension_type: 'property-extension', platforms: c.platforms, check_steps: c.check_steps, fix_steps: c.fix_steps, ...(c.survives_file_restore ? { survives_file_restore: c.survives_file_restore.value, survives_file_restore_note: c.survives_file_restore.note } : {}), ...(c.automation ? { automation: c.automation } : {}), ...(c.scope?.length ? { scope: c.scope } : {}), ...(c.targets?.length ? { targets: c.targets } : {}), ...(c.tooling?.length ? { tooling: c.tooling } : {}) } },
     });
-    for (const a of c.attack ?? []) {
+    // related campaigns: a STIX related-to relationship, only when the other record is in the same bundle
+    for (const other of c.related ?? []) {
+      if (!campaigns.some((x) => x.id === other && active(x))) continue;
+      objects.push({ type: 'relationship', spec_version: '2.1', id: `relationship--${uuid5(`related:${c.id}:${other}`)}`, created: t, modified: t, created_by_ref: IDENTITY_ID, object_marking_refs: [TLP.id], relationship_type: 'related-to', source_ref: cid, target_ref: `campaign--${uuid5(`campaign:${other}`)}` });
+    }
+    for (const a of [...(c.attack ?? []), ...(c.attack_techniques ?? []).filter((id) => !(c.attack ?? []).some((x) => x.id === id)).map((id) => ({ id, name: `MITRE ATT&CK technique ${id}` }))]) {
       const aid = `attack-pattern--${uuid5(`attack:${a.id}`)}`;
       if (!patterns.has(aid)) {
         patterns.set(aid, true);
@@ -92,6 +127,19 @@ export function buildStix(campaigns, removals = []) {
       }
       objects.push({ type: 'relationship', spec_version: '2.1', id: `relationship--${uuid5(`uses:${c.id}:${a.id}`)}`, created: t, modified: t, created_by_ref: IDENTITY_ID, object_marking_refs: [TLP.id], relationship_type: 'uses', source_ref: cid, target_ref: aid });
     }
+    // patched vulnerabilities: one STIX vulnerability per CVE id, and campaign targets vulnerability
+    for (const v of c.cve ?? []) {
+      const vid = `vulnerability--${uuid5(`vulnerability:${v.id}`)}`;
+      if (!vulns.has(vid)) {
+        vulns.set(vid, true);
+        objects.push({
+          type: 'vulnerability', spec_version: '2.1', id: vid, created: t, modified: t, created_by_ref: IDENTITY_ID, object_marking_refs: [TLP.id], name: v.id,
+          description: 'A vulnerability that has a fix and a public advisory. Cairnwatch records no exploit details.',
+          external_references: [{ source_name: 'cve', external_id: v.id }, { source_name: 'advisory', url: v.advisory }],
+        });
+      }
+      objects.push({ type: 'relationship', spec_version: '2.1', id: `relationship--${uuid5(`targets:${c.id}:${v.id}`)}`, created: t, modified: t, created_by_ref: IDENTITY_ID, object_marking_refs: [TLP.id], relationship_type: 'targets', source_ref: cid, target_ref: vid });
+    }
     for (const ind of c.indicators) {
       const first = ind.sources.map((s) => s.retrieved).sort()[0] ?? recordDate(c);
       const iid = `indicator--${uuid5(`indicator:${c.id}:${ind.type}:${ind.value}`)}`;
@@ -101,9 +149,9 @@ export function buildStix(campaigns, removals = []) {
       objects.push({
         type: 'indicator', spec_version: '2.1', id: iid, created: ts(first), modified: ts(first), created_by_ref: IDENTITY_ID, object_marking_refs: [TLP.id],
         name: `${ind.type} ${ind.value}`,
-        description: `${ind.role.replace(/_/g, ' ')} of campaign ${c.id} (${c.name}). Confidence ${ind.confidence_level}: ${ind.confidence_level === 'critical' ? 'two or more independent publishers or a held sample' : 'one public source'}.${last_seen ? ` Last seen ${last_seen}.` : ''}`,
+        description: `${ind.role.replace(/_/g, ' ')} of campaign ${c.id} (${c.name}). Confidence ${ind.confidence_level}: ${ind.confidence_level === 'critical' ? 'two or more independent publishers or a held sample' : 'one public source'}.${ind.version_range ? ` Affected versions: ${ind.version_range}.` : ''}${ind.description ? ` Prompt: ${ind.description}${/[.!?]$/.test(ind.description) ? '' : '.'}` : ''}${last_seen ? ` Last seen ${last_seen}.` : ''}`,
         indicator_types: ['malicious-activity'], pattern: stixPattern(ind), pattern_type: 'stix', valid_from: ts(first), ...until,
-        confidence: ind.confidence_level === 'critical' ? 85 : 50, labels: [`cairnwatch-${ind.confidence_level}`, `role-${ind.role}`],
+        confidence: ind.confidence_level === 'critical' ? 85 : 50, labels: [`cairnwatch-${ind.confidence_level}`, `role-${ind.role}`, ...(ind.kind ? [`${ind.type === 'marker' ? 'marker' : ind.type.replace(/_/g, '-')}-kind-${ind.kind.replace(/_/g, '-')}`] : [])],
         external_references: srcRefs(ind.sources),
       });
       objects.push({ type: 'relationship', spec_version: '2.1', id: `relationship--${uuid5(`indicates:${c.id}:${ind.type}:${ind.value}`)}`, created: ts(first), modified: ts(first), created_by_ref: IDENTITY_ID, object_marking_refs: [TLP.id], relationship_type: 'indicates', source_ref: iid, target_ref: cid });
@@ -115,10 +163,39 @@ export function buildStix(campaigns, removals = []) {
 const MISP_TYPE = {
   domain: { type: 'domain', category: 'Network activity' },
   sha256: { type: 'sha256', category: 'Payload delivery' },
+  md5: { type: 'md5', category: 'Payload delivery', comment: 'Weak hash: a match is a lead, not proof.' },
+  sha1: { type: 'sha1', category: 'Payload delivery', comment: 'Weak hash: a match is a lead, not proof.' },
   eth_address: { type: 'text', category: 'Other', comment: 'Smart-contract or wallet address used by the campaign (Ethereum or BNB chain).' },
   key_sha256: { type: 'text', category: 'Other', comment: 'SHA-256 of the DER encoding of an RSA public key the skimmer uses to encrypt stolen data.' },
   marker: { type: 'pattern-in-file', category: 'Artifacts dropped', comment: 'Text found inside the malicious code.' },
+  cmdline_pattern: { type: 'text', category: 'Artifacts dropped', comment: 'Literal part of a command line the campaign runs.' },
+  user_agent: { type: 'user-agent', category: 'Network activity', comment: 'User agent string the campaign sends.' },
+  url: { type: 'url', category: 'Network activity', comment: 'Path level URL on a host the attacker controls.' },
+  prompt_sha256: { type: 'text', category: 'Other', comment: 'SHA-256 of a normalised prompt string used by the campaign (NFKC, lower case, white space collapsed). The prompt text is never stored.' },
+  package: { type: 'text', category: 'Payload delivery', comment: 'Malicious or abused software package, written ecosystem:name (for example npm:name).' },
 };
+// MISP attribute for a marker, by kind. code_string (the default) keeps the type used since the first release.
+const MISP_HOST_KIND = {
+  mutex: { type: 'mutex', category: 'Artifacts dropped', comment: 'Mutex name.' },
+  process: { type: 'text', category: 'Artifacts dropped', comment: 'Process name.' },
+  registry_key: { type: 'regkey', category: 'Persistence mechanism', comment: 'Windows registry key.' },
+  scheduled_task: { type: 'windows-scheduled-task', category: 'Persistence mechanism', comment: 'Scheduled task name.' },
+  service: { type: 'windows-service-name', category: 'Persistence mechanism', comment: 'Windows service name.' },
+  file_path: { type: 'filename', category: 'Artifacts dropped', comment: 'File path on the host.' },
+};
+const MISP_TLS_KIND = {
+  ja3: { type: 'ja3-fingerprint-md5', category: 'Network activity', comment: 'JA3 client fingerprint. Weak: many clients share one.' },
+  ja3s: { type: 'text', category: 'Network activity', comment: 'JA3S server fingerprint. Weak: many servers share one.' },
+  jarm: { type: 'jarm-fingerprint', category: 'Network activity', comment: 'JARM server fingerprint. Weak: many servers share one.' },
+  cert_sha256: { type: 'x509-fingerprint-sha256', category: 'Network activity', comment: 'SHA-256 of a TLS certificate.' },
+};
+const MISP_MARKER_KIND = {
+  path: { type: 'filename', category: 'Artifacts dropped', comment: 'File path on the host.' },
+  host_artifact: { type: 'filename', category: 'Artifacts dropped', comment: 'File, service or account name on the host.' },
+  option_or_cron: { type: 'text', category: 'Persistence mechanism', comment: 'Database option name or scheduled task name.' },
+  http_marker: { type: 'text', category: 'Network activity', comment: 'HTTP header or similar request or response marker.' },
+};
+export const mispTypeOf = (i) => (i.type === 'marker' && MISP_MARKER_KIND[i.kind]) || (i.type === 'host_artifact' && MISP_HOST_KIND[i.kind]) || (i.type === 'tls_fingerprint' && MISP_TLS_KIND[i.kind]) || MISP_TYPE[i.type];
 const ORGC = { name: 'Cairnwatch', uuid: uuid5('org:cairnwatch') };
 
 export function buildMisp(campaigns, removals = []) {
@@ -131,15 +208,19 @@ export function buildMisp(campaigns, removals = []) {
     const epoch = String(Math.floor(Date.parse(ts(recordDate(c))) / 1000));
     const critical = c.indicators.some((i) => i.confidence_level === 'critical');
     const date = (c.first_seen?.length === 7 ? `${c.first_seen}-01` : c.first_seen) ?? recordDate(c);
-    const head = { info: `${c.id}: ${c.name}`, Orgc: ORGC, analysis: '2', threat_level_id: critical ? '1' : '2', timestamp: epoch, date, published: true, Tag: [{ name: 'tlp:clear' }] };
+    const head = { info: `${c.id}: ${c.name}`, Orgc: ORGC, analysis: '2', threat_level_id: critical ? '1' : '2', timestamp: epoch, date, published: true, Tag: [{ name: 'tlp:clear' }, ...(c.automation ? [{ name: `cairnwatch:automation="${c.automation}"` }] : []), ...(c.scope ?? []).map((x) => ({ name: `cairnwatch:scope="${x}"` })), ...(c.targets ?? []).map((x) => ({ name: `cairnwatch:target="${x}"` })), ...(c.attack_techniques ?? []).map((x) => ({ name: `cairnwatch:attack-technique="${x}"` }))] };
     manifest[uuid] = head;
     events[uuid] = {
       Event: {
         uuid, ...head,
-        Attribute: c.indicators.map((i) => ({
-          uuid: uuid5(`misp-attr:${c.id}:${i.type}:${i.value}`), ...MISP_TYPE[i.type], value: i.value, to_ids: i.confidence_level === 'critical',
-          ...(life(i).last_seen ? { last_seen: ts(life(i).last_seen) } : {}), timestamp: epoch, comment: [MISP_TYPE[i.type].comment, `${i.confidence_level}; sources: ${i.sources.map((s) => s.publisher).join(', ')}`].filter(Boolean).join(' '),
+        Attribute: [...c.indicators.map((i) => ({
+          uuid: uuid5(`misp-attr:${c.id}:${i.type}:${i.value}`), ...mispTypeOf(i), value: i.value, to_ids: i.confidence_level === 'critical',
+          ...(life(i).last_seen ? { last_seen: ts(life(i).last_seen) } : {}), timestamp: epoch, comment: [mispTypeOf(i).comment, i.role === 'persistence' ? 'Used to stay on the host.' : '', i.version_range ? `Affected versions: ${i.version_range}.` : '', i.description ?? '', `${i.confidence_level}; sources: ${i.sources.map((s) => s.publisher).join(', ')}`].filter(Boolean).join(' '),
         })),
+        // patched vulnerabilities and detection links are attributes without IDS flag
+        ...(c.cve ?? []).map((v) => ({ uuid: uuid5(`misp-attr:${c.id}:cve:${v.id}`), type: 'vulnerability', category: 'External analysis', value: v.id, to_ids: false, timestamp: epoch, comment: `Patched. Advisory: ${v.advisory}` })),
+        ...(c.detections ?? []).map((d) => ({ uuid: uuid5(`misp-attr:${c.id}:detection:${d.url}`), type: 'link', category: 'External analysis', value: d.url, to_ids: false, timestamp: epoch, comment: `${d.kind} detection content, read ${d.retrieved}. ${d.quote}` })),
+        ],
       },
     };
   }
@@ -147,7 +228,9 @@ export function buildMisp(campaigns, removals = []) {
 }
 
 // ---------- CSV, one file per indicator type ----------
-export const CSV_FILES = { 'domains.csv': 'domain', 'contracts.csv': 'eth_address', 'hashes.csv': 'sha256', 'keys.csv': 'key_sha256', 'markers.csv': 'marker' };
+export const CSV_FILES = { 'domains.csv': 'domain', 'contracts.csv': 'eth_address', 'hashes.csv': 'sha256', 'md5.csv': 'md5', 'sha1.csv': 'sha1', 'keys.csv': 'key_sha256', 'markers.csv': 'marker', 'packages.csv': 'package', 'prompt-hashes.csv': 'prompt_sha256', 'urls.csv': 'url', 'host-artifacts.csv': 'host_artifact', 'cmdline-patterns.csv': 'cmdline_pattern', 'user-agents.csv': 'user_agent', 'tls-fingerprints.csv': 'tls_fingerprint' };
+// Columns after the common ones, for the types that carry more. Added at the end so existing readers keep working.
+const CSV_EXTRA = { package: ['version_range'], marker: ['kind'], host_artifact: ['kind'], tls_fingerprint: ['kind'], prompt_sha256: ['description'] };
 const CSV_HEADER = ['value', 'type', 'role', 'campaign', 'confidence_level', 'last_seen', 'valid_until', 'publishers', 'source_urls'];
 // RFC 4180 quoting. A cell that starts with = + - @ or a control character gets a leading apostrophe so a spreadsheet does
 // not read it as a formula. The validator already limits values to safe characters; the guard is a second layer.
@@ -159,11 +242,12 @@ const cell = (v) => {
 export function buildCsv(rows) {
   const out = {};
   for (const [name, type] of Object.entries(CSV_FILES)) {
+    const extra = CSV_EXTRA[type] ?? [];
     const lines = rows.filter((r) => r.type === type).map((r) => [
-      type === 'marker' ? r.value : r.value.toLowerCase(), r.type, r.role, r.campaign, r.confidence_level, r.last_seen, r.valid_until,
-      r.sources.map((x) => x.publisher).join(';'), r.sources.map((x) => x.url).filter(Boolean).join(';'),
+      CASE_KEPT_TYPES.has(type) ? r.value : r.value.toLowerCase(), r.type, r.role, r.campaign, r.confidence_level, r.last_seen, r.valid_until,
+      r.sources.map((x) => x.publisher).join(';'), r.sources.map((x) => x.url).filter(Boolean).join(';'), ...extra.map((k) => r[k]),
     ].map(cell).join(','));
-    out[name] = [CSV_HEADER.join(','), ...lines].join('\r\n') + '\r\n';
+    out[name] = [[...CSV_HEADER, ...extra].join(','), ...lines].join('\r\n') + '\r\n';
   }
   return out;
 }
