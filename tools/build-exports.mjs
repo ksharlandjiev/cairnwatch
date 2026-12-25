@@ -173,7 +173,7 @@ export function buildCsv(rows) {
 // Every endpoint is written twice, as <path>/index.json and <path>/index.html with the same JSON body, so that the URL with a
 // trailing slash works on GitHub Pages. Pages ignores query strings, so filters (match[], added_after, limit) have no effect and
 // the whole collection is returned. Pages also sends application/json, not application/taxii+json;version=2.1, so a client that
-// checks the media type strictly will refuse it; use the STIX bundle or the CSV files instead.
+// checks the media type strictly will refuse it; see guides/taxii-media-type.md for the workarounds.
 export const SITE_URL = 'https://ksharlandjiev.github.io/cairnwatch';
 export const TAXII_COLLECTION_ID = uuid5('taxii-collection:cairnwatch');
 export function buildTaxii(bundle, base = SITE_URL) {

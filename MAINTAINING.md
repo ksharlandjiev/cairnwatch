@@ -4,7 +4,7 @@
 1. Edit or add `campaigns/CW-C-NNNN.json` (or accept a file from `submissions/`). Facts only, each with source URL, date and quote.
 2. `node tools/validate.mjs`
 3. `node tools/build-indicators.mjs && node tools/build-exports.mjs`
-4. `node tests/run.mjs && node tests/exports.mjs`
+4. `node tests/run.mjs && node tests/exports.mjs && node tests/taxii.mjs`
 5. Commit with `git commit -s`, push. CI repeats every check and runs the OASIS STIX validator.
 
 ## Release
@@ -14,7 +14,7 @@
 Consumers pin a tag. Change the record format only with a `schema_version` bump and a release note.
 
 ## Website
-`node tools/build-site.mjs` writes `_site/`. The `pages` workflow publishes it on every push to `main` once the repository is public and Pages is set to "GitHub Actions".
+`node tools/build-site.mjs` writes `_site/`. The `pages` workflow publishes it on every push to `main` once the repository is public and Pages is set to "GitHub Actions". `node tools/build-site.mjs --base <url>` sets the absolute URLs inside the static TAXII files, for a local test or a copy on your own host (see `guides/taxii-media-type.md`).
 
 ## Removals
 See `removals/README.md`. A removal accepted by the validator takes effect in the next commit and the next release.

@@ -31,6 +31,8 @@ jobs:
           git diff --exit-code -- indicators/ exports/
       - name: Export and website tests
         run: node tests/exports.mjs
+      - name: Static TAXII 2.1 layout tests (no network)
+        run: node tests/taxii.mjs
       - name: Removal checker tests (fake network, no network calls)
         run: node tests/check-removals.mjs
       - name: STIX 2.1 bundle passes the OASIS validator
