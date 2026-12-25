@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "id": "CW-C-9001",
+  "name": "Fixture campaign for validator tests",
+  "summary": "This record exists only to test the validator. It uses reserved test names.",
+  "first_seen": "2027-01",
+  "last_seen": null,
+  "platforms": [
+    "any"
+  ],
+  "entry_vector": "unknown",
+  "indicators": [
+    {
+      "type": "domain",
+      "value": "delivery-fixture.test",
+      "role": "attacker_infra",
+      "confidence_level": "critical",
+      "sources": [
+        {
+          "url": "https://publisher-one.test/report",
+          "publisher": "Publisher One",
+          "retrieved": "2027-01-15",
+          "quote": "delivery host delivery-fixture[.]test serves the loader"
+        },
+        {
+          "url": "https://publisher-two.test/post",
+          "publisher": "Publisher Two",
+          "retrieved": "2027-01-15",
+          "quote": "payload comes from delivery-fixture.test"
+        }
+      ]
+    },
+    {
+      "type": "eth_address",
+      "value": "0x1111111111111111111111111111111111111111",
+      "role": "contract",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://publisher-one.test/report",
+          "publisher": "Publisher One",
+          "retrieved": "2027-01-15",
+          "quote": "Contract: 0x1111111111111111111111111111111111111111"
+        }
+      ]
+    },
+    {
+      "type": "package",
+      "value": "npm:@fixture-scope/loader",
+      "role": "kit",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://publisher-one.test/report",
+          "publisher": "Publisher One",
+          "retrieved": "2027-01-15",
+          "quote": "@fixture-scope/loader"
+        }
+      ],
+      "version_range": ">=1.2.0 <1.4.1"
+    },
+    {
+      "type": "package",
+      "value": "pypi:fixture.lib",
+      "role": "attacker_infra",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://publisher-one.test/report",
+          "publisher": "Publisher One",
+          "retrieved": "2027-01-15",
+          "quote": "fixture.lib"
+        }
+      ]
+    },
+    {
+      "type": "prompt_sha256",
+      "value": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "role": "kit",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://publisher-one.test/report",
+          "publisher": "Publisher One",
+          "retrieved": "2027-01-15",
+          "quote": "sha eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+        }
+      ],
+      "description": "Asks an agent to read credential files"
+    },
+    {
+      "type": "md5",
+      "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://publisher-one.test/report",
+          "publisher": "Publisher One",
+          "retrieved": "2027-01-15",
+          "quote": "md5 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    {
+      "type": "sha1",
+      "value": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://publisher-one.test/report",
+          "publisher": "Publisher One",
+          "retrieved": "2027-01-15",
+          "quote": "sha1 bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ]
+    },
+    {
+      "type": "marker",
+      "value": "/var/tmp/.fixture-dropper",
+      "role": "persistence",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://publisher-one.test/report",
+          "publisher": "Publisher One",
+          "retrieved": "2027-01-15",
+          "quote": "/var/tmp/.fixture-dropper"
+        }
+      ],
+      "kind": "path"
+    }
+  ],
+  "detection_hints": [
+    "Fixture hint written in plain words."
+  ],
+  "check_steps": [
+    "Search your page source for the fixture domain."
+  ],
+  "fix_steps": [
+    "Close the way in first, then remove the injected code."
+  ],
+  "references": [
+    {
+      "publisher": "Publisher One",
+      "url": "https://publisher-one.test/report",
+      "retrieved": "2027-01-15"
+    }
+  ],
+  "status": "confirmed",
+  "tlp": "CLEAR",
+  "attack": [
+    {
+      "id": "T1059.007",
+      "name": "Command and Scripting Interpreter: JavaScript"
+    }
+  ],
+  "automation": "agentic",
+  "tooling": [
+    "Fixture Framework"
+  ],
+  "related": [
+    "CW-C-9002"
+  ]
+}
