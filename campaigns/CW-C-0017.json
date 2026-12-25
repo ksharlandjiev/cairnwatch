@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "id": "CW-C-0017",
+  "name": "Official Python SDK release with a credential stealer injected through its own release pipeline",
+  "aliases": [],
+  "summary": "A malicious release of a widely used Python SDK was published through the project own release workflow after an automation account committed code to the top of the package init file. On import it started a background thread that collected environment variables and credential files for cloud, source control and AI coding tools. Two researchers report that a coding error stopped the data from being sent. The release was online for about half an hour.",
+  "impact": [
+    "credential_theft"
+  ],
+  "first_seen": "2026-12",
+  "last_seen": "2026-12-22",
+  "platforms": [
+    "any"
+  ],
+  "attack": [
+    {
+      "id": "T1195.002",
+      "name": "Supply Chain Compromise: Compromise Software Supply Chain"
+    },
+    {
+      "id": "T1059.006",
+      "name": "Command and Scripting Interpreter: Python"
+    }
+  ],
+  "entry_vector": "A project automation account was used to commit to the main branch and publish through the trusted release workflow. How the account was taken over is not established.",
+  "indicators": [
+    {
+      "type": "sha256",
+      "value": "4a15afd2e627763b22d9ccba980d8a48a32ed7169dad4df7148dab0f1e5b8bef",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Socket",
+          "url": "https://socket.dev/blog/pymilvus-compromise",
+          "retrieved": "2026-12-25",
+          "quote": "4a15afd2e627763b22d9ccba980d8a48a32ed7169dad4df7148dab0f1e5b8bef"
+        }
+      ]
+    },
+    {
+      "type": "sha256",
+      "value": "cb09b05151f251c0daa552122b8e9a61922ff305102dc9ffdd46d9973daaed8d",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Aikido Security",
+          "url": "https://www.aikido.dev/blog/pymilvus-compromised",
+          "retrieved": "2026-12-25",
+          "quote": "cb09b05151f251c0daa552122b8e9a61922ff305102dc9ffdd46d9973daaed8d"
+        }
+      ]
+    },
+    {
+      "type": "sha256",
+      "value": "c85afda291f2f942f4d6972b7085cfd04837abcb6c377c01f8c2f8b5096d98ab",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Aikido Security",
+          "url": "https://www.aikido.dev/blog/pymilvus-compromised",
+          "retrieved": "2026-12-25",
+          "quote": "c85afda291f2f942f4d6972b7085cfd04837abcb6c377c01f8c2f8b5096d98ab"
+        }
+      ]
+    },
+    {
+      "type": "sha256",
+      "value": "cb2b3a5202adb4697b5ec2b85310af81c3b7a9b9d92d815ec238005eefe99fc3",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Aikido Security",
+          "url": "https://www.aikido.dev/blog/pymilvus-compromised",
+          "retrieved": "2026-12-25",
+          "quote": "cb2b3a5202adb4697b5ec2b85310af81c3b7a9b9d92d815ec238005eefe99fc3"
+        }
+      ]
+    },
+    {
+      "type": "sha256",
+      "value": "cf5bc9b43dd522ab3daa7034a44003d08ca86b3e5ac217dbd1afbe562c30f607",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Aikido Security",
+          "url": "https://www.aikido.dev/blog/pymilvus-compromised",
+          "retrieved": "2026-12-25",
+          "quote": "cf5bc9b43dd522ab3daa7034a44003d08ca86b3e5ac217dbd1afbe562c30f607"
+        }
+      ]
+    }
+  ],
+  "detection_hints": [
+    "A package file whose init module begins with a long block that starts a daemon thread and collects environment variables.",
+    "A package version that appears on the registry for under an hour and has no matching tag or release note.",
+    "A commit by an automation account directly to the main branch, soon followed by a revert."
+  ],
+  "check_steps": [
+    "Check lock files, container images and package caches for the release that the researchers name.",
+    "Compare the hashes of cached package files with the hashes in this record."
+  ],
+  "fix_steps": [
+    "Pin the package to the last good version and rebuild images and caches from clean sources.",
+    "Rotate credentials that were reachable from any environment that imported the bad release.",
+    "Delay adoption of new releases and require review for changes made by automation accounts."
+  ],
+  "references": [
+    {
+      "publisher": "Socket",
+      "url": "https://socket.dev/blog/pymilvus-compromise",
+      "published": "2026-12-22",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "publisher": "Aikido Security",
+      "url": "https://www.aikido.dev/blog/pymilvus-compromised",
+      "published": "2026-12-22",
+      "retrieved": "2026-12-25"
+    }
+  ],
+  "status": "watch",
+  "tlp": "CLEAR",
+  "survives_file_restore": {
+    "value": "unknown",
+    "note": "No public source says whether anything outlives removal of the package."
+  }
+}

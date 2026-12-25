@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "id": "CW-C-0016",
+  "name": "Compromised maintainer repositories that publish a trojanised Python package and a Windows loader as release files",
+  "aliases": [],
+  "summary": "After access to a package maintainer GitHub account, attackers added credential-harvesting workflows, published two malicious releases of a Python package with a native launcher that downloads and runs a file, and attached the same Windows executable to releases in dozens of repositories. The executable is a custom loader, and a related build dates from early November 2026. The initial compromise route is not known.",
+  "impact": [
+    "credential_theft",
+    "backdoor"
+  ],
+  "first_seen": "2026-11",
+  "last_seen": "2026-12-23",
+  "platforms": [
+    "any"
+  ],
+  "attack": [
+    {
+      "id": "T1195.002",
+      "name": "Supply Chain Compromise: Compromise Software Supply Chain"
+    },
+    {
+      "id": "T1036",
+      "name": "Masquerading"
+    },
+    {
+      "id": "T1071",
+      "name": "Application Layer Protocol"
+    }
+  ],
+  "entry_vector": "Access to the GitHub account of a package maintainer. How that access was obtained is not established.",
+  "indicators": [
+    {
+      "type": "domain",
+      "value": "dl.deployreport.io",
+      "role": "attacker_infra",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Socket",
+          "url": "https://socket.dev/blog/pyxcp-compromise",
+          "retrieved": "2026-12-25",
+          "quote": "dl[.]deployreport[.]io"
+        }
+      ]
+    },
+    {
+      "type": "domain",
+      "value": "sfqt6.com",
+      "role": "attacker_infra",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Socket",
+          "url": "https://socket.dev/blog/pyxcp-compromise",
+          "retrieved": "2026-12-25",
+          "quote": "sfqt6[.]com"
+        }
+      ]
+    },
+    {
+      "type": "sha256",
+      "value": "acebd909a7cdc6d7de86522ba34866af2c2d45c2b99d87bec9bee9205192b002",
+      "role": "sample",
+      "confidence_level": "watch",
+      "last_seen": "2026-12-23",
+      "sources": [
+        {
+          "publisher": "Socket",
+          "url": "https://socket.dev/blog/pyxcp-compromise",
+          "retrieved": "2026-12-25",
+          "quote": "acebd909a7cdc6d7de86522ba34866af2c2d45c2b99d87bec9bee9205192b002"
+        }
+      ]
+    },
+    {
+      "type": "sha256",
+      "value": "a8d400fce073cf570b3224f672fcbded5f9204547fe6e2b70fd2f14f5a820f04",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Socket",
+          "url": "https://socket.dev/blog/pyxcp-compromise",
+          "retrieved": "2026-12-25",
+          "quote": "a8d400fce073cf570b3224f672fcbded5f9204547fe6e2b70fd2f14f5a820f04"
+        }
+      ]
+    }
+  ],
+  "detection_hints": [
+    "A release file on a repository that is the same Windows executable under the repository name, when the project builds no executables.",
+    "A new workflow file on a short-lived branch that reads all repository secrets, with a generated file name and a commit message beginning chore: sync ci.",
+    "A package release published from a development branch rather than a tagged release, with a native extension that starts a hidden helper after import.",
+    "A helper that downloads a file to the temporary folder over plain HTTP and runs it without a check."
+  ],
+  "check_steps": [
+    "Review recent workflow files, branches and releases on every repository the maintainer account can write to.",
+    "Check which releases of your dependencies were published from a development branch.",
+    "Search DNS and proxy logs for the two domains in this record.",
+    "Compare release file hashes with the hashes in this record."
+  ],
+  "fix_steps": [
+    "Remove malicious releases and workflows and rotate every secret that the workflows could read.",
+    "Restrict the publishing workflow to tagged releases and protect the publishing environment with an approval.",
+    "Reinstall any machine that ran the release executable or an affected package version."
+  ],
+  "references": [
+    {
+      "publisher": "Socket",
+      "url": "https://socket.dev/blog/pyxcp-compromise",
+      "published": "2026-12-23",
+      "retrieved": "2026-12-25"
+    }
+  ],
+  "status": "watch",
+  "tlp": "CLEAR",
+  "survives_file_restore": {
+    "value": "unknown",
+    "note": "No public source says whether anything outlives removal of the repository changes."
+  }
+}

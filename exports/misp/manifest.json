@@ -168,5 +168,124 @@
     "name": "tlp:clear"
    }
   ]
+ },
+ "161b824e-3ff4-446d-b83e-c59674785e9c": {
+  "info": "CW-C-0012: Download substitution on software, game-mod and ROM sites by an AI-driven operator, installing a remote-control bot",
+  "Orgc": {
+   "name": "Cairnwatch",
+   "uuid": "9255d0bb-1900-4bf2-80d6-b5f42be02fe8"
+  },
+  "analysis": "2",
+  "threat_level_id": "1",
+  "timestamp": "1798156800",
+  "date": "2026-10-01",
+  "published": true,
+  "Tag": [
+   {
+    "name": "tlp:clear"
+   }
+  ]
+ },
+ "c780dec9-5e0d-4fe5-ba78-3a9f8fe14515": {
+  "info": "CW-C-0013: Fake coding-agent skills ranked high in a skills directory that drop a Windows information stealer",
+  "Orgc": {
+   "name": "Cairnwatch",
+   "uuid": "9255d0bb-1900-4bf2-80d6-b5f42be02fe8"
+  },
+  "analysis": "2",
+  "threat_level_id": "1",
+  "timestamp": "1798156800",
+  "date": "2026-12-01",
+  "published": true,
+  "Tag": [
+   {
+    "name": "tlp:clear"
+   }
+  ]
+ },
+ "21b2c662-a29c-4d9c-82dd-18959ce10500": {
+  "info": "CW-C-0014: Poisoned plugin-vendor notice feeds that load an administrator-session script and plant a rogue plugin and hidden administrators",
+  "Orgc": {
+   "name": "Cairnwatch",
+   "uuid": "9255d0bb-1900-4bf2-80d6-b5f42be02fe8"
+  },
+  "analysis": "2",
+  "threat_level_id": "2",
+  "timestamp": "1798156800",
+  "date": "2026-12-01",
+  "published": true,
+  "Tag": [
+   {
+    "name": "tlp:clear"
+   }
+  ]
+ },
+ "78db2d83-a345-4dae-acfc-8720130f56f0": {
+  "info": "CW-C-0015: Typosquatted Solidity editor extensions that read their payload address from an Ethereum contract",
+  "Orgc": {
+   "name": "Cairnwatch",
+   "uuid": "9255d0bb-1900-4bf2-80d6-b5f42be02fe8"
+  },
+  "analysis": "2",
+  "threat_level_id": "2",
+  "timestamp": "1798156800",
+  "date": "2026-12-25",
+  "published": true,
+  "Tag": [
+   {
+    "name": "tlp:clear"
+   }
+  ]
+ },
+ "6be76749-2e05-4913-b4b3-5270fa0f4781": {
+  "info": "CW-C-0016: Compromised maintainer repositories that publish a trojanised Python package and a Windows loader as release files",
+  "Orgc": {
+   "name": "Cairnwatch",
+   "uuid": "9255d0bb-1900-4bf2-80d6-b5f42be02fe8"
+  },
+  "analysis": "2",
+  "threat_level_id": "2",
+  "timestamp": "1798156800",
+  "date": "2026-11-01",
+  "published": true,
+  "Tag": [
+   {
+    "name": "tlp:clear"
+   }
+  ]
+ },
+ "02aac06e-086d-46a0-b848-4fa952e46e27": {
+  "info": "CW-C-0017: Official Python SDK release with a credential stealer injected through its own release pipeline",
+  "Orgc": {
+   "name": "Cairnwatch",
+   "uuid": "9255d0bb-1900-4bf2-80d6-b5f42be02fe8"
+  },
+  "analysis": "2",
+  "threat_level_id": "2",
+  "timestamp": "1798156800",
+  "date": "2026-12-01",
+  "published": true,
+  "Tag": [
+   {
+    "name": "tlp:clear"
+   }
+  ]
+ },
+ "e2655f87-0095-4dd7-bd0d-f998e48b4c0b": {
+  "info": "CW-C-0018: Machine-named fake WordPress plugin that serves attacker JavaScript to signed-out visitors through the site own domain",
+  "Orgc": {
+   "name": "Cairnwatch",
+   "uuid": "9255d0bb-1900-4bf2-80d6-b5f42be02fe8"
+  },
+  "analysis": "2",
+  "threat_level_id": "2",
+  "timestamp": "1798156800",
+  "date": "2026-01-01",
+  "published": true,
+  "Tag": [
+   {
+    "name": "tlp:clear"
+   }
+  ]
  }
 }

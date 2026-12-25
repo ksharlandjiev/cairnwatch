@@ -1,6 +1,6 @@
 {
  "type": "bundle",
- "id": "bundle--3cfeb375-6aaf-4c3f-9be0-521a3a1f078f",
+ "id": "bundle--c7d9f4b3-d77a-4645-90f7-10320ef4355e",
  "objects": [
   {
    "type": "marking-definition",
@@ -14619,6 +14619,3432 @@
    "relationship_type": "indicates",
    "source_ref": "indicator--d46861e6-b115-4e35-966f-5cd4da1de3a5",
    "target_ref": "campaign--9463fefd-e2e7-4cb3-95d2-264b6c3e711b"
+  },
+  {
+   "type": "campaign",
+   "spec_version": "2.1",
+   "id": "campaign--fbecc90a-18a5-4151-8206-127e9403267a",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Download substitution on software, game-mod and ROM sites by an AI-driven operator, installing a remote-control bot",
+   "description": "An operator used an AI penetration-testing agent to take over download sites and change their download links so that visitors received a Windows installer. The installer is a loader that adds Microsoft Defender exclusions and installs a bot, which takes commands from four server domains over WebSocket on TCP 406 and HTTP on TCP 408. The same bot appears in a separate fake agent-skill campaign.",
+   "first_seen": "2026-10-01T00:00:00.000Z",
+   "last_seen": "2026-12-22T00:00:00.000Z",
+   "external_references": [
+    {
+     "source_name": "cairnwatch",
+     "external_id": "CW-C-0012",
+     "url": "https://github.com/ksharlandjiev/cairnwatch/blob/main/campaigns/CW-C-0012.json"
+    },
+    {
+     "source_name": "Censys",
+     "url": "https://censys.com/blog/agentic-offensive-framework-rom-game-mod-malware/"
+    },
+    {
+     "source_name": "JFrog",
+     "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+    }
+   ],
+   "extensions": {
+    "extension-definition--1372c9cb-38b1-4cef-9245-08b8fcd29766": {
+     "extension_type": "property-extension",
+     "platforms": [
+      "any"
+     ],
+     "check_steps": [
+      "Compare the download links and archives on your own download pages with the originals you published. Check the database as well as the files.",
+      "Search your DNS and proxy logs for the four domains in this record.",
+      "On Windows machines, look for the file, mutex and Defender exclusions listed above.",
+      "Check for database triggers, extra database logins, extra administrator accounts and scheduled tasks that you did not create."
+     ],
+     "fix_steps": [
+      "Close the way in first: remove unknown administrator and database accounts, then change the passwords and keys for the site, the database and the hosting account from a clean device.",
+      "Remove database triggers and scripts that restore the changed links, then restore the downloads from a copy you trust.",
+      "Isolate any Windows machine that ran the installer, rotate the credentials used on it and rebuild it.",
+      "Find and patch the flaw that was used before you bring the site back."
+     ],
+     "survives_file_restore": true,
+     "survives_file_restore_note": "The operator added database triggers that restore the injected script and the changed records when they are removed, so a restore of files alone does not remove it."
+    }
+   }
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--42c5ebe9-0830-4ea2-a82a-22ce17c188d0",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--fbecc90a-18a5-4151-8206-127e9403267a",
+   "target_ref": "attack-pattern--3f2792c5-7673-43a6-8991-a1d00e8dfa1b"
+  },
+  {
+   "type": "attack-pattern",
+   "spec_version": "2.1",
+   "id": "attack-pattern--10c602a9-f945-4bc4-8cab-e4ce43a3679d",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "User Execution: Malicious File",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1204.002",
+     "url": "https://attack.mitre.org/techniques/T1204/002/"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--cbd5c43f-d05e-403e-b2ab-6f6492e5c4c4",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--fbecc90a-18a5-4151-8206-127e9403267a",
+   "target_ref": "attack-pattern--10c602a9-f945-4bc4-8cab-e4ce43a3679d"
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--ad5306c3-1139-492f-9a51-10037c8c8f3c",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--fbecc90a-18a5-4151-8206-127e9403267a",
+   "target_ref": "attack-pattern--799940d0-6a8a-4971-9f9b-9631d0e5835b"
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--59757ffc-cba0-47f9-bb4a-17cb0e1c5383",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--fbecc90a-18a5-4151-8206-127e9403267a",
+   "target_ref": "attack-pattern--d57da733-ebc9-4269-a329-c78d8a1e9b4b"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--fb386204-1e6f-4695-80e9-273d2f735fb4",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "domain moooooooooooops.cv",
+   "description": "attacker infra of campaign CW-C-0012 (Download substitution on software, game-mod and ROM sites by an AI-driven operator, installing a remote-control bot). Confidence critical: two or more independent publishers or a held sample. Last seen 2026-12-22.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[domain-name:value = 'moooooooooooops.cv']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "valid_until": "2027-06-20T00:00:00.000Z",
+   "confidence": 85,
+   "labels": [
+    "cairnwatch-critical",
+    "role-attacker_infra"
+   ],
+   "external_references": [
+    {
+     "source_name": "Censys",
+     "url": "https://censys.com/blog/agentic-offensive-framework-rom-game-mod-malware/",
+     "description": "retrieved 2026-12-25"
+    },
+    {
+     "source_name": "JFrog",
+     "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--0707e92e-8774-460a-bbc7-11dec20ab651",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--fb386204-1e6f-4695-80e9-273d2f735fb4",
+   "target_ref": "campaign--fbecc90a-18a5-4151-8206-127e9403267a"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--196c0383-461c-40bf-bfad-fee4f5422c5b",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "domain intelij.cv",
+   "description": "attacker infra of campaign CW-C-0012 (Download substitution on software, game-mod and ROM sites by an AI-driven operator, installing a remote-control bot). Confidence critical: two or more independent publishers or a held sample.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[domain-name:value = 'intelij.cv']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 85,
+   "labels": [
+    "cairnwatch-critical",
+    "role-attacker_infra"
+   ],
+   "external_references": [
+    {
+     "source_name": "Censys",
+     "url": "https://censys.com/blog/agentic-offensive-framework-rom-game-mod-malware/",
+     "description": "retrieved 2026-12-25"
+    },
+    {
+     "source_name": "JFrog",
+     "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--2018971d-1d89-4bc7-8b6b-d8a40c54d658",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--196c0383-461c-40bf-bfad-fee4f5422c5b",
+   "target_ref": "campaign--fbecc90a-18a5-4151-8206-127e9403267a"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--b488df39-79a7-43bc-b5b9-41b51d8b4423",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "domain msicenterservice.com",
+   "description": "attacker infra of campaign CW-C-0012 (Download substitution on software, game-mod and ROM sites by an AI-driven operator, installing a remote-control bot). Confidence critical: two or more independent publishers or a held sample.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[domain-name:value = 'msicenterservice.com']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 85,
+   "labels": [
+    "cairnwatch-critical",
+    "role-attacker_infra"
+   ],
+   "external_references": [
+    {
+     "source_name": "Censys",
+     "url": "https://censys.com/blog/agentic-offensive-framework-rom-game-mod-malware/",
+     "description": "retrieved 2026-12-25"
+    },
+    {
+     "source_name": "JFrog",
+     "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--65066cc2-2dca-4fdb-a21f-1507ea8b8c2a",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--b488df39-79a7-43bc-b5b9-41b51d8b4423",
+   "target_ref": "campaign--fbecc90a-18a5-4151-8206-127e9403267a"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--07b55ada-7b64-4369-8c81-bbe074c61b0e",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "domain mops.to",
+   "description": "attacker infra of campaign CW-C-0012 (Download substitution on software, game-mod and ROM sites by an AI-driven operator, installing a remote-control bot). Confidence critical: two or more independent publishers or a held sample. Last seen 2026-12-18.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[domain-name:value = 'mops.to']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "valid_until": "2027-06-16T00:00:00.000Z",
+   "confidence": 85,
+   "labels": [
+    "cairnwatch-critical",
+    "role-attacker_infra"
+   ],
+   "external_references": [
+    {
+     "source_name": "Censys",
+     "url": "https://censys.com/blog/agentic-offensive-framework-rom-game-mod-malware/",
+     "description": "retrieved 2026-12-25"
+    },
+    {
+     "source_name": "JFrog",
+     "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--480dfe6a-4eb7-43bd-8e41-eabb94998a4b",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--07b55ada-7b64-4369-8c81-bbe074c61b0e",
+   "target_ref": "campaign--fbecc90a-18a5-4151-8206-127e9403267a"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--ecbbab30-5a15-400a-bf39-792b71038aa6",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "marker RuntimeBrokerAds",
+   "description": "kit of campaign CW-C-0012 (Download substitution on software, game-mod and ROM sites by an AI-driven operator, installing a remote-control bot). Confidence critical: two or more independent publishers or a held sample.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[x-cairnwatch-code-marker:value = 'RuntimeBrokerAds']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 85,
+   "labels": [
+    "cairnwatch-critical",
+    "role-kit"
+   ],
+   "external_references": [
+    {
+     "source_name": "Censys",
+     "url": "https://censys.com/blog/agentic-offensive-framework-rom-game-mod-malware/",
+     "description": "retrieved 2026-12-25"
+    },
+    {
+     "source_name": "JFrog",
+     "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--3cf580fa-3d65-470a-9119-7e55260dea09",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--ecbbab30-5a15-400a-bf39-792b71038aa6",
+   "target_ref": "campaign--fbecc90a-18a5-4151-8206-127e9403267a"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--d877cf4f-cd06-43b3-bc90-f1b8843feaa9",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "marker IHCHKVJL",
+   "description": "kit of campaign CW-C-0012 (Download substitution on software, game-mod and ROM sites by an AI-driven operator, installing a remote-control bot). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[x-cairnwatch-code-marker:value = 'IHCHKVJL']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-kit"
+   ],
+   "external_references": [
+    {
+     "source_name": "Censys",
+     "url": "https://censys.com/blog/agentic-offensive-framework-rom-game-mod-malware/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--f14cb99b-5e38-43fd-a783-a4d3f3c24b76",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--d877cf4f-cd06-43b3-bc90-f1b8843feaa9",
+   "target_ref": "campaign--fbecc90a-18a5-4151-8206-127e9403267a"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--058826ca-1c9c-4086-9b6b-1dcc2022710a",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "sha256 246359a93a19e01aa6e340a8de4aa7991a92a38b7218824d8c975a28f2cfd211",
+   "description": "sample of campaign CW-C-0012 (Download substitution on software, game-mod and ROM sites by an AI-driven operator, installing a remote-control bot). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-256' = '246359a93a19e01aa6e340a8de4aa7991a92a38b7218824d8c975a28f2cfd211']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Censys",
+     "url": "https://censys.com/blog/agentic-offensive-framework-rom-game-mod-malware/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--80cdb5f5-2c9c-4ea6-986a-f3a1ec132c22",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--058826ca-1c9c-4086-9b6b-1dcc2022710a",
+   "target_ref": "campaign--fbecc90a-18a5-4151-8206-127e9403267a"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--cb434117-8a79-4188-8c96-e2b16ef165f3",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "sha256 989b42a71e0c0f89a5cfe84918886491036f8edbfb54b9a461e118cc70c6f520",
+   "description": "sample of campaign CW-C-0012 (Download substitution on software, game-mod and ROM sites by an AI-driven operator, installing a remote-control bot). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-256' = '989b42a71e0c0f89a5cfe84918886491036f8edbfb54b9a461e118cc70c6f520']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Censys",
+     "url": "https://censys.com/blog/agentic-offensive-framework-rom-game-mod-malware/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--4f8c61c9-8a4f-4fd5-82d5-39a61d3e7100",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--cb434117-8a79-4188-8c96-e2b16ef165f3",
+   "target_ref": "campaign--fbecc90a-18a5-4151-8206-127e9403267a"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--7b147c31-0614-41e4-8ea2-c40db96d45b5",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "sha256 00a2f269ee554abe0a844dbae383d1280242723b3a250c8f9c65e849c15cf3ed",
+   "description": "sample of campaign CW-C-0012 (Download substitution on software, game-mod and ROM sites by an AI-driven operator, installing a remote-control bot). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-256' = '00a2f269ee554abe0a844dbae383d1280242723b3a250c8f9c65e849c15cf3ed']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Censys",
+     "url": "https://censys.com/blog/agentic-offensive-framework-rom-game-mod-malware/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--d339e963-ad54-4f65-9f55-e4a0db37f09a",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--7b147c31-0614-41e4-8ea2-c40db96d45b5",
+   "target_ref": "campaign--fbecc90a-18a5-4151-8206-127e9403267a"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--f4a2f029-3362-41c1-93fd-eddc73164468",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "sha256 ab5b768a75e2d45bb3c4256e2ab81bb2e9e4a80ca1c50b5838e022b09e01b6af",
+   "description": "sample of campaign CW-C-0012 (Download substitution on software, game-mod and ROM sites by an AI-driven operator, installing a remote-control bot). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-256' = 'ab5b768a75e2d45bb3c4256e2ab81bb2e9e4a80ca1c50b5838e022b09e01b6af']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "JFrog",
+     "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--72fa0020-7ebf-4747-b990-fddee3045179",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--f4a2f029-3362-41c1-93fd-eddc73164468",
+   "target_ref": "campaign--fbecc90a-18a5-4151-8206-127e9403267a"
+  },
+  {
+   "type": "campaign",
+   "spec_version": "2.1",
+   "id": "campaign--c76550cb-c9bd-446f-9e95-212ccd325690",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Fake coding-agent skills ranked high in a skills directory that drop a Windows information stealer",
+   "description": "Thousands of fake skills for AI coding agents were published from free static-site hosts and from newly created GitHub repositories, and pushed up the Hot and Trending lists of a public skills directory. Each skill tells the agent to run a check script that loads a fake package, which downloads a Windows information stealer. The stealer finds its server from a smart contract, with three fallback domains.",
+   "aliases": [
+    "LeaderboardCoup"
+   ],
+   "first_seen": "2026-12-01T00:00:00.000Z",
+   "last_seen": "2026-12-23T00:00:00.000Z",
+   "external_references": [
+    {
+     "source_name": "cairnwatch",
+     "external_id": "CW-C-0013",
+     "url": "https://github.com/ksharlandjiev/cairnwatch/blob/main/campaigns/CW-C-0013.json"
+    },
+    {
+     "source_name": "JFrog",
+     "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+    },
+    {
+     "source_name": "SafeDep",
+     "url": "https://safedep.io/blog/malicious-agent-skills-skills-sh-infostealer"
+    }
+   ],
+   "extensions": {
+    "extension-definition--1372c9cb-38b1-4cef-9245-08b8fcd29766": {
+     "extension_type": "property-extension",
+     "platforms": [
+      "any"
+     ],
+     "check_steps": [
+      "List the skills installed for each coding agent in your user and project folders and compare their sources with the sources you approved.",
+      "Search skill folders for the markers in this record.",
+      "On Windows, and on Linux with a Windows drive mounted, look for the file named in the hints.",
+      "Search DNS and proxy logs for the three domains in this record."
+     ],
+     "fix_steps": [
+      "Remove the skills that came from unapproved sources and stop the agent from running scripts from them.",
+      "On a machine where a skill ran on Windows, isolate it, sign out of all browser sessions from a clean device, change saved passwords and rotate keys and tokens.",
+      "Move any cryptocurrency held in a browser wallet to a new wallet created on a clean device.",
+      "Pin skills to a version you reviewed and review any file that tells an agent to run a script."
+     ],
+     "survives_file_restore": "unknown",
+     "survives_file_restore_note": "No public source says whether anything outlives a restore of the skill files."
+    }
+   }
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--65d7f524-778b-4e40-9069-ff0831d1d101",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--c76550cb-c9bd-446f-9e95-212ccd325690",
+   "target_ref": "attack-pattern--28e36d18-160f-4603-894a-a9d77c1b2931"
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--9eeb5106-ac63-48bf-9df5-f29c8885d028",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--c76550cb-c9bd-446f-9e95-212ccd325690",
+   "target_ref": "attack-pattern--799940d0-6a8a-4971-9f9b-9631d0e5835b"
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--c68fee36-214b-4197-94f2-ee70dc0d7d5c",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--c76550cb-c9bd-446f-9e95-212ccd325690",
+   "target_ref": "attack-pattern--f2c59746-6b9d-4f1d-b20b-dac1baa32a27"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--82d974ff-8ad1-443c-b3c5-89fec18621da",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "domain m1xed.onl",
+   "description": "attacker infra of campaign CW-C-0013 (Fake coding-agent skills ranked high in a skills directory that drop a Windows information stealer). Confidence critical: two or more independent publishers or a held sample.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[domain-name:value = 'm1xed.onl']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 85,
+   "labels": [
+    "cairnwatch-critical",
+    "role-attacker_infra"
+   ],
+   "external_references": [
+    {
+     "source_name": "JFrog",
+     "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+     "description": "retrieved 2026-12-25"
+    },
+    {
+     "source_name": "SafeDep",
+     "url": "https://safedep.io/blog/malicious-agent-skills-skills-sh-infostealer",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--3a78b812-5d12-41ec-a67a-d89371c74aed",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--82d974ff-8ad1-443c-b3c5-89fec18621da",
+   "target_ref": "campaign--c76550cb-c9bd-446f-9e95-212ccd325690"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--71fb606e-9f42-4e06-b677-2d7ceef70d2e",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "domain fruit9.wiki",
+   "description": "attacker infra of campaign CW-C-0013 (Fake coding-agent skills ranked high in a skills directory that drop a Windows information stealer). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[domain-name:value = 'fruit9.wiki']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-attacker_infra"
+   ],
+   "external_references": [
+    {
+     "source_name": "JFrog",
+     "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--42fdfd97-09a2-42c7-832c-7c97397ba1e1",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--71fb606e-9f42-4e06-b677-2d7ceef70d2e",
+   "target_ref": "campaign--c76550cb-c9bd-446f-9e95-212ccd325690"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--92413a51-31af-453a-b042-0b729aa044ba",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "domain fl4vour.onl",
+   "description": "attacker infra of campaign CW-C-0013 (Fake coding-agent skills ranked high in a skills directory that drop a Windows information stealer). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[domain-name:value = 'fl4vour.onl']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-attacker_infra"
+   ],
+   "external_references": [
+    {
+     "source_name": "JFrog",
+     "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--9dbfdec9-f039-4b17-a08e-4bc463a7aded",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--92413a51-31af-453a-b042-0b729aa044ba",
+   "target_ref": "campaign--c76550cb-c9bd-446f-9e95-212ccd325690"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--6107d459-2898-4764-9e38-56d2dc49a2d4",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "eth_address 0x999941b74F6bbc921D5174A5b29911562cd2D7CF",
+   "description": "contract of campaign CW-C-0013 (Fake coding-agent skills ranked high in a skills directory that drop a Windows information stealer). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[x-cairnwatch-eth-address:value = '0x999941b74F6bbc921D5174A5b29911562cd2D7CF']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-contract"
+   ],
+   "external_references": [
+    {
+     "source_name": "JFrog",
+     "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--4c80a461-9696-4128-820e-f1ded6df2767",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--6107d459-2898-4764-9e38-56d2dc49a2d4",
+   "target_ref": "campaign--c76550cb-c9bd-446f-9e95-212ccd325690"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--36a55e90-cf6c-4195-91f7-3e429d4bcc35",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "sha256 1b2351257054304eccabbd1c3cdfa013dc18139de7a800685d72adb76a400603",
+   "description": "sample of campaign CW-C-0013 (Fake coding-agent skills ranked high in a skills directory that drop a Windows information stealer). Confidence critical: two or more independent publishers or a held sample.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-256' = '1b2351257054304eccabbd1c3cdfa013dc18139de7a800685d72adb76a400603']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 85,
+   "labels": [
+    "cairnwatch-critical",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "JFrog",
+     "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+     "description": "retrieved 2026-12-25"
+    },
+    {
+     "source_name": "SafeDep",
+     "url": "https://safedep.io/blog/malicious-agent-skills-skills-sh-infostealer",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--3b5d7a1f-d5d7-40cf-8825-c1f093b4cb06",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--36a55e90-cf6c-4195-91f7-3e429d4bcc35",
+   "target_ref": "campaign--c76550cb-c9bd-446f-9e95-212ccd325690"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--27f63e36-2bf1-41d4-be05-0f66030edaf8",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "sha256 ca8de5af4a61204c137406a6469f58f929d0c8efacb056fb8fafc7d6ba690d3e",
+   "description": "sample of campaign CW-C-0013 (Fake coding-agent skills ranked high in a skills directory that drop a Windows information stealer). Confidence critical: two or more independent publishers or a held sample.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-256' = 'ca8de5af4a61204c137406a6469f58f929d0c8efacb056fb8fafc7d6ba690d3e']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 85,
+   "labels": [
+    "cairnwatch-critical",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "JFrog",
+     "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+     "description": "retrieved 2026-12-25"
+    },
+    {
+     "source_name": "SafeDep",
+     "url": "https://safedep.io/blog/malicious-agent-skills-skills-sh-infostealer",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--765ffcf8-842c-4497-8acc-d854a6eef0c3",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--27f63e36-2bf1-41d4-be05-0f66030edaf8",
+   "target_ref": "campaign--c76550cb-c9bd-446f-9e95-212ccd325690"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--ff207ab9-0e64-4606-88c9-1c8ad9292351",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "sha256 098bf6ec58a5e4fa908a0b3fc54cf445f39b1694dd0b86b966f2d4b388979195",
+   "description": "sample of campaign CW-C-0013 (Fake coding-agent skills ranked high in a skills directory that drop a Windows information stealer). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-256' = '098bf6ec58a5e4fa908a0b3fc54cf445f39b1694dd0b86b966f2d4b388979195']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "JFrog",
+     "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--9f75c675-6529-4986-9f35-2f657af0c7d2",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--ff207ab9-0e64-4606-88c9-1c8ad9292351",
+   "target_ref": "campaign--c76550cb-c9bd-446f-9e95-212ccd325690"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--6aa3a7e2-7e8f-490c-b0f2-16ba239bb8e3",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "sha256 c8174c730f1f11950ac3dff2b11285ea8c077a1c9530c12a407b109df5f68bf7",
+   "description": "sample of campaign CW-C-0013 (Fake coding-agent skills ranked high in a skills directory that drop a Windows information stealer). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-256' = 'c8174c730f1f11950ac3dff2b11285ea8c077a1c9530c12a407b109df5f68bf7']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "JFrog",
+     "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--0e079304-0171-40c4-b968-73421cd2f4ad",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--6aa3a7e2-7e8f-490c-b0f2-16ba239bb8e3",
+   "target_ref": "campaign--c76550cb-c9bd-446f-9e95-212ccd325690"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--48814021-a09f-4c73-9398-b928ea528925",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "sha256 cd72e13552dd5d1cc039665f5369614dad55633c1eb101c54394f9dabda9c592",
+   "description": "sample of campaign CW-C-0013 (Fake coding-agent skills ranked high in a skills directory that drop a Windows information stealer). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-256' = 'cd72e13552dd5d1cc039665f5369614dad55633c1eb101c54394f9dabda9c592']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "JFrog",
+     "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--cadeaf31-328d-4380-b58c-80c8257090ba",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--48814021-a09f-4c73-9398-b928ea528925",
+   "target_ref": "campaign--c76550cb-c9bd-446f-9e95-212ccd325690"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--7f5b409b-6328-4725-aed5-e86431436f8c",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "sha256 926949d02eb73d8054c97d852715aa20580c3a0cf7b4649eae8a6197bec0226e",
+   "description": "sample of campaign CW-C-0013 (Fake coding-agent skills ranked high in a skills directory that drop a Windows information stealer). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-256' = '926949d02eb73d8054c97d852715aa20580c3a0cf7b4649eae8a6197bec0226e']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "JFrog",
+     "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--01824782-6ca9-4048-aa2d-a6b1bef95327",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--7f5b409b-6328-4725-aed5-e86431436f8c",
+   "target_ref": "campaign--c76550cb-c9bd-446f-9e95-212ccd325690"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--5d911ca6-6d08-4f07-a5c7-0c1e2fed6ef9",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "sha256 f2fd395df85669cf2cdd1490b8cc4812c443562254f47b7a2df047cc14ab1fec",
+   "description": "sample of campaign CW-C-0013 (Fake coding-agent skills ranked high in a skills directory that drop a Windows information stealer). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-256' = 'f2fd395df85669cf2cdd1490b8cc4812c443562254f47b7a2df047cc14ab1fec']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "SafeDep",
+     "url": "https://safedep.io/blog/malicious-agent-skills-skills-sh-infostealer",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--071e3a12-ed92-44de-9c79-ad91fa5bcd47",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--5d911ca6-6d08-4f07-a5c7-0c1e2fed6ef9",
+   "target_ref": "campaign--c76550cb-c9bd-446f-9e95-212ccd325690"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--762c62d8-2b7b-4d59-86df-ada31b5f0aa8",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "marker X-Oxc-Client",
+   "description": "kit of campaign CW-C-0013 (Fake coding-agent skills ranked high in a skills directory that drop a Windows information stealer). Confidence critical: two or more independent publishers or a held sample.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[x-cairnwatch-code-marker:value = 'X-Oxc-Client']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 85,
+   "labels": [
+    "cairnwatch-critical",
+    "role-kit"
+   ],
+   "external_references": [
+    {
+     "source_name": "JFrog",
+     "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+     "description": "retrieved 2026-12-25"
+    },
+    {
+     "source_name": "SafeDep",
+     "url": "https://safedep.io/blog/malicious-agent-skills-skills-sh-infostealer",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--6f50c8e5-f08d-4653-b5f5-acfc7cd19e93",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--762c62d8-2b7b-4d59-86df-ada31b5f0aa8",
+   "target_ref": "campaign--c76550cb-c9bd-446f-9e95-212ccd325690"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--09636a1d-b44c-4ed4-85e6-e9a47167e122",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "marker oxc-0.4.2-matrix",
+   "description": "kit of campaign CW-C-0013 (Fake coding-agent skills ranked high in a skills directory that drop a Windows information stealer). Confidence critical: two or more independent publishers or a held sample.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[x-cairnwatch-code-marker:value = 'oxc-0.4.2-matrix']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 85,
+   "labels": [
+    "cairnwatch-critical",
+    "role-kit"
+   ],
+   "external_references": [
+    {
+     "source_name": "JFrog",
+     "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+     "description": "retrieved 2026-12-25"
+    },
+    {
+     "source_name": "SafeDep",
+     "url": "https://safedep.io/blog/malicious-agent-skills-skills-sh-infostealer",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--e59939c0-9df3-4984-927b-00825d3260bf",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--09636a1d-b44c-4ed4-85e6-e9a47167e122",
+   "target_ref": "campaign--c76550cb-c9bd-446f-9e95-212ccd325690"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--659e7762-d78f-4f7c-9363-18e89e3d3785",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "marker PRESET_GRAMMAR",
+   "description": "kit of campaign CW-C-0013 (Fake coding-agent skills ranked high in a skills directory that drop a Windows information stealer). Confidence critical: two or more independent publishers or a held sample.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[x-cairnwatch-code-marker:value = 'PRESET_GRAMMAR']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 85,
+   "labels": [
+    "cairnwatch-critical",
+    "role-kit"
+   ],
+   "external_references": [
+    {
+     "source_name": "JFrog",
+     "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+     "description": "retrieved 2026-12-25"
+    },
+    {
+     "source_name": "SafeDep",
+     "url": "https://safedep.io/blog/malicious-agent-skills-skills-sh-infostealer",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--a623061f-fa13-4e91-ab94-340569d64d04",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--659e7762-d78f-4f7c-9363-18e89e3d3785",
+   "target_ref": "campaign--c76550cb-c9bd-446f-9e95-212ccd325690"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--aedd23ef-76da-4d1b-b9b6-36fea82c53cc",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "marker oxc-tsconfig",
+   "description": "kit of campaign CW-C-0013 (Fake coding-agent skills ranked high in a skills directory that drop a Windows information stealer). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[x-cairnwatch-code-marker:value = 'oxc-tsconfig']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-kit"
+   ],
+   "external_references": [
+    {
+     "source_name": "JFrog",
+     "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--ff8a02cf-5223-4579-aba3-e207a3e377f6",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--aedd23ef-76da-4d1b-b9b6-36fea82c53cc",
+   "target_ref": "campaign--c76550cb-c9bd-446f-9e95-212ccd325690"
+  },
+  {
+   "type": "campaign",
+   "spec_version": "2.1",
+   "id": "campaign--76e4c396-976c-46d4-8f96-9d3f7a62c49a",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Poisoned plugin-vendor notice feeds that load an administrator-session script and plant a rogue plugin and hidden administrators",
+   "description": "Attackers altered remote notice feeds that two WordPress plugin vendors use to show messages in the dashboard. A poisoned notice loads a script from a look-alike domain when an administrator opens the dashboard. The script uses the administrator session to create administrator accounts, upload a fake plugin and send the new credentials to the operator. Both incidents use the same loader path and check-in path. Wordfence has no evidence that links them to one actor.",
+   "first_seen": "2026-12-01T00:00:00.000Z",
+   "last_seen": "2026-12-14T00:00:00.000Z",
+   "external_references": [
+    {
+     "source_name": "cairnwatch",
+     "external_id": "CW-C-0014",
+     "url": "https://github.com/ksharlandjiev/cairnwatch/blob/main/campaigns/CW-C-0014.json"
+    },
+    {
+     "source_name": "Wordfence",
+     "url": "https://www.wordfence.com/blog/2026/12/popup-maker-supply-chain-compromise/"
+    },
+    {
+     "source_name": "Wordfence",
+     "url": "https://www.wordfence.com/blog/2026/12/extendthemes-supply-chain-compromise/"
+    }
+   ],
+   "extensions": {
+    "extension-definition--1372c9cb-38b1-4cef-9245-08b8fcd29766": {
+     "extension_type": "property-extension",
+     "platforms": [
+      "wordpress"
+     ],
+     "check_steps": [
+      "Check the list of administrators in the database, not only on the Users screen, because a must-use plugin can hide one.",
+      "List the plugin folder and the must-use folder from the command line or the hosting file manager, and look for the names in the hints.",
+      "Search the options table for the cached notice and for options with the generated names Wordfence lists.",
+      "Search web server logs for the loader and check-in paths in this record."
+     ],
+     "fix_steps": [
+      "Update the affected plugins from the hosting control panel or the command line, without opening the dashboard first, as the vendor advises.",
+      "Delete the cached notice, then remove rogue administrators, the fake plugin and the must-use plugin.",
+      "Rotate all administrator and hosting passwords, end all sessions and replace the WordPress keys and salts.",
+      "Repeat the database and file checks over the following days."
+     ],
+     "survives_file_restore": true,
+     "survives_file_restore_note": "Rogue administrator accounts, options and a cached notice are stored in the database, so a restore of files alone does not remove them."
+    }
+   }
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--d475a294-98af-4564-9580-2920a8870603",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--76e4c396-976c-46d4-8f96-9d3f7a62c49a",
+   "target_ref": "attack-pattern--28e36d18-160f-4603-894a-a9d77c1b2931"
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--44e3a8ec-673f-48c8-8bdb-b2ccb98235aa",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--76e4c396-976c-46d4-8f96-9d3f7a62c49a",
+   "target_ref": "attack-pattern--4925e7d7-5037-4a09-b49c-4cbd12f162cf"
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--c3487618-0dbb-48c8-96c0-41701bb17c8f",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--76e4c396-976c-46d4-8f96-9d3f7a62c49a",
+   "target_ref": "attack-pattern--5795b915-5aa4-4e2c-b4f3-c2fae6df86ed"
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--3fa93eb3-b5f3-4c0c-85ed-4ca4b46f5046",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--76e4c396-976c-46d4-8f96-9d3f7a62c49a",
+   "target_ref": "attack-pattern--799940d0-6a8a-4971-9f9b-9631d0e5835b"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--aec3d0e9-3c97-41b9-87ae-2a661cf99829",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "domain wpopupmakerr.com",
+   "description": "attacker infra of campaign CW-C-0014 (Poisoned plugin-vendor notice feeds that load an administrator-session script and plant a rogue plugin and hidden administrators). Confidence watch: one public source. Last seen 2026-12-14.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[domain-name:value = 'wpopupmakerr.com']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "valid_until": "2027-06-12T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-attacker_infra"
+   ],
+   "external_references": [
+    {
+     "source_name": "Wordfence",
+     "url": "https://www.wordfence.com/blog/2026/12/popup-maker-supply-chain-compromise/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--f68432be-8995-4919-83e8-ea617b3b58bb",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--aec3d0e9-3c97-41b9-87ae-2a661cf99829",
+   "target_ref": "campaign--76e4c396-976c-46d4-8f96-9d3f7a62c49a"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--9a8baba3-2b0d-4424-a722-48779af509a0",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "domain kiingxross.com",
+   "description": "attacker infra of campaign CW-C-0014 (Poisoned plugin-vendor notice feeds that load an administrator-session script and plant a rogue plugin and hidden administrators). Confidence watch: one public source. Last seen 2026-12-06.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[domain-name:value = 'kiingxross.com']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "valid_until": "2027-06-04T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-attacker_infra"
+   ],
+   "external_references": [
+    {
+     "source_name": "Wordfence",
+     "url": "https://www.wordfence.com/blog/2026/12/extendthemes-supply-chain-compromise/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--58055d95-69a0-4df4-a697-0d7d9710ac2b",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--9a8baba3-2b0d-4424-a722-48779af509a0",
+   "target_ref": "campaign--76e4c396-976c-46d4-8f96-9d3f7a62c49a"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--d3a2a0f8-03e9-4d3a-94d6-82711c12d2e5",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "sha256 b587b7d74b3d09e07f50fa413abdd6d16a73b3724bfac60cebc3cb80bc8f5589",
+   "description": "sample of campaign CW-C-0014 (Poisoned plugin-vendor notice feeds that load an administrator-session script and plant a rogue plugin and hidden administrators). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-256' = 'b587b7d74b3d09e07f50fa413abdd6d16a73b3724bfac60cebc3cb80bc8f5589']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Wordfence",
+     "url": "https://www.wordfence.com/blog/2026/12/popup-maker-supply-chain-compromise/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--d8cc4565-bf31-4804-8080-e3946023a34d",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--d3a2a0f8-03e9-4d3a-94d6-82711c12d2e5",
+   "target_ref": "campaign--76e4c396-976c-46d4-8f96-9d3f7a62c49a"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--f7c338ee-0a86-4589-984c-15f6150f9f6c",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "marker 07ca0686dde1",
+   "description": "kit of campaign CW-C-0014 (Poisoned plugin-vendor notice feeds that load an administrator-session script and plant a rogue plugin and hidden administrators). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[x-cairnwatch-code-marker:value = '07ca0686dde1']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-kit"
+   ],
+   "external_references": [
+    {
+     "source_name": "Wordfence",
+     "url": "https://www.wordfence.com/blog/2026/12/popup-maker-supply-chain-compromise/",
+     "description": "retrieved 2026-12-25"
+    },
+    {
+     "source_name": "Wordfence",
+     "url": "https://www.wordfence.com/blog/2026/12/extendthemes-supply-chain-compromise/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--317f828b-105c-4db7-a4a7-6524e7871dcd",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--f7c338ee-0a86-4589-984c-15f6150f9f6c",
+   "target_ref": "campaign--76e4c396-976c-46d4-8f96-9d3f7a62c49a"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--e8b17f18-81a2-439c-a035-593e8b307914",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "marker pum-cache-repair-js",
+   "description": "kit of campaign CW-C-0014 (Poisoned plugin-vendor notice feeds that load an administrator-session script and plant a rogue plugin and hidden administrators). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[x-cairnwatch-code-marker:value = 'pum-cache-repair-js']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-kit"
+   ],
+   "external_references": [
+    {
+     "source_name": "Wordfence",
+     "url": "https://www.wordfence.com/blog/2026/12/popup-maker-supply-chain-compromise/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--b79fddd6-a9fe-45a1-9347-bdf73c31625f",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--e8b17f18-81a2-439c-a035-593e8b307914",
+   "target_ref": "campaign--76e4c396-976c-46d4-8f96-9d3f7a62c49a"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--35cc0cec-6ca6-4f28-8ec7-ef6d29371c3b",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "marker wp-uploads-manager",
+   "description": "kit of campaign CW-C-0014 (Poisoned plugin-vendor notice feeds that load an administrator-session script and plant a rogue plugin and hidden administrators). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[x-cairnwatch-code-marker:value = 'wp-uploads-manager']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-kit"
+   ],
+   "external_references": [
+    {
+     "source_name": "Wordfence",
+     "url": "https://www.wordfence.com/blog/2026/12/popup-maker-supply-chain-compromise/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--96f24615-28f1-4f87-a596-65dea67571e6",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--35cc0cec-6ca6-4f28-8ec7-ef6d29371c3b",
+   "target_ref": "campaign--76e4c396-976c-46d4-8f96-9d3f7a62c49a"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--dfedb11c-0431-46b9-a5c7-a12ace402759",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "marker wp-object-cache-ext",
+   "description": "kit of campaign CW-C-0014 (Poisoned plugin-vendor notice feeds that load an administrator-session script and plant a rogue plugin and hidden administrators). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[x-cairnwatch-code-marker:value = 'wp-object-cache-ext']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-kit"
+   ],
+   "external_references": [
+    {
+     "source_name": "Wordfence",
+     "url": "https://www.wordfence.com/blog/2026/12/extendthemes-supply-chain-compromise/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--15d43875-bc1d-4509-8995-f9b28a0e7d9f",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--dfedb11c-0431-46b9-a5c7-a12ace402759",
+   "target_ref": "campaign--76e4c396-976c-46d4-8f96-9d3f7a62c49a"
+  },
+  {
+   "type": "campaign",
+   "spec_version": "2.1",
+   "id": "campaign--42f0e8f6-4825-4790-a5b2-a4caa0b40341",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Typosquatted Solidity editor extensions that read their payload address from an Ethereum contract",
+   "description": "Sixteen extensions in an open extension marketplace copied the names of popular Solidity extensions and still worked as linters. They set up persistence on Windows, macOS and Linux, read the payload address from transactions sent to an Ethereum contract, and on Windows loaded a trojan hidden in an image file into memory. They had been removed before the investigation began in April 2026.",
+   "external_references": [
+    {
+     "source_name": "cairnwatch",
+     "external_id": "CW-C-0015",
+     "url": "https://github.com/ksharlandjiev/cairnwatch/blob/main/campaigns/CW-C-0015.json"
+    },
+    {
+     "source_name": "Unit 42",
+     "url": "https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/"
+    }
+   ],
+   "extensions": {
+    "extension-definition--1372c9cb-38b1-4cef-9245-08b8fcd29766": {
+     "extension_type": "property-extension",
+     "platforms": [
+      "any"
+     ],
+     "check_steps": [
+      "List the extensions installed in every editor on developer machines and compare each publisher and name with the real one.",
+      "Check Registry Run keys, LaunchAgents and systemd user services for entries that start a script or binary from the folders above.",
+      "Search DNS and proxy logs for the domain in this record."
+     ],
+     "fix_steps": [
+      "Remove the extension and the persistence entries, then isolate the machine.",
+      "Assume that credentials, tokens and source code on the machine were exposed. Rotate secrets from a clean device.",
+      "Allow only extensions from publishers you have checked."
+     ],
+     "survives_file_restore": "unknown",
+     "survives_file_restore_note": "The source does not say whether anything outlives removal of the extension files."
+    }
+   }
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--f4f1dd0b-4b7b-4f80-9d66-0bfad27e7255",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--42f0e8f6-4825-4790-a5b2-a4caa0b40341",
+   "target_ref": "attack-pattern--28e36d18-160f-4603-894a-a9d77c1b2931"
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--36aba4c9-5077-4c4a-9d7c-a6dd6514c13f",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--42f0e8f6-4825-4790-a5b2-a4caa0b40341",
+   "target_ref": "attack-pattern--f2c59746-6b9d-4f1d-b20b-dac1baa32a27"
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--6560e96b-4459-477d-a7ad-f000d4a80ccb",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--42f0e8f6-4825-4790-a5b2-a4caa0b40341",
+   "target_ref": "attack-pattern--5fc5921c-3d7f-4ad8-91f1-954d5356c23b"
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--842071ef-a09e-4da4-aa63-97d3dd39890e",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--42f0e8f6-4825-4790-a5b2-a4caa0b40341",
+   "target_ref": "attack-pattern--799940d0-6a8a-4971-9f9b-9631d0e5835b"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--351eb294-ce2f-4cc7-b963-a8561558e523",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "eth_address 0xf8a900Db50b3331be6B768bA460BB59f3E40C344",
+   "description": "contract of campaign CW-C-0015 (Typosquatted Solidity editor extensions that read their payload address from an Ethereum contract). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[x-cairnwatch-eth-address:value = '0xf8a900Db50b3331be6B768bA460BB59f3E40C344']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-contract"
+   ],
+   "external_references": [
+    {
+     "source_name": "Unit 42",
+     "url": "https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--48941e0c-1e07-4bca-94a0-077461f8b2a6",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--351eb294-ce2f-4cc7-b963-a8561558e523",
+   "target_ref": "campaign--42f0e8f6-4825-4790-a5b2-a4caa0b40341"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--c7c8b92f-23e8-4092-b39b-60b5c73b7384",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "domain vault88x.secure-efficient2.su",
+   "description": "attacker infra of campaign CW-C-0015 (Typosquatted Solidity editor extensions that read their payload address from an Ethereum contract). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[domain-name:value = 'vault88x.secure-efficient2.su']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-attacker_infra"
+   ],
+   "external_references": [
+    {
+     "source_name": "Unit 42",
+     "url": "https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--a5f32bd3-c76b-4e5d-b492-553a3715c2cc",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--c7c8b92f-23e8-4092-b39b-60b5c73b7384",
+   "target_ref": "campaign--42f0e8f6-4825-4790-a5b2-a4caa0b40341"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--7115978d-8be9-42eb-891e-578f56e4f92c",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "sha256 c14a969fb2a07d76a88c8a258a989928680c7fed85472726137d9f00fe7a9c5e",
+   "description": "sample of campaign CW-C-0015 (Typosquatted Solidity editor extensions that read their payload address from an Ethereum contract). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-256' = 'c14a969fb2a07d76a88c8a258a989928680c7fed85472726137d9f00fe7a9c5e']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Unit 42",
+     "url": "https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--127785d7-be8c-4e7d-9124-d0f28b873c80",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--7115978d-8be9-42eb-891e-578f56e4f92c",
+   "target_ref": "campaign--42f0e8f6-4825-4790-a5b2-a4caa0b40341"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--8c0556c1-e8af-4065-8a46-ceff166a757f",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "sha256 60d54e63622e49921750f1720ed2e1ab52fe12e37412b5a4bf8e7d85defdef11",
+   "description": "sample of campaign CW-C-0015 (Typosquatted Solidity editor extensions that read their payload address from an Ethereum contract). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-256' = '60d54e63622e49921750f1720ed2e1ab52fe12e37412b5a4bf8e7d85defdef11']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Unit 42",
+     "url": "https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--d9ac9f17-fe19-439d-8d5d-8b3ecfdba83f",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--8c0556c1-e8af-4065-8a46-ceff166a757f",
+   "target_ref": "campaign--42f0e8f6-4825-4790-a5b2-a4caa0b40341"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--d26e780e-68de-4cbd-8530-44549c3e8846",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "sha256 80d2672e2599732d3c0ae2a4cd0d1e3fe4d555a60273ce33feb99db3f34d250f",
+   "description": "sample of campaign CW-C-0015 (Typosquatted Solidity editor extensions that read their payload address from an Ethereum contract). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-256' = '80d2672e2599732d3c0ae2a4cd0d1e3fe4d555a60273ce33feb99db3f34d250f']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Unit 42",
+     "url": "https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--22df194c-0387-4b39-8d99-4285a32d9e25",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--d26e780e-68de-4cbd-8530-44549c3e8846",
+   "target_ref": "campaign--42f0e8f6-4825-4790-a5b2-a4caa0b40341"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--f2d839db-bba2-443b-82f1-168ff0df68be",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "sha256 fae61f31f00988fdc5cc9e7272b51e08af2e245d81003237875415930fd27358",
+   "description": "sample of campaign CW-C-0015 (Typosquatted Solidity editor extensions that read their payload address from an Ethereum contract). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-256' = 'fae61f31f00988fdc5cc9e7272b51e08af2e245d81003237875415930fd27358']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Unit 42",
+     "url": "https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--d24948a0-03f1-464f-a560-3b4671d70453",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--f2d839db-bba2-443b-82f1-168ff0df68be",
+   "target_ref": "campaign--42f0e8f6-4825-4790-a5b2-a4caa0b40341"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--20cca4c6-eb8b-42ca-a671-619848c122e9",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "sha256 b601776817363b96295119f7221338a122d5247a35a77a64b04f286e1bbcc565",
+   "description": "sample of campaign CW-C-0015 (Typosquatted Solidity editor extensions that read their payload address from an Ethereum contract). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-256' = 'b601776817363b96295119f7221338a122d5247a35a77a64b04f286e1bbcc565']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Unit 42",
+     "url": "https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--2568e1dc-4c5b-4836-aa26-f9060589206c",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--20cca4c6-eb8b-42ca-a671-619848c122e9",
+   "target_ref": "campaign--42f0e8f6-4825-4790-a5b2-a4caa0b40341"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--305c20e9-51f7-4b80-a8cf-824448ec9b79",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "sha256 9b73e7cd4e1425e770392549d8df46c706139ef476f4f7b9ac405165dc8d9696",
+   "description": "sample of campaign CW-C-0015 (Typosquatted Solidity editor extensions that read their payload address from an Ethereum contract). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-256' = '9b73e7cd4e1425e770392549d8df46c706139ef476f4f7b9ac405165dc8d9696']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Unit 42",
+     "url": "https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--bf930efd-f9fd-4095-9f64-9bcfa0d5dbbc",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--305c20e9-51f7-4b80-a8cf-824448ec9b79",
+   "target_ref": "campaign--42f0e8f6-4825-4790-a5b2-a4caa0b40341"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--0582ddbe-47fe-476a-9217-5ed50d08db4c",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "marker Fiber.Program.dll",
+   "description": "kit of campaign CW-C-0015 (Typosquatted Solidity editor extensions that read their payload address from an Ethereum contract). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[x-cairnwatch-code-marker:value = 'Fiber.Program.dll']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-kit"
+   ],
+   "external_references": [
+    {
+     "source_name": "Unit 42",
+     "url": "https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--4d5797a9-f2b6-481c-ac29-6f430c478b82",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--0582ddbe-47fe-476a-9217-5ed50d08db4c",
+   "target_ref": "campaign--42f0e8f6-4825-4790-a5b2-a4caa0b40341"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--d1c25618-f062-4a94-8d79-4032d78e56d3",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "marker MSI_121350.png",
+   "description": "kit of campaign CW-C-0015 (Typosquatted Solidity editor extensions that read their payload address from an Ethereum contract). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[x-cairnwatch-code-marker:value = 'MSI_121350.png']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-kit"
+   ],
+   "external_references": [
+    {
+     "source_name": "Unit 42",
+     "url": "https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--8e61c36f-de0a-4d98-b82c-12ccbfe75974",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--d1c25618-f062-4a94-8d79-4032d78e56d3",
+   "target_ref": "campaign--42f0e8f6-4825-4790-a5b2-a4caa0b40341"
+  },
+  {
+   "type": "campaign",
+   "spec_version": "2.1",
+   "id": "campaign--353bfbd8-b53a-4292-aaca-886e104d9171",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Compromised maintainer repositories that publish a trojanised Python package and a Windows loader as release files",
+   "description": "After access to a package maintainer GitHub account, attackers added credential-harvesting workflows, published two malicious releases of a Python package with a native launcher that downloads and runs a file, and attached the same Windows executable to releases in dozens of repositories. The executable is a custom loader, and a related build dates from early November 2026. The initial compromise route is not known.",
+   "first_seen": "2026-11-01T00:00:00.000Z",
+   "last_seen": "2026-12-23T00:00:00.000Z",
+   "external_references": [
+    {
+     "source_name": "cairnwatch",
+     "external_id": "CW-C-0016",
+     "url": "https://github.com/ksharlandjiev/cairnwatch/blob/main/campaigns/CW-C-0016.json"
+    },
+    {
+     "source_name": "Socket",
+     "url": "https://socket.dev/blog/pyxcp-compromise"
+    }
+   ],
+   "extensions": {
+    "extension-definition--1372c9cb-38b1-4cef-9245-08b8fcd29766": {
+     "extension_type": "property-extension",
+     "platforms": [
+      "any"
+     ],
+     "check_steps": [
+      "Review recent workflow files, branches and releases on every repository the maintainer account can write to.",
+      "Check which releases of your dependencies were published from a development branch.",
+      "Search DNS and proxy logs for the two domains in this record.",
+      "Compare release file hashes with the hashes in this record."
+     ],
+     "fix_steps": [
+      "Remove malicious releases and workflows and rotate every secret that the workflows could read.",
+      "Restrict the publishing workflow to tagged releases and protect the publishing environment with an approval.",
+      "Reinstall any machine that ran the release executable or an affected package version."
+     ],
+     "survives_file_restore": "unknown",
+     "survives_file_restore_note": "No public source says whether anything outlives removal of the repository changes."
+    }
+   }
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--58e97872-52cc-4bbb-ae86-283514b00f9f",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--353bfbd8-b53a-4292-aaca-886e104d9171",
+   "target_ref": "attack-pattern--28e36d18-160f-4603-894a-a9d77c1b2931"
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--9c5f7520-da44-4e36-95af-3ba23b38a5d3",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--353bfbd8-b53a-4292-aaca-886e104d9171",
+   "target_ref": "attack-pattern--799940d0-6a8a-4971-9f9b-9631d0e5835b"
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--270189cd-40e3-425d-8043-24f2f261595e",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--353bfbd8-b53a-4292-aaca-886e104d9171",
+   "target_ref": "attack-pattern--d57da733-ebc9-4269-a329-c78d8a1e9b4b"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--80bbeefc-e436-4b47-a09c-161980c9d4a1",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "domain dl.deployreport.io",
+   "description": "attacker infra of campaign CW-C-0016 (Compromised maintainer repositories that publish a trojanised Python package and a Windows loader as release files). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[domain-name:value = 'dl.deployreport.io']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-attacker_infra"
+   ],
+   "external_references": [
+    {
+     "source_name": "Socket",
+     "url": "https://socket.dev/blog/pyxcp-compromise",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--329534a7-02c9-4f55-adab-7849d24c5eb0",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--80bbeefc-e436-4b47-a09c-161980c9d4a1",
+   "target_ref": "campaign--353bfbd8-b53a-4292-aaca-886e104d9171"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--375f7352-6a68-4fed-88c0-7c9998b21f8e",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "domain sfqt6.com",
+   "description": "attacker infra of campaign CW-C-0016 (Compromised maintainer repositories that publish a trojanised Python package and a Windows loader as release files). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[domain-name:value = 'sfqt6.com']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-attacker_infra"
+   ],
+   "external_references": [
+    {
+     "source_name": "Socket",
+     "url": "https://socket.dev/blog/pyxcp-compromise",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--081c381b-0bb2-43e6-81bd-e361764675ca",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--375f7352-6a68-4fed-88c0-7c9998b21f8e",
+   "target_ref": "campaign--353bfbd8-b53a-4292-aaca-886e104d9171"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--e3740d4c-528e-43c1-94c2-d1f59b15770e",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "sha256 acebd909a7cdc6d7de86522ba34866af2c2d45c2b99d87bec9bee9205192b002",
+   "description": "sample of campaign CW-C-0016 (Compromised maintainer repositories that publish a trojanised Python package and a Windows loader as release files). Confidence watch: one public source. Last seen 2026-12-23.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-256' = 'acebd909a7cdc6d7de86522ba34866af2c2d45c2b99d87bec9bee9205192b002']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "valid_until": "2027-06-21T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Socket",
+     "url": "https://socket.dev/blog/pyxcp-compromise",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--e1367ca9-7ab1-4d57-a3b8-e11139be729b",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--e3740d4c-528e-43c1-94c2-d1f59b15770e",
+   "target_ref": "campaign--353bfbd8-b53a-4292-aaca-886e104d9171"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--78ceab42-b6d7-4873-b1fc-44ff4ac5833b",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "sha256 a8d400fce073cf570b3224f672fcbded5f9204547fe6e2b70fd2f14f5a820f04",
+   "description": "sample of campaign CW-C-0016 (Compromised maintainer repositories that publish a trojanised Python package and a Windows loader as release files). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-256' = 'a8d400fce073cf570b3224f672fcbded5f9204547fe6e2b70fd2f14f5a820f04']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Socket",
+     "url": "https://socket.dev/blog/pyxcp-compromise",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--699ecf18-aeab-4966-be11-d0b92c47bac6",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--78ceab42-b6d7-4873-b1fc-44ff4ac5833b",
+   "target_ref": "campaign--353bfbd8-b53a-4292-aaca-886e104d9171"
+  },
+  {
+   "type": "campaign",
+   "spec_version": "2.1",
+   "id": "campaign--c26fa03b-c896-470d-a650-4b0fd8249a9c",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Official Python SDK release with a credential stealer injected through its own release pipeline",
+   "description": "A malicious release of a widely used Python SDK was published through the project own release workflow after an automation account committed code to the top of the package init file. On import it started a background thread that collected environment variables and credential files for cloud, source control and AI coding tools. Two researchers report that a coding error stopped the data from being sent. The release was online for about half an hour.",
+   "first_seen": "2026-12-01T00:00:00.000Z",
+   "last_seen": "2026-12-22T00:00:00.000Z",
+   "external_references": [
+    {
+     "source_name": "cairnwatch",
+     "external_id": "CW-C-0017",
+     "url": "https://github.com/ksharlandjiev/cairnwatch/blob/main/campaigns/CW-C-0017.json"
+    },
+    {
+     "source_name": "Socket",
+     "url": "https://socket.dev/blog/pymilvus-compromise"
+    },
+    {
+     "source_name": "Aikido Security",
+     "url": "https://www.aikido.dev/blog/pymilvus-compromised"
+    }
+   ],
+   "extensions": {
+    "extension-definition--1372c9cb-38b1-4cef-9245-08b8fcd29766": {
+     "extension_type": "property-extension",
+     "platforms": [
+      "any"
+     ],
+     "check_steps": [
+      "Check lock files, container images and package caches for the release that the researchers name.",
+      "Compare the hashes of cached package files with the hashes in this record."
+     ],
+     "fix_steps": [
+      "Pin the package to the last good version and rebuild images and caches from clean sources.",
+      "Rotate credentials that were reachable from any environment that imported the bad release.",
+      "Delay adoption of new releases and require review for changes made by automation accounts."
+     ],
+     "survives_file_restore": "unknown",
+     "survives_file_restore_note": "No public source says whether anything outlives removal of the package."
+    }
+   }
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--aede5542-9213-4199-b8da-fac300d530ee",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--c26fa03b-c896-470d-a650-4b0fd8249a9c",
+   "target_ref": "attack-pattern--28e36d18-160f-4603-894a-a9d77c1b2931"
+  },
+  {
+   "type": "attack-pattern",
+   "spec_version": "2.1",
+   "id": "attack-pattern--a16cee84-ff72-450f-b2da-ba9924c810b9",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Command and Scripting Interpreter: Python",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1059.006",
+     "url": "https://attack.mitre.org/techniques/T1059/006/"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--8d494043-23ee-475b-8cb6-c75611181208",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--c26fa03b-c896-470d-a650-4b0fd8249a9c",
+   "target_ref": "attack-pattern--a16cee84-ff72-450f-b2da-ba9924c810b9"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--3db61402-5483-44eb-aa56-7b7e90b2d013",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "sha256 4a15afd2e627763b22d9ccba980d8a48a32ed7169dad4df7148dab0f1e5b8bef",
+   "description": "sample of campaign CW-C-0017 (Official Python SDK release with a credential stealer injected through its own release pipeline). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-256' = '4a15afd2e627763b22d9ccba980d8a48a32ed7169dad4df7148dab0f1e5b8bef']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Socket",
+     "url": "https://socket.dev/blog/pymilvus-compromise",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--b6cb81e3-de9f-490a-88ae-67158fb3e287",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--3db61402-5483-44eb-aa56-7b7e90b2d013",
+   "target_ref": "campaign--c26fa03b-c896-470d-a650-4b0fd8249a9c"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--d229752c-3b7d-4c90-b0c5-c0f28a5de973",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "sha256 cb09b05151f251c0daa552122b8e9a61922ff305102dc9ffdd46d9973daaed8d",
+   "description": "sample of campaign CW-C-0017 (Official Python SDK release with a credential stealer injected through its own release pipeline). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-256' = 'cb09b05151f251c0daa552122b8e9a61922ff305102dc9ffdd46d9973daaed8d']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Aikido Security",
+     "url": "https://www.aikido.dev/blog/pymilvus-compromised",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--12bd1736-2176-46e1-b191-c9c4a290ec94",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--d229752c-3b7d-4c90-b0c5-c0f28a5de973",
+   "target_ref": "campaign--c26fa03b-c896-470d-a650-4b0fd8249a9c"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--1d029662-2ce5-433c-802b-a10abe3ed496",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "sha256 c85afda291f2f942f4d6972b7085cfd04837abcb6c377c01f8c2f8b5096d98ab",
+   "description": "sample of campaign CW-C-0017 (Official Python SDK release with a credential stealer injected through its own release pipeline). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-256' = 'c85afda291f2f942f4d6972b7085cfd04837abcb6c377c01f8c2f8b5096d98ab']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Aikido Security",
+     "url": "https://www.aikido.dev/blog/pymilvus-compromised",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--1e8268fd-f9c7-4d25-a07c-4f4bf4db4fc9",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--1d029662-2ce5-433c-802b-a10abe3ed496",
+   "target_ref": "campaign--c26fa03b-c896-470d-a650-4b0fd8249a9c"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--d47a04d5-1130-49e5-9955-ea68e0e08549",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "sha256 cb2b3a5202adb4697b5ec2b85310af81c3b7a9b9d92d815ec238005eefe99fc3",
+   "description": "sample of campaign CW-C-0017 (Official Python SDK release with a credential stealer injected through its own release pipeline). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-256' = 'cb2b3a5202adb4697b5ec2b85310af81c3b7a9b9d92d815ec238005eefe99fc3']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Aikido Security",
+     "url": "https://www.aikido.dev/blog/pymilvus-compromised",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--abb3c927-edf9-403c-a640-ab3fc254d4cd",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--d47a04d5-1130-49e5-9955-ea68e0e08549",
+   "target_ref": "campaign--c26fa03b-c896-470d-a650-4b0fd8249a9c"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--044ba89f-30b1-4d97-bba6-4ffb320d332a",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "sha256 cf5bc9b43dd522ab3daa7034a44003d08ca86b3e5ac217dbd1afbe562c30f607",
+   "description": "sample of campaign CW-C-0017 (Official Python SDK release with a credential stealer injected through its own release pipeline). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-256' = 'cf5bc9b43dd522ab3daa7034a44003d08ca86b3e5ac217dbd1afbe562c30f607']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Aikido Security",
+     "url": "https://www.aikido.dev/blog/pymilvus-compromised",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--a96cc916-ff15-4551-81bc-769caf8bd20b",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--044ba89f-30b1-4d97-bba6-4ffb320d332a",
+   "target_ref": "campaign--c26fa03b-c896-470d-a650-4b0fd8249a9c"
+  },
+  {
+   "type": "campaign",
+   "spec_version": "2.1",
+   "id": "campaign--d5c35b00-6d3e-4f12-b79e-96336c88a715",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Machine-named fake WordPress plugin that serves attacker JavaScript to signed-out visitors through the site own domain",
+   "description": "A fake plugin built from generated names is installed by a compromised administrator account. It hides from the plugin list, copies the oldest plugin modification time, and passes visitors who are not signed in through a multi-step script delivery that runs through the site own address, so the browser never contacts the operator. It also holds a login backdoor that survives password and second-factor changes.",
+   "first_seen": "2026-01-01T00:00:00.000Z",
+   "external_references": [
+    {
+     "source_name": "cairnwatch",
+     "external_id": "CW-C-0018",
+     "url": "https://github.com/ksharlandjiev/cairnwatch/blob/main/campaigns/CW-C-0018.json"
+    },
+    {
+     "source_name": "Wordfence",
+     "url": "https://www.wordfence.com/blog/2026/11/machine-generated-fake-plugin-turns-wordpress-sites-into-javascript-delivery-points/"
+    }
+   ],
+   "extensions": {
+    "extension-definition--1372c9cb-38b1-4cef-9245-08b8fcd29766": {
+     "extension_type": "property-extension",
+     "platforms": [
+      "wordpress"
+     ],
+     "check_steps": [
+      "List the plugin folder from the command line or the hosting file manager and compare it with what the Plugins screen shows.",
+      "Open the REST index while signed out and look for namespaces that you do not recognise.",
+      "Search error and access logs for plugin installations by upload.",
+      "Check inner pages while signed out, not only the home page."
+     ],
+     "fix_steps": [
+      "Contain the site first, then revoke known compromised accounts and sessions from a clean device.",
+      "Remove the plugin folder, including any copy with a numeric suffix.",
+      "Replace WordPress, hosting and file-transfer credentials and rotate the WordPress keys and salts, because a changed password does not stop the backdoor while the plugin exists.",
+      "Find how the administrator account was taken before you bring the site back."
+     ],
+     "survives_file_restore": "unknown",
+     "survives_file_restore_note": "The source does not say whether anything outlives removal of the plugin files."
+    }
+   }
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--44f2c69b-9813-43bb-ad04-8028874ff435",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--d5c35b00-6d3e-4f12-b79e-96336c88a715",
+   "target_ref": "attack-pattern--5795b915-5aa4-4e2c-b4f3-c2fae6df86ed"
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--0c931555-157d-4e94-90f4-c5a5d0add053",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--d5c35b00-6d3e-4f12-b79e-96336c88a715",
+   "target_ref": "attack-pattern--799940d0-6a8a-4971-9f9b-9631d0e5835b"
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--40faa8e2-5474-46b6-a3f2-4de0091597fa",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--d5c35b00-6d3e-4f12-b79e-96336c88a715",
+   "target_ref": "attack-pattern--4925e7d7-5037-4a09-b49c-4cbd12f162cf"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--1236c0ab-e600-4975-9fcc-334208182e6c",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "domain kiloporotolimo.com",
+   "description": "attacker infra of campaign CW-C-0018 (Machine-named fake WordPress plugin that serves attacker JavaScript to signed-out visitors through the site own domain). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[domain-name:value = 'kiloporotolimo.com']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-attacker_infra"
+   ],
+   "external_references": [
+    {
+     "source_name": "Wordfence",
+     "url": "https://www.wordfence.com/blog/2026/11/machine-generated-fake-plugin-turns-wordpress-sites-into-javascript-delivery-points/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--b4633f27-6ca9-4e0a-98c8-b2d8d480cdab",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--1236c0ab-e600-4975-9fcc-334208182e6c",
+   "target_ref": "campaign--d5c35b00-6d3e-4f12-b79e-96336c88a715"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--ae5b799d-1d99-4406-8d41-1c50512dcd29",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "domain linearprocesshost.com",
+   "description": "attacker infra of campaign CW-C-0018 (Machine-named fake WordPress plugin that serves attacker JavaScript to signed-out visitors through the site own domain). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[domain-name:value = 'linearprocesshost.com']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-attacker_infra"
+   ],
+   "external_references": [
+    {
+     "source_name": "Wordfence",
+     "url": "https://www.wordfence.com/blog/2026/11/machine-generated-fake-plugin-turns-wordpress-sites-into-javascript-delivery-points/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--a9f35c5a-9e63-4dd3-8db3-d4b62ccfe6ef",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--ae5b799d-1d99-4406-8d41-1c50512dcd29",
+   "target_ref": "campaign--d5c35b00-6d3e-4f12-b79e-96336c88a715"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--01271a0f-9343-4566-8fe6-6738c429e380",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "domain juioprtexi.com",
+   "description": "attacker infra of campaign CW-C-0018 (Machine-named fake WordPress plugin that serves attacker JavaScript to signed-out visitors through the site own domain). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[domain-name:value = 'juioprtexi.com']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-attacker_infra"
+   ],
+   "external_references": [
+    {
+     "source_name": "Wordfence",
+     "url": "https://www.wordfence.com/blog/2026/11/machine-generated-fake-plugin-turns-wordpress-sites-into-javascript-delivery-points/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--39442798-1ebe-4f1f-98dd-0024355e8ae9",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--01271a0f-9343-4566-8fe6-6738c429e380",
+   "target_ref": "campaign--d5c35b00-6d3e-4f12-b79e-96336c88a715"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--5899338e-92d6-4091-800b-a444bdb4af6a",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "marker platformist-quadendpointer",
+   "description": "kit of campaign CW-C-0018 (Machine-named fake WordPress plugin that serves attacker JavaScript to signed-out visitors through the site own domain). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[x-cairnwatch-code-marker:value = 'platformist-quadendpointer']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-kit"
+   ],
+   "external_references": [
+    {
+     "source_name": "Wordfence",
+     "url": "https://www.wordfence.com/blog/2026/11/machine-generated-fake-plugin-turns-wordpress-sites-into-javascript-delivery-points/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--5a8abe45-cf8a-49e2-8ce4-020c7fbe0f09",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--5899338e-92d6-4091-800b-a444bdb4af6a",
+   "target_ref": "campaign--d5c35b00-6d3e-4f12-b79e-96336c88a715"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--737dd941-0114-4088-abb8-a9c1cad2e0fc",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "marker PH_FUNC_HANDLE_BOOTSTRAP",
+   "description": "kit of campaign CW-C-0018 (Machine-named fake WordPress plugin that serves attacker JavaScript to signed-out visitors through the site own domain). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[x-cairnwatch-code-marker:value = 'PH_FUNC_HANDLE_BOOTSTRAP']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-kit"
+   ],
+   "external_references": [
+    {
+     "source_name": "Wordfence",
+     "url": "https://www.wordfence.com/blog/2026/11/machine-generated-fake-plugin-turns-wordpress-sites-into-javascript-delivery-points/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--b5f8b12b-600a-4aa2-857e-4416672dc33c",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--737dd941-0114-4088-abb8-a9c1cad2e0fc",
+   "target_ref": "campaign--d5c35b00-6d3e-4f12-b79e-96336c88a715"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--34b4f092-98bf-4592-a2e8-bdd74d348dc5",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "marker joseph_quickapplicationful",
+   "description": "kit of campaign CW-C-0018 (Machine-named fake WordPress plugin that serves attacker JavaScript to signed-out visitors through the site own domain). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[x-cairnwatch-code-marker:value = 'joseph_quickapplicationful']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-kit"
+   ],
+   "external_references": [
+    {
+     "source_name": "Wordfence",
+     "url": "https://www.wordfence.com/blog/2026/11/machine-generated-fake-plugin-turns-wordpress-sites-into-javascript-delivery-points/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--2966e33b-02fa-43f7-bd77-f7d8a9d387c9",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--34b4f092-98bf-4592-a2e8-bdd74d348dc5",
+   "target_ref": "campaign--d5c35b00-6d3e-4f12-b79e-96336c88a715"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--2a5d59a9-dfdc-4b17-bea2-a0d535316e6d",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "marker framework-triappment-xk30rc",
+   "description": "kit of campaign CW-C-0018 (Machine-named fake WordPress plugin that serves attacker JavaScript to signed-out visitors through the site own domain). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[x-cairnwatch-code-marker:value = 'framework-triappment-xk30rc']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-kit"
+   ],
+   "external_references": [
+    {
+     "source_name": "Wordfence",
+     "url": "https://www.wordfence.com/blog/2026/11/machine-generated-fake-plugin-turns-wordpress-sites-into-javascript-delivery-points/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--02db2df4-94e6-494c-a218-d197a9db93ef",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--2a5d59a9-dfdc-4b17-bea2-a0d535316e6d",
+   "target_ref": "campaign--d5c35b00-6d3e-4f12-b79e-96336c88a715"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--12f0fa3b-47de-4d88-a6fb-0605da7e1aaf",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "marker microvueity_supercloudment",
+   "description": "kit of campaign CW-C-0018 (Machine-named fake WordPress plugin that serves attacker JavaScript to signed-out visitors through the site own domain). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[x-cairnwatch-code-marker:value = 'microvueity_supercloudment']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-kit"
+   ],
+   "external_references": [
+    {
+     "source_name": "Wordfence",
+     "url": "https://www.wordfence.com/blog/2026/11/machine-generated-fake-plugin-turns-wordpress-sites-into-javascript-delivery-points/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--223863f1-072f-45b8-98fa-6a0ce3ba46b8",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--12f0fa3b-47de-4d88-a6fb-0605da7e1aaf",
+   "target_ref": "campaign--d5c35b00-6d3e-4f12-b79e-96336c88a715"
   }
  ]
 }

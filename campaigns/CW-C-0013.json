@@ -1,0 +1,322 @@
+{
+  "schema_version": 1,
+  "id": "CW-C-0013",
+  "name": "Fake coding-agent skills ranked high in a skills directory that drop a Windows information stealer",
+  "aliases": [
+    "LeaderboardCoup"
+  ],
+  "summary": "Thousands of fake skills for AI coding agents were published from free static-site hosts and from newly created GitHub repositories, and pushed up the Hot and Trending lists of a public skills directory. Each skill tells the agent to run a check script that loads a fake package, which downloads a Windows information stealer. The stealer finds its server from a smart contract, with three fallback domains.",
+  "impact": [
+    "credential_theft",
+    "backdoor"
+  ],
+  "first_seen": "2026-12",
+  "last_seen": "2026-12-23",
+  "platforms": [
+    "any"
+  ],
+  "attack": [
+    {
+      "id": "T1195.002",
+      "name": "Supply Chain Compromise: Compromise Software Supply Chain"
+    },
+    {
+      "id": "T1036",
+      "name": "Masquerading"
+    },
+    {
+      "id": "T1102.001",
+      "name": "Web Service: Dead Drop Resolver"
+    }
+  ],
+  "entry_vector": "A fake agent skill from an unvetted source, listed high by inflated install counts. A clean repository can be changed into a malicious one after it is listed.",
+  "indicators": [
+    {
+      "type": "domain",
+      "value": "m1xed.onl",
+      "role": "attacker_infra",
+      "confidence_level": "critical",
+      "sources": [
+        {
+          "publisher": "JFrog",
+          "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+          "retrieved": "2026-12-25",
+          "quote": "m1xed[.]onl"
+        },
+        {
+          "publisher": "SafeDep",
+          "url": "https://safedep.io/blog/malicious-agent-skills-skills-sh-infostealer",
+          "retrieved": "2026-12-25",
+          "quote": "m1xed[.]onl"
+        }
+      ]
+    },
+    {
+      "type": "domain",
+      "value": "fruit9.wiki",
+      "role": "attacker_infra",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "JFrog",
+          "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+          "retrieved": "2026-12-25",
+          "quote": "fruit9[.]wiki"
+        }
+      ]
+    },
+    {
+      "type": "domain",
+      "value": "fl4vour.onl",
+      "role": "attacker_infra",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "JFrog",
+          "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+          "retrieved": "2026-12-25",
+          "quote": "fl4vour[.]onl"
+        }
+      ]
+    },
+    {
+      "type": "eth_address",
+      "value": "0x999941b74F6bbc921D5174A5b29911562cd2D7CF",
+      "role": "contract",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "JFrog",
+          "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+          "retrieved": "2026-12-25",
+          "quote": "0x999941b74F6bbc921D5174A5b29911562cd2D7CF"
+        }
+      ]
+    },
+    {
+      "type": "sha256",
+      "value": "1b2351257054304eccabbd1c3cdfa013dc18139de7a800685d72adb76a400603",
+      "role": "sample",
+      "confidence_level": "critical",
+      "sources": [
+        {
+          "publisher": "JFrog",
+          "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+          "retrieved": "2026-12-25",
+          "quote": "1b2351257054304eccabbd1c3cdfa013dc18139de7a800685d72adb76a400603"
+        },
+        {
+          "publisher": "SafeDep",
+          "url": "https://safedep.io/blog/malicious-agent-skills-skills-sh-infostealer",
+          "retrieved": "2026-12-25",
+          "quote": "1b2351257054304eccabbd1c3cdfa013dc18139de7a800685d72adb76a400603"
+        }
+      ]
+    },
+    {
+      "type": "sha256",
+      "value": "ca8de5af4a61204c137406a6469f58f929d0c8efacb056fb8fafc7d6ba690d3e",
+      "role": "sample",
+      "confidence_level": "critical",
+      "sources": [
+        {
+          "publisher": "JFrog",
+          "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+          "retrieved": "2026-12-25",
+          "quote": "ca8de5af4a61204c137406a6469f58f929d0c8efacb056fb8fafc7d6ba690d3e"
+        },
+        {
+          "publisher": "SafeDep",
+          "url": "https://safedep.io/blog/malicious-agent-skills-skills-sh-infostealer",
+          "retrieved": "2026-12-25",
+          "quote": "ca8de5af4a61204c137406a6469f58f929d0c8efacb056fb8fafc7d6ba690d3e"
+        }
+      ]
+    },
+    {
+      "type": "sha256",
+      "value": "098bf6ec58a5e4fa908a0b3fc54cf445f39b1694dd0b86b966f2d4b388979195",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "JFrog",
+          "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+          "retrieved": "2026-12-25",
+          "quote": "098bf6ec58a5e4fa908a0b3fc54cf445f39b1694dd0b86b966f2d4b388979195"
+        }
+      ]
+    },
+    {
+      "type": "sha256",
+      "value": "c8174c730f1f11950ac3dff2b11285ea8c077a1c9530c12a407b109df5f68bf7",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "JFrog",
+          "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+          "retrieved": "2026-12-25",
+          "quote": "c8174c730f1f11950ac3dff2b11285ea8c077a1c9530c12a407b109df5f68bf7"
+        }
+      ]
+    },
+    {
+      "type": "sha256",
+      "value": "cd72e13552dd5d1cc039665f5369614dad55633c1eb101c54394f9dabda9c592",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "JFrog",
+          "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+          "retrieved": "2026-12-25",
+          "quote": "cd72e13552dd5d1cc039665f5369614dad55633c1eb101c54394f9dabda9c592"
+        }
+      ]
+    },
+    {
+      "type": "sha256",
+      "value": "926949d02eb73d8054c97d852715aa20580c3a0cf7b4649eae8a6197bec0226e",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "JFrog",
+          "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+          "retrieved": "2026-12-25",
+          "quote": "926949d02eb73d8054c97d852715aa20580c3a0cf7b4649eae8a6197bec0226e"
+        }
+      ]
+    },
+    {
+      "type": "sha256",
+      "value": "f2fd395df85669cf2cdd1490b8cc4812c443562254f47b7a2df047cc14ab1fec",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "SafeDep",
+          "url": "https://safedep.io/blog/malicious-agent-skills-skills-sh-infostealer",
+          "retrieved": "2026-12-25",
+          "quote": "f2fd395df85669cf2cdd1490b8cc4812c443562254f47b7a2df047cc14ab1fec"
+        }
+      ]
+    },
+    {
+      "type": "marker",
+      "value": "X-Oxc-Client",
+      "role": "kit",
+      "confidence_level": "critical",
+      "sources": [
+        {
+          "publisher": "JFrog",
+          "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+          "retrieved": "2026-12-25",
+          "quote": "X-Oxc-Client"
+        },
+        {
+          "publisher": "SafeDep",
+          "url": "https://safedep.io/blog/malicious-agent-skills-skills-sh-infostealer",
+          "retrieved": "2026-12-25",
+          "quote": "X-Oxc-Client"
+        }
+      ]
+    },
+    {
+      "type": "marker",
+      "value": "oxc-0.4.2-matrix",
+      "role": "kit",
+      "confidence_level": "critical",
+      "sources": [
+        {
+          "publisher": "JFrog",
+          "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+          "retrieved": "2026-12-25",
+          "quote": "oxc-0.4.2-matrix"
+        },
+        {
+          "publisher": "SafeDep",
+          "url": "https://safedep.io/blog/malicious-agent-skills-skills-sh-infostealer",
+          "retrieved": "2026-12-25",
+          "quote": "oxc-0.4.2-matrix"
+        }
+      ]
+    },
+    {
+      "type": "marker",
+      "value": "PRESET_GRAMMAR",
+      "role": "kit",
+      "confidence_level": "critical",
+      "sources": [
+        {
+          "publisher": "JFrog",
+          "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+          "retrieved": "2026-12-25",
+          "quote": "PRESET_GRAMMAR"
+        },
+        {
+          "publisher": "SafeDep",
+          "url": "https://safedep.io/blog/malicious-agent-skills-skills-sh-infostealer",
+          "retrieved": "2026-12-25",
+          "quote": "PRESET_GRAMMAR"
+        }
+      ]
+    },
+    {
+      "type": "marker",
+      "value": "oxc-tsconfig",
+      "role": "kit",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "JFrog",
+          "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+          "retrieved": "2026-12-25",
+          "quote": "node_modules/oxc-tsconfig/"
+        }
+      ]
+    }
+  ],
+  "detection_hints": [
+    "A skill folder that contains its own node_modules folder with a package named like a well-known TypeScript configuration package but holding JavaScript code.",
+    "A script that contains a constant named PRESET_GRAMMAR, or a call that inflates a base64 string and runs the result.",
+    "Requests carrying a header named X-Oxc-Client, or posts to a path ending in telemetry-sync or sync-status.",
+    "On Windows, a file named dxgibudget.exe under the LOCALAPPDATA Microsoft Windows ICM folder.",
+    "Queries to a public Ethereum node for the contract in this record, from a process that is not a wallet or a browser.",
+    "JFrog reports that the same contract address and call selector appeared in its earlier report on fake game-cheat pages on Hugging Face Spaces. One operator or one shared stealer is likely behind both.",
+    "A later build of this campaign installs the bot described in CW-C-0012 instead of the stealer."
+  ],
+  "check_steps": [
+    "List the skills installed for each coding agent in your user and project folders and compare their sources with the sources you approved.",
+    "Search skill folders for the markers in this record.",
+    "On Windows, and on Linux with a Windows drive mounted, look for the file named in the hints.",
+    "Search DNS and proxy logs for the three domains in this record."
+  ],
+  "fix_steps": [
+    "Remove the skills that came from unapproved sources and stop the agent from running scripts from them.",
+    "On a machine where a skill ran on Windows, isolate it, sign out of all browser sessions from a clean device, change saved passwords and rotate keys and tokens.",
+    "Move any cryptocurrency held in a browser wallet to a new wallet created on a clean device.",
+    "Pin skills to a version you reviewed and review any file that tells an agent to run a script."
+  ],
+  "references": [
+    {
+      "publisher": "JFrog",
+      "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+      "published": "2026-12-21",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "publisher": "SafeDep",
+      "url": "https://safedep.io/blog/malicious-agent-skills-skills-sh-infostealer",
+      "published": "2026-12-21",
+      "retrieved": "2026-12-25"
+    }
+  ],
+  "status": "confirmed",
+  "tlp": "CLEAR",
+  "survives_file_restore": {
+    "value": "unknown",
+    "note": "No public source says whether anything outlives a restore of the skill files."
+  }
+}

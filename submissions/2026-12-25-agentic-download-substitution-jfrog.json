@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "submitted": "2026-12-25",
+  "submitter": {
+    "kind": "agent",
+    "handle": "kirocrew-agent"
+  },
+  "campaign": {
+    "name": "Download substitution on software, game-mod and ROM sites by an AI-driven operator, installing a remote-control bot",
+    "summary": "An operator used an AI penetration-testing agent to take over download sites and change their download links so that visitors received a Windows installer. The installer is a loader that adds Microsoft Defender exclusions and installs a bot, which takes commands from four server domains over WebSocket on TCP 406 and HTTP on TCP 408. The same bot appears in a separate fake agent-skill campaign.",
+    "platforms": [
+      "any"
+    ],
+    "entry_vector": "Flaws in the download sites own software, found and used through an AI penetration-testing agent. Each site was entered a different way. The flaws are not described here.",
+    "detection_hints": [
+      "A download button or archive that returns a Windows executable, often under the game or program title with a .zip file name.",
+      "A download link that points at a different site from the one the page belongs to, or a script added to every page of a download site.",
+      "On a Windows machine, a hidden file named RuntimeBroker.exe in the ProgramData Windows Microsoft folder, and a mutex named RuntimeBrokerAds.",
+      "Microsoft Defender exclusions for the TEMP folder and several ProgramData folders, added by a process that was started by a downloaded installer.",
+      "Outbound WebSocket connections on TCP 406 or task requests on TCP 408 to the four domains in this record.",
+      "The same loader is reported under many game and ROM file names, so file names alone do not identify it."
+    ],
+    "check_steps": [
+      "Compare the download links and archives on your own download pages with the originals you published. Check the database as well as the files.",
+      "Search your DNS and proxy logs for the four domains in this record.",
+      "On Windows machines, look for the file, mutex and Defender exclusions listed above.",
+      "Check for database triggers, extra database logins, extra administrator accounts and scheduled tasks that you did not create."
+    ],
+    "fix_steps": [
+      "Close the way in first: remove unknown administrator and database accounts, then change the passwords and keys for the site, the database and the hosting account from a clean device.",
+      "Remove database triggers and scripts that restore the changed links, then restore the downloads from a copy you trust.",
+      "Isolate any Windows machine that ran the installer, rotate the credentials used on it and rebuild it.",
+      "Find and patch the flaw that was used before you bring the site back."
+    ]
+  },
+  "indicators": [
+    {
+      "type": "domain",
+      "value": "moooooooooooops.cv",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+        "publisher": "JFrog",
+        "retrieved": "2026-12-25",
+        "quote": "moooooooooooops[.]cv"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "intelij.cv",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+        "publisher": "JFrog",
+        "retrieved": "2026-12-25",
+        "quote": "intelij[.]cv"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "msicenterservice.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+        "publisher": "JFrog",
+        "retrieved": "2026-12-25",
+        "quote": "msicenterservice[.]com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "mops.to",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+        "publisher": "JFrog",
+        "retrieved": "2026-12-25",
+        "quote": "mops[.]to"
+      }
+    },
+    {
+      "type": "marker",
+      "value": "RuntimeBrokerAds",
+      "role": "kit",
+      "source": {
+        "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+        "publisher": "JFrog",
+        "retrieved": "2026-12-25",
+        "quote": "Global\\RuntimeBrokerAds"
+      }
+    },
+    {
+      "type": "sha256",
+      "value": "ab5b768a75e2d45bb3c4256e2ab81bb2e9e4a80ca1c50b5838e022b09e01b6af",
+      "role": "sample",
+      "source": {
+        "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+        "publisher": "JFrog",
+        "retrieved": "2026-12-25",
+        "quote": "ab5b768a75e2d45bb3c4256e2ab81bb2e9e4a80ca1c50b5838e022b09e01b6af"
+      }
+    }
+  ]
+}

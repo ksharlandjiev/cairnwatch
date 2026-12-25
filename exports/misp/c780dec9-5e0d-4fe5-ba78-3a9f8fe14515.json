@@ -1,0 +1,157 @@
+{
+ "Event": {
+  "uuid": "c780dec9-5e0d-4fe5-ba78-3a9f8fe14515",
+  "info": "CW-C-0013: Fake coding-agent skills ranked high in a skills directory that drop a Windows information stealer",
+  "Orgc": {
+   "name": "Cairnwatch",
+   "uuid": "9255d0bb-1900-4bf2-80d6-b5f42be02fe8"
+  },
+  "analysis": "2",
+  "threat_level_id": "1",
+  "timestamp": "1798156800",
+  "date": "2026-12-01",
+  "published": true,
+  "Tag": [
+   {
+    "name": "tlp:clear"
+   }
+  ],
+  "Attribute": [
+   {
+    "uuid": "034116a2-eaa1-4974-86e8-fa8866ca3aa4",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "m1xed.onl",
+    "to_ids": true,
+    "timestamp": "1798156800",
+    "comment": "critical; sources: JFrog, SafeDep"
+   },
+   {
+    "uuid": "edd2d9fc-b8bf-44ce-a34d-699be9b33621",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "fruit9.wiki",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: JFrog"
+   },
+   {
+    "uuid": "ef11621c-56ff-4dc7-b6ba-876bc86eb381",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "fl4vour.onl",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: JFrog"
+   },
+   {
+    "uuid": "539ae70d-1724-4c66-9b14-b2a95654a5c4",
+    "type": "text",
+    "category": "Other",
+    "comment": "Smart-contract or wallet address used by the campaign (Ethereum or BNB chain). watch; sources: JFrog",
+    "value": "0x999941b74F6bbc921D5174A5b29911562cd2D7CF",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "de09a2fb-8397-4c68-994b-7b52e115f475",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "1b2351257054304eccabbd1c3cdfa013dc18139de7a800685d72adb76a400603",
+    "to_ids": true,
+    "timestamp": "1798156800",
+    "comment": "critical; sources: JFrog, SafeDep"
+   },
+   {
+    "uuid": "854e00c9-562e-4bd8-a675-e426fc2a4441",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "ca8de5af4a61204c137406a6469f58f929d0c8efacb056fb8fafc7d6ba690d3e",
+    "to_ids": true,
+    "timestamp": "1798156800",
+    "comment": "critical; sources: JFrog, SafeDep"
+   },
+   {
+    "uuid": "45088d29-c4db-4bd6-9437-e9a629f333a2",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "098bf6ec58a5e4fa908a0b3fc54cf445f39b1694dd0b86b966f2d4b388979195",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: JFrog"
+   },
+   {
+    "uuid": "29127fe8-21ce-4966-a698-fd3a0937d561",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "c8174c730f1f11950ac3dff2b11285ea8c077a1c9530c12a407b109df5f68bf7",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: JFrog"
+   },
+   {
+    "uuid": "9cbd8fba-be9d-4147-9ea4-5e557cec00ea",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "cd72e13552dd5d1cc039665f5369614dad55633c1eb101c54394f9dabda9c592",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: JFrog"
+   },
+   {
+    "uuid": "1979b8cc-3f98-4b41-88a9-0474c65fcf81",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "926949d02eb73d8054c97d852715aa20580c3a0cf7b4649eae8a6197bec0226e",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: JFrog"
+   },
+   {
+    "uuid": "a0ffbe39-fb59-4f06-81bf-1b6a62d2a390",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "f2fd395df85669cf2cdd1490b8cc4812c443562254f47b7a2df047cc14ab1fec",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: SafeDep"
+   },
+   {
+    "uuid": "817d03a8-05f0-4ad4-90c3-80b154881952",
+    "type": "pattern-in-file",
+    "category": "Artifacts dropped",
+    "comment": "Text found inside the malicious code. critical; sources: JFrog, SafeDep",
+    "value": "X-Oxc-Client",
+    "to_ids": true,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "2eee8b65-b8ac-4776-be3c-5b0e530394b1",
+    "type": "pattern-in-file",
+    "category": "Artifacts dropped",
+    "comment": "Text found inside the malicious code. critical; sources: JFrog, SafeDep",
+    "value": "oxc-0.4.2-matrix",
+    "to_ids": true,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "b350c09b-125c-42df-80c9-fbe588fd9739",
+    "type": "pattern-in-file",
+    "category": "Artifacts dropped",
+    "comment": "Text found inside the malicious code. critical; sources: JFrog, SafeDep",
+    "value": "PRESET_GRAMMAR",
+    "to_ids": true,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "51e56a30-3d73-42e5-a1ae-9ccc8fb4b018",
+    "type": "pattern-in-file",
+    "category": "Artifacts dropped",
+    "comment": "Text found inside the malicious code. watch; sources: JFrog",
+    "value": "oxc-tsconfig",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   }
+  ]
+ }
+}

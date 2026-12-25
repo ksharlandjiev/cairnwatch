@@ -1,0 +1,87 @@
+{
+ "Event": {
+  "uuid": "21b2c662-a29c-4d9c-82dd-18959ce10500",
+  "info": "CW-C-0014: Poisoned plugin-vendor notice feeds that load an administrator-session script and plant a rogue plugin and hidden administrators",
+  "Orgc": {
+   "name": "Cairnwatch",
+   "uuid": "9255d0bb-1900-4bf2-80d6-b5f42be02fe8"
+  },
+  "analysis": "2",
+  "threat_level_id": "2",
+  "timestamp": "1798156800",
+  "date": "2026-12-01",
+  "published": true,
+  "Tag": [
+   {
+    "name": "tlp:clear"
+   }
+  ],
+  "Attribute": [
+   {
+    "uuid": "a1a4df70-921a-4131-9e11-ab949c0493e6",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "wpopupmakerr.com",
+    "to_ids": false,
+    "last_seen": "2026-12-14T00:00:00.000Z",
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Wordfence"
+   },
+   {
+    "uuid": "48759506-6348-46fc-bcb6-dc7f762d6745",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "kiingxross.com",
+    "to_ids": false,
+    "last_seen": "2026-12-06T00:00:00.000Z",
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Wordfence"
+   },
+   {
+    "uuid": "50565d0a-c186-4d91-b24c-da1e21cdd062",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "b587b7d74b3d09e07f50fa413abdd6d16a73b3724bfac60cebc3cb80bc8f5589",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Wordfence"
+   },
+   {
+    "uuid": "187efe42-45da-4cda-93bf-3ff066c6cd20",
+    "type": "pattern-in-file",
+    "category": "Artifacts dropped",
+    "comment": "Text found inside the malicious code. watch; sources: Wordfence, Wordfence",
+    "value": "07ca0686dde1",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "670f4b26-00fc-4453-87a2-4253258eb06b",
+    "type": "pattern-in-file",
+    "category": "Artifacts dropped",
+    "comment": "Text found inside the malicious code. watch; sources: Wordfence",
+    "value": "pum-cache-repair-js",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "d7e4755d-b429-4139-8462-152c97d72cf3",
+    "type": "pattern-in-file",
+    "category": "Artifacts dropped",
+    "comment": "Text found inside the malicious code. watch; sources: Wordfence",
+    "value": "wp-uploads-manager",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "de666a19-bf8c-4d5d-a23e-fbc6b25dcefd",
+    "type": "pattern-in-file",
+    "category": "Artifacts dropped",
+    "comment": "Text found inside the malicious code. watch; sources: Wordfence",
+    "value": "wp-object-cache-ext",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   }
+  ]
+ }
+}

@@ -13,6 +13,7 @@ value,type,role,campaign,confidence_level,last_seen,valid_until,publishers,sourc
 0x6bcf6ffce66317335d2928a31dc4e6efade765e6,eth_address,contract,CW-C-0001,watch,,,Confiant,https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart
 0x77fedd16e94a86d2797bfecc9b82199790188620,eth_address,contract,CW-C-0001,watch,,,Confiant,https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart
 0x88361c914bb0942da9a1b7bb396a7513c1917aee,eth_address,wallet,CW-C-0001,watch,,,Confiant,https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart
+0x999941b74f6bbc921d5174a5b29911562cd2d7cf,eth_address,contract,CW-C-0013,watch,,,JFrog,https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/
 0x9f85277114091095d323a1d4fb18219a66b18538,eth_address,contract,CW-C-0001,watch,,,Confiant,https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart
 0xa10fd03d545f44c3287d5542acfb4d74e6bb9906,eth_address,contract,CW-C-0001,watch,,,Confiant,https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart
 0xce14bcf47c302b8ca945fa00e66af0b480328bac,eth_address,contract,CW-C-0001,watch,,,Confiant,https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart
@@ -23,4 +24,5 @@ value,type,role,campaign,confidence_level,last_seen,valid_until,publishers,sourc
 0xf4a32588b50a59a82fba148d436081a48d80832a,eth_address,contract,CW-C-0004,watch,,,TrendAI (Trend Micro),https://www.trendaisecurity.com/en-us/resources-insights/trendai-security-blog/smart-contracts-for-command-and-control
 0xf56f2af13080ea86c718849139fbf404b5050558,eth_address,contract,CW-C-0001,watch,,,Confiant,https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart
 0xf8290bea4e7585302ba9984b76766d4f0e282c0e,eth_address,contract,CW-C-0001,watch,,,Confiant,https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart
+0xf8a900db50b3331be6b768ba460bb59f3e40c344,eth_address,contract,CW-C-0015,watch,,,Unit 42,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
 0xff2ff2de4bf5434a160b666a1a17559fb454eee2,eth_address,contract,CW-C-0001,watch,,,Confiant,https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart
