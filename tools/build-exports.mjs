@@ -95,7 +95,7 @@ export function buildStix(campaigns, removals = []) {
   const life = lifecycleIndex(removals);
   const objects = [TLP, {
     type: 'identity', spec_version: '2.1', id: IDENTITY_ID, created: '2026-12-23T00:00:00.000Z', modified: '2026-12-23T00:00:00.000Z',
-    name: 'Cairnwatch', identity_class: 'organization', description: 'Open database of website-compromise campaigns.', contact_information: PROJECT_URL,
+    name: 'Cairnwatch', identity_class: 'organization', description: 'Open database of compromise campaigns against any system.', contact_information: PROJECT_URL,
     object_marking_refs: [TLP.id],
   }, EXTENSION];
   const patterns = new Map();

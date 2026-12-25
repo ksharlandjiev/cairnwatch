@@ -21,7 +21,7 @@
    "modified": "2026-12-23T00:00:00.000Z",
    "name": "Cairnwatch",
    "identity_class": "organization",
-   "description": "Open database of website-compromise campaigns.",
+   "description": "Open database of compromise campaigns against any system.",
    "contact_information": "https://github.com/ksharlandjiev/cairnwatch",
    "object_marking_refs": [
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
