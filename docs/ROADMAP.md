@@ -97,11 +97,23 @@ Done means: `CONTRIBUTING.md` has one section per scope, maintainers and governa
 - Overlap with MISP, AlienVault OTX and abuse.ch. Cairnwatch does not try to be a larger feed. It differs in three ways: evidence per value (link, date, quote), contributions that an AI agent can make and code can check, and plain-language check and respond steps. It also exports to MISP and STIX, so it can feed those tools.
 - Legal. Takedown claims, wrong attribution and the removal route need legal review before Phase 1 data goes live.
 
-## 6. Open decisions for the owner
+## 6. Decisions
 
+Decided:
+- `scope` is a list per campaign (the schema holds a list).
+- Connectors stay in this repository, under `connectors/`, as dry-run examples.
+- ATT&CK mapping is recommended for every campaign and expected for endpoint, cloud identity, software supply chain and AI agent scopes. The validator does not enforce it yet (see Next).
+
+Open for the owner:
 - Who reviews the legal position on takedown claims and attribution, and before which phase.
-- Whether `scope` is one value or a list per campaign.
-- Whether Phase 2 connectors live in this repository or in separate ones.
-- Which SIEM is used for the Phase 5 test.
-- Who the maintainers are in Phase 6.
-- Whether ATT&CK mapping is required for every campaign or only for enterprise scopes.
+- Which SIEM is used for the Phase 5 live test.
+- Who the maintainers are in Phase 6, and whether the 14 day dispute rule in `GOVERNANCE.md` stands.
+
+## 7. Next
+
+- Enforce ATT&CK ids for the enterprise scopes in the validator.
+- A job that fetches each source and checks that the quote is still there.
+- A network signature type (fixed WebSocket key, ports, header and URI tokens) and a detection kind for XQL.
+- A type or role for the way into a site (modified template, rogue plugin, injected script hash, database setting that holds code).
+- Second publishers for the single-source values listed in `TODO.md`.
+- The live SIEM test, then the announcement for the enterprise scopes.

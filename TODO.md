@@ -4,11 +4,8 @@ Open work only. History is in git, the monthly notes in `feeds/changes/` and the
 
 ## Owner decisions
 - [ ] Legal review of takedown claims and attribution, and before which phase (`docs/ROADMAP.md` section 6).
-- [ ] `scope` as one value or a list per campaign (the schema holds a list today).
-- [ ] Whether connectors stay in this repository or move to separate ones.
 - [ ] Which SIEM is used for the live test, and approval of the announcement text.
 - [ ] Name the maintainers and approve the dispute rule in `GOVERNANCE.md` (a marked placeholder is there).
-- [ ] Whether ATT&CK mapping is required for every campaign or only for enterprise scopes.
 - [ ] Trademark search for "Cairnwatch" (UKIPO, EUIPO, USPTO).
 - [ ] Outside contact, each needs a yes: abuse.ch ThreatFox (critical indicators), offering the MISP feed to the MISP community, YARA rules for kit markers.
 - [ ] abuse.ch ThreatFox and URLhaus are not ingested. They need the owner's Auth-Key and their terms may require a paid subscription for commercial use. Decide after reading the current terms.
@@ -23,9 +20,9 @@ Open work only. History is in git, the monthly notes in `feeds/changes/` and the
 - [ ] Phase 6: a first outside contribution passes the code checks.
 
 ## Next steps
-- [ ] Tag `v0.5.0` after the restructure PR is merged. Paste the path mapping from the PR into the release notes.
 - [ ] Regenerate `feeds/changes/2026-12.md` after the last merge of December: `node tools/build-changelog.mjs 2026-12`.
 - [ ] Test the TAXII layout and the STIX bundle against Microsoft Sentinel and OpenCTI. GitHub Pages cannot send the TAXII media type, so strict clients refuse it (`guides/taxii-media-type.md`).
+- [ ] Validator: require `attack_techniques` for the endpoint, cloud identity, software supply chain and AI agent scopes (decided in `docs/ROADMAP.md` section 6).
 - [ ] Quote check job: fetch each source and confirm the quote. Not built.
 - [ ] YARA and short JS or DOM snippet patterns for injected loaders (owner yes first).
 - [ ] A type or role for the way into a site: modified template file, rogue plugin, injected script hash, database setting that holds code. Only `marker` covers part of this today.

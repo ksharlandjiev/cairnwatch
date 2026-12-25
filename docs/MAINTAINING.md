@@ -65,3 +65,6 @@ To act on the list:
 
 ## Quality report
 `node tools/quality-report.mjs` prints, per campaign, the values by best source tier, single-source values, values past or near `valid_until` (`--near N`, default 30 days) and whether the campaign has check and respond steps. `--json` prints the same as JSON. It only reads and always exits 0.
+
+## Weekly enrichment
+A scheduled run searches for new public reports from the last 8 days and, when a value qualifies, opens a pull request on a `data/weekly-YYYY-MM-DD` branch with submission files and regenerated feeds. It never merges and never pushes to `main`. A maintainer reads the sources and the quotes, waits for CI, then merges. A run that finds nothing opens nothing.
