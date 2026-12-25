@@ -1,6 +1,7 @@
 # TODO (Cairnwatch)
 
 ## Recent changes
+- 2026-12-25: Reviewed the Reddit feedback on the 2026-12-24 posts (r/opencart: 1 comment, r/blueteamsec: 3 comments). Guide `guides/opencart-check-and-fix.md` updated: API users, raw header, footer and analytics code, and a note that database-stored code survives a file restore (branch `docs/reddit-feedback-opencart`, PR open, not merged). Accepted ideas are in "Reddit feedback (2026-12-25)" below. No rule changes, so AGENTS.md is unchanged.
 - 2026-12-24: Added the guide `guides/opencart-check-and-fix.md` (generic, CC BY 4.0; no incident detail, no unfixed flaw). It links CW-C-0002, 0003, 0006, 0007 and the indicator files. `guides/` added to the LICENSE.md table and the README layout table. `tools/build-site.mjs` now renders `guides/*.md` as `guides/<name>.html` with a link on the home page (small built-in Markdown converter, all text escaped). Branch `docs/opencart-check-guide`, PR open, not merged. No rule changes, so AGENTS.md is unchanged.
 - 2026-12-24: Added the removal checker `tools/check-removals.mjs` (dry run by default, `--apply` writes; DNS TXT and well-known file proof, 7 day keep rule, 14 day silence expiry; network injectable, tests in `tests/check-removals.mjs` with fake lookups, run in CI without network). Added the indicator type `key_sha256` with role `key` (schemas, validator, `indicators/keys.txt`, STIX custom type `x-cairnwatch-key-sha256`, MISP text attribute, rule pack, tests, CONTRIBUTING role table, release workflow). Added the QuickFetch RSA key hash `789dbf42...66b3` to CW-C-0006 as critical: Sansec (2026-12-22) and Report URI (2026-12-17) both state it, read on 2026-12-24. Totals: 7 campaigns, 185 indicators (11 critical, 174 watch). Docs updated: README, CONTRIBUTING, MAINTAINING, AGENTS, removals/README, tests/README. Open owner decisions: see "Owner decisions".
 - 2026-12-24: Added two WebRTC card-skimmer campaigns, CW-C-0006 (QuickFetch loader and servers, 135 indicators) and CW-C-0007 (ChatSDK loader, 8 indicators). PR: https://github.com/ksharlandjiev/cairnwatch/pull/1 (CI passed, merged 2026-12-24, pages and validate passed on main). Totals: 7 campaigns, 184 indicators (10 critical, 174 watch). Sources: Sansec, Report URI, Source Defense, Reflectiz, Guardio Labs, all published 2026-11 to 2026-12. Each publisher also has a file in `submissions/`. abuse.ch ThreatFox and URLhaus were not ingested. Open owner decisions are listed under "Owner decisions" below. No rule changes, so AGENTS.md is unchanged.
@@ -23,6 +24,14 @@
 - [x] RSA key fingerprint for the QuickFetch skimmers: type `key_sha256` added and the value listed (2026-12-24).
 - [ ] Removal checker `kept` rule: it sets `kept` (basis two independent publishers, no proof) after 7 days without asking a person. Confirm this is wanted, or change it so the checker only removes and a maintainer sets `kept` by hand.
 - [ ] Removal checker and dead hosts: when a request has a proof token and the listed host refuses connections or times out, the answer is treated as inconclusive, so the request expires (value removed) after 14 days instead of being kept. Confirm this safe default.
+
+## Reddit feedback (2026-12-25)
+- [ ] Per-campaign field "survives a file restore" (yes or no, with the reason), shown on the campaign page and in the guide. Needs a schema change in `schema/campaign.schema.json` and the validator.
+- [ ] Indicator type or role for the way in on the site (modified template file, rogue plugin, injected script hash, database setting that holds code). Today only `marker` covers part of this. Public source required for each value.
+- [ ] STIX: set `valid_until` or a stale review date, and expose last seen per indicator (today `valid_from` and `confidence` are set). Depends on the removal checker data.
+- [ ] Export plain CSV per indicator type (domain, contract, hash, key, marker), and study a static TAXII 2.1 layout for Sentinel TI and OpenCTI.
+- [ ] YARA and short JS or DOM snippet patterns for injected loaders (extends the existing YARA item under "Next"; owner yes for any outside contact).
+- [ ] Document in README and CONTRIBUTING that public RPC endpoints are never listed and that contract and wallet addresses are a separate indicator type (`eth_address`), so a shared node is not blocked by mistake.
 
 ## Data backlog (2026-12-24)
 - [ ] Find a second independent publisher for the SuperPixel indicators (CW-C-0003). Only Report URI was found.
