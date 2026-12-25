@@ -34,13 +34,19 @@
       "type": "domain",
       "value": "setativve.com",
       "role": "attacker_infra",
-      "confidence_level": "watch",
+      "confidence_level": "critical",
       "sources": [
         {
           "publisher": "Ohey",
           "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
           "retrieved": "2026-12-25",
           "quote": "setativve[.]com"
+        },
+        {
+          "publisher": "Report URI",
+          "url": "https://report-uri.com/threat-intel/payment-element-lookalikes",
+          "retrieved": "2026-12-25",
+          "quote": "setativve.com"
         }
       ]
     },
@@ -48,13 +54,19 @@
       "type": "domain",
       "value": "suaelexy.com",
       "role": "attacker_infra",
-      "confidence_level": "watch",
+      "confidence_level": "critical",
       "sources": [
         {
           "publisher": "Ohey",
           "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
           "retrieved": "2026-12-25",
           "quote": "suaelexy[.]com"
+        },
+        {
+          "publisher": "Report URI",
+          "url": "https://report-uri.com/threat-intel/payment-element-lookalikes",
+          "retrieved": "2026-12-25",
+          "quote": "suaelexy.com"
         }
       ]
     },
@@ -76,13 +88,19 @@
       "type": "domain",
       "value": "kalnapolis.com",
       "role": "attacker_infra",
-      "confidence_level": "watch",
+      "confidence_level": "critical",
       "sources": [
         {
           "publisher": "Ohey",
           "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
           "retrieved": "2026-12-25",
           "quote": "kalnapolis[.]com"
+        },
+        {
+          "publisher": "Report URI",
+          "url": "https://report-uri.com/threat-intel/payment-element-lookalikes",
+          "retrieved": "2026-12-25",
+          "quote": "kalnapolis.com"
         }
       ]
     },
@@ -90,13 +108,19 @@
       "type": "domain",
       "value": "sallexyhub.com",
       "role": "attacker_infra",
-      "confidence_level": "watch",
+      "confidence_level": "critical",
       "sources": [
         {
           "publisher": "Ohey",
           "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
           "retrieved": "2026-12-25",
           "quote": "sallexyhub[.]com"
+        },
+        {
+          "publisher": "Report URI",
+          "url": "https://report-uri.com/threat-intel/payment-element-lookalikes",
+          "retrieved": "2026-12-25",
+          "quote": "sallexyhub.com"
         }
       ]
     },
@@ -104,13 +128,19 @@
       "type": "domain",
       "value": "niinjapost.com",
       "role": "attacker_infra",
-      "confidence_level": "watch",
+      "confidence_level": "critical",
       "sources": [
         {
           "publisher": "Ohey",
           "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
           "retrieved": "2026-12-25",
           "quote": "niinjapost[.]com"
+        },
+        {
+          "publisher": "Report URI",
+          "url": "https://report-uri.com/threat-intel/payment-element-lookalikes",
+          "retrieved": "2026-12-25",
+          "quote": "niinjapost.com"
         }
       ]
     },
@@ -118,13 +148,19 @@
       "type": "domain",
       "value": "aniolyzr.com",
       "role": "attacker_infra",
-      "confidence_level": "watch",
+      "confidence_level": "critical",
       "sources": [
         {
           "publisher": "Ohey",
           "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
           "retrieved": "2026-12-25",
           "quote": "aniolyzr[.]com"
+        },
+        {
+          "publisher": "Report URI",
+          "url": "https://report-uri.com/threat-intel/payment-element-lookalikes",
+          "retrieved": "2026-12-25",
+          "quote": "aniolyzr.com"
         }
       ]
     },
@@ -132,13 +168,19 @@
       "type": "domain",
       "value": "foxistog.com",
       "role": "attacker_infra",
-      "confidence_level": "watch",
+      "confidence_level": "critical",
       "sources": [
         {
           "publisher": "Ohey",
           "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
           "retrieved": "2026-12-25",
           "quote": "foxistog[.]com"
+        },
+        {
+          "publisher": "Report URI",
+          "url": "https://report-uri.com/threat-intel/payment-element-lookalikes",
+          "retrieved": "2026-12-25",
+          "quote": "foxistog.com"
         }
       ]
     },
@@ -146,13 +188,19 @@
       "type": "domain",
       "value": "synickspot.com",
       "role": "attacker_infra",
-      "confidence_level": "watch",
+      "confidence_level": "critical",
       "sources": [
         {
           "publisher": "Ohey",
           "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
           "retrieved": "2026-12-25",
           "quote": "synickspot[.]com"
+        },
+        {
+          "publisher": "Report URI",
+          "url": "https://report-uri.com/threat-intel/payment-element-lookalikes",
+          "retrieved": "2026-12-25",
+          "quote": "synickspot.com"
         }
       ]
     },
@@ -160,13 +208,19 @@
       "type": "domain",
       "value": "fontuse.com",
       "role": "attacker_infra",
-      "confidence_level": "watch",
+      "confidence_level": "critical",
       "sources": [
         {
           "publisher": "Ohey",
           "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
           "retrieved": "2026-12-25",
           "quote": "fontuse[.]com"
+        },
+        {
+          "publisher": "Report URI",
+          "url": "https://report-uri.com/threat-intel/payment-element-lookalikes",
+          "retrieved": "2026-12-25",
+          "quote": "fontuse.com"
         }
       ]
     },
@@ -391,9 +445,15 @@
       "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
       "published": "2026-12-24",
       "retrieved": "2026-12-25"
+    },
+    {
+      "publisher": "Report URI",
+      "url": "https://report-uri.com/threat-intel/payment-element-lookalikes",
+      "published": "2026-08-24",
+      "retrieved": "2026-12-25"
     }
   ],
-  "status": "watch",
+  "status": "confirmed",
   "tlp": "CLEAR",
   "survives_file_restore": {
     "value": true,

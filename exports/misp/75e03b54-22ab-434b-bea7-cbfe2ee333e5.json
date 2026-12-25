@@ -51,7 +51,7 @@
     "value": "northbridgeads.com",
     "to_ids": true,
     "timestamp": "1798156800",
-    "comment": "critical; sources: Sansec, Ohey"
+    "comment": "critical; sources: Sansec, Ohey, Jscrambler"
    },
    {
     "uuid": "7616a95b-545f-407f-923d-abee35b9d940",
@@ -69,7 +69,7 @@
     "value": "hgnklghtu.top",
     "to_ids": true,
     "timestamp": "1798156800",
-    "comment": "critical; sources: Sansec, Ohey"
+    "comment": "critical; sources: Sansec, Ohey, Jscrambler"
    },
    {
     "uuid": "ffb71eee-5cc4-427f-b337-42cd87584e3b",
@@ -78,7 +78,7 @@
     "value": "libgyjka.top",
     "to_ids": true,
     "timestamp": "1798156800",
-    "comment": "critical; sources: Sansec, Ohey"
+    "comment": "critical; sources: Sansec, Ohey, Jscrambler"
    },
    {
     "uuid": "4b5606fc-c09a-401f-9fc6-539275fa27bc",
@@ -87,7 +87,7 @@
     "value": "liveghotbfg.top",
     "to_ids": true,
     "timestamp": "1798156800",
-    "comment": "critical; sources: Sansec, Ohey"
+    "comment": "critical; sources: Sansec, Ohey, Jscrambler"
    },
    {
     "uuid": "c0409fdd-fb4e-4e79-b24b-b9ddc0ac93c8",
@@ -96,7 +96,7 @@
     "value": "bigbullmarketing.com",
     "to_ids": true,
     "timestamp": "1798156800",
-    "comment": "critical; sources: Sansec, Report URI, Reflectiz, Ohey"
+    "comment": "critical; sources: Sansec, Report URI, Reflectiz, Ohey, Jscrambler"
    },
    {
     "uuid": "f45c1ebd-a4bd-491b-9b96-7e9b5a6aa8cc",
@@ -771,7 +771,7 @@
     "value": "topadi.com",
     "to_ids": true,
     "timestamp": "1798156800",
-    "comment": "critical; sources: Sansec, Report URI"
+    "comment": "critical; sources: Sansec, Report URI, Jscrambler"
    },
    {
     "uuid": "4439e781-06dc-4e6d-a889-5d1ac8ae161f",
@@ -1230,7 +1230,7 @@
     "value": "29dc89246a8c1037735d668a982816f4ca3524a5d24f73faa187ff5d0c610c5a",
     "to_ids": true,
     "timestamp": "1798156800",
-    "comment": "critical; sources: Report URI, Ohey"
+    "comment": "critical; sources: Report URI, Ohey, Jscrambler"
    },
    {
     "uuid": "5f6ebfa8-29f9-4ed8-a299-666602b5715a",

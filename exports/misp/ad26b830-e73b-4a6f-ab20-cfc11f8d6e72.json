@@ -7,7 +7,7 @@
    "uuid": "9255d0bb-1900-4bf2-80d6-b5f42be02fe8"
   },
   "analysis": "2",
-  "threat_level_id": "2",
+  "threat_level_id": "1",
   "timestamp": "1798156800",
   "date": "2026-04-01",
   "published": true,
@@ -22,9 +22,9 @@
     "type": "domain",
     "category": "Network activity",
     "value": "clarityws.org",
-    "to_ids": false,
+    "to_ids": true,
     "timestamp": "1798156800",
-    "comment": "watch; sources: Ohey"
+    "comment": "critical; sources: Ohey, Report URI"
    },
    {
     "uuid": "bdd9c942-2830-4499-af9b-11612e975222",
@@ -40,9 +40,9 @@
     "type": "domain",
     "category": "Network activity",
     "value": "wiciauth.com",
-    "to_ids": false,
+    "to_ids": true,
     "timestamp": "1798156800",
-    "comment": "watch; sources: Ohey"
+    "comment": "critical; sources: Ohey, Report URI"
    },
    {
     "uuid": "423b7f3d-b891-454b-a373-a8280b79ca05",
@@ -58,18 +58,18 @@
     "type": "domain",
     "category": "Network activity",
     "value": "tawoauth.com",
-    "to_ids": false,
+    "to_ids": true,
     "timestamp": "1798156800",
-    "comment": "watch; sources: Ohey"
+    "comment": "critical; sources: Ohey, Report URI"
    },
    {
     "uuid": "1c5d4b01-f9fb-44a5-a67b-7d48759b1399",
     "type": "domain",
     "category": "Network activity",
     "value": "pogchatauth.com",
-    "to_ids": false,
+    "to_ids": true,
     "timestamp": "1798156800",
-    "comment": "watch; sources: Ohey"
+    "comment": "critical; sources: Ohey, Report URI"
    },
    {
     "uuid": "8abeffe1-68cb-441e-a28a-5626190642f2",
@@ -84,9 +84,9 @@
     "uuid": "b1163043-7797-40cd-894a-002d318a7a4c",
     "type": "pattern-in-file",
     "category": "Artifacts dropped",
-    "comment": "Text found inside the malicious code. watch; sources: Ohey",
+    "comment": "Text found inside the malicious code. critical; sources: Ohey, Report URI",
     "value": "__hybridWs",
-    "to_ids": false,
+    "to_ids": true,
     "timestamp": "1798156800"
    },
    {
@@ -102,9 +102,9 @@
     "uuid": "a260daf0-d5cf-40be-a2dd-1df07f1866f6",
     "type": "pattern-in-file",
     "category": "Artifacts dropped",
-    "comment": "Text found inside the malicious code. watch; sources: Ohey",
+    "comment": "Text found inside the malicious code. critical; sources: Ohey, Report URI",
     "value": "_gtag_ng",
-    "to_ids": false,
+    "to_ids": true,
     "timestamp": "1798156800"
    },
    {

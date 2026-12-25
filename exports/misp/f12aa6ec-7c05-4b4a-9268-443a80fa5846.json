@@ -151,6 +151,73 @@
     "to_ids": true,
     "timestamp": "1798156800",
     "comment": "critical; sources: Guardio Labs, Ohey"
+   },
+   {
+    "uuid": "e8d7c37a-ca61-44b5-a6b1-347112d8bcbb",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "b88c68f92c5c640492830af706ded355d9cdd231e365bd03b06d5b71ce1430d8",
+    "to_ids": false,
+    "last_seen": "2026-11-29T00:00:00.000Z",
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Ohey"
+   },
+   {
+    "uuid": "90b82e87-67f8-45c1-9133-678da6e9f086",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "3e4159794e6b2af2f53ef8737f7cd270f52be56a3da330afc9437a0f3c3a3e77",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Ohey"
+   },
+   {
+    "uuid": "6439c845-ba08-46f7-8338-7ca510858066",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "ae759b53e319f5254cf8e0d1bd7290f9211c33c58699328606d6f2327b178f56",
+    "to_ids": false,
+    "last_seen": "2026-12-24T00:00:00.000Z",
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Ohey"
+   },
+   {
+    "uuid": "1331c50c-6a40-4d74-81ec-76a17ef7f6ff",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "08886decaa61e7aafde667930e9f2ef7fa09859d65b2fef40e8bcf278294355f",
+    "to_ids": false,
+    "last_seen": "2026-12-23T00:00:00.000Z",
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Ohey"
+   },
+   {
+    "uuid": "c3be1278-a041-4a52-b436-4fc035bf1a36",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "680bfb216921e55e4447aaf0a3ec44184772dd2119089a7bcff4ca343c066883",
+    "to_ids": false,
+    "last_seen": "2026-12-23T00:00:00.000Z",
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Ohey"
+   },
+   {
+    "uuid": "ace7c987-cfe3-4b95-b149-f693572905ec",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "5bd4d5d1db57534b014e63a61d8c39ad862770513bc4cbde00a75775d5cbdbe3",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Ohey"
+   },
+   {
+    "uuid": "7de4e36d-ff60-4d0f-afa0-93b168f642ec",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "ed47082fe6203ab144a75ce7b06b6123457bb7e9aa85918fc78599715f5e89a4",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Ohey"
    }
   ]
  }

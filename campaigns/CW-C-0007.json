@@ -280,6 +280,108 @@
           "quote": "fd31f49c37ee628ea98d18a0130d8dd5c11a8f16149431cc67cea970379f0aa1"
         }
       ]
+    },
+    {
+      "type": "sha256",
+      "value": "b88c68f92c5c640492830af706ded355d9cdd231e365bd03b06d5b71ce1430d8",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+          "retrieved": "2026-12-25",
+          "quote": "b88c68f92c5c640492830af706ded355d9cdd231e365bd03b06d5b71ce1430d8"
+        }
+      ],
+      "last_seen": "2026-11-29"
+    },
+    {
+      "type": "sha256",
+      "value": "3e4159794e6b2af2f53ef8737f7cd270f52be56a3da330afc9437a0f3c3a3e77",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+          "retrieved": "2026-12-25",
+          "quote": "3e4159794e6b2af2f53ef8737f7cd270f52be56a3da330afc9437a0f3c3a3e77"
+        }
+      ]
+    },
+    {
+      "type": "sha256",
+      "value": "ae759b53e319f5254cf8e0d1bd7290f9211c33c58699328606d6f2327b178f56",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+          "retrieved": "2026-12-25",
+          "quote": "ae759b53e319f5254cf8e0d1bd7290f9211c33c58699328606d6f2327b178f56"
+        }
+      ],
+      "last_seen": "2026-12-24"
+    },
+    {
+      "type": "sha256",
+      "value": "08886decaa61e7aafde667930e9f2ef7fa09859d65b2fef40e8bcf278294355f",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+          "retrieved": "2026-12-25",
+          "quote": "08886decaa61e7aafde667930e9f2ef7fa09859d65b2fef40e8bcf278294355f"
+        }
+      ],
+      "last_seen": "2026-12-23"
+    },
+    {
+      "type": "sha256",
+      "value": "680bfb216921e55e4447aaf0a3ec44184772dd2119089a7bcff4ca343c066883",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+          "retrieved": "2026-12-25",
+          "quote": "680bfb216921e55e4447aaf0a3ec44184772dd2119089a7bcff4ca343c066883"
+        }
+      ],
+      "last_seen": "2026-12-23"
+    },
+    {
+      "type": "sha256",
+      "value": "5bd4d5d1db57534b014e63a61d8c39ad862770513bc4cbde00a75775d5cbdbe3",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+          "retrieved": "2026-12-25",
+          "quote": "5bd4d5d1db57534b014e63a61d8c39ad862770513bc4cbde00a75775d5cbdbe3"
+        }
+      ]
+    },
+    {
+      "type": "sha256",
+      "value": "ed47082fe6203ab144a75ce7b06b6123457bb7e9aa85918fc78599715f5e89a4",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/",
+          "retrieved": "2026-12-25",
+          "quote": "ed47082fe6203ab144a75ce7b06b6123457bb7e9aa85918fc78599715f5e89a4"
+        }
+      ]
     }
   ],
   "detection_hints": [

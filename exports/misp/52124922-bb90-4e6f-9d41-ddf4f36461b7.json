@@ -7,7 +7,7 @@
    "uuid": "9255d0bb-1900-4bf2-80d6-b5f42be02fe8"
   },
   "analysis": "2",
-  "threat_level_id": "2",
+  "threat_level_id": "1",
   "timestamp": "1798156800",
   "date": "2026-02-01",
   "published": true,
@@ -22,18 +22,18 @@
     "type": "domain",
     "category": "Network activity",
     "value": "setativve.com",
-    "to_ids": false,
+    "to_ids": true,
     "timestamp": "1798156800",
-    "comment": "watch; sources: Ohey"
+    "comment": "critical; sources: Ohey, Report URI"
    },
    {
     "uuid": "445f6524-0b1b-4de9-b47b-3b72ac1cece4",
     "type": "domain",
     "category": "Network activity",
     "value": "suaelexy.com",
-    "to_ids": false,
+    "to_ids": true,
     "timestamp": "1798156800",
-    "comment": "watch; sources: Ohey"
+    "comment": "critical; sources: Ohey, Report URI"
    },
    {
     "uuid": "f4c6db4b-bbc5-47f2-a17d-f36b3a09da0f",
@@ -49,63 +49,63 @@
     "type": "domain",
     "category": "Network activity",
     "value": "kalnapolis.com",
-    "to_ids": false,
+    "to_ids": true,
     "timestamp": "1798156800",
-    "comment": "watch; sources: Ohey"
+    "comment": "critical; sources: Ohey, Report URI"
    },
    {
     "uuid": "60e13983-d54f-4165-ae9d-b8b4e443a80a",
     "type": "domain",
     "category": "Network activity",
     "value": "sallexyhub.com",
-    "to_ids": false,
+    "to_ids": true,
     "timestamp": "1798156800",
-    "comment": "watch; sources: Ohey"
+    "comment": "critical; sources: Ohey, Report URI"
    },
    {
     "uuid": "b0e8992c-a09d-46f7-aaac-68e2ac3384aa",
     "type": "domain",
     "category": "Network activity",
     "value": "niinjapost.com",
-    "to_ids": false,
+    "to_ids": true,
     "timestamp": "1798156800",
-    "comment": "watch; sources: Ohey"
+    "comment": "critical; sources: Ohey, Report URI"
    },
    {
     "uuid": "cd62a88d-d36c-4f1f-b1c8-fd557c869d40",
     "type": "domain",
     "category": "Network activity",
     "value": "aniolyzr.com",
-    "to_ids": false,
+    "to_ids": true,
     "timestamp": "1798156800",
-    "comment": "watch; sources: Ohey"
+    "comment": "critical; sources: Ohey, Report URI"
    },
    {
     "uuid": "762f5128-3086-4b1d-b8cb-e46589cefefe",
     "type": "domain",
     "category": "Network activity",
     "value": "foxistog.com",
-    "to_ids": false,
+    "to_ids": true,
     "timestamp": "1798156800",
-    "comment": "watch; sources: Ohey"
+    "comment": "critical; sources: Ohey, Report URI"
    },
    {
     "uuid": "7fa39baf-9001-4687-bb67-5ca950c2ee7f",
     "type": "domain",
     "category": "Network activity",
     "value": "synickspot.com",
-    "to_ids": false,
+    "to_ids": true,
     "timestamp": "1798156800",
-    "comment": "watch; sources: Ohey"
+    "comment": "critical; sources: Ohey, Report URI"
    },
    {
     "uuid": "b0cd673c-e293-4c88-a1a0-c58d742d6972",
     "type": "domain",
     "category": "Network activity",
     "value": "fontuse.com",
-    "to_ids": false,
+    "to_ids": true,
     "timestamp": "1798156800",
-    "comment": "watch; sources: Ohey"
+    "comment": "critical; sources: Ohey, Report URI"
    },
    {
     "uuid": "33bd01fe-c090-423e-8660-90806ff41fd2",
