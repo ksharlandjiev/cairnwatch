@@ -42,8 +42,8 @@
         "additionalProperties": false,
         "required": ["type", "value", "role", "source"],
         "properties": {
-          "type": {"enum": ["domain", "eth_address", "sha256", "md5", "sha1", "key_sha256", "marker", "package", "prompt_sha256"]},
-          "value": {"type": "string", "minLength": 3, "maxLength": 128},
+          "type": {"enum": ["domain", "eth_address", "sha256", "md5", "sha1", "key_sha256", "marker", "package", "prompt_sha256", "url"]},
+          "value": {"type": "string", "minLength": 3, "maxLength": 300},
           "role": {"enum": ["attacker_infra", "contract", "wallet", "kit", "sample", "key", "persistence"]},
           "kind": {"enum": ["code_string", "path", "option_or_cron", "http_marker", "host_artifact"]},
           "description": {"type": "string", "minLength": 5, "maxLength": 160},

@@ -299,13 +299,14 @@
             "key_sha256",
             "marker",
             "package",
-            "prompt_sha256"
+            "prompt_sha256",
+            "url"
           ]
         },
         "value": {
           "type": "string",
           "minLength": 3,
-          "maxLength": 128
+          "maxLength": 300
         },
         "role": {
           "enum": [

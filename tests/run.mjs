@@ -55,6 +55,8 @@ const MD5 = '0123456789abcdef0123456789abcdef';
 const SHA1 = '0123456789abcdef0123456789abcdef01234567';
 // A second campaign record with its own indicator, for tests of the related field.
 const otherCampaign = () => { const r = base(); r.id = 'CW-C-9002'; r.name = 'Second fixture campaign for tests'; r.indicators = [{ ...r.indicators[1], value: '0x2222222222222222222222222222222222222222', sources: [{ ...r.indicators[1].sources[0], quote: 'Contract: 0x2222222222222222222222222222222222222222' }] }]; r.status = 'watch'; return r; };
+const urlInd = (value, extra = {}) => ({ type: 'url', value, role: 'attacker_infra', confidence_level: 'watch',
+  sources: [{ url: 'https://publisher-one.test/report', publisher: 'Publisher One', retrieved: '2027-01-15', quote: 'the loader is fetched from ' + value }], ...extra });
 const edit = (fn) => { const r = base(); fn(r); return r; };
 const cases = [
   ['accepts a valid record', { expectExit: 0, expectText: 'VALID' }],
@@ -306,6 +308,43 @@ const cases = [
     record: edit((r) => { r.check_steps = ['Look for traffic to 2001:db8::1 in your firewall log.']; }), expectExit: 1, expectText: 'IP addresses are never recorded' }],
   ['accepts a version number that is not an address in the summary', {
     record: edit((r) => { r.summary = 'The fixture affects version 300.1.1.1 and later builds of the product.'; }), expectExit: 0, expectText: 'VALID' }],
+  // ---- url (path level, non-shared hosts only) ----
+  ['accepts a path level URL on a plain host', {
+    record: edit((r) => { r.indicators.push(urlInd('https://loader-fixture.test/a/b/load.js')); }), expectExit: 0, expectText: 'VALID' }],
+  ['accepts a http URL with a port', {
+    record: edit((r) => { r.indicators.push(urlInd('http://loader-fixture.test:8080/x/gate.php')); }), expectExit: 0, expectText: 'VALID' }],
+  ['rejects a URL with a query string', {
+    record: edit((r) => { r.indicators.push(urlInd('https://loader-fixture.test/load.js?id=1')); }), expectExit: 1, expectText: 'no query string and no fragment' }],
+  ['rejects a URL with a fragment', {
+    record: edit((r) => { r.indicators.push(urlInd('https://loader-fixture.test/load.js#top')); }), expectExit: 1, expectText: 'no query string and no fragment' }],
+  ['rejects a URL without a path', {
+    record: edit((r) => { r.indicators.push(urlInd('https://loader-fixture.test/')); }), expectExit: 1, expectText: 'needs a path below the host' }],
+  ['rejects a URL whose host is an IPv4 address', {
+    record: edit((r) => { r.indicators.push(urlInd('http://203.0.113.9/load.js')); }), expectExit: 1, expectText: 'IP addresses are never recorded' }],
+  ['rejects a URL whose host is an IPv6 address', {
+    record: edit((r) => { r.indicators.push(urlInd('http://[2001:db8::1]/load.js')); }), expectExit: 1, expectText: 'IP addresses are never recorded' }],
+  ['rejects an IP address inside the path of a URL', {
+    record: edit((r) => { r.indicators.push(urlInd('https://loader-fixture.test/relay/203.0.113.9/x')); }), expectExit: 1, expectText: 'IP addresses are never recorded' }],
+  ['rejects a URL on an allow-listed shared host', {
+    record: edit((r) => { r.indicators.push(urlInd('https://cdn.jsdelivr.net/gh/someone/repo/x.js')); }), expectExit: 1, expectText: 'is on the allow-list' }],
+  ['rejects a URL on a host from the popularity list', {
+    record: edit((r) => { r.indicators.push(urlInd('https://popular-fixture.test/a/b')); }), popularList: ['1,popular-fixture.test'], expectExit: 1, expectText: 'is in the popularity list' }],
+  ['rejects a URL with credentials', {
+    record: edit((r) => { r.indicators.push(urlInd('https://user:pass@loader-fixture.test/x/y')); }), expectExit: 1, expectText: 'must not carry credentials' }],
+  ['rejects a URL with an upper case host', {
+    record: edit((r) => { r.indicators.push(urlInd('https://Loader-Fixture.test/x/y')); }), expectExit: 1, expectText: 'not in normal form' }],
+  ['rejects a URL with another scheme', {
+    record: edit((r) => { r.indicators.push(urlInd('ftp://loader-fixture.test/x/y')); }), expectExit: 1, expectText: 'is not a valid url' }],
+  ['rejects a defanged URL', {
+    record: edit((r) => { r.indicators.push(urlInd('hxxps://loader-fixture[.]test/x/y')); }), expectExit: 1, expectText: 'is defanged' }],
+  ['rejects a URL path that climbs with ..', {
+    record: edit((r) => { r.indicators.push(urlInd('https://loader-fixture.test/a/../b')); }), expectExit: 1, expectText: 'not in normal form' }],
+  ['rejects a URL with the role sample', {
+    record: edit((r) => { r.indicators.push(urlInd('https://loader-fixture.test/x/y', { role: 'sample' })); }), expectExit: 1, expectText: 'does not fit type url' }],
+  ['rejects a URL that is not in its quote', {
+    record: edit((r) => { const u = urlInd('https://loader-fixture.test/x/y'); u.sources[0].quote = 'the loader is fetched from https://loader-fixture.test/other/z'; r.indicators.push(u); }), expectExit: 1, expectText: 'not present in its quote' }],
+  ['rejects a quote that names a second host next to the URL', {
+    record: edit((r) => { const u = urlInd('https://loader-fixture.test/x/y'); u.sources[0].quote += ' and shop-of-someone.test'; r.indicators.push(u); }), expectExit: 1, expectText: 'names a domain that is not this indicator' }],
 ];
 
 let failed = 0;

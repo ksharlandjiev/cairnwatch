@@ -45,6 +45,7 @@ const VALUE_FORMAT = {
   sha1: /^[0-9a-f]{40}$/,
   key_sha256: /^[0-9a-f]{64}$/,
   prompt_sha256: /^[0-9a-f]{64}$/,
+  url: /^https?:\/\/[a-z0-9.-]+(?::\d{1,5})?\/[A-Za-z0-9._~%\/+@-]+$/,
   marker: /^[A-Za-z0-9_.:-]{8,64}$/,
   package: /^(?:npm|pypi|openvsx|vscode|rubygems|crates|composer|wordpress-plugin|wordpress-theme|skills-registry|mcp):[a-z0-9@][a-z0-9._~@/+-]{0,100}$/,
 };
@@ -54,6 +55,20 @@ const PACKAGE_HINT = 'ecosystem:name in lowercase, ecosystem one of npm, pypi, o
 
 // Extra shape rules that a single regular expression cannot state.
 function valueProblem(ind) {
+  if (ind.type === 'url') {
+    let u;
+    try { u = new URL(ind.value); } catch { return 'not a valid URL'; }
+    if (u.username || u.password) return 'a URL must not carry credentials';
+    if (u.search || u.hash || /[?#]/.test(ind.value)) return 'a URL is recorded at path level: no query string and no fragment';
+    if (u.href !== ind.value) return `not in normal form (expected ${u.href})`;
+    if (u.pathname === '/' || u.pathname === '') return 'a URL needs a path below the host; list the host as a domain instead';
+    if (u.pathname.includes('..')) return 'a URL path must not contain ".."';
+    const host = u.hostname;
+    if (!VALUE_FORMAT.domain.test(host)) return 'the host must be a domain name in lowercase, never an IP address';
+    if (isAllowlisted(host)) return `host ${host} is on the allow-list (CDN, cloud or big platform); a path on a shared host is never an indicator`;
+    const hit = popular.check(host);
+    if (hit) return `host ${host} is in the popularity list (${hit}); a path on a shared host is never an indicator`;
+  }
   if (ind.type === 'marker' && ind.kind === 'path') {
     if (!ind.value.includes('/')) return 'a path marker needs at least one "/"';
     if (ind.value.includes('//') || ind.value.includes('..')) return 'a path marker must not contain "//" or ".."';
@@ -71,8 +86,10 @@ function valueProblem(ind) {
 const quotedPart = (ind) => (ind.type === 'package' ? ind.value.slice(ind.value.indexOf(':') + 1) : ind.value);
 // Dotted names (socket.io, foo.bar) are not domains. Tokens of the value itself are exempt from the domain rule in quotes.
 const FILE_LIKE_KINDS = new Set(['path', 'host_artifact']);
+const urlTokens = (v) => { try { const u = new URL(v); return [u.hostname, ...u.pathname.split('/')]; } catch { return []; } };
 const ownTokens = (ind) => {
   if (ind.type === 'package' || (ind.type === 'marker' && FILE_LIKE_KINDS.has(ind.kind))) return [quotedPart(ind), ...quotedPart(ind).split('/')].map((x) => x.toLowerCase());
+  if (ind.type === 'url') return [ind.value, ...urlTokens(ind.value)].map((x) => x.toLowerCase()).filter(Boolean);
   return ind.type === 'domain' ? [ind.value.toLowerCase()] : [];
 };
 
@@ -95,6 +112,7 @@ function checkIndicator(file, label, ind, sources) {
   // IP addresses (IPv4 and IPv6) are never recorded, in any value. Quotes may name one, because a report may; the quote is not a value.
   const ips = ipLiterals(ind.value, { versionSlash: ind.type === 'user_agent' });
   if (ips.length) { f(`value contains an IP address (${ips[0]}); IP addresses are never recorded`); return; }
+  if (ind.type === 'url' && /^https?:\/\//.test(ind.value)) { const p = valueProblem(ind); if (p) { f(`value "${ind.value}": ${p}`); return; } }
   const fmt = ind.type === 'marker' && ind.kind === 'path' ? PATH_FORMAT : VALUE_FORMAT[ind.type];
   if (fmt && !fmt.test(ind.value)) {
     if (hasDefang(ind.value)) f(`value "${ind.value}" is defanged; store the normal form (defanging belongs only in quotes)`);
@@ -113,6 +131,7 @@ function checkIndicator(file, label, ind, sources) {
     marker: ['kit', 'persistence'],
     package: ['attacker_infra', 'kit'],
     prompt_sha256: ['kit'],
+    url: ['attacker_infra', 'kit'],
   }[ind.type];
   if (roleOk && !roleOk.includes(ind.role)) f(`role "${ind.role}" does not fit type ${ind.type} (allowed: ${roleOk.join(', ')})`);
 

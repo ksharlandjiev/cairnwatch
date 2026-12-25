@@ -11,7 +11,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { DEFAULT_ROOT, TOOLS_DIR, deriveOutputs, lifecycleIndex, listJson, loadRoot, parseArgs, readJson, readLines } from './lib/common.mjs';
+import { CASE_KEPT_TYPES, DEFAULT_ROOT, TOOLS_DIR, deriveOutputs, lifecycleIndex, listJson, loadRoot, parseArgs, readJson, readLines } from './lib/common.mjs';
 
 const args = parseArgs(process.argv.slice(2));
 const ROOT = path.resolve(args.root ?? DEFAULT_ROOT);
@@ -57,6 +57,7 @@ export function stixPattern(ind) {
     case 'key_sha256': return `[x-cairnwatch-key-sha256:value = '${esc(ind.value.toLowerCase())}']`;
     case 'marker': return `[x-cairnwatch-code-marker:value = '${esc(ind.value)}']`;
     // A package is a STIX software object (name) plus one custom property for the ecosystem.
+    case 'url': return `[url:value = '${esc(ind.value)}']`;
     case 'prompt_sha256': return `[x-cairnwatch-prompt-sha256:value = '${esc(ind.value.toLowerCase())}']`;
     case 'package': { const [eco, ...name] = ind.value.split(':'); return `[software:name = '${esc(name.join(':'))}' AND software:x_cairnwatch_ecosystem = '${esc(eco)}']`; }
     default: throw new Error(`no STIX pattern for type ${ind.type}`);
@@ -130,6 +131,7 @@ const MISP_TYPE = {
   eth_address: { type: 'text', category: 'Other', comment: 'Smart-contract or wallet address used by the campaign (Ethereum or BNB chain).' },
   key_sha256: { type: 'text', category: 'Other', comment: 'SHA-256 of the DER encoding of an RSA public key the skimmer uses to encrypt stolen data.' },
   marker: { type: 'pattern-in-file', category: 'Artifacts dropped', comment: 'Text found inside the malicious code.' },
+  url: { type: 'url', category: 'Network activity', comment: 'Path level URL on a host the attacker controls.' },
   prompt_sha256: { type: 'text', category: 'Other', comment: 'SHA-256 of a normalised prompt string used by the campaign (NFKC, lower case, white space collapsed). The prompt text is never stored.' },
   package: { type: 'text', category: 'Payload delivery', comment: 'Malicious or abused software package, written ecosystem:name (for example npm:name).' },
 };
@@ -169,7 +171,7 @@ export function buildMisp(campaigns, removals = []) {
 }
 
 // ---------- CSV, one file per indicator type ----------
-export const CSV_FILES = { 'domains.csv': 'domain', 'contracts.csv': 'eth_address', 'hashes.csv': 'sha256', 'md5.csv': 'md5', 'sha1.csv': 'sha1', 'keys.csv': 'key_sha256', 'markers.csv': 'marker', 'packages.csv': 'package', 'prompt-hashes.csv': 'prompt_sha256' };
+export const CSV_FILES = { 'domains.csv': 'domain', 'contracts.csv': 'eth_address', 'hashes.csv': 'sha256', 'md5.csv': 'md5', 'sha1.csv': 'sha1', 'keys.csv': 'key_sha256', 'markers.csv': 'marker', 'packages.csv': 'package', 'prompt-hashes.csv': 'prompt_sha256', 'urls.csv': 'url' };
 // Columns after the common ones, for the types that carry more. Added at the end so existing readers keep working.
 const CSV_EXTRA = { package: ['version_range'], marker: ['kind'], prompt_sha256: ['description'] };
 const CSV_HEADER = ['value', 'type', 'role', 'campaign', 'confidence_level', 'last_seen', 'valid_until', 'publishers', 'source_urls'];
@@ -185,7 +187,7 @@ export function buildCsv(rows) {
   for (const [name, type] of Object.entries(CSV_FILES)) {
     const extra = CSV_EXTRA[type] ?? [];
     const lines = rows.filter((r) => r.type === type).map((r) => [
-      type === 'marker' ? r.value : r.value.toLowerCase(), r.type, r.role, r.campaign, r.confidence_level, r.last_seen, r.valid_until,
+      CASE_KEPT_TYPES.has(type) ? r.value : r.value.toLowerCase(), r.type, r.role, r.campaign, r.confidence_level, r.last_seen, r.valid_until,
       r.sources.map((x) => x.publisher).join(';'), r.sources.map((x) => x.url).filter(Boolean).join(';'), ...extra.map((k) => r[k]),
     ].map(cell).join(','));
     out[name] = [[...CSV_HEADER, ...extra].join(','), ...lines].join('\r\n') + '\r\n';

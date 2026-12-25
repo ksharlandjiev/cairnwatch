@@ -135,6 +135,15 @@ t('the campaign page shows automation, tooling and related links, escaped, and n
   const plain = buildSite([campaigns[0]])[`campaigns/${campaigns[0].id}.html`];
   assert.ok(!plain.includes('Automation:') && !plain.includes('Related campaigns:'));
 });
+// ---- url ----
+const withUrl = () => ({ ...campaigns[0], id: 'CW-C-9104', indicators: [{ type: 'url', value: 'https://loader-fixture.test/Path/Load.js', role: 'attacker_infra', confidence_level: 'watch', sources: pkgSrc }] });
+t('a URL becomes a STIX url pattern and a MISP url attribute; the path keeps its case in the CSV', () => {
+  assert.equal(stixPattern({ type: 'url', value: "https://h.test/it's" }), "[url:value = 'https://h.test/it\\'s']");
+  assert.equal(Object.values(buildMisp([withUrl()]).events)[0].Event.Attribute[0].type, 'url');
+  const row = { type: 'url', value: 'https://loader-fixture.test/Path/Load.js', role: 'attacker_infra', campaign: 'C', confidence_level: 'watch', last_seen: null, valid_until: null, sources: [{ publisher: 'P', url: null }] };
+  assert.ok(buildCsv([row])['urls.csv'].includes('https://loader-fixture.test/Path/Load.js,url,'));
+  assert.ok(deriveOutputs([{ data: withUrl() }], [], new Set()).files['urls.txt'].includes('/Path/Load.js\tCW-C-9104'));
+});
 t('the site has a packages page, a package indicator page with ecosystem and versions, and no page name clash', () => {
   const c = withPkg({ version_range: '>=1.0.0' });
   c.indicators.push({ ...c.indicators[0], value: 'npm:fixture-loader' }, { ...c.indicators[0], value: 'npm:@fixture-loader' });

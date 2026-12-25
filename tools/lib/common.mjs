@@ -148,8 +148,11 @@ const FILES = {
   'markers.txt': (r) => r.type === 'marker',
   'packages.txt': (r) => r.type === 'package',
   'prompt-hashes.txt': (r) => r.type === 'prompt_sha256',
+  'urls.txt': (r) => r.type === 'url',
 };
-const FLAT_VALUE = (r) => (r.type === 'marker' ? r.value : r.value.toLowerCase());
+// Types whose value is kept exactly as written (the path of a URL, a marker, a command line are case sensitive).
+export const CASE_KEPT_TYPES = new Set(['marker', 'url', 'host_artifact', 'cmdline_pattern', 'user_agent']);
+const FLAT_VALUE = (r) => (CASE_KEPT_TYPES.has(r.type) ? r.value : r.value.toLowerCase());
 
 // Pure function: campaigns + removals + held samples -> exact file contents.
 export function deriveOutputs(campaigns, removals, heldSamples = new Set()) {
