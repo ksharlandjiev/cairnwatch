@@ -4,14 +4,17 @@
 1. Edit or add `campaigns/CW-C-NNNN.json` (or accept a file from `submissions/`). Facts only, each with source URL, date and quote.
 2. `node tools/validate.mjs`
 3. `node tools/build-indicators.mjs && node tools/build-exports.mjs`
-4. `node tests/run.mjs && node tests/exports.mjs && node tests/taxii.mjs && node tests/changelog.mjs`
+4. `node tests/run.mjs && node tests/exports.mjs && node tests/all-types.mjs && node tests/taxii.mjs && node tests/changelog.mjs`
 5. Commit with `git commit -s`, push. CI repeats every check and runs the OASIS STIX validator.
+
+## Hash a prompt
+`node tools/hash-prompt.mjs < prompt.txt` prints the `prompt_sha256` value. It reads standard input, writes nothing and prints only the hash. Never save the prompt in the repository.
 
 ## Release
 1. All checks green on `main`.
 2. `git tag -s v0.X.Y -m "..." && git push origin v0.X.Y` (or an unsigned tag).
-3. The `release` workflow attaches: `indicators.json`, the five `.txt` lists, the five `.csv` files, `cairnwatch-stix-2.1.json`, `cairnwatch-misp-feed.tar.gz`, `cairnwatch-rules.json`, `SHA256SUMS`.
-Consumers pin a tag. Change the record format only with a `schema_version` bump and a release note.
+3. The `release` workflow attaches: `indicators.json`, the nine `.txt` lists, the nine `.csv` files, `cairnwatch-stix-2.1.json`, `cairnwatch-misp-feed.tar.gz`, `cairnwatch-rules.json`, `SHA256SUMS`.
+Consumers pin a tag. Change the record format only with a `schema_version` bump and a release note. A change that only adds optional fields or new enum values, and leaves every existing record valid and every existing generated file readable, needs no bump. Say so in the release note instead (the 2026-12 additions: indicator types `package`, `prompt_sha256`, `md5`, `sha1`; marker `kind` and role `persistence`; campaign fields `automation`, `tooling`, `related`; new platform and impact values). Generated files are append-only: new lists (`packages.txt`, `prompt-hashes.txt`, `md5.txt`, `sha1.txt`, and the matching `.csv` files) and trailing CSV columns (`kind` in `markers.csv`, `version_range` in `packages.csv`, `description` in `prompt-hashes.csv`); no existing column moved.
 
 ## Website
 `node tools/build-site.mjs` writes `_site/`. The `pages` workflow publishes it on every push to `main` once the repository is public and Pages is set to "GitHub Actions". `node tools/build-site.mjs --base <url>` sets the absolute URLs inside the static TAXII files, for a local test or a copy on your own host (see `guides/taxii-media-type.md`).
