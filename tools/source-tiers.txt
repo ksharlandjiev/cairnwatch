@@ -54,6 +54,7 @@ microsoft.com	2
 crowdstrike.com	2
 talosintelligence.com	2
 welivesecurity.com	2
+eset.com	2
 securelist.com	2
 sophos.com	2
 proofpoint.com	2
