@@ -1,0 +1,154 @@
+{
+ "Event": {
+  "uuid": "b585ef4f-bc1b-4251-a5e6-ab7ff0f756e6",
+  "info": "CW-C-0020: Intrusion through a file-transfer server flaw, then remote access tools, cloud exfiltration and ransomware",
+  "Orgc": {
+   "name": "Cairnwatch",
+   "uuid": "9255d0bb-1900-4bf2-80d6-b5f42be02fe8"
+  },
+  "analysis": "2",
+  "threat_level_id": "2",
+  "timestamp": "1798156800",
+  "date": "2025-09-01",
+  "published": true,
+  "Tag": [
+   {
+    "name": "tlp:clear"
+   },
+   {
+    "name": "cairnwatch:scope=\"endpoint\""
+   },
+   {
+    "name": "cairnwatch:target=\"windows\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1190\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1219\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1105\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1567.002\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1053.005\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1136.001\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1003.003\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1550.002\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1486\""
+   }
+  ],
+  "Attribute": [
+   {
+    "uuid": "aa390b7f-8c56-4c40-b206-daaf1da98d92",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "71ffcdf3d2720589acae0334a01429bfc4e71c30c453564f31be1d7c59146589",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: The DFIR Report"
+   },
+   {
+    "uuid": "e8590541-ce5d-4ff5-9ed7-001c1b76885e",
+    "type": "sha1",
+    "category": "Payload delivery",
+    "comment": "Weak hash: a match is a lead, not proof. watch; sources: The DFIR Report",
+    "value": "026e560754cbd71c9c11c20ea9c5998af40c0b80",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "1e63e931-4a92-4918-b8d9-c76d610f1688",
+    "type": "md5",
+    "category": "Payload delivery",
+    "comment": "Weak hash: a match is a lead, not proof. watch; sources: The DFIR Report",
+    "value": "bbba4243dd0bb8a3f8dc2bad5deae804",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "615566c2-2c8d-41a2-a36e-7b5045994d43",
+    "type": "md5",
+    "category": "Payload delivery",
+    "comment": "Weak hash: a match is a lead, not proof. watch; sources: The DFIR Report",
+    "value": "a90e6fa01a309d6dc5dfc37b3ef5edfe",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "eecde547-dd7c-477b-b76d-0d0a1eb4f3a2",
+    "type": "filename",
+    "category": "Artifacts dropped",
+    "comment": "File path on the host. watch; sources: The DFIR Report",
+    "value": "C:\\PerfLogs\\desk.exe",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "2a31e86d-a976-4597-b251-ebc526abc3fd",
+    "type": "windows-scheduled-task",
+    "category": "Persistence mechanism",
+    "comment": "Scheduled task name. Used to stay on the host. watch; sources: The DFIR Report",
+    "value": "Recovery Diagnostics",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "3c99f465-d5bf-479a-8dbc-927c29e842dd",
+    "type": "filename",
+    "category": "Artifacts dropped",
+    "comment": "File path on the host. watch; sources: The DFIR Report",
+    "value": "C:\\Users\\Public\\Documents\\new.ps1",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "e3ddb9f5-c6bb-489a-ada0-17f80be3288c",
+    "type": "filename",
+    "category": "Artifacts dropped",
+    "comment": "File, service or account name on the host. watch; sources: The DFIR Report",
+    "value": "INC-README.txt",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "ea4cd492-44f2-4d25-94af-f0f48fe2439b",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2025-54309",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "Patched. Advisory: https://www.crushftp.com/crush11wiki/Wiki.jsp?page=Update"
+   },
+   {
+    "uuid": "d3616ce1-baa9-4f18-a3c6-81ebabe5b97e",
+    "type": "link",
+    "category": "External analysis",
+    "value": "https://thedfirreport.com/2026/12/14/crushftp-exploit-leads-to-data-exfiltration-and-inc-ransomware/",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "sigma detection content, read 2026-12-25. Remote Access Tool - Simple Help Execution"
+   },
+   {
+    "uuid": "d3616ce1-baa9-4f18-a3c6-81ebabe5b97e",
+    "type": "link",
+    "category": "External analysis",
+    "value": "https://thedfirreport.com/2026/12/14/crushftp-exploit-leads-to-data-exfiltration-and-inc-ransomware/",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "sigma detection content, read 2026-12-25. PUA - Restic Backup Tool Execution"
+   }
+  ]
+ }
+}

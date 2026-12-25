@@ -287,5 +287,261 @@
     "name": "tlp:clear"
    }
   ]
+ },
+ "4f769431-243f-4954-b274-8d8f54ea5023": {
+  "info": "CW-C-0019: Mass exploitation of a patched pre-authentication code execution flaw in .NET Framework on IIS web servers",
+  "Orgc": {
+   "name": "Cairnwatch",
+   "uuid": "9255d0bb-1900-4bf2-80d6-b5f42be02fe8"
+  },
+  "analysis": "2",
+  "threat_level_id": "2",
+  "timestamp": "1798156800",
+  "date": "2026-12-04",
+  "published": true,
+  "Tag": [
+   {
+    "name": "tlp:clear"
+   },
+   {
+    "name": "cairnwatch:scope=\"endpoint\""
+   },
+   {
+    "name": "cairnwatch:scope=\"web\""
+   },
+   {
+    "name": "cairnwatch:target=\"windows\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1190\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1505.003\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1059.003\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1059.001\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1127.001\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1620\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1486\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1496\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1552.001\""
+   }
+  ]
+ },
+ "b585ef4f-bc1b-4251-a5e6-ab7ff0f756e6": {
+  "info": "CW-C-0020: Intrusion through a file-transfer server flaw, then remote access tools, cloud exfiltration and ransomware",
+  "Orgc": {
+   "name": "Cairnwatch",
+   "uuid": "9255d0bb-1900-4bf2-80d6-b5f42be02fe8"
+  },
+  "analysis": "2",
+  "threat_level_id": "2",
+  "timestamp": "1798156800",
+  "date": "2025-09-01",
+  "published": true,
+  "Tag": [
+   {
+    "name": "tlp:clear"
+   },
+   {
+    "name": "cairnwatch:scope=\"endpoint\""
+   },
+   {
+    "name": "cairnwatch:target=\"windows\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1190\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1219\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1105\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1567.002\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1053.005\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1136.001\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1003.003\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1550.002\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1486\""
+   }
+  ]
+ },
+ "b55381e9-83fd-4451-b7d0-7b50a286c74a": {
+  "info": "CW-C-0021: New variant of the Rekoobe Linux backdoor that hides its configuration, process name and working folder",
+  "Orgc": {
+   "name": "Cairnwatch",
+   "uuid": "9255d0bb-1900-4bf2-80d6-b5f42be02fe8"
+  },
+  "analysis": "2",
+  "threat_level_id": "2",
+  "timestamp": "1798156800",
+  "date": "2026-12-25",
+  "published": true,
+  "Tag": [
+   {
+    "name": "tlp:clear"
+   },
+   {
+    "name": "cairnwatch:scope=\"endpoint\""
+   },
+   {
+    "name": "cairnwatch:target=\"linux\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1059.004\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1036.011\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1564.011\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1027.013\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1140\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1685\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1690\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1573.001\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1571\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1041\""
+   }
+  ]
+ },
+ "17470760-a3fb-4047-928b-4689b9186c8a": {
+  "info": "CW-C-0022: Identity-centric data extortion that moves from stolen sessions and a malicious browser extension into cloud tenants",
+  "Orgc": {
+   "name": "Cairnwatch",
+   "uuid": "9255d0bb-1900-4bf2-80d6-b5f42be02fe8"
+  },
+  "analysis": "2",
+  "threat_level_id": "2",
+  "timestamp": "1798156800",
+  "date": "2026-12-25",
+  "published": true,
+  "Tag": [
+   {
+    "name": "tlp:clear"
+   },
+   {
+    "name": "cairnwatch:scope=\"cloud_identity\""
+   },
+   {
+    "name": "cairnwatch:target=\"entra\""
+   },
+   {
+    "name": "cairnwatch:target=\"windows\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1078\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1550.001\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1550.004\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1558.002\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1550.002\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1534\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1078.004\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1556.006\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1098.003\""
+   }
+  ]
+ },
+ "c27b37b1-2e30-427a-8574-5572fb590cbd": {
+  "info": "CW-C-0023: Malicious pickle files in AI model archives and packaged executables that run attacker code when loaded",
+  "Orgc": {
+   "name": "Cairnwatch",
+   "uuid": "9255d0bb-1900-4bf2-80d6-b5f42be02fe8"
+  },
+  "analysis": "2",
+  "threat_level_id": "2",
+  "timestamp": "1798156800",
+  "date": "2026-12-25",
+  "published": true,
+  "Tag": [
+   {
+    "name": "tlp:clear"
+   },
+   {
+    "name": "cairnwatch:scope=\"ai_agent\""
+   },
+   {
+    "name": "cairnwatch:scope=\"software_supply_chain\""
+   },
+   {
+    "name": "cairnwatch:target=\"windows\""
+   },
+   {
+    "name": "cairnwatch:target=\"linux\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1204.002\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1059.006\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1059.004\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1059.001\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1105\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1496\""
+   }
+  ]
  }
 }

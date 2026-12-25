@@ -1,0 +1,349 @@
+{
+ "Event": {
+  "uuid": "c27b37b1-2e30-427a-8574-5572fb590cbd",
+  "info": "CW-C-0023: Malicious pickle files in AI model archives and packaged executables that run attacker code when loaded",
+  "Orgc": {
+   "name": "Cairnwatch",
+   "uuid": "9255d0bb-1900-4bf2-80d6-b5f42be02fe8"
+  },
+  "analysis": "2",
+  "threat_level_id": "2",
+  "timestamp": "1798156800",
+  "date": "2026-12-25",
+  "published": true,
+  "Tag": [
+   {
+    "name": "tlp:clear"
+   },
+   {
+    "name": "cairnwatch:scope=\"ai_agent\""
+   },
+   {
+    "name": "cairnwatch:scope=\"software_supply_chain\""
+   },
+   {
+    "name": "cairnwatch:target=\"windows\""
+   },
+   {
+    "name": "cairnwatch:target=\"linux\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1204.002\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1059.006\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1059.004\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1059.001\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1105\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1496\""
+   }
+  ],
+  "Attribute": [
+   {
+    "uuid": "2515636f-9b67-4b58-8616-ffcd776f95a0",
+    "type": "md5",
+    "category": "Payload delivery",
+    "comment": "Weak hash: a match is a lead, not proof. watch; sources: Kaspersky",
+    "value": "24299f5060a6236ff88ab2057f37ccae",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "2f781cc7-93d5-4572-8c0a-0b7d967d0e3a",
+    "type": "md5",
+    "category": "Payload delivery",
+    "comment": "Weak hash: a match is a lead, not proof. watch; sources: Kaspersky",
+    "value": "991b5a9910dd0897672f677135a9ee6e",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "662b60dd-af68-4f9b-869c-0f45a40c89c1",
+    "type": "md5",
+    "category": "Payload delivery",
+    "comment": "Weak hash: a match is a lead, not proof. watch; sources: Kaspersky",
+    "value": "129d8504b6c2dcacc2d58ad24183f28e",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "a41a8e04-b134-45e2-9a35-c1c57c9242f3",
+    "type": "md5",
+    "category": "Payload delivery",
+    "comment": "Weak hash: a match is a lead, not proof. watch; sources: Kaspersky",
+    "value": "f984e24930ed6fb4f94be93c60c84a48",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "c8101ea2-6f75-4721-b790-28a82e70aedc",
+    "type": "md5",
+    "category": "Payload delivery",
+    "comment": "Weak hash: a match is a lead, not proof. watch; sources: Kaspersky",
+    "value": "d9d8f097970610f8c1cb654f2fa2cda4",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "8c076040-8d48-4363-bed4-371bd16ed06a",
+    "type": "md5",
+    "category": "Payload delivery",
+    "comment": "Weak hash: a match is a lead, not proof. watch; sources: Kaspersky",
+    "value": "3f6a7475cce2dc7d19bc393f4eb86207",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "3a8e2a07-5e09-4593-a1fe-0e87d081347a",
+    "type": "md5",
+    "category": "Payload delivery",
+    "comment": "Weak hash: a match is a lead, not proof. watch; sources: Kaspersky",
+    "value": "f27b50de271e886b0ab2eb426144be4d",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "991e5596-ddba-4bc2-bdeb-4e9cfa0381a1",
+    "type": "md5",
+    "category": "Payload delivery",
+    "comment": "Weak hash: a match is a lead, not proof. watch; sources: Kaspersky",
+    "value": "ea5927f1d03a5e9cf1f4d140e9987fa1",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "26d26179-8a05-4941-823f-1b5ed4d475ee",
+    "type": "md5",
+    "category": "Payload delivery",
+    "comment": "Weak hash: a match is a lead, not proof. watch; sources: Kaspersky",
+    "value": "78aed7b0705ee345f927d96f0e2c6f81",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "535f1f63-deb5-440f-a5f3-355c100ca135",
+    "type": "md5",
+    "category": "Payload delivery",
+    "comment": "Weak hash: a match is a lead, not proof. watch; sources: Kaspersky",
+    "value": "1d5a933bd2e5c0ffbaa1bba5a8085f3a",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "90c24fe7-afc8-4b82-9737-f209677022eb",
+    "type": "md5",
+    "category": "Payload delivery",
+    "comment": "Weak hash: a match is a lead, not proof. watch; sources: Kaspersky",
+    "value": "a4be55834e30d708806f414431c8d2a6",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "8258ce44-dc3f-49a3-a1dc-e02d85614a28",
+    "type": "md5",
+    "category": "Payload delivery",
+    "comment": "Weak hash: a match is a lead, not proof. watch; sources: Kaspersky",
+    "value": "cdc3d3710199eac37ec8711a0b22498d",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "16962ec2-97d3-4eac-b3f7-59a1b431f402",
+    "type": "md5",
+    "category": "Payload delivery",
+    "comment": "Weak hash: a match is a lead, not proof. watch; sources: Kaspersky",
+    "value": "acb196b12da39568e5260b54aa98440e",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "c348c47a-0333-4df4-a7dc-9cc1c499f946",
+    "type": "md5",
+    "category": "Payload delivery",
+    "comment": "Weak hash: a match is a lead, not proof. watch; sources: Kaspersky",
+    "value": "afaa2a54406b645e140a72cc6ede8fd2",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "5dba61ee-799f-4bd7-a35c-484060fd3585",
+    "type": "md5",
+    "category": "Payload delivery",
+    "comment": "Weak hash: a match is a lead, not proof. watch; sources: Kaspersky",
+    "value": "7a430925ec0a659f10951ab1afd77267",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "27aa72c0-2379-4441-9aab-59cc5f92f213",
+    "type": "md5",
+    "category": "Payload delivery",
+    "comment": "Weak hash: a match is a lead, not proof. watch; sources: Kaspersky",
+    "value": "44b8d4c1ec0c96876eb2c88a0e2b746f",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "1e698db6-890d-4496-98fd-0c15010faad8",
+    "type": "md5",
+    "category": "Payload delivery",
+    "comment": "Weak hash: a match is a lead, not proof. watch; sources: Kaspersky",
+    "value": "2b5748d1ee64a2ae2197e6e512eba7aa",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "6b25906d-e740-4cf5-890d-9599b7242b07",
+    "type": "md5",
+    "category": "Payload delivery",
+    "comment": "Weak hash: a match is a lead, not proof. watch; sources: Kaspersky",
+    "value": "8f7f73004a1b6831ac40a18dd8394a7d",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "7be3f724-61c5-4e2d-9abf-1eb9a40d7435",
+    "type": "md5",
+    "category": "Payload delivery",
+    "comment": "Weak hash: a match is a lead, not proof. watch; sources: Kaspersky",
+    "value": "10c50c794103cacdf73e9197dcd21cb3",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "899ec2c0-b412-4004-a2a3-aa446808dd04",
+    "type": "md5",
+    "category": "Payload delivery",
+    "comment": "Weak hash: a match is a lead, not proof. watch; sources: Kaspersky",
+    "value": "f11e538c403c773b86b774e06542f846",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "17547cfc-0a96-46dd-9bd4-b3b0bcb5753e",
+    "type": "md5",
+    "category": "Payload delivery",
+    "comment": "Weak hash: a match is a lead, not proof. watch; sources: Kaspersky",
+    "value": "49f1336d3e739947e825df8db0031376",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "d4c48c4d-fa89-405d-bd65-e6d0ee372cc3",
+    "type": "md5",
+    "category": "Payload delivery",
+    "comment": "Weak hash: a match is a lead, not proof. watch; sources: Kaspersky",
+    "value": "c498087e04e8d188f659e3afd4a3b94e",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "0fb11188-e0d4-41d9-87e1-4aa9b55dd07d",
+    "type": "md5",
+    "category": "Payload delivery",
+    "comment": "Weak hash: a match is a lead, not proof. watch; sources: Kaspersky",
+    "value": "ed16139dace781005041578ae0d760ef",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "ddac85bd-ef2a-4c11-9d26-238ecee10bda",
+    "type": "md5",
+    "category": "Payload delivery",
+    "comment": "Weak hash: a match is a lead, not proof. watch; sources: Kaspersky",
+    "value": "0577dc67598587cb042f3f2e3f4b611d",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "f718ce54-daed-44f8-b30f-80cc51f09159",
+    "type": "md5",
+    "category": "Payload delivery",
+    "comment": "Weak hash: a match is a lead, not proof. watch; sources: Kaspersky",
+    "value": "00d3e394a6772d1ce995cf144b253773",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "9bcbd59a-45ee-4271-9f5c-c50da1f839f1",
+    "type": "md5",
+    "category": "Payload delivery",
+    "comment": "Weak hash: a match is a lead, not proof. watch; sources: Kaspersky",
+    "value": "68f8bf43cf72cdb0ef78ec6b21607b9f",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "b9cab555-fe54-49a8-923d-078261836f8c",
+    "type": "md5",
+    "category": "Payload delivery",
+    "comment": "Weak hash: a match is a lead, not proof. watch; sources: Kaspersky",
+    "value": "d0171ad9a0a2c3da0eaa361be90a53c4",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "071b849f-bc21-4289-8305-f8ffdf522c63",
+    "type": "md5",
+    "category": "Payload delivery",
+    "comment": "Weak hash: a match is a lead, not proof. watch; sources: Kaspersky",
+    "value": "d227f21791eed8e6c65d206c61897f01",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "0f42bc45-8ee0-4cc6-afce-63f8493e7d41",
+    "type": "md5",
+    "category": "Payload delivery",
+    "comment": "Weak hash: a match is a lead, not proof. watch; sources: Kaspersky",
+    "value": "23304394a31721b54db7265c5c53e75f",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "c8a81a97-10af-4545-83f8-3ee174215708",
+    "type": "md5",
+    "category": "Payload delivery",
+    "comment": "Weak hash: a match is a lead, not proof. watch; sources: Kaspersky",
+    "value": "c2b8a998030188c68cbd3da27d83bde4",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "7a79211e-d24a-4d1e-87af-175eed87aa3f",
+    "type": "md5",
+    "category": "Payload delivery",
+    "comment": "Weak hash: a match is a lead, not proof. watch; sources: Kaspersky",
+    "value": "f874aa1036dfe0cf6d9968e11943b012",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "b013f7f1-3aa7-4fa6-ba5c-0d5fbd0ce5c5",
+    "type": "md5",
+    "category": "Payload delivery",
+    "comment": "Weak hash: a match is a lead, not proof. watch; sources: Kaspersky",
+    "value": "07b9e2b8be3bd690683ef0647c3b2034",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "82767b28-00f0-43be-b473-6c4ef7849d28",
+    "type": "md5",
+    "category": "Payload delivery",
+    "comment": "Weak hash: a match is a lead, not proof. watch; sources: Kaspersky",
+    "value": "024165b73797e5231a8802bb3cb96175",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   }
+  ]
+ }
+}
