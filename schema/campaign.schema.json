@@ -303,7 +303,8 @@
             "url",
             "host_artifact",
             "cmdline_pattern",
-            "user_agent"
+            "user_agent",
+            "tls_fingerprint"
           ]
         },
         "value": {
@@ -354,9 +355,13 @@
             "registry_key",
             "scheduled_task",
             "service",
-            "file_path"
+            "file_path",
+            "ja3",
+            "ja3s",
+            "jarm",
+            "cert_sha256"
           ],
-          "description": "Optional for type marker, required for type host_artifact. Marker kinds: code_string, path, option_or_cron, http_marker, host_artifact. Type host_artifact kinds: mutex, process, registry_key, scheduled_task, service, file_path. Which kinds fit which type is checked by tools/validate.mjs. For a marker, what the marker is: code_string (text inside malicious code, the default when absent), path (a file path on the host), option_or_cron (a database option name or a scheduled task name), http_marker (a header name or a similar request or response marker), host_artifact (a file, service or account name on the host)."
+          "description": "Optional for type marker, required for type host_artifact. Marker kinds: code_string, path, option_or_cron, http_marker, host_artifact. Type host_artifact kinds: mutex, process, registry_key, scheduled_task, service, file_path. Type tls_fingerprint kinds: ja3, ja3s, jarm, cert_sha256 (required). Which kinds fit which type is checked by tools/validate.mjs. For a marker, what the marker is: code_string (text inside malicious code, the default when absent), path (a file path on the host), option_or_cron (a database option name or a scheduled task name), http_marker (a header name or a similar request or response marker), host_artifact (a file, service or account name on the host)."
         },
         "version_range": {
           "type": "string",

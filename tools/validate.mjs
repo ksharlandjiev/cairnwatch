@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   parseArgs, readJson, readLines, loadRoot, refang, hasDefang, keyOf, deriveLevel,
-  deriveOutputs, isDate, WEAK_HASH_TYPES, DEFAULT_ROOT, TOOLS_DIR, ACTIVE_REMOVAL_STATUS,
+  deriveOutputs, isDate, isCappedAtWatch, DEFAULT_ROOT, TOOLS_DIR, ACTIVE_REMOVAL_STATUS,
 } from './lib/common.mjs';
 import { validateSchema } from './lib/schema.mjs';
 import { scanString, makeAllowlist, makePopular, ipLiterals, INSTRUCTION_PATTERNS } from './lib/rules.mjs';
@@ -57,8 +57,10 @@ const PATH_FORMAT = /^[A-Za-z0-9_.~@+/-]{8,128}$/;
 const KINDS = {
   marker: ['code_string', 'path', 'option_or_cron', 'http_marker', 'host_artifact'],
   host_artifact: ['mutex', 'process', 'registry_key', 'scheduled_task', 'service', 'file_path'],
+  tls_fingerprint: ['ja3', 'ja3s', 'jarm', 'cert_sha256'],
 };
-const KIND_REQUIRED = new Set(['host_artifact']);
+const KIND_REQUIRED = new Set(['host_artifact', 'tls_fingerprint']);
+const TLS_FORMAT = { ja3: /^[0-9a-f]{32}$/, ja3s: /^[0-9a-f]{32}$/, jarm: /^[0-9a-f]{62}$/, cert_sha256: /^[0-9a-f]{64}$/ };
 const HOST_FORMAT = {
   mutex: /^[A-Za-z0-9_.{}:@$\\-]{4,128}$/,
   process: /^[A-Za-z0-9_.+@-]{3,64}$/,
@@ -146,7 +148,7 @@ function checkIndicator(file, label, ind, sources) {
   const ips = ipLiterals(ind.value, { versionSlash: ind.type === 'user_agent' });
   if (ips.length) { f(`value contains an IP address (${ips[0]}); IP addresses are never recorded`); return; }
   if (ind.type === 'url' && /^https?:\/\//.test(ind.value)) { const p = valueProblem(ind); if (p) { f(`value "${ind.value}": ${p}`); return; } }
-  const fmt = ind.type === 'marker' && ind.kind === 'path' ? PATH_FORMAT : ind.type === 'host_artifact' ? HOST_FORMAT[ind.kind] : VALUE_FORMAT[ind.type];
+  const fmt = ind.type === 'marker' && ind.kind === 'path' ? PATH_FORMAT : ind.type === 'host_artifact' ? HOST_FORMAT[ind.kind] : ind.type === 'tls_fingerprint' ? TLS_FORMAT[ind.kind] : VALUE_FORMAT[ind.type];
   if (fmt && !fmt.test(ind.value)) {
     if (hasDefang(ind.value)) f(`value "${ind.value}" is defanged; store the normal form (defanging belongs only in quotes)`);
     else f(`value "${ind.value}" is not a valid ${ind.type}${ind.kind ? ` of kind ${ind.kind}` : ''} (domains are lowercase, hashes are lowercase hex of the right length (sha256 and key_sha256 64, sha1 40, md5 32), addresses are 0x plus 40 hex, packages are ${PACKAGE_HINT})`);
@@ -163,6 +165,7 @@ function checkIndicator(file, label, ind, sources) {
     key_sha256: ['key'],
     marker: ['kit', 'persistence'],
     host_artifact: ['kit', 'persistence'],
+    tls_fingerprint: ['attacker_infra'],
     cmdline_pattern: ['kit'],
     user_agent: ['kit'],
     package: ['attacker_infra', 'kit'],
@@ -271,12 +274,12 @@ for (const { file, data: c } of campaigns) {
     const want = deriveLevel(ind, held);
     if (ind.confidence_level !== want) {
       err(file, `${label}: confidence_level is "${ind.confidence_level}" but the sources give "${want}" ` +
-        `(critical needs 2 independent publishers or a sample the project holds; everything else is watch${WEAK_HASH_TYPES.has(ind.type) ? '; md5 and sha1 are capped at watch' : ''})`);
+        `(critical needs 2 independent publishers or a sample the project holds; everything else is watch${isCappedAtWatch(ind) ? '; md5, sha1, ja3, ja3s and jarm are capped at watch' : ''})`);
     }
     if (want === 'critical') { hasCritical = true; nCritical++; } else nWatch++;
   });
-  const weak = c.indicators.filter((i) => WEAK_HASH_TYPES.has(i.type)).length;
-  if (weak) warn(file, `${weak} md5 or sha1 hash(es): confidence is capped at watch because the hash is weak. Prefer sha256 when a source gives one`);
+  const weak = c.indicators.filter((i) => isCappedAtWatch(i)).length;
+  if (weak) warn(file, `${weak} md5, sha1, ja3, ja3s or jarm value(s): confidence is capped at watch because the value is weak (many unrelated files or TLS stacks can share it). Prefer sha256 or a certificate hash when a source gives one`);
   if (c.status === 'confirmed' && !hasCritical) err(file, 'status "confirmed" needs at least one critical indicator; use "watch"');
   if (c.status === 'watch' && hasCritical) err(file, 'record has a critical indicator; status must be "confirmed"');
 }

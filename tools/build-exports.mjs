@@ -78,6 +78,7 @@ export function stixPattern(ind) {
     case 'host_artifact': return hostArtifactPattern(ind);
     // A command line pattern is a literal piece of a command line: escaped, then matched anywhere in it.
     case 'cmdline_pattern': return `[process:command_line MATCHES '${esc(`.*${escapeRegex(ind.value)}.*`)}']`;
+    case 'tls_fingerprint': return ind.kind === 'cert_sha256' ? `[x509-certificate:hashes.'SHA-256' = '${esc(ind.value.toLowerCase())}']` : `[x-cairnwatch-tls-${ind.kind}:value = '${esc(ind.value.toLowerCase())}']`;
     case 'user_agent': return `[network-traffic:extensions.'http-request-ext'.request_header.'User-Agent' = '${esc(ind.value)}']`;
     case 'url': return `[url:value = '${esc(ind.value)}']`;
     case 'prompt_sha256': return `[x-cairnwatch-prompt-sha256:value = '${esc(ind.value.toLowerCase())}']`;
@@ -168,13 +169,19 @@ const MISP_HOST_KIND = {
   service: { type: 'windows-service-name', category: 'Persistence mechanism', comment: 'Windows service name.' },
   file_path: { type: 'filename', category: 'Artifacts dropped', comment: 'File path on the host.' },
 };
+const MISP_TLS_KIND = {
+  ja3: { type: 'ja3-fingerprint-md5', category: 'Network activity', comment: 'JA3 client fingerprint. Weak: many clients share one.' },
+  ja3s: { type: 'text', category: 'Network activity', comment: 'JA3S server fingerprint. Weak: many servers share one.' },
+  jarm: { type: 'jarm-fingerprint', category: 'Network activity', comment: 'JARM server fingerprint. Weak: many servers share one.' },
+  cert_sha256: { type: 'x509-fingerprint-sha256', category: 'Network activity', comment: 'SHA-256 of a TLS certificate.' },
+};
 const MISP_MARKER_KIND = {
   path: { type: 'filename', category: 'Artifacts dropped', comment: 'File path on the host.' },
   host_artifact: { type: 'filename', category: 'Artifacts dropped', comment: 'File, service or account name on the host.' },
   option_or_cron: { type: 'text', category: 'Persistence mechanism', comment: 'Database option name or scheduled task name.' },
   http_marker: { type: 'text', category: 'Network activity', comment: 'HTTP header or similar request or response marker.' },
 };
-export const mispTypeOf = (i) => (i.type === 'marker' && MISP_MARKER_KIND[i.kind]) || (i.type === 'host_artifact' && MISP_HOST_KIND[i.kind]) || MISP_TYPE[i.type];
+export const mispTypeOf = (i) => (i.type === 'marker' && MISP_MARKER_KIND[i.kind]) || (i.type === 'host_artifact' && MISP_HOST_KIND[i.kind]) || (i.type === 'tls_fingerprint' && MISP_TLS_KIND[i.kind]) || MISP_TYPE[i.type];
 const ORGC = { name: 'Cairnwatch', uuid: uuid5('org:cairnwatch') };
 
 export function buildMisp(campaigns, removals = []) {
@@ -203,9 +210,9 @@ export function buildMisp(campaigns, removals = []) {
 }
 
 // ---------- CSV, one file per indicator type ----------
-export const CSV_FILES = { 'domains.csv': 'domain', 'contracts.csv': 'eth_address', 'hashes.csv': 'sha256', 'md5.csv': 'md5', 'sha1.csv': 'sha1', 'keys.csv': 'key_sha256', 'markers.csv': 'marker', 'packages.csv': 'package', 'prompt-hashes.csv': 'prompt_sha256', 'urls.csv': 'url', 'host-artifacts.csv': 'host_artifact', 'cmdline-patterns.csv': 'cmdline_pattern', 'user-agents.csv': 'user_agent' };
+export const CSV_FILES = { 'domains.csv': 'domain', 'contracts.csv': 'eth_address', 'hashes.csv': 'sha256', 'md5.csv': 'md5', 'sha1.csv': 'sha1', 'keys.csv': 'key_sha256', 'markers.csv': 'marker', 'packages.csv': 'package', 'prompt-hashes.csv': 'prompt_sha256', 'urls.csv': 'url', 'host-artifacts.csv': 'host_artifact', 'cmdline-patterns.csv': 'cmdline_pattern', 'user-agents.csv': 'user_agent', 'tls-fingerprints.csv': 'tls_fingerprint' };
 // Columns after the common ones, for the types that carry more. Added at the end so existing readers keep working.
-const CSV_EXTRA = { package: ['version_range'], marker: ['kind'], host_artifact: ['kind'], prompt_sha256: ['description'] };
+const CSV_EXTRA = { package: ['version_range'], marker: ['kind'], host_artifact: ['kind'], tls_fingerprint: ['kind'], prompt_sha256: ['description'] };
 const CSV_HEADER = ['value', 'type', 'role', 'campaign', 'confidence_level', 'last_seen', 'valid_until', 'publishers', 'source_urls'];
 // RFC 4180 quoting. A cell that starts with = + - @ or a control character gets a leading apostrophe so a spreadsheet does
 // not read it as a formula. The validator already limits values to safe characters; the guard is a second layer.

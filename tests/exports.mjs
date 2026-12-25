@@ -169,6 +169,25 @@ t('a command line pattern becomes an escaped STIX process pattern, a user agent 
   const row = { type: 'user_agent', value: 'FixtureBot/1.0 (X)', role: 'kit', campaign: 'C', confidence_level: 'watch', last_seen: null, valid_until: null, sources: [{ publisher: 'P', url: null }] };
   assert.ok(buildCsv([row])['user-agents.csv'].includes('FixtureBot/1.0 (X),user_agent,kit'));
 });
+// ---- tls_fingerprint ----
+t('TLS fingerprints map to STIX x509 or custom patterns and MISP types by kind, and the CSV has a kind column', () => {
+  const p = (kind, value) => stixPattern({ type: 'tls_fingerprint', kind, value });
+  assert.equal(p('cert_sha256', 'AB'), "[x509-certificate:hashes.'SHA-256' = 'ab']");
+  assert.equal(p('ja3', 'AB'), "[x-cairnwatch-tls-ja3:value = 'ab']");
+  assert.equal(p('jarm', 'AB'), "[x-cairnwatch-tls-jarm:value = 'ab']");
+  const attr = (kind, value) => Object.values(buildMisp([{ ...campaigns[0], id: 'CW-C-9107', indicators: [{ type: 'tls_fingerprint', kind, value, role: 'attacker_infra', confidence_level: 'watch', sources: pkgSrc }] }]).events)[0].Event.Attribute[0].type;
+  assert.deepEqual([attr('ja3', 'a'.repeat(32)), attr('jarm', 'a'.repeat(62)), attr('cert_sha256', 'a'.repeat(64)), attr('ja3s', 'a'.repeat(32))], ['ja3-fingerprint-md5', 'jarm-fingerprint', 'x509-fingerprint-sha256', 'text']);
+  const row = { type: 'tls_fingerprint', kind: 'ja3', value: 'a'.repeat(32), role: 'attacker_infra', campaign: 'C', confidence_level: 'watch', last_seen: null, valid_until: null, sources: [{ publisher: 'P', url: null }] };
+  const lines = buildCsv([row])['tls-fingerprints.csv'].split('\r\n');
+  assert.ok(lines[0].endsWith(',source_urls,kind') && lines[1].endsWith(',P,,ja3'));
+});
+t('the plain lists of host artifacts and TLS fingerprints carry the kind as a sixth column; the other lists keep five', () => {
+  const c = { ...campaigns[0], id: 'CW-C-9108', indicators: [{ type: 'tls_fingerprint', kind: 'jarm', value: 'a'.repeat(62), role: 'attacker_infra', confidence_level: 'watch', sources: pkgSrc }, { type: 'host_artifact', kind: 'mutex', value: 'FixtureMutex', role: 'kit', confidence_level: 'watch', sources: pkgSrc }, { type: 'marker', value: 'fixture_marker', role: 'kit', confidence_level: 'watch', sources: pkgSrc }] };
+  const f = deriveOutputs([{ data: c }], [], new Set()).files;
+  assert.ok(f['tls-fingerprints.txt'].includes('\tCW-C-9108\twatch\t\t\tjarm\n') && f['tls-fingerprints.txt'].split('\n')[0].includes('<TAB>kind'));
+  assert.ok(f['host-artifacts.txt'].includes('FixtureMutex\tCW-C-9108\twatch\t\t\tmutex\n'));
+  assert.ok(f['markers.txt'].includes('fixture_marker\tCW-C-9108\twatch\t\t\n'));
+});
 t('the site has a packages page, a package indicator page with ecosystem and versions, and no page name clash', () => {
   const c = withPkg({ version_range: '>=1.0.0' });
   c.indicators.push({ ...c.indicators[0], value: 'npm:fixture-loader' }, { ...c.indicators[0], value: 'npm:@fixture-loader' });

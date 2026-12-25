@@ -29,7 +29,7 @@ try {
   t('the validator accepts the fixture and warns about the weak hashes', () => {
     const v = tool('validate.mjs');
     assert.equal(v.status, 0, v.stdout + v.stderr);
-    assert.match(v.stdout, /md5 or sha1 hash\(es\): confidence is capped at watch/);
+    assert.match(v.stdout, /md5, sha1, ja3, ja3s or jarm value\(s\): confidence is capped at watch/);
   });
   t('the fixture uses every new indicator type, a marker kind and every optional campaign field', () => {
     for (const x of ['package', 'prompt_sha256', 'md5', 'sha1', 'marker']) assert.ok(types.has(x), x);
