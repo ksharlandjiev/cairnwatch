@@ -66,6 +66,7 @@ const uaInd = (value, extra = {}) => ({ type: 'user_agent', value, role: 'kit', 
 const tlsInd = (kind, value, extra = {}) => ({ type: 'tls_fingerprint', kind, value, role: 'attacker_infra', confidence_level: 'watch',
   sources: [{ url: 'https://publisher-one.test/report', publisher: 'Publisher One', retrieved: '2027-01-15', quote: 'the server shows ' + kind + ' ' + value }], ...extra });
 const twoPub = (ind, quote) => { ind.sources.push({ url: 'https://publisher-two.test/post', publisher: 'Publisher Two', retrieved: '2027-01-15', quote }); return ind; };
+const rm = (o) => ({ schema_version: 1, id: 'RM-0001', reason: 'not_malicious', requested: '2027-01-16', status: 'open', ...o });
 const edit = (fn) => { const r = base(); fn(r); return r; };
 const cases = [
   ['accepts a valid record', { expectExit: 0, expectText: 'VALID' }],
@@ -531,6 +532,37 @@ const cases = [
   ['same vendor republished under two names is one publisher', {
     record: edit((r) => { const s = r.indicators[0].sources[1]; s.url = 'https://publisher-one.test/mirror'; }),
     expectExit: 1, expectText: 'the sources give "watch"' }],
+  // Removal proof methods for packages, urls and host artifacts.
+  ['removal: a package registry statement on the registry domain is accepted', {
+    removals: [rm({ type: 'package', value: 'npm:fixture-bad-pkg', proof: { method: 'registry_statement', token: 'Abcdef0123456789Abcdef0123456789', url: 'https://www.npmjs.com/package/fixture-bad-pkg' } })],
+    expectExit: 0, expectText: 'VALID' }],
+  ['removal: a registry statement on another host is rejected', {
+    removals: [rm({ type: 'package', value: 'npm:fixture-bad-pkg', proof: { method: 'registry_statement', token: 'Abcdef0123456789Abcdef0123456789', url: 'https://example.test/package/fixture-bad-pkg' } })],
+    expectExit: 1, expectText: 'is not a registry host for npm' }],
+  ['removal: a registry statement must name the package', {
+    removals: [rm({ type: 'package', value: 'npm:fixture-bad-pkg', proof: { method: 'registry_statement', token: 'Abcdef0123456789Abcdef0123456789', url: 'https://www.npmjs.com/package/other' } })],
+    expectExit: 1, expectText: 'must name the package' }],
+  ['removal: a registry statement is only for packages', {
+    removals: [rm({ type: 'domain', value: 'delivery-fixture.test', proof: { method: 'registry_statement', token: 'Abcdef0123456789Abcdef0123456789', url: 'https://www.npmjs.com/package/x' } })],
+    expectExit: 1, expectText: 'only for type package' }],
+  ['removal: a registry statement needs a url', {
+    removals: [rm({ type: 'package', value: 'npm:fixture-bad-pkg', proof: { method: 'registry_statement', token: 'Abcdef0123456789Abcdef0123456789' } })],
+    expectExit: 1, expectText: 'proof.url is required' }],
+  ['removal: an ecosystem without a registry domain has no registry proof', {
+    removals: [rm({ type: 'package', value: 'mcp:fixture-bad-pkg', proof: { method: 'registry_statement', token: 'Abcdef0123456789Abcdef0123456789', url: 'https://www.npmjs.com/package/fixture-bad-pkg' } })],
+    expectExit: 1, expectText: 'has no registry domain' }],
+  ['removal: a host artifact proof needs a domain', {
+    removals: [rm({ type: 'host_artifact', value: 'FixtureMutex99', proof: { method: 'well_known_file', token: 'Abcdef0123456789Abcdef0123456789' } })],
+    expectExit: 1, expectText: 'proof.domain is required' }],
+  ['removal: a host artifact proof with a domain is accepted', {
+    removals: [rm({ type: 'host_artifact', value: 'FixtureMutex99', proof: { method: 'well_known_file', token: 'Abcdef0123456789Abcdef0123456789', domain: 'owner-fixture.test' } })],
+    expectExit: 0, expectText: 'VALID' }],
+  ['removal: an IP address is not a proof domain', {
+    removals: [rm({ type: 'host_artifact', value: 'FixtureMutex99', proof: { method: 'well_known_file', token: 'Abcdef0123456789Abcdef0123456789', domain: '192.0.2.10' } })],
+    expectExit: 1, expectText: 'does not match pattern' }],
+  ['removal: a well-known file proof for a url is accepted, for an address it is not', {
+    removals: [rm({ type: 'url', value: 'https://delivery-fixture.test/payload/loader.js', proof: { method: 'well_known_file', token: 'Abcdef0123456789Abcdef0123456789' } }), rm({ id: 'RM-0002', type: 'eth_address', value: '0x1111111111111111111111111111111111111111', proof: { method: 'well_known_file', token: 'Abcdef0123456789Abcdef0123456789' } })],
+    expectExit: 1, expectText: 'does not apply to type eth_address' }],
 ];
 
 let failed = 0;

@@ -88,6 +88,31 @@ export const WEAK_HASH_TYPES = new Set(['md5', 'sha1']);
 // A certificate hash (cert_sha256) identifies one certificate and can reach critical like any other hash.
 export const isCappedAtWatch = (ind) => WEAK_HASH_TYPES.has(ind.type) || (ind.type === 'tls_fingerprint' && ind.kind !== 'cert_sha256');
 
+// Registry hosts for package removal proofs (tools/registry-hosts.txt): ecosystem -> allowed hosts.
+export const REGISTRY_FILE = path.join(TOOLS_DIR, 'registry-hosts.txt');
+export function registryHosts(file = REGISTRY_FILE) {
+  const map = new Map();
+  for (const l of readLines(file)) {
+    const [eco, host] = l.split(/\s+/);
+    if (eco && host) map.set(eco, [...(map.get(eco) ?? []), host.toLowerCase()]);
+  }
+  return map;
+}
+// ecosystem and package name of a package value (ecosystem:name).
+export const splitPackage = (value) => { const i = String(value).indexOf(':'); return { ecosystem: String(value).slice(0, i), name: String(value).slice(i + 1).toLowerCase() }; };
+// Checks a registry proof URL for a package value. Returns null when fine, else a short reason.
+export function registryUrlProblem(value, url, hosts = registryHosts()) {
+  const { ecosystem, name } = splitPackage(value);
+  const allowed = hosts.get(ecosystem);
+  if (!allowed) return `ecosystem ${ecosystem} has no registry domain in tools/registry-hosts.txt, so it has no registry proof`;
+  let u;
+  try { u = new URL(url); } catch { return 'proof.url is not a valid URL'; }
+  if (u.protocol !== 'https:' || u.username || u.password || u.port) return 'proof.url must be a plain https URL on the default port, without credentials';
+  if (!allowed.includes(u.hostname.toLowerCase())) return `proof.url host ${u.hostname} is not a registry host for ${ecosystem} (allowed: ${allowed.join(', ')})`;
+  if (!decodeURIComponent(u.pathname + u.search).toLowerCase().includes(name)) return 'proof.url must name the package in its path or query';
+  return null;
+}
+
 // Source tiers (docs/SOURCE-TIERS.md). 1 = government and CERT advisories, primary vendor reports about their own product;
 // 2 = established security vendor and research blogs, registry security notices; 3 = community and press that cite a primary
 // source (the default for a host that is not listed); 4 = forums, social posts, unattributed pages.

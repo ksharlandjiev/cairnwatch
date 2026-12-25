@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   parseArgs, readJson, readLines, loadRoot, refang, hasDefang, keyOf, deriveLevel,
-  deriveOutputs, isDate, isCappedAtWatch, derivedTier, effectiveTier, DEFAULT_ROOT, TOOLS_DIR, ACTIVE_REMOVAL_STATUS,
+  deriveOutputs, isDate, isCappedAtWatch, registryUrlProblem, derivedTier, effectiveTier, DEFAULT_ROOT, TOOLS_DIR, ACTIVE_REMOVAL_STATUS,
 } from './lib/common.mjs';
 import { validateSchema } from './lib/schema.mjs';
 import { scanString, makeAllowlist, makePopular, ipLiterals, INSTRUCTION_PATTERNS } from './lib/rules.mjs';
@@ -339,7 +339,20 @@ for (const { file, data: r } of removals) {
   if (r.explanation) for (const e of scanString(r.explanation, { kind: 'text', allowDomain: isAllowlisted, own: r.type === 'domain' ? [r.value.toLowerCase()] : [] })) err(file, `explanation: ${e}`);
   if (r.status !== 'open' && !r.status_date) err(file, 'status_date is required once the status is not "open"');
   if (r.status === 'kept' && !r.kept_basis) err(file, 'status "kept" needs kept_basis');
-  if (r.proof && r.proof.method !== 'none' && !r.proof.token) err(file, 'proof.token is required for dns_txt and well_known_file');
+  if (r.proof && r.proof.method !== 'none' && !r.proof.token) err(file, 'proof.token is required for dns_txt, well_known_file and registry_statement');
+  if (r.proof) {
+    const m = r.proof.method;
+    if (m === 'registry_statement') {
+      if (r.type !== 'package') err(file, 'proof.method registry_statement is only for type package');
+      else if (!r.proof.url) err(file, 'proof.url is required for registry_statement (a page on the registry domain that shows the token)');
+      else { const p = registryUrlProblem(r.value, r.proof.url); if (p) err(file, p); }
+    } else if (r.proof.url !== undefined) err(file, 'proof.url is only for registry_statement');
+    if (m === 'well_known_file' && r.type === 'host_artifact' && !r.proof.domain) err(file, 'proof.domain is required for well_known_file on a host_artifact (the domain that serves /.well-known/cw-removal.txt)');
+    if (r.proof.domain !== undefined && !(m === 'well_known_file' && r.type === 'host_artifact')) err(file, 'proof.domain is only for well_known_file on a host_artifact');
+    if (m === 'well_known_file' && !['domain', 'url', 'host_artifact'].includes(r.type)) err(file, `proof.method well_known_file does not apply to type ${r.type}`);
+    if (m === 'dns_txt' && r.type !== 'domain') err(file, 'proof.method dns_txt is only for type domain');
+    if (r.proof.domain && isAllowlisted(r.proof.domain)) err(file, `proof.domain ${r.proof.domain} is on the allow-list; a shared service cannot give proof`);
+  }
   if (r.status === 'removed' && campaignKeys.has(keyOf(r.type, r.value))) err(file, `status "removed" but ${r.value} is still in campaigns/; delete it there`);
 }
 
