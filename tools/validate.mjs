@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   parseArgs, readJson, readLines, loadRoot, refang, hasDefang, keyOf, deriveLevel,
-  deriveOutputs, isDate, isCappedAtWatch, DEFAULT_ROOT, TOOLS_DIR, ACTIVE_REMOVAL_STATUS,
+  deriveOutputs, isDate, isCappedAtWatch, derivedTier, effectiveTier, DEFAULT_ROOT, TOOLS_DIR, ACTIVE_REMOVAL_STATUS,
 } from './lib/common.mjs';
 import { validateSchema } from './lib/schema.mjs';
 import { scanString, makeAllowlist, makePopular, ipLiterals, INSTRUCTION_PATTERNS } from './lib/rules.mjs';
@@ -190,6 +190,13 @@ function checkIndicator(file, label, ind, sources) {
     }
   } else if (ind.description !== undefined) f('description is only for type prompt_sha256');
   if (ind.version_range !== undefined && ind.type !== 'package') f('version_range is only for type package');
+  // Source tiers (docs/SOURCE-TIERS.md). A tier field may lower a source's trust, never raise it above the host list.
+  sources.forEach((s, i) => {
+    if (s.tier !== undefined && s.tier < derivedTier(s)) err(file, `${label} source[${i}]: tier ${s.tier} is higher than the host list allows (tier ${derivedTier(s)} for this host); a tier field can only lower trust. A maintainer adds a host to tools/source-tiers.txt`);
+  });
+  if (sources.length && sources.every((s) => effectiveTier(s) === 4)) {
+    f('every source is tier 4 (forum, social post or unattributed page); a tier 4 source is never a sole source, so add a source of tier 1 to 3');
+  }
   sources.forEach((s, i) => {
     const sl = `${label} source[${i}]`;
     if (s.url === null || s.url === undefined) warn(file, `${sl}: url is null; the source needs a URL before it can be checked`);
@@ -295,7 +302,7 @@ for (const { file, data: c } of campaigns) {
     const want = deriveLevel(ind, held);
     if (ind.confidence_level !== want) {
       err(file, `${label}: confidence_level is "${ind.confidence_level}" but the sources give "${want}" ` +
-        `(critical needs 2 independent publishers or a sample the project holds; everything else is watch${isCappedAtWatch(ind) ? '; md5, sha1, ja3, ja3s and jarm are capped at watch' : ''})`);
+        `(critical needs 2 independent publishers of tier 1 to 3, at least one of tier 1 or 2, or a sample the project holds; everything else is watch${isCappedAtWatch(ind) ? '; md5, sha1, ja3, ja3s and jarm are capped at watch' : ''})`);
     }
     if (want === 'critical') { hasCritical = true; nCritical++; } else nWatch++;
   });

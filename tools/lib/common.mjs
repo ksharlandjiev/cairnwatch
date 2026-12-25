@@ -88,11 +88,52 @@ export const WEAK_HASH_TYPES = new Set(['md5', 'sha1']);
 // A certificate hash (cert_sha256) identifies one certificate and can reach critical like any other hash.
 export const isCappedAtWatch = (ind) => WEAK_HASH_TYPES.has(ind.type) || (ind.type === 'tls_fingerprint' && ind.kind !== 'cert_sha256');
 
+// Source tiers (docs/SOURCE-TIERS.md). 1 = government and CERT advisories, primary vendor reports about their own product;
+// 2 = established security vendor and research blogs, registry security notices; 3 = community and press that cite a primary
+// source (the default for a host that is not listed); 4 = forums, social posts, unattributed pages.
+export const DEFAULT_TIER = 3;
+export const TIERS = [1, 2, 3, 4];
+export const TIER_FILE = path.join(TOOLS_DIR, 'source-tiers.txt');
+
+// Parses the host list (host<TAB>tier per line). Returns a function host -> tier; the longest matching host entry wins.
+export function makeTierTable(lines) {
+  const entries = new Map();
+  for (const l of lines) {
+    const [host, tier] = l.split(/\s+/);
+    if (host && TIERS.includes(Number(tier))) entries.set(host.toLowerCase(), Number(tier));
+  }
+  return (host) => {
+    let h = String(host || '').toLowerCase().replace(/\.$/, '').replace(/^www\./, '');
+    while (h) {
+      if (entries.has(h)) return entries.get(h);
+      const dot = h.indexOf('.');
+      if (dot < 0) break;
+      h = h.slice(dot + 1);
+    }
+    return DEFAULT_TIER;
+  };
+}
+let defaultTierTable = null;
+export const loadTierTable = (file = TIER_FILE) => makeTierTable(readLines(file));
+const tierTable = () => (defaultTierTable ??= loadTierTable());
+
+export function sourceHost(source) {
+  try { return new URL(source.url).hostname.toLowerCase().replace(/^www\./, ''); } catch { return ''; }
+}
+// The tier the host list gives a source (a source without a usable URL is tier 3).
+export const derivedTier = (source, table = tierTable()) => (sourceHost(source) ? table(sourceHost(source)) : DEFAULT_TIER);
+// The tier that counts. A source may lower its own trust with "tier" but can never raise it above the host list.
+export const effectiveTier = (source, table = tierTable()) => Math.max(derivedTier(source, table), TIERS.includes(source.tier) ? source.tier : 0);
+
 // Confidence is computed, never claimed.
-export function deriveLevel(indicator, heldSamples) {
+//   critical: two independent publishers among the sources of tier 1 to 3, and at least one source of tier 1 or 2.
+//   A tier 4 source never counts as a publisher for corroboration. Tier 3 alone is watch at most.
+//   A sample the project holds is critical on its own.
+export function deriveLevel(indicator, heldSamples, table = tierTable()) {
   const sources = indicator.sources || [];
   if (isCappedAtWatch(indicator)) return 'watch';
-  if (independentPublisherCount(sources) >= 2) return 'critical';
+  const counted = sources.filter((s) => effectiveTier(s, table) <= 3);
+  if (independentPublisherCount(counted) >= 2 && counted.some((s) => effectiveTier(s, table) <= 2)) return 'critical';
   if (indicator.type === 'sha256' && indicator.role === 'sample' && heldSamples.has(String(indicator.value).toLowerCase())) return 'critical';
   return 'watch';
 }

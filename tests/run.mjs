@@ -494,6 +494,43 @@ const cases = [
     record: edit((r) => { r.detections = [{ kind: 'sigma', url: 'http://detections-fixture.test/a', retrieved: '2027-01-16', quote: 'Rule title: fixture' }]; }), expectExit: 1, expectText: 'does not match pattern' }],
   ['rejects a detection with a rule text field', {
     record: edit((r) => { r.detections = [{ kind: 'sigma', url: 'https://detections-fixture.test/a', retrieved: '2027-01-16', quote: 'Rule title: fixture', rule: 'title: x' }]; }), expectExit: 1, expectText: 'unknown property "rule"' }],
+  // Source tiers (docs/SOURCE-TIERS.md, tools/source-tiers.txt). Hosts ending in .test are tier 2 for the fixtures.
+  ['tier 4: a sole forum or social source is rejected', {
+    record: edit((r) => { r.indicators[1].sources[0].url = 'https://www.reddit.com/r/netsec/comments/abc/post'; }),
+    expectExit: 1, expectText: 'a tier 4 source is never a sole source' }],
+  ['tier 4: a tier 4 source never corroborates a tier 2 source', {
+    record: edit((r) => { r.indicators[0].sources[1].url = 'https://news.ycombinator.com/item?id=1'; }),
+    expectExit: 1, expectText: 'the sources give "watch"' }],
+  ['tier 4: a tier 4 source next to a tier 2 source is accepted as watch', {
+    record: edit((r) => { const i = r.indicators[0]; i.sources[1].url = 'https://news.ycombinator.com/item?id=1'; i.confidence_level = 'watch'; r.status = 'watch'; }),
+    expectExit: 0, expectText: 'VALID' }],
+  ['tier 3 alone: two press sources are watch at most', {
+    record: edit((r) => { const i = r.indicators[0]; i.sources[0].url = 'https://www.bleepingcomputer.com/news/a'; i.sources[1].url = 'https://www.theregister.com/2027/01/a'; }),
+    expectExit: 1, expectText: 'the sources give "watch"' }],
+  ['tier 3 alone: an unlisted host is tier 3, so two unlisted hosts are watch at most', {
+    record: edit((r) => { const i = r.indicators[0]; i.sources[0].url = 'https://blog-one.example/a'; i.sources[1].url = 'https://blog-two.example/b'; }),
+    expectExit: 1, expectText: 'the sources give "watch"' }],
+  ['tier 3 and tier 2 from two publishers is critical', {
+    record: edit((r) => { r.indicators[0].sources[1].url = 'https://www.bleepingcomputer.com/news/a'; r.indicators[0].sources[1].publisher = 'BleepingComputer'; }),
+    expectExit: 0, expectText: 'VALID' }],
+  ['tier 1 (a CERT) and tier 3 from two publishers is critical', {
+    record: edit((r) => { const i = r.indicators[0]; i.sources[0].url = 'https://www.cisa.gov/news-events/a'; i.sources[0].publisher = 'CISA'; i.sources[1].url = 'https://blog-two.example/b'; }),
+    expectExit: 0, expectText: 'VALID' }],
+  ['tier field: lowering trust is allowed and changes the level', {
+    record: edit((r) => { const i = r.indicators[0]; i.sources[0].tier = 3; i.sources[1].tier = 3; }),
+    expectExit: 1, expectText: 'the sources give "watch"' }],
+  ['tier field: raising a listed host above its tier is rejected', {
+    record: edit((r) => { r.indicators[1].sources[0].tier = 1; }),
+    expectExit: 1, expectText: 'tier 1 is higher than the host list allows (tier 2 for this host)' }],
+  ['tier field: raising an unlisted host to tier 1 is rejected', {
+    record: edit((r) => { const s = r.indicators[0].sources[1]; s.url = 'https://blog-two.example/b'; s.tier = 1; }),
+    expectExit: 1, expectText: 'a tier field can only lower trust' }],
+  ['tier field: a value outside 1 to 4 is rejected by the schema', {
+    record: edit((r) => { r.indicators[1].sources[0].tier = 5; }),
+    expectExit: 1, expectText: 'must be one of 1, 2, 3, 4' }],
+  ['same vendor republished under two names is one publisher', {
+    record: edit((r) => { const s = r.indicators[0].sources[1]; s.url = 'https://publisher-one.test/mirror'; }),
+    expectExit: 1, expectText: 'the sources give "watch"' }],
 ];
 
 let failed = 0;
