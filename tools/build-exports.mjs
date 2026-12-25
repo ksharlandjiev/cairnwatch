@@ -55,6 +55,7 @@ export function stixPattern(ind) {
     case 'key_sha256': return `[x-cairnwatch-key-sha256:value = '${esc(ind.value.toLowerCase())}']`;
     case 'marker': return `[x-cairnwatch-code-marker:value = '${esc(ind.value)}']`;
     // A package is a STIX software object (name) plus one custom property for the ecosystem.
+    case 'prompt_sha256': return `[x-cairnwatch-prompt-sha256:value = '${esc(ind.value.toLowerCase())}']`;
     case 'package': { const [eco, ...name] = ind.value.split(':'); return `[software:name = '${esc(name.join(':'))}' AND software:x_cairnwatch_ecosystem = '${esc(eco)}']`; }
     default: throw new Error(`no STIX pattern for type ${ind.type}`);
   }
@@ -103,7 +104,7 @@ export function buildStix(campaigns, removals = []) {
       objects.push({
         type: 'indicator', spec_version: '2.1', id: iid, created: ts(first), modified: ts(first), created_by_ref: IDENTITY_ID, object_marking_refs: [TLP.id],
         name: `${ind.type} ${ind.value}`,
-        description: `${ind.role.replace(/_/g, ' ')} of campaign ${c.id} (${c.name}). Confidence ${ind.confidence_level}: ${ind.confidence_level === 'critical' ? 'two or more independent publishers or a held sample' : 'one public source'}.${ind.version_range ? ` Affected versions: ${ind.version_range}.` : ''}${last_seen ? ` Last seen ${last_seen}.` : ''}`,
+        description: `${ind.role.replace(/_/g, ' ')} of campaign ${c.id} (${c.name}). Confidence ${ind.confidence_level}: ${ind.confidence_level === 'critical' ? 'two or more independent publishers or a held sample' : 'one public source'}.${ind.version_range ? ` Affected versions: ${ind.version_range}.` : ''}${ind.description ? ` Prompt: ${ind.description}${/[.!?]$/.test(ind.description) ? '' : '.'}` : ''}${last_seen ? ` Last seen ${last_seen}.` : ''}`,
         indicator_types: ['malicious-activity'], pattern: stixPattern(ind), pattern_type: 'stix', valid_from: ts(first), ...until,
         confidence: ind.confidence_level === 'critical' ? 85 : 50, labels: [`cairnwatch-${ind.confidence_level}`, `role-${ind.role}`, ...(ind.kind ? [`marker-kind-${ind.kind.replace(/_/g, '-')}`] : [])],
         external_references: srcRefs(ind.sources),
@@ -120,6 +121,7 @@ const MISP_TYPE = {
   eth_address: { type: 'text', category: 'Other', comment: 'Smart-contract or wallet address used by the campaign (Ethereum or BNB chain).' },
   key_sha256: { type: 'text', category: 'Other', comment: 'SHA-256 of the DER encoding of an RSA public key the skimmer uses to encrypt stolen data.' },
   marker: { type: 'pattern-in-file', category: 'Artifacts dropped', comment: 'Text found inside the malicious code.' },
+  prompt_sha256: { type: 'text', category: 'Other', comment: 'SHA-256 of a normalised prompt string used by the campaign (NFKC, lower case, white space collapsed). The prompt text is never stored.' },
   package: { type: 'text', category: 'Payload delivery', comment: 'Malicious or abused software package, written ecosystem:name (for example npm:name).' },
 };
 // MISP attribute for a marker, by kind. code_string (the default) keeps the type used since the first release.
@@ -149,7 +151,7 @@ export function buildMisp(campaigns, removals = []) {
         uuid, ...head,
         Attribute: c.indicators.map((i) => ({
           uuid: uuid5(`misp-attr:${c.id}:${i.type}:${i.value}`), ...mispTypeOf(i), value: i.value, to_ids: i.confidence_level === 'critical',
-          ...(life(i).last_seen ? { last_seen: ts(life(i).last_seen) } : {}), timestamp: epoch, comment: [mispTypeOf(i).comment, i.role === 'persistence' ? 'Used to stay on the host.' : '', i.version_range ? `Affected versions: ${i.version_range}.` : '', `${i.confidence_level}; sources: ${i.sources.map((s) => s.publisher).join(', ')}`].filter(Boolean).join(' '),
+          ...(life(i).last_seen ? { last_seen: ts(life(i).last_seen) } : {}), timestamp: epoch, comment: [mispTypeOf(i).comment, i.role === 'persistence' ? 'Used to stay on the host.' : '', i.version_range ? `Affected versions: ${i.version_range}.` : '', i.description ?? '', `${i.confidence_level}; sources: ${i.sources.map((s) => s.publisher).join(', ')}`].filter(Boolean).join(' '),
         })),
       },
     };
@@ -158,9 +160,9 @@ export function buildMisp(campaigns, removals = []) {
 }
 
 // ---------- CSV, one file per indicator type ----------
-export const CSV_FILES = { 'domains.csv': 'domain', 'contracts.csv': 'eth_address', 'hashes.csv': 'sha256', 'keys.csv': 'key_sha256', 'markers.csv': 'marker', 'packages.csv': 'package' };
+export const CSV_FILES = { 'domains.csv': 'domain', 'contracts.csv': 'eth_address', 'hashes.csv': 'sha256', 'keys.csv': 'key_sha256', 'markers.csv': 'marker', 'packages.csv': 'package', 'prompt-hashes.csv': 'prompt_sha256' };
 // Columns after the common ones, for the types that carry more. Added at the end so existing readers keep working.
-const CSV_EXTRA = { package: ['version_range'], marker: ['kind'] };
+const CSV_EXTRA = { package: ['version_range'], marker: ['kind'], prompt_sha256: ['description'] };
 const CSV_HEADER = ['value', 'type', 'role', 'campaign', 'confidence_level', 'last_seen', 'valid_until', 'publishers', 'source_urls'];
 // RFC 4180 quoting. A cell that starts with = + - @ or a control character gets a leading apostrophe so a spreadsheet does
 // not read it as a formula. The validator already limits values to safe characters; the guard is a second layer.

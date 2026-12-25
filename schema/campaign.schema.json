@@ -267,7 +267,8 @@
             "sha256",
             "key_sha256",
             "marker",
-            "package"
+            "package",
+            "prompt_sha256"
           ]
         },
         "value": {
@@ -299,6 +300,12 @@
           "items": {
             "$ref": "#/$defs/source"
           }
+        },
+        "description": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160,
+          "description": "Type prompt_sha256 only, and required there. A short plain description of what the prompt does, in the contributor's own words. Never the prompt text itself."
         },
         "kind": {
           "enum": [

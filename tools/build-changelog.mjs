@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { deriveOutputs, keyOf, parseArgs, DEFAULT_ROOT } from './lib/common.mjs';
 
 const MONTH = /^(\d{4})-(0[1-9]|1[0-2])$/;
-const TYPE_LABEL = { domain: ['domain', 'domains'], eth_address: ['contract address', 'contract addresses'], sha256: ['file hash', 'file hashes'], key_sha256: ['key hash', 'key hashes'], marker: ['code marker', 'code markers'], package: ['package', 'packages'] };
+const TYPE_LABEL = { domain: ['domain', 'domains'], eth_address: ['contract address', 'contract addresses'], sha256: ['file hash', 'file hashes'], key_sha256: ['key hash', 'key hashes'], marker: ['code marker', 'code markers'], package: ['package', 'packages'], prompt_sha256: ['prompt hash', 'prompt hashes'] };
 
 export const monthStart = (m) => `${m}-01`;
 export function nextMonth(m) {

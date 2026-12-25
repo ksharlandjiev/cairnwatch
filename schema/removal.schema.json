@@ -9,7 +9,7 @@
   "properties": {
     "schema_version": {"const": 1},
     "id": {"type": "string", "pattern": "^RM-[0-9]{4,}$"},
-    "type": {"enum": ["domain", "eth_address", "sha256", "key_sha256", "marker", "package"]},
+    "type": {"enum": ["domain", "eth_address", "sha256", "key_sha256", "marker", "package", "prompt_sha256"]},
     "value": {"type": "string", "minLength": 3, "maxLength": 128},
     "reason": {"enum": ["not_malicious", "shared_or_popular_service", "victim_not_attacker", "wrong_campaign", "other"]},
     "explanation": {"type": "string", "maxLength": 500, "description": "Optional. Plain text. No personal data."},

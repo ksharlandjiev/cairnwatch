@@ -83,6 +83,26 @@ t('markers.csv has a kind column that is empty when the record sets none', () =>
   assert.ok(lines[1].endsWith(',P,,path'));
   assert.ok(lines[2].endsWith(',P,,'));
 });
+// ---- prompt hashes ----
+const withPrompt = () => ({ ...campaigns[0], id: 'CW-C-9102', indicators: [{ type: 'prompt_sha256', value: 'e'.repeat(64), role: 'kit', confidence_level: 'watch', description: 'Asks an agent to read credential files', sources: pkgSrc }] });
+t('a prompt hash gets a custom STIX pattern, a MISP text attribute and a CSV description column; no prompt text exists anywhere', () => {
+  assert.equal(stixPattern({ type: 'prompt_sha256', value: 'AB' }), "[x-cairnwatch-prompt-sha256:value = 'ab']");
+  const o = buildStix([withPrompt()]).objects.find((x) => x.type === 'indicator');
+  assert.match(o.description, /Prompt: Asks an agent to read credential files\./);
+  const a = Object.values(buildMisp([withPrompt()]).events)[0].Event.Attribute[0];
+  assert.equal(a.type, 'text');
+  assert.match(a.comment, /prompt text is never stored/);
+  const row = { type: 'prompt_sha256', value: 'e'.repeat(64), role: 'kit', campaign: 'CW-C-9102', confidence_level: 'watch', last_seen: null, valid_until: null, description: 'Asks an agent, then sends', sources: [{ publisher: 'P', url: null }] };
+  const lines = buildCsv([row])['prompt-hashes.csv'].split('\r\n');
+  assert.ok(lines[0].endsWith(',source_urls,description'));
+  assert.ok(lines[1].endsWith(',P,,"Asks an agent, then sends"'));
+});
+t('the indicator page of a prompt hash shows the description and escapes it', () => {
+  const c = withPrompt();
+  c.indicators[0].description = 'Reads files <b>now</b>';
+  const html = Object.values(buildSite([c])).join('\n');
+  assert.ok(html.includes('Reads files &lt;b&gt;now&lt;/b&gt;') && !html.includes('<b>now</b>'));
+});
 t('the site has a packages page, a package indicator page with ecosystem and versions, and no page name clash', () => {
   const c = withPkg({ version_range: '>=1.0.0' });
   c.indicators.push({ ...c.indicators[0], value: 'npm:fixture-loader' }, { ...c.indicators[0], value: 'npm:@fixture-loader' });

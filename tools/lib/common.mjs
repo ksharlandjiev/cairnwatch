@@ -29,6 +29,13 @@ export function listJson(dir) {
   return fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort().map((f) => path.join(dir, f));
 }
 
+// A prompt is never stored. Its fingerprint is the SHA-256 of the prompt after this normalisation, so the same prompt gives
+// the same value however it was spaced or capitalised: Unicode NFKC, lower case, every run of white space (including line
+// breaks) becomes one space, leading and trailing white space removed, then UTF-8. tools/hash-prompt.mjs applies it.
+export function normalisePrompt(text) {
+  return String(text).normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim();
+}
+
 export function readLines(file) {
   if (!file || !fs.existsSync(file)) return [];
   return fs.readFileSync(file, 'utf8').split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
@@ -46,7 +53,7 @@ export function refang(s) {
 export const hasDefang = (s) => refang(s) !== String(s);
 
 // Types whose values are compared in lower case.
-const LOWER_TYPES = new Set(['domain', 'eth_address', 'sha256', 'key_sha256', 'package']);
+const LOWER_TYPES = new Set(['domain', 'eth_address', 'sha256', 'key_sha256', 'package', 'prompt_sha256']);
 
 export function keyOf(type, value) {
   const v = String(value);
@@ -133,6 +140,7 @@ const FILES = {
   'keys.txt': (r) => r.type === 'key_sha256',
   'markers.txt': (r) => r.type === 'marker',
   'packages.txt': (r) => r.type === 'package',
+  'prompt-hashes.txt': (r) => r.type === 'prompt_sha256',
 };
 const FLAT_VALUE = (r) => (r.type === 'marker' ? r.value : r.value.toLowerCase());
 
@@ -153,6 +161,7 @@ export function deriveOutputs(campaigns, removals, heldSamples = new Set()) {
         campaign: c.id,
         ...life(ind),
         ...(ind.kind ? { kind: ind.kind } : {}),
+        ...(ind.description ? { description: ind.description } : {}),
         ...(ind.version_range ? { version_range: ind.version_range } : {}),
         sources: (ind.sources || []).map((s) => ({ publisher: s.publisher, url: s.url ?? null })),
       });

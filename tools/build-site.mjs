@@ -105,6 +105,7 @@ ${c.indicators.length ? `<table><tr><th>Value</th><th>Type</th><th>Level</th><th
 <p>${badge(i.confidence_level)} ${esc(i.type)} · ${esc(i.role.replace(/_/g, ' '))} · campaign <a href="../campaigns/${esc(c.id)}.html">${esc(c.id)}: ${esc(c.name)}</a></p>
 <p>${i.confidence_level === 'critical' ? 'Two or more independent publishers report this value.' : 'One public source reports this value. Treat a match as "possible", not as proof.'}</p>
 ${i.type === 'package' ? `<p><b>Ecosystem:</b> ${esc(i.value.split(':')[0])}. <b>Package:</b> <span class="mono">${esc(i.value.slice(i.value.indexOf(':') + 1))}</span>. <b>Versions:</b> ${esc(i.version_range ?? 'all or not stated')}.</p>` : ''}
+${i.type === 'prompt_sha256' ? `<p><b>Prompt (description only, the text is never stored):</b> ${esc(i.description)}</p>` : ''}
 <p class="muted">Last seen: ${esc(seen(i))}. Review by: ${esc(until(i))}. "Not recorded" and "not set" mean no public source or re-check gives a date; they do not mean the value is current.</p>
 <h2>If you found this on your site or in your logs</h2>${list(c.check_steps)}
 <h2>Sources</h2><ul>${i.sources.map((s) => `<li>${s.url ? `<a href="${esc(s.url)}">${esc(s.publisher)}</a>` : esc(s.publisher)}, read ${esc(s.retrieved)}: <span class="mono">"${esc(s.quote ?? '')}"</span></li>`).join('')}</ul>

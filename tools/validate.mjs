@@ -42,6 +42,7 @@ const VALUE_FORMAT = {
   eth_address: /^0x[0-9a-fA-F]{40}$/,
   sha256: /^[0-9a-f]{64}$/,
   key_sha256: /^[0-9a-f]{64}$/,
+  prompt_sha256: /^[0-9a-f]{64}$/,
   marker: /^[A-Za-z0-9_.:-]{8,64}$/,
   package: /^(?:npm|pypi|openvsx|vscode|rubygems|crates|composer|wordpress-plugin|wordpress-theme|skills-registry|mcp):[a-z0-9@][a-z0-9._~@/+-]{0,100}$/,
 };
@@ -104,6 +105,7 @@ function checkIndicator(file, label, ind, sources) {
     key_sha256: ['key'],
     marker: ['kit', 'persistence'],
     package: ['attacker_infra', 'kit'],
+    prompt_sha256: ['kit'],
   }[ind.type];
   if (roleOk && !roleOk.includes(ind.role)) f(`role "${ind.role}" does not fit type ${ind.type} (allowed: ${roleOk.join(', ')})`);
 
@@ -113,11 +115,21 @@ function checkIndicator(file, label, ind, sources) {
     if (hit) f(`domain ${ind.value} is in the popularity list (${hit}); popular domains are never indicators`);
     if (/^\d+\.\d+\.\d+\.\d+$/.test(ind.value)) f('IP addresses are not accepted');
   }
+  if (ind.type === 'prompt_sha256') {
+    // Only the hash is stored. The description says what the prompt does; it is never the prompt, so it is scanned like any text
+    // aimed at a reader, and quotes or code fences (a sign of pasted prompt text) are refused.
+    if (typeof ind.description !== 'string') f('prompt_sha256 needs a short description of what the prompt does (never the prompt text)');
+    else {
+      for (const e of scanString(ind.description, { kind: 'text', allowDomain: isAllowlisted })) f(`description: ${e}`);
+      if (/["'\u201c\u201d\u2018\u2019`\n\r]/.test(ind.description)) f('description must not contain quotes, back ticks or line breaks (it describes the prompt, it does not quote it)');
+    }
+  } else if (ind.description !== undefined) f('description is only for type prompt_sha256');
   if (ind.kind !== undefined && ind.type !== 'marker') f('kind is only for type marker');
   if (ind.version_range !== undefined && ind.type !== 'package') f('version_range is only for type package');
   sources.forEach((s, i) => {
     const sl = `${label} source[${i}]`;
     if (s.url === null || s.url === undefined) warn(file, `${sl}: url is null; the source needs a URL before it can be checked`);
+    if (ind.type === 'prompt_sha256' && s.quote.length > 140) err(file, `${sl}: a prompt hash quote holds at most 140 characters (the hash and a few words), so it cannot carry prompt text`);
     if (!quoteContains(s.quote, quotedPart(ind))) err(file, `${sl}: the indicator value is not present in its quote (${ind.value})`);
     for (const e of scanString(s.quote, { kind: 'quote', allowDomain: isAllowlisted, own: ownTokens(ind) })) err(file, `${sl} quote: ${e}`);
     for (const e of scanString(s.publisher, { kind: 'text', allowDomain: () => false })) err(file, `${sl} publisher: ${e}`);
