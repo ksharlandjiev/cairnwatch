@@ -43,4 +43,25 @@ What it decides, per request:
 - At least 14 days old and nothing else applied: `removed` (silence).
 - Otherwise it leaves the request as it is.
 
-Network use is limited to the proof lookup for the domain named in its own request, and only while that value is listed: one DNS TXT query and one HTTPS GET with a 10 second limit, no redirects and at most 4 KB read. A refused connection, timeout or certificate error counts as inconclusive, so it can lead to expiry but never to `kept`. It never visits an indicator for any other reason and downloads nothing else. Tests with fake lookups: `node tests/check-removals.mjs`.
+Proof methods by type (the request says which in `proof.method`; the token is in `proof.token`):
+- `domain`: `dns_txt` or `well_known_file`, as above.
+- `url`: `well_known_file` on the host of the URL (`https://<host>/.well-known/cw-removal.txt`). There is no DNS proof for a URL.
+- `host_artifact` (mutex, process, registry key and so on): `well_known_file`, with `proof.domain` naming the domain of the organisation that owns the software. The proof shows control of that domain, so a maintainer still reads the explanation.
+- `package`: `registry_statement`, with `proof.url` set to a page on the registry's own domain that shows the token and names the package: the package page (the maintainer puts the token in the description or readme) or a security advisory the maintainer published there. The allowed hosts per ecosystem are in `tools/registry-hosts.txt`; any other host is refused and never fetched. `skills-registry` and `mcp` have no registry domain, so they have no proof method.
+- Every other type, and any IP address: no proof method. IP addresses are never recorded.
+
+Network use is limited to the proof lookup named in its own request, and only while that value is listed: for a domain one DNS TXT query and one HTTPS GET, for a URL or host artifact the same GET on one host, for a package one GET of `proof.url`. Each has a 10 second limit and no redirects; at most 4 KB is read (256 KB for a registry page). A refused connection, timeout or certificate error counts as inconclusive, so it can lead to expiry but never to `kept`. It never visits an indicator for any other reason and downloads nothing else. Tests with fake lookups: `node tests/check-removals.mjs`. A request with reason `expired` (see below) is skipped: a maintainer settles it by hand.
+
+## Source tiers
+`tools/source-tiers.txt` lists the publisher hosts and their tier (1 to 4); a host that is not listed is tier 3. The rules and the meaning of each tier are in `docs/SOURCE-TIERS.md`. Add a host only after reading the publisher, in its own pull request. A source may carry a `tier` field, but only to lower trust. When you add a host to tier 1 or 2, no generated file changes unless a value then reaches or loses `critical`; run `node tools/validate.mjs` to see.
+
+## Stale values
+`node tools/expire.mjs` lists values past `valid_until`, and values with no `last_seen` whose newest source was read more than 180 days ago (`--days N` changes the window). It writes nothing by default and makes no network call. The `expire` workflow runs it every Monday as a dry run and opens (or updates) one issue with the list; it uses only the default token, with read access to the contents and write access to issues.
+
+To act on the list:
+1. `node tools/expire.mjs --apply` writes one removal request per value with reason `expired` and status `suspended`. A suspended request takes the value out of the generated files at once. Nothing is deleted from `campaigns/` or from git history. `--retire` also sets a campaign to `retired` when every value it lists is stale.
+2. Settle each request by hand. If the value is still attacker infrastructure, set the request to `kept` with `kept_basis` `re_verified_attacker_infrastructure` and a `status_date`; that date becomes the new `last_seen`, and `valid_until` follows 180 days later. If it is not, set `removed` and delete the value from its campaign.
+3. `node tools/validate.mjs`, `node tools/build-indicators.mjs`, `node tools/build-exports.mjs`, then commit with `git commit -s`.
+
+## Quality report
+`node tools/quality-report.mjs` prints, per campaign, the values by best source tier, single-source values, values past or near `valid_until` (`--near N`, default 30 days) and whether the campaign has check and respond steps. `--json` prints the same as JSON. It only reads and always exits 0.

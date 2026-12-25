@@ -15,3 +15,5 @@ Request removal of a wrongly listed value by adding `RM-NNNN.json` here (next fr
   "status": "open"
 }
 ```
+
+Proof methods: `dns_txt` (domains), `well_known_file` (domains, URLs, and host artifacts with `proof.domain`) and `registry_statement` (packages, with `proof.url` on the registry's own domain). See `MAINTAINING.md`. A request with reason `expired` is written by `tools/expire.mjs` and settled by a maintainer.
