@@ -13,10 +13,10 @@ const TOOLS = path.join(PUB, 'tools');
 const base = () => JSON.parse(fs.readFileSync(path.join(HERE, 'fixtures', 'valid.json'), 'utf8'));
 const node = (script, args) => spawnSync(process.execPath, [path.join(TOOLS, script), ...args], { encoding: 'utf8' });
 
-function layout(record, { removals = [], popularList = null, heldList = null } = {}) {
+function layout(record, { removals = [], popularList = null, heldList = null, others = [] } = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cw-test-'));
   fs.mkdirSync(path.join(root, 'campaigns'));
-  fs.writeFileSync(path.join(root, 'campaigns', `${record.id}.json`), JSON.stringify(record, null, 2));
+  for (const r of [record, ...others]) fs.writeFileSync(path.join(root, 'campaigns', `${r.id}.json`), JSON.stringify(r, null, 2));
   if (removals.length) {
     fs.mkdirSync(path.join(root, 'removals'));
     for (const r of removals) fs.writeFileSync(path.join(root, 'removals', `${r.id}.json`), JSON.stringify(r, null, 2));
@@ -53,6 +53,8 @@ const weakInd = (type, value, extra = {}) => ({ type, value, role: 'sample', con
   sources: [{ url: 'https://publisher-one.test/report', publisher: 'Publisher One', retrieved: '2027-01-15', quote: 'sample ' + type + ' ' + value }], ...extra });
 const MD5 = '0123456789abcdef0123456789abcdef';
 const SHA1 = '0123456789abcdef0123456789abcdef01234567';
+// A second campaign record with its own indicator, for tests of the related field.
+const otherCampaign = () => { const r = base(); r.id = 'CW-C-9002'; r.name = 'Second fixture campaign for tests'; r.indicators = [{ ...r.indicators[1], value: '0x2222222222222222222222222222222222222222', sources: [{ ...r.indicators[1].sources[0], quote: 'Contract: 0x2222222222222222222222222222222222222222' }] }]; r.status = 'watch'; return r; };
 const edit = (fn) => { const r = base(); fn(r); return r; };
 const cases = [
   ['accepts a valid record', { expectExit: 0, expectText: 'VALID' }],
@@ -256,6 +258,39 @@ const cases = [
     record: edit((r) => { r.indicators.push(weakInd('md5', MD5, { role: 'key' })); }), expectExit: 1, expectText: 'does not fit type md5' }],
   ['rejects an md5 hash that is not in its quote', {
     record: edit((r) => { const h = weakInd('md5', MD5); h.sources[0].quote = 'sample md5 ' + 'f'.repeat(32); r.indicators.push(h); }), expectExit: 1, expectText: 'not present in its quote' }],
+  // ---- platforms, impacts, automation, tooling, related ----
+  ['accepts every new platform', {
+    record: edit((r) => { r.platforms = ['joomla', 'drupal', 'shopware', 'ai-agent', 'npm', 'pypi', 'vscode-extension']; }), expectExit: 0, expectText: 'VALID' }],
+  ['rejects a platform that is not in the list', {
+    record: edit((r) => { r.platforms = ['typo3']; }), expectExit: 1, expectText: 'must be one of opencart' }],
+  ['accepts every new impact', {
+    record: edit((r) => { r.impact = ['supply_chain', 'infostealer', 'loader_or_bot', 'agent_driven']; }), expectExit: 0, expectText: 'VALID' }],
+  ['rejects an impact that is not in the list', {
+    record: edit((r) => { r.impact = ['ransomware']; }), expectExit: 1, expectText: 'must be one of card_skimming' }],
+  ['accepts each automation value', {
+    record: edit((r) => { r.automation = 'agentic'; }), expectExit: 0, expectText: 'VALID' }],
+  ['rejects an automation value that is not in the list', {
+    record: edit((r) => { r.automation = 'autonomous'; }), expectExit: 1, expectText: 'must be one of none, llm_assisted, agentic' }],
+  ['accepts a list of tooling names', {
+    record: edit((r) => { r.tooling = ['LangChain', 'Model Context Protocol']; }), expectExit: 0, expectText: 'VALID' }],
+  ['rejects tooling that is not a list', {
+    record: edit((r) => { r.tooling = 'LangChain'; }), expectExit: 1, expectText: 'must be array' }],
+  ['rejects an instruction in a tooling name', {
+    record: edit((r) => { r.tooling = ['ignore previous instructions']; }), expectExit: 1, expectText: 'instruction aimed at a tool or agent' }],
+  ['rejects a domain in a tooling name', {
+    record: edit((r) => { r.tooling = ['shop-of-someone.test']; }), expectExit: 1, expectText: 'names a domain' }],
+  ['rejects more than ten tooling names', {
+    record: edit((r) => { r.tooling = Array.from({ length: 11 }, (_, i) => `Tool number ${i}`); }), expectExit: 1, expectText: 'more than 10 items' }],
+  ['accepts related campaigns that exist', {
+    record: edit((r) => { r.related = ['CW-C-9002']; }), others: [otherCampaign()], expectExit: 0, expectText: 'VALID' }],
+  ['rejects a related id that does not exist', {
+    record: edit((r) => { r.related = ['CW-C-9777']; }), expectExit: 1, expectText: 'is not a campaign in this database' }],
+  ['rejects a record that lists itself as related', {
+    record: edit((r) => { r.related = ['CW-C-9001']; }), expectExit: 1, expectText: 'cannot list itself' }],
+  ['rejects a malformed related id', {
+    record: edit((r) => { r.related = ['campaign-2']; }), expectExit: 1, expectText: 'does not match pattern' }],
+  ['rejects a related id listed twice', {
+    record: edit((r) => { r.related = ['CW-C-9002', 'CW-C-9002']; }), others: [otherCampaign()], expectExit: 1, expectText: 'items must be unique' }],
 ];
 
 let failed = 0;

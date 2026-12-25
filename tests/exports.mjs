@@ -115,6 +115,26 @@ t('md5 and sha1 get STIX file hash patterns and MISP md5 and sha1 attributes', (
 t('md5.csv and sha1.csv exist and sha256 hashes.csv holds only sha256', () => {
   assert.ok(CSV_FILES['md5.csv'] === 'md5' && CSV_FILES['sha1.csv'] === 'sha1' && CSV_FILES['hashes.csv'] === 'sha256');
 });
+// ---- automation, tooling, related ----
+t('automation and tooling travel in the STIX extension and the MISP tag; related becomes a related-to relationship only when both records are present', () => {
+  const a = { ...campaigns[0], automation: 'agentic', tooling: ['Fixture Framework'], related: [campaigns[1].id, 'CW-C-9999'] };
+  const b = buildStix([a, campaigns[1]]);
+  const ext = Object.values(b.objects.find((o) => o.type === 'campaign' && o.external_references[0].external_id === a.id).extensions)[0];
+  assert.equal(ext.automation, 'agentic');
+  assert.deepEqual(ext.tooling, ['Fixture Framework']);
+  const rel = b.objects.filter((o) => o.type === 'relationship' && o.relationship_type === 'related-to');
+  assert.equal(rel.length, 1, 'the id that is not in the bundle gets no relationship');
+  assert.ok(b.objects.some((o) => o.id === rel[0].source_ref) && b.objects.some((o) => o.id === rel[0].target_ref));
+  assert.ok(!('automation' in Object.values(buildStix([campaigns[0]]).objects.find((o) => o.type === 'campaign').extensions)[0]));
+  assert.ok(Object.values(buildMisp([a]).events)[0].Event.Tag.some((x) => x.name === 'cairnwatch:automation="agentic"'));
+});
+t('the campaign page shows automation, tooling and related links, escaped, and nothing when they are absent', () => {
+  const c = { ...campaigns[0], automation: 'llm_assisted', tooling: ['<i>Framework</i>'], related: [campaigns[1].id] };
+  const html = buildSite([c, campaigns[1]])[`campaigns/${c.id}.html`];
+  assert.ok(html.includes('an LLM helps a human operator') && html.includes('&lt;i&gt;Framework&lt;/i&gt;') && html.includes(`href="${campaigns[1].id}.html"`));
+  const plain = buildSite([campaigns[0]])[`campaigns/${campaigns[0].id}.html`];
+  assert.ok(!plain.includes('Automation:') && !plain.includes('Related campaigns:'));
+});
 t('the site has a packages page, a package indicator page with ecosystem and versions, and no page name clash', () => {
   const c = withPkg({ version_range: '>=1.0.0' });
   c.indicators.push({ ...c.indicators[0], value: 'npm:fixture-loader' }, { ...c.indicators[0], value: 'npm:@fixture-loader' });

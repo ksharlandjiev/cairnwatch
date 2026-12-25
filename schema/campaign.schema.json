@@ -63,7 +63,11 @@
           "redirect",
           "defacement",
           "backdoor",
-          "data_exposure"
+          "data_exposure",
+          "supply_chain",
+          "infostealer",
+          "loader_or_bot",
+          "agent_driven"
         ]
       }
     },
@@ -85,7 +89,14 @@
           "woocommerce",
           "wordpress",
           "shopify",
+          "joomla",
+          "drupal",
+          "shopware",
           "generic-php",
+          "ai-agent",
+          "npm",
+          "pypi",
+          "vscode-extension",
           "any"
         ]
       }
@@ -163,6 +174,24 @@
         "note": { "type": "string", "minLength": 5, "maxLength": 300 },
         "source": { "$ref": "#/$defs/urlOrNull" }
       }
+    },
+    "automation": {
+      "enum": ["none", "llm_assisted", "agentic"],
+      "description": "Optional. How much of the campaign a public source says is run by AI. none: scripted or manual. llm_assisted: an LLM helps a human operator (for example writes lures or code). agentic: an AI agent chooses and carries out steps on its own. Absent means not stated."
+    },
+    "tooling": {
+      "type": "array",
+      "maxItems": 10,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 2, "maxLength": 60 },
+      "description": "Optional. Names of the agent frameworks, tools or services a public source says the campaign uses or abuses (for example an agent framework name). Names only, no links, no domains."
+    },
+    "related": {
+      "type": "array",
+      "maxItems": 10,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^CW-C-[0-9]{4}$" },
+      "description": "Optional. Ids of other campaigns in this database that a public source ties to this one (same actor, same kit, same infrastructure family). Each id must exist; a record never lists itself."
     },
     "attack": {
       "type": "array",

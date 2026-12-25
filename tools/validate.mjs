@@ -152,6 +152,7 @@ function checkFreeText(file, rec, extraKeys = []) {
   const push = (v, p) => { if (typeof v === 'string') textFields.push([v, p]); };
   const c = rec;
   push(c.name, 'name'); push(c.summary, 'summary'); push(c.entry_vector, 'entry_vector');
+  (c.tooling || []).forEach((v, i) => push(v, `tooling[${i}]`));
   (c.aliases || []).forEach((v, i) => push(v, `aliases[${i}]`));
   (c.detection_hints || []).forEach((v, i) => push(v, `detection_hints[${i}]`));
   (c.check_steps || []).forEach((v, i) => push(v, `check_steps[${i}]`));
@@ -175,6 +176,7 @@ for (const dir of ['campaigns', 'removals', 'submissions']) {
 }
 
 // ---------- campaigns ----------
+const campaignIds = new Set(campaigns.map(({ data }) => data.id));
 let nCritical = 0, nWatch = 0;
 for (const { file, data: c } of campaigns) {
   const se = validateSchema(schemas.campaign, c);
@@ -187,6 +189,10 @@ for (const { file, data: c } of campaigns) {
     for (const e of scanString(r.publisher, { kind: 'text' })) err(file, `references[${i}].publisher: ${e}`);
     if (r.url) { try { if (new URL(r.url).protocol !== 'https:') err(file, `references[${i}].url must be https`); } catch { err(file, `references[${i}].url is not a valid URL`); } }
     else warn(file, `references[${i}]: url is null; add the URL`);
+  });
+  (c.related || []).forEach((id, i) => {
+    if (id === c.id) err(file, `related[${i}]: a record cannot list itself`);
+    else if (!campaignIds.has(id)) err(file, `related[${i}]: ${id} is not a campaign in this database`);
   });
   if (c.survives_file_restore) {
     const sr = c.survives_file_restore;

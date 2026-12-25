@@ -35,9 +35,9 @@
    "modified": "2026-12-23T00:00:00.000Z",
    "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
    "name": "Cairnwatch campaign details",
-   "description": "Platforms affected, plain check steps and fix steps for site owners, and whether the code survives a file restore (true, false or unknown).",
+   "description": "Platforms affected, plain check steps and fix steps for site owners, whether the code survives a file restore (true, false or unknown), and, when a public source states them, how far AI automates the campaign (none, llm_assisted, agentic) and the agent frameworks or tools it uses.",
    "schema": "https://github.com/ksharlandjiev/cairnwatch/blob/main/schema/campaign.schema.json",
-   "version": "1.0.0",
+   "version": "1.1.0",
    "extension_types": [
     "property-extension"
    ],
