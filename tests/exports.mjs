@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildMisp, buildStix, stixPattern, uuid5 } from '../tools/build-exports.mjs';
+import { buildCsv, buildMisp, buildStix, buildTaxii, CSV_FILES, TAXII_COLLECTION_ID, stixPattern, uuid5 } from '../tools/build-exports.mjs';
+import { deriveOutputs } from '../tools/lib/common.mjs';
 import { buildSite } from '../tools/build-site.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -104,5 +105,50 @@ t('the site shows last seen and review by dates, and says so when they are not r
   const withDate = Object.values(buildSite([sample({ last_seen: '2027-01-10' })])).join('\n');
   assert.ok(withDate.includes('2027-01-10') && withDate.includes('2027-07-09'));
   assert.ok(Object.values(buildSite([sample({ last_seen: undefined })])).join('\n').includes('not recorded'));
+});
+// ---- CSV and static TAXII ----
+const rowsOf = (cs) => deriveOutputs(cs.map((data) => ({ data })), [], new Set()).rows;
+t('CSV: one file per type, header first, CRLF, every row present, committed files up to date', () => {
+  const rows = rowsOf(campaigns);
+  const csv = buildCsv(rows);
+  assert.deepEqual(Object.keys(csv), Object.keys(CSV_FILES));
+  let total = 0;
+  for (const [name, text] of Object.entries(csv)) {
+    const lines = text.split('\r\n');
+    assert.equal(lines.at(-1), '');
+    assert.equal(lines[0], 'value,type,role,campaign,confidence_level,last_seen,valid_until,publishers,source_urls');
+    total += lines.length - 2;
+    for (const l of lines.slice(1, -1)) assert.ok(l.split(',')[1] === CSV_FILES[name], `${name}: ${l}`);
+    assert.equal(fs.readFileSync(path.join(ROOT, 'exports', 'csv', name), 'utf8'), text, `run: node tools/build-exports.mjs (${name})`);
+  }
+  assert.equal(total, rows.length);
+});
+t('CSV quotes commas and quotes, and guards formula starts', () => {
+  const row = { type: 'marker', value: '=cmd', role: 'kit', campaign: 'CW-C-1', confidence_level: 'watch', last_seen: '2027-01-10', valid_until: null, sources: [{ publisher: 'A, "B"', url: null }] };
+  const line = buildCsv([row])['markers.csv'].split('\r\n')[1];
+  assert.equal(line, "'=cmd,marker,kit,CW-C-1,watch,2027-01-10,,\"A, \"\"B\"\"\",");
+});
+t('static TAXII 2.1: discovery, API root, collections, manifest and objects agree with the STIX bundle', () => {
+  const bundle = buildStix(campaigns, removals);
+  const f = buildTaxii(bundle, 'https://example.test/site');
+  const j = (p) => JSON.parse(f[p]);
+  const disc = j('taxii2/index.json');
+  assert.equal(disc.default, 'https://example.test/site/taxii2/api/');
+  assert.deepEqual(disc.api_roots, [disc.default]);
+  assert.deepEqual(j('taxii2/api/index.json').versions, ['application/taxii+json;version=2.1']);
+  const cols = j('taxii2/api/collections/index.json').collections;
+  assert.equal(cols.length, 1);
+  assert.equal(cols[0].id, TAXII_COLLECTION_ID);
+  assert.equal(cols[0].can_read, true);
+  assert.equal(cols[0].can_write, false);
+  assert.deepEqual(j(`taxii2/api/collections/${TAXII_COLLECTION_ID}/index.json`), cols[0]);
+  const objs = j(`taxii2/api/collections/${TAXII_COLLECTION_ID}/objects/index.json`);
+  assert.equal(objs.more, false);
+  assert.deepEqual(objs.objects, bundle.objects);
+  const man = j(`taxii2/api/collections/${TAXII_COLLECTION_ID}/manifest/index.json`);
+  assert.deepEqual(man.objects.map((o) => o.id), bundle.objects.map((o) => o.id));
+  for (const o of man.objects) { assert.match(o.date_added, /^\d{4}-\d{2}-\d{2}T/); assert.equal(o.media_type, 'application/stix+json;version=2.1'); }
+  for (const p of Object.keys(f).filter((x) => x.endsWith('index.json'))) assert.equal(f[p], f[p.replace(/json$/, 'html')], 'trailing-slash copy matches');
+  assert.equal(Object.keys(f).length, 12);
 });
 console.log(`all ${n} export and site tests passed`);

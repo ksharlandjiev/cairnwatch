@@ -1,0 +1,2 @@
+value,type,role,campaign,confidence_level,last_seen,valid_until,publishers,source_urls
+789dbf42834d7ec7a8a103be4e59830778ec925cebafdb5e911ee067634466b3,key_sha256,key,CW-C-0006,critical,,,Sansec;Report URI,https://sansec.io/research/quickfetch-supply-chain-attacks;https://blog.report-uri.com/magecart-supply-chain-attack-userway-accessibility-widget-compromised/

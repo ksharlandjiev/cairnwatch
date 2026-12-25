@@ -3,6 +3,7 @@
 // Output goes to _site/ (not committed). Node 20+, no dependencies. Every value is HTML-escaped: it is data.
 import fs from 'node:fs';
 import path from 'node:path';
+import { buildStix, buildTaxii } from './build-exports.mjs';
 import { DEFAULT_ROOT, listJson, lifecycleIndex, parseArgs, readJson } from './lib/common.mjs';
 
 const args = parseArgs(process.argv.slice(2));
@@ -65,7 +66,7 @@ export function buildSite(campaigns, guides = [], removals = []) {
   files['index.html'] = page('Cairnwatch', `
 <h1>Cairnwatch</h1>
 <p>Small shops and sites without a security team are hit by automated campaigns: card skimmers in checkout pages, loaders that hide their payload in blockchain contracts, fake "update your browser" and fake CAPTCHA lures, backdoors dropped through outdated plugins. Cairnwatch collects the facts that help find and fix them, with a source for every value.</p>
-<p><a href="indicators.html">All ${allInd.length} indicators</a> · <a href="${REPO}/releases/latest">Downloads (lists, STIX 2.1, MISP feed, rule pack)</a> · <a href="${REPO}/blob/main/CONTRIBUTING.md">Contribute</a> · <a href="${REPO}/blob/main/AGENTS.md">For AI agents</a></p>
+<p><a href="indicators.html">All ${allInd.length} indicators</a> · <a href="${REPO}/releases/latest">Downloads (lists, CSV, STIX 2.1, MISP feed, rule pack)</a> · <a href="taxii2/api/collections/">Static TAXII 2.1 files</a> · <a href="${REPO}/blob/main/CONTRIBUTING.md">Contribute</a> · <a href="${REPO}/blob/main/AGENTS.md">For AI agents</a></p>
 ${guides.length ? `<h2>Guides</h2><ul>${guides.map((g) => `<li><a href="guides/${esc(g.slug)}.html">${esc(g.title)}</a></li>`).join('')}</ul>` : ''}
 <h2>Campaigns</h2>
 <table><tr><th>Id</th><th>Campaign</th><th>Platforms</th><th>Indicators</th></tr>
@@ -117,7 +118,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const markdown = fs.readFileSync(path.join(gdir, f), 'utf8');
     return { slug: f.replace(/\.md$/, ''), title: /^# (.*)$/m.exec(markdown)?.[1] ?? f, markdown };
   }) : [];
-  const files = buildSite(listJson(path.join(ROOT, 'campaigns')).map(readJson), guides, listJson(path.join(ROOT, 'removals')).map(readJson));
+  const camps = listJson(path.join(ROOT, 'campaigns')).map(readJson);
+  const rems = listJson(path.join(ROOT, 'removals')).map(readJson);
+  const files = { ...buildSite(camps, guides, rems), ...buildTaxii(buildStix(camps, rems)) };
   fs.rmSync(OUT, { recursive: true, force: true });
   for (const [rel, body] of Object.entries(files)) {
     const f = path.join(OUT, rel);

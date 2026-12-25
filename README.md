@@ -37,7 +37,7 @@ This database collects those facts in one machine-readable place, with a source 
 | `submissions/` | Proposed findings from contributors. |
 | `removals/` | Removal and correction requests. |
 | `tools/` | Validator, generators (indicators, exports, website), rule-pack exporter. Node 20+, no dependencies. |
-| `exports/` | Generated STIX 2.1 bundle and MISP feed. Never edit by hand. |
+| `exports/` | Generated STIX 2.1 bundle, MISP feed and CSV files (one per indicator type). Never edit by hand. |
 | `LICENSE.md`, `LICENSES/` | Which licence covers which part, and the full texts. |
 | `tests/` | Tests that prove the validator rejects bad input. |
 
@@ -74,7 +74,7 @@ node tools/validate.mjs                 # all rules
 node tools/build-indicators.mjs         # regenerate indicators/
 node tools/to-ruleset.mjs               # print a rule pack
 node tests/run.mjs                      # validator tests
-node tools/build-exports.mjs            # regenerate exports/ (STIX 2.1, MISP feed)
+node tools/build-exports.mjs            # regenerate exports/ (STIX 2.1, MISP feed, CSV)
 node tests/exports.mjs                  # export and website tests
 node tools/build-site.mjs               # build the website into _site/
 ```
@@ -93,11 +93,15 @@ node tools/build-site.mjs               # build the website into _site/
 | `campaigns/CW-C-NNNN.json` | Native JSON, schema in `schema/campaign.schema.json` (JSON Schema 2020-12). The source of truth | People, agents, anyone who wants the full record with sources, check and fix steps |
 | `indicators/indicators.json`, `domains.txt`, `contracts.txt`, `hashes.txt`, `keys.txt`, `markers.txt` | Flat JSON and tab-separated lists | Blocklists, grep, DNS filters |
 | `exports/stix-2.1/cairnwatch.json` | STIX 2.1 bundle (OASIS): campaigns, indicators, MITRE ATT&CK attack patterns, relationships, TLP marking. Passes the OASIS `stix2-validator` | Threat-intelligence platforms (OpenCTI, SIEMs) |
+| `exports/csv/domains.csv`, `contracts.csv`, `hashes.csv`, `keys.csv`, `markers.csv` | CSV, one file per indicator type. Columns: `value`, `type`, `role`, `campaign`, `confidence_level`, `last_seen`, `valid_until`, `publishers`, `source_urls` | Spreadsheets, SIEM watchlists (for example a Sentinel watchlist upload) |
+| `taxii2/` on the website (`https://ksharlandjiev.github.io/cairnwatch/taxii2/`) | Static TAXII 2.1 files: discovery, API root, one read-only collection, its manifest and objects (the same objects as the STIX bundle). Generated into the site by `node tools/build-site.mjs`, not stored in git | TAXII clients that accept plain files (see below) |
 | `exports/misp/` | MISP feed (`manifest.json` plus one event per campaign) | MISP instances (add as a feed by URL) |
 | rule pack (release asset `cairnwatch-rules.json`) | JSON regular-expression rules, severity from confidence | Scanners |
 
 Standard vocabularies used inside the records: MITRE ATT&CK technique ids (`attack`), TLP 2.0 (`tlp`, always CLEAR), ISO 8601 dates.
 Known gaps: STIX has no object type for smart-contract addresses or code markers, so they use the custom types `x-cairnwatch-eth-address` and `x-cairnwatch-code-marker`; MISP gets them as `text` and `pattern-in-file` attributes. RSA key hashes use `x-cairnwatch-key-sha256` in STIX and a `text` attribute in MISP. In the rule pack a key hash is a plain pattern, for scanners that compute key hashes. Our extra campaign fields travel in a STIX property extension.
+
+The static TAXII layout has no server. Query filters (`match[]`, `added_after`, `limit`) have no effect, so a client always receives the whole collection, and GitHub Pages sends `application/json` instead of `application/taxii+json;version=2.1`. A client that checks the media type strictly will refuse it. It has not been tested against Microsoft Sentinel or OpenCTI. For those, the fallback is the STIX bundle (`cairnwatch-stix-2.1.json` in the release) or the CSV files, which Sentinel reads as a watchlist.
 
 `last_seen` and `valid_until` are optional per indicator and are never guessed. `last_seen` comes from a contributor's public source or from a removal request settled as `kept` with `re_verified_attacker_infrastructure` (the status date). `valid_until` is the stale date: the value set in the record, or `last_seen` plus 180 days when only `last_seen` is known. STIX sets `valid_until` (next to `valid_from` and `confidence`), MISP sets the attribute `last_seen`, and the website shows both. An empty date means not known, not "never expires".
 

@@ -4,12 +4,14 @@
 //                                     attack patterns (MITRE ATT&CK), relationships
 //   exports/misp/manifest.json        MISP feed: one event per campaign
 //   exports/misp/<uuid>.json
+//   exports/csv/<type>.csv            plain CSV, one file per indicator type
+// The static TAXII 2.1 layout is built from the STIX bundle by buildTaxii() and written into the website by tools/build-site.mjs.
 // Ids are UUIDv5 from fixed names and timestamps come from the records, so the output only changes when the data does.
 // Node 20+, no dependencies.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { DEFAULT_ROOT, listJson, lifecycleIndex, parseArgs, readJson } from './lib/common.mjs';
+import { DEFAULT_ROOT, TOOLS_DIR, deriveOutputs, lifecycleIndex, listJson, loadRoot, parseArgs, readJson, readLines } from './lib/common.mjs';
 
 const args = parseArgs(process.argv.slice(2));
 const ROOT = path.resolve(args.root ?? DEFAULT_ROOT);
@@ -144,6 +146,63 @@ export function buildMisp(campaigns, removals = []) {
   return { manifest, events };
 }
 
+// ---------- CSV, one file per indicator type ----------
+export const CSV_FILES = { 'domains.csv': 'domain', 'contracts.csv': 'eth_address', 'hashes.csv': 'sha256', 'keys.csv': 'key_sha256', 'markers.csv': 'marker' };
+const CSV_HEADER = ['value', 'type', 'role', 'campaign', 'confidence_level', 'last_seen', 'valid_until', 'publishers', 'source_urls'];
+// RFC 4180 quoting. A cell that starts with = + - @ or a control character gets a leading apostrophe so a spreadsheet does
+// not read it as a formula. The validator already limits values to safe characters; the guard is a second layer.
+const cell = (v) => {
+  let t = v === null || v === undefined ? '' : String(v);
+  if (/^[=+\-@\t\r]/.test(t)) t = `'${t}`;
+  return /[",\r\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t;
+};
+export function buildCsv(rows) {
+  const out = {};
+  for (const [name, type] of Object.entries(CSV_FILES)) {
+    const lines = rows.filter((r) => r.type === type).map((r) => [
+      type === 'marker' ? r.value : r.value.toLowerCase(), r.type, r.role, r.campaign, r.confidence_level, r.last_seen, r.valid_until,
+      r.sources.map((x) => x.publisher).join(';'), r.sources.map((x) => x.url).filter(Boolean).join(';'),
+    ].map(cell).join(','));
+    out[name] = [CSV_HEADER.join(','), ...lines].join('\r\n') + '\r\n';
+  }
+  return out;
+}
+
+// ---------- static TAXII 2.1 layout ----------
+// Plain JSON files, no server. A TAXII 2.1 client reads: discovery -> API root -> collections -> collection -> objects.
+// Every endpoint is written twice, as <path>/index.json and <path>/index.html with the same JSON body, so that the URL with a
+// trailing slash works on GitHub Pages. Pages ignores query strings, so filters (match[], added_after, limit) have no effect and
+// the whole collection is returned. Pages also sends application/json, not application/taxii+json;version=2.1, so a client that
+// checks the media type strictly will refuse it; use the STIX bundle or the CSV files instead.
+export const SITE_URL = 'https://ksharlandjiev.github.io/cairnwatch';
+export const TAXII_COLLECTION_ID = uuid5('taxii-collection:cairnwatch');
+export function buildTaxii(bundle, base = SITE_URL) {
+  const root = `${base}/taxii2/api/`;
+  const collection = {
+    id: TAXII_COLLECTION_ID, title: 'Cairnwatch indicators and campaigns',
+    description: 'Campaigns, indicators and ATT&CK links from the Cairnwatch open database. TLP:CLEAR. Read only.',
+    can_read: true, can_write: false, media_types: ['application/stix+json;version=2.1'],
+  };
+  const dateAdded = (o) => o.created ?? '2026-12-23T00:00:00.000Z';
+  const files = {
+    'taxii2': { title: 'Cairnwatch', description: 'Static TAXII 2.1 files for the Cairnwatch open database. No server; see the project README.', contact: PROJECT_URL, default: root, api_roots: [root] },
+    'taxii2/api': { title: 'Cairnwatch API root', description: 'One read-only collection.', versions: ['application/taxii+json;version=2.1'], max_content_length: 104857600 },
+    'taxii2/api/collections': { collections: [collection] },
+    [`taxii2/api/collections/${TAXII_COLLECTION_ID}`]: collection,
+    [`taxii2/api/collections/${TAXII_COLLECTION_ID}/manifest`]: {
+      more: false, objects: bundle.objects.map((o) => ({ id: o.id, date_added: dateAdded(o), version: o.modified ?? o.created ?? '2017-01-20T00:00:00.000Z', media_type: 'application/stix+json;version=2.1' })),
+    },
+    [`taxii2/api/collections/${TAXII_COLLECTION_ID}/objects`]: { more: false, objects: bundle.objects },
+  };
+  const out = {};
+  for (const [dir, body] of Object.entries(files)) {
+    const text = JSON.stringify(body, null, 1) + '\n';
+    out[`${dir}/index.json`] = text;
+    out[`${dir}/index.html`] = text;
+  }
+  return out;
+}
+
 function write(file, data) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, JSON.stringify(data, null, 1) + '\n');
@@ -158,5 +217,12 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   fs.rmSync(path.join(OUT, 'misp'), { recursive: true, force: true });
   write(path.join(OUT, 'misp', 'manifest.json'), misp.manifest);
   for (const [u, e] of Object.entries(misp.events)) write(path.join(OUT, 'misp', `${u}.json`), e);
+  const held = new Set(readLines(path.join(TOOLS_DIR, 'held-samples.txt')).map((l) => l.toLowerCase()));
+  const { campaigns: loaded, removals: loadedRemovals } = loadRoot(ROOT);
+  fs.rmSync(path.join(OUT, 'csv'), { recursive: true, force: true });
+  for (const [name, text] of Object.entries(buildCsv(deriveOutputs(loaded, loadedRemovals, held).rows))) {
+    fs.mkdirSync(path.join(OUT, 'csv'), { recursive: true });
+    fs.writeFileSync(path.join(OUT, 'csv', name), text);
+  }
   console.log(`exports: STIX ${stix.objects.length} objects, MISP ${Object.keys(misp.events).length} events -> ${path.relative(ROOT, OUT) || '.'}`);
 }

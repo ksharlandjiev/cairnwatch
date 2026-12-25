@@ -10,7 +10,7 @@
 ## Release
 1. All checks green on `main`.
 2. `git tag -s v0.X.Y -m "..." && git push origin v0.X.Y` (or an unsigned tag).
-3. The `release` workflow attaches: `indicators.json`, the five `.txt` lists, `cairnwatch-stix-2.1.json`, `cairnwatch-misp-feed.tar.gz`, `cairnwatch-rules.json`, `SHA256SUMS`.
+3. The `release` workflow attaches: `indicators.json`, the five `.txt` lists, the five `.csv` files, `cairnwatch-stix-2.1.json`, `cairnwatch-misp-feed.tar.gz`, `cairnwatch-rules.json`, `SHA256SUMS`.
 Consumers pin a tag. Change the record format only with a `schema_version` bump and a release note.
 
 ## Website
