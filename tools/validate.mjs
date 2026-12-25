@@ -223,6 +223,11 @@ function checkFreeText(file, rec, extraKeys = []) {
   }
 }
 
+// Signs that a quote carries detection rule text (Suricata or Snort header, YARA or Sigma body, KQL or SPL pipeline).
+const RULE_TEXT = [
+  /\b(alert|drop|reject|pass)\s+(tcp|udp|icmp|ip|http|tls|dns|smb)\b/i, /\brule\s+[A-Za-z0-9_]+\s*(:\s*[A-Za-z0-9_ ]+)?\s*\{/, /\b(strings|condition|logsource|detection)\s*:/i,
+  /\bmsg\s*:\s*"/i, /\bsid\s*:\s*\d+/i, /\|\s*(where|project|summarize|extend|stats|eval|search|table|rex)\b/i, /\b(index|sourcetype)\s*=\s*\S+/i, /\$[A-Za-z0-9_]+\s*=\s*["{(]/,
+];
 const seenIds = new Map();
 const seenIndicators = new Map();
 const { campaigns, removals, submissions } = loadRoot(ROOT);
@@ -249,6 +254,22 @@ for (const { file, data: c } of campaigns) {
     for (const e of scanString(r.publisher, { kind: 'text' })) err(file, `references[${i}].publisher: ${e}`);
     if (r.url) { try { if (new URL(r.url).protocol !== 'https:') err(file, `references[${i}].url must be https`); } catch { err(file, `references[${i}].url is not a valid URL`); } }
     else warn(file, `references[${i}]: url is null; add the URL`);
+  });
+  // CVE ids: patched vulnerabilities only, each with a public advisory. An id in prose must also be listed with its advisory.
+  const cveIds = new Set();
+  (c.cve || []).forEach((v, i) => {
+    if (cveIds.has(v.id)) err(file, `cve[${i}]: ${v.id} is listed twice`);
+    cveIds.add(v.id);
+    try { const u = new URL(v.advisory); if (u.protocol !== 'https:' || u.username || u.password) err(file, `cve[${i}].advisory must be a plain https URL`); } catch { err(file, `cve[${i}].advisory is not a valid URL`); }
+  });
+  for (const m of JSON.stringify([c.summary, c.entry_vector, c.detection_hints, c.check_steps, c.fix_steps, c.tooling]).matchAll(/CVE-\d{4}-\d{4,7}/g)) {
+    if (!cveIds.has(m[0])) err(file, `${m[0]} appears in the text but is not listed in cve with patched true and an advisory; list it there or remove it (unpatched details are never recorded)`);
+  }
+  (c.detections || []).forEach((d, i) => {
+    for (const e of scanString(d.quote, { kind: 'quote', allowDomain: isAllowlisted })) err(file, `detections[${i}].quote: ${e}`);
+    if (RULE_TEXT.some((x) => x.test(d.quote))) err(file, `detections[${i}].quote looks like rule text; store the link only, with a short quote of the rule title or the sentence that names it`);
+    if (!isDate(d.retrieved)) err(file, `detections[${i}].retrieved "${d.retrieved}" is not a real date`);
+    try { const u = new URL(d.url); if (u.username || u.password) err(file, `detections[${i}].url must not contain credentials`); } catch { err(file, `detections[${i}].url is not a valid URL`); }
   });
   (c.related || []).forEach((id, i) => {
     if (id === c.id) err(file, `related[${i}]: a record cannot list itself`);

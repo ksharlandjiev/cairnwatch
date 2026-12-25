@@ -130,6 +130,183 @@
         }
       ],
       "kind": "path"
+    },
+    {
+      "type": "url",
+      "value": "https://loader-fixture.test/a/load.js",
+      "role": "attacker_infra",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://publisher-one.test/report",
+          "publisher": "Publisher One",
+          "retrieved": "2027-01-15",
+          "quote": "https://loader-fixture.test/a/load.js"
+        }
+      ]
+    },
+    {
+      "type": "host_artifact",
+      "value": "Global\\FixtureMutex_42",
+      "role": "kit",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://publisher-one.test/report",
+          "publisher": "Publisher One",
+          "retrieved": "2027-01-15",
+          "quote": "Global\\FixtureMutex_42"
+        }
+      ],
+      "kind": "mutex"
+    },
+    {
+      "type": "host_artifact",
+      "value": "HKCU\\Software\\Fixture\\Run",
+      "role": "persistence",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://publisher-one.test/report",
+          "publisher": "Publisher One",
+          "retrieved": "2027-01-15",
+          "quote": "HKCU\\Software\\Fixture\\Run"
+        }
+      ],
+      "kind": "registry_key"
+    },
+    {
+      "type": "host_artifact",
+      "value": "Fixture Update Service",
+      "role": "persistence",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://publisher-one.test/report",
+          "publisher": "Publisher One",
+          "retrieved": "2027-01-15",
+          "quote": "Fixture Update Service"
+        }
+      ],
+      "kind": "service"
+    },
+    {
+      "type": "host_artifact",
+      "value": "\\Fixture\\Update Check",
+      "role": "persistence",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://publisher-one.test/report",
+          "publisher": "Publisher One",
+          "retrieved": "2027-01-15",
+          "quote": "\\Fixture\\Update Check"
+        }
+      ],
+      "kind": "scheduled_task"
+    },
+    {
+      "type": "host_artifact",
+      "value": "C:\\Users\\Public\\fixture-dropper.exe",
+      "role": "kit",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://publisher-one.test/report",
+          "publisher": "Publisher One",
+          "retrieved": "2027-01-15",
+          "quote": "C:\\Users\\Public\\fixture-dropper.exe"
+        }
+      ],
+      "kind": "file_path"
+    },
+    {
+      "type": "host_artifact",
+      "value": "fixture-helper.exe",
+      "role": "kit",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://publisher-one.test/report",
+          "publisher": "Publisher One",
+          "retrieved": "2027-01-15",
+          "quote": "fixture-helper.exe"
+        }
+      ],
+      "kind": "process"
+    },
+    {
+      "type": "cmdline_pattern",
+      "value": "powershell -nop -w hidden -enc",
+      "role": "kit",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://publisher-one.test/report",
+          "publisher": "Publisher One",
+          "retrieved": "2027-01-15",
+          "quote": "powershell -nop -w hidden -enc"
+        }
+      ]
+    },
+    {
+      "type": "user_agent",
+      "value": "FixtureBot/3.1 (compatible; Chrome/120.0.0.0)",
+      "role": "kit",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://publisher-one.test/report",
+          "publisher": "Publisher One",
+          "retrieved": "2027-01-15",
+          "quote": "FixtureBot/3.1 (compatible; Chrome/120.0.0.0)"
+        }
+      ]
+    },
+    {
+      "type": "tls_fingerprint",
+      "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "role": "attacker_infra",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://publisher-one.test/report",
+          "publisher": "Publisher One",
+          "retrieved": "2027-01-15",
+          "quote": "ja3 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "kind": "ja3"
+    },
+    {
+      "type": "tls_fingerprint",
+      "value": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "role": "attacker_infra",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://publisher-one.test/report",
+          "publisher": "Publisher One",
+          "retrieved": "2027-01-15",
+          "quote": "jarm cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        }
+      ],
+      "kind": "jarm"
+    },
+    {
+      "type": "tls_fingerprint",
+      "value": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "role": "attacker_infra",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "url": "https://publisher-one.test/report",
+          "publisher": "Publisher One",
+          "retrieved": "2027-01-15",
+          "quote": "cert dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        }
+      ],
+      "kind": "cert_sha256"
     }
   ],
   "detection_hints": [
@@ -162,5 +339,33 @@
   ],
   "related": [
     "CW-C-9002"
+  ],
+  "scope": [
+    "endpoint",
+    "ai_agent"
+  ],
+  "targets": [
+    "windows",
+    "entra",
+    "ai_agent"
+  ],
+  "attack_techniques": [
+    "T1566.002",
+    "T1078"
+  ],
+  "cve": [
+    {
+      "id": "CVE-2024-12345",
+      "patched": true,
+      "advisory": "https://vendor-fixture.test/advisory/12"
+    }
+  ],
+  "detections": [
+    {
+      "kind": "sigma",
+      "url": "https://detections-fixture.test/sigma/loader",
+      "retrieved": "2027-01-16",
+      "quote": "Rule title: fixture loader detection"
+    }
   ]
 }

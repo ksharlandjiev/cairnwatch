@@ -188,6 +188,30 @@ t('the plain lists of host artifacts and TLS fingerprints carry the kind as a si
   assert.ok(f['host-artifacts.txt'].includes('FixtureMutex\tCW-C-9108\twatch\t\t\tmutex\n'));
   assert.ok(f['markers.txt'].includes('fixture_marker\tCW-C-9108\twatch\t\t\n'));
 });
+// ---- scope, targets, attack_techniques, cve, detections ----
+t('attack_techniques, cve and detections reach STIX (attack patterns, vulnerability, references), MISP and the site', () => {
+  const cve = { id: 'CVE-2024-12345', patched: true, advisory: 'https://vendor.test/advisory/12' };
+  const det = { kind: 'sigma', url: 'https://detections.test/loader', retrieved: '2027-01-16', quote: 'Rule title: fixture loader' };
+  const c = { ...campaigns[0], id: 'CW-C-9109', scope: ['endpoint'], targets: ['windows', 'entra'], attack: [{ id: 'T1059.007', name: 'JavaScript' }], attack_techniques: ['T1059.007', 'T1566'], cve: [cve], detections: [det] };
+  const b = buildStix([c, { ...c, id: 'CW-C-9110' }]);
+  const aps = b.objects.filter((o) => o.type === 'attack-pattern').map((o) => o.external_references[0].external_id).sort();
+  assert.ok(aps.includes('T1566') && aps.filter((x) => x === 'T1059.007').length === 1, 'techniques are not duplicated');
+  assert.equal(b.objects.filter((o) => o.type === 'relationship' && o.relationship_type === 'uses' && o.source_ref.includes(b.objects.find((x) => x.type === 'campaign' && x.external_references[0].external_id === 'CW-C-9109').id.slice(10))).length, 2);
+  assert.equal(b.objects.filter((o) => o.type === 'vulnerability').length, 1, 'one vulnerability for the same CVE in two campaigns');
+  assert.equal(b.objects.filter((o) => o.type === 'relationship' && o.relationship_type === 'targets').length, 2);
+  const camp = b.objects.find((o) => o.type === 'campaign');
+  assert.ok(camp.external_references.some((r) => r.source_name === 'sigma detection' && r.url === det.url && r.description === det.quote));
+  const ext = Object.values(camp.extensions)[0];
+  assert.deepEqual([ext.scope, ext.targets], [['endpoint'], ['windows', 'entra']]);
+  const ev = Object.values(buildMisp([c]).events)[0].Event;
+  assert.ok(ev.Attribute.some((a) => a.type === 'vulnerability' && a.value === cve.id && a.to_ids === false));
+  assert.ok(ev.Attribute.some((a) => a.type === 'link' && a.value === det.url));
+  for (const tag of ['cairnwatch:scope="endpoint"', 'cairnwatch:target="entra"', 'cairnwatch:attack-technique="T1566"']) assert.ok(ev.Tag.some((x) => x.name === tag), tag);
+  const html = buildSite([c])[`campaigns/${c.id}.html`];
+  assert.ok(html.includes('CVE-2024-12345') && html.includes('href="https://vendor.test/advisory/12"') && html.includes('attack.mitre.org/techniques/T1566/') && html.includes('Links only. The rules belong to their authors.'));
+  const bad = buildSite([{ ...c, detections: [{ ...det, quote: '<img src=x>' }] }])[`campaigns/${c.id}.html`];
+  assert.ok(!bad.includes('<img src=x>'));
+});
 t('the site has a packages page, a package indicator page with ecosystem and versions, and no page name clash', () => {
   const c = withPkg({ version_range: '>=1.0.0' });
   c.indicators.push({ ...c.indicators[0], value: 'npm:fixture-loader' }, { ...c.indicators[0], value: 'npm:@fixture-loader' });

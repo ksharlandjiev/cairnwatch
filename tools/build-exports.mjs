@@ -99,6 +99,7 @@ export function buildStix(campaigns, removals = []) {
     object_marking_refs: [TLP.id],
   }, EXTENSION];
   const patterns = new Map();
+  const vulns = new Map();
   for (const c of campaigns.filter(active)) {
     const t = ts(recordDate(c));
     const cid = `campaign--${uuid5(`campaign:${c.id}`)}`;
@@ -107,15 +108,15 @@ export function buildStix(campaigns, removals = []) {
       name: c.name, description: c.summary, ...(c.aliases?.length ? { aliases: c.aliases } : {}),
       ...(c.first_seen ? { first_seen: ts(c.first_seen.length === 7 ? `${c.first_seen}-01` : c.first_seen) } : {}),
       ...(c.last_seen ? { last_seen: ts(c.last_seen.length === 7 ? `${c.last_seen}-01` : c.last_seen) } : {}),
-      external_references: [{ source_name: 'cairnwatch', external_id: c.id, url: `${PROJECT_URL}/blob/main/campaigns/${c.id}.json` }, ...c.references.map((r) => ({ source_name: r.publisher, ...(r.url ? { url: r.url } : {}) }))],
-      extensions: { [EXT_ID]: { extension_type: 'property-extension', platforms: c.platforms, check_steps: c.check_steps, fix_steps: c.fix_steps, ...(c.survives_file_restore ? { survives_file_restore: c.survives_file_restore.value, survives_file_restore_note: c.survives_file_restore.note } : {}), ...(c.automation ? { automation: c.automation } : {}), ...(c.tooling?.length ? { tooling: c.tooling } : {}) } },
+      external_references: [{ source_name: 'cairnwatch', external_id: c.id, url: `${PROJECT_URL}/blob/main/campaigns/${c.id}.json` }, ...c.references.map((r) => ({ source_name: r.publisher, ...(r.url ? { url: r.url } : {}) })), ...(c.detections ?? []).map((d) => ({ source_name: `${d.kind} detection`, url: d.url, description: d.quote }))],
+      extensions: { [EXT_ID]: { extension_type: 'property-extension', platforms: c.platforms, check_steps: c.check_steps, fix_steps: c.fix_steps, ...(c.survives_file_restore ? { survives_file_restore: c.survives_file_restore.value, survives_file_restore_note: c.survives_file_restore.note } : {}), ...(c.automation ? { automation: c.automation } : {}), ...(c.scope?.length ? { scope: c.scope } : {}), ...(c.targets?.length ? { targets: c.targets } : {}), ...(c.tooling?.length ? { tooling: c.tooling } : {}) } },
     });
     // related campaigns: a STIX related-to relationship, only when the other record is in the same bundle
     for (const other of c.related ?? []) {
       if (!campaigns.some((x) => x.id === other && active(x))) continue;
       objects.push({ type: 'relationship', spec_version: '2.1', id: `relationship--${uuid5(`related:${c.id}:${other}`)}`, created: t, modified: t, created_by_ref: IDENTITY_ID, object_marking_refs: [TLP.id], relationship_type: 'related-to', source_ref: cid, target_ref: `campaign--${uuid5(`campaign:${other}`)}` });
     }
-    for (const a of c.attack ?? []) {
+    for (const a of [...(c.attack ?? []), ...(c.attack_techniques ?? []).filter((id) => !(c.attack ?? []).some((x) => x.id === id)).map((id) => ({ id, name: `MITRE ATT&CK technique ${id}` }))]) {
       const aid = `attack-pattern--${uuid5(`attack:${a.id}`)}`;
       if (!patterns.has(aid)) {
         patterns.set(aid, true);
@@ -125,6 +126,19 @@ export function buildStix(campaigns, removals = []) {
         });
       }
       objects.push({ type: 'relationship', spec_version: '2.1', id: `relationship--${uuid5(`uses:${c.id}:${a.id}`)}`, created: t, modified: t, created_by_ref: IDENTITY_ID, object_marking_refs: [TLP.id], relationship_type: 'uses', source_ref: cid, target_ref: aid });
+    }
+    // patched vulnerabilities: one STIX vulnerability per CVE id, and campaign targets vulnerability
+    for (const v of c.cve ?? []) {
+      const vid = `vulnerability--${uuid5(`vulnerability:${v.id}`)}`;
+      if (!vulns.has(vid)) {
+        vulns.set(vid, true);
+        objects.push({
+          type: 'vulnerability', spec_version: '2.1', id: vid, created: t, modified: t, created_by_ref: IDENTITY_ID, object_marking_refs: [TLP.id], name: v.id,
+          description: 'A vulnerability that has a fix and a public advisory. Cairnwatch records no exploit details.',
+          external_references: [{ source_name: 'cve', external_id: v.id }, { source_name: 'advisory', url: v.advisory }],
+        });
+      }
+      objects.push({ type: 'relationship', spec_version: '2.1', id: `relationship--${uuid5(`targets:${c.id}:${v.id}`)}`, created: t, modified: t, created_by_ref: IDENTITY_ID, object_marking_refs: [TLP.id], relationship_type: 'targets', source_ref: cid, target_ref: vid });
     }
     for (const ind of c.indicators) {
       const first = ind.sources.map((s) => s.retrieved).sort()[0] ?? recordDate(c);
@@ -194,15 +208,19 @@ export function buildMisp(campaigns, removals = []) {
     const epoch = String(Math.floor(Date.parse(ts(recordDate(c))) / 1000));
     const critical = c.indicators.some((i) => i.confidence_level === 'critical');
     const date = (c.first_seen?.length === 7 ? `${c.first_seen}-01` : c.first_seen) ?? recordDate(c);
-    const head = { info: `${c.id}: ${c.name}`, Orgc: ORGC, analysis: '2', threat_level_id: critical ? '1' : '2', timestamp: epoch, date, published: true, Tag: [{ name: 'tlp:clear' }, ...(c.automation ? [{ name: `cairnwatch:automation="${c.automation}"` }] : [])] };
+    const head = { info: `${c.id}: ${c.name}`, Orgc: ORGC, analysis: '2', threat_level_id: critical ? '1' : '2', timestamp: epoch, date, published: true, Tag: [{ name: 'tlp:clear' }, ...(c.automation ? [{ name: `cairnwatch:automation="${c.automation}"` }] : []), ...(c.scope ?? []).map((x) => ({ name: `cairnwatch:scope="${x}"` })), ...(c.targets ?? []).map((x) => ({ name: `cairnwatch:target="${x}"` })), ...(c.attack_techniques ?? []).map((x) => ({ name: `cairnwatch:attack-technique="${x}"` }))] };
     manifest[uuid] = head;
     events[uuid] = {
       Event: {
         uuid, ...head,
-        Attribute: c.indicators.map((i) => ({
+        Attribute: [...c.indicators.map((i) => ({
           uuid: uuid5(`misp-attr:${c.id}:${i.type}:${i.value}`), ...mispTypeOf(i), value: i.value, to_ids: i.confidence_level === 'critical',
           ...(life(i).last_seen ? { last_seen: ts(life(i).last_seen) } : {}), timestamp: epoch, comment: [mispTypeOf(i).comment, i.role === 'persistence' ? 'Used to stay on the host.' : '', i.version_range ? `Affected versions: ${i.version_range}.` : '', i.description ?? '', `${i.confidence_level}; sources: ${i.sources.map((s) => s.publisher).join(', ')}`].filter(Boolean).join(' '),
         })),
+        // patched vulnerabilities and detection links are attributes without IDS flag
+        ...(c.cve ?? []).map((v) => ({ uuid: uuid5(`misp-attr:${c.id}:cve:${v.id}`), type: 'vulnerability', category: 'External analysis', value: v.id, to_ids: false, timestamp: epoch, comment: `Patched. Advisory: ${v.advisory}` })),
+        ...(c.detections ?? []).map((d) => ({ uuid: uuid5(`misp-attr:${c.id}:detection:${d.url}`), type: 'link', category: 'External analysis', value: d.url, to_ids: false, timestamp: epoch, comment: `${d.kind} detection content, read ${d.retrieved}. ${d.quote}` })),
+        ],
       },
     };
   }
