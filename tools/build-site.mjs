@@ -62,7 +62,7 @@ export function mdToHtml(md) {
   return out.join('\n');
 }
 
-export function buildSite(campaigns, guides = [], removals = []) {
+export function buildSite(campaigns, guides = [], removals = [], exportFiles = []) {
   const life = lifecycleIndex(removals);
   const seen = (i) => life(i).last_seen ?? 'not recorded';
   const until = (i) => life(i).valid_until ?? 'not set';
@@ -74,7 +74,7 @@ export function buildSite(campaigns, guides = [], removals = []) {
   files['index.html'] = page('Cairnwatch', `
 <h1>Cairnwatch</h1>
 <p>Small shops and sites without a security team are hit by automated campaigns: card skimmers in checkout pages, loaders that hide their payload in blockchain contracts, fake "update your browser" and fake CAPTCHA lures, backdoors dropped through outdated plugins. Cairnwatch collects the facts that help find and fix them, with a source for every value.</p>
-<p><a href="indicators.html">All ${allInd.length} indicators</a> · ${allInd.some((i) => i.type === 'package') ? '<a href="packages.html">Packages</a> · ' : ''} <a href="${REPO}/releases/latest">Downloads (lists, CSV, STIX 2.1, MISP feed, rule pack)</a> · <a href="taxii2/api/collections/">Static TAXII 2.1 files</a> · <a href="${REPO}/blob/main/CONTRIBUTING.md">Contribute</a> · <a href="${REPO}/blob/main/AGENTS.md">For AI agents</a></p>
+<p><a href="indicators.html">All ${allInd.length} indicators</a> · ${allInd.some((i) => i.type === 'package') ? '<a href="packages.html">Packages</a> · ' : ''} <a href="${REPO}/releases/latest">Downloads (lists, CSV, STIX 2.1, MISP feed, rule pack)</a> · <a href="taxii2/api/collections/">Static TAXII 2.1 files</a> · ${exportFiles.length ? '<a href="exports.html">Detection packs and blocklist</a> · ' : ''} <a href="${REPO}/blob/main/CONTRIBUTING.md">Contribute</a> · <a href="${REPO}/blob/main/AGENTS.md">For AI agents</a></p>
 ${guides.length ? `<h2>Guides</h2><ul>${guides.map((g) => `<li><a href="guides/${esc(g.slug)}.html">${esc(g.title)}</a></li>`).join('')}</ul>` : ''}
 <h2>Campaigns</h2>
 <table><tr><th>Id</th><th>Campaign</th><th>Platforms</th><th>Indicators</th></tr>
@@ -134,6 +134,12 @@ ${allInd.map((i) => `<tr><td class="mono"><a href="i/${esc(ipage(i))}.html">${es
 ${[...pkgs].sort((a, b) => a.value.localeCompare(b.value)).map((i) => `<tr><td>${esc(eco(i))}</td><td class="mono"><a href="i/${esc(ipage(i))}.html">${esc(i.value.slice(i.value.indexOf(':') + 1))}</a></td><td>${esc(i.version_range ?? 'all or not stated')}</td><td>${badge(i.confidence_level)}</td><td class="mono"><a href="campaigns/${esc(i.campaign.id)}.html">${esc(i.campaign.id)}</a></td></tr>`).join('\n')}
 </table>`);
   }
+  // A list of download links only: the files themselves stay in the repository (generated, never edited by hand).
+  if (exportFiles.length) {
+    files['exports.html'] = page('Detection packs and blocklist', `
+<h1>Detection packs and blocklist</h1><p class="muted">Generated from the data. A starting point, not finished detections: test them against your own logs before you alert or block. Values past their valid_until are left out. ${exportFiles.length} files.</p>
+<ul>${exportFiles.map((f) => `<li class="mono"><a href="${REPO}/blob/main/exports/${esc(f)}">${esc(f)}</a></li>`).join('\n')}</ul>`);
+  }
   files['robots.txt'] = 'User-agent: *\nAllow: /\n';
   return files;
 }
@@ -152,7 +158,11 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   }) : [];
   const camps = listJson(path.join(ROOT, 'campaigns')).map(readJson);
   const rems = listJson(path.join(ROOT, 'removals')).map(readJson);
-  const files = { ...buildSite(camps, guides, rems), ...buildTaxii(buildStix(camps, rems), argBase()) };
+  const exportFiles = ['detections', 'blocklist'].flatMap((d) => {
+    const walk = (rel) => fs.readdirSync(path.join(ROOT, 'exports', rel), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${rel}/${e.name}`) : [`${rel}/${e.name}`]));
+    return fs.existsSync(path.join(ROOT, 'exports', d)) ? walk(d) : [];
+  }).sort();
+  const files = { ...buildSite(camps, guides, rems, exportFiles), ...buildTaxii(buildStix(camps, rems), argBase()) };
   fs.rmSync(OUT, { recursive: true, force: true });
   for (const [rel, body] of Object.entries(files)) {
     const f = path.join(OUT, rel);

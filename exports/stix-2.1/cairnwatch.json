@@ -119,6 +119,7 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "Command and Scripting Interpreter: JavaScript",
+   "description": "MITRE ATT&CK technique T1059.007. A reference object: the definition is on the ATT&CK page.",
    "external_references": [
     {
      "source_name": "mitre-attack",
@@ -152,6 +153,7 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "Input Capture: Web Portal Capture",
+   "description": "MITRE ATT&CK technique T1056.003. A reference object: the definition is on the ATT&CK page.",
    "external_references": [
     {
      "source_name": "mitre-attack",
@@ -185,6 +187,7 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "Web Service: Dead Drop Resolver",
+   "description": "MITRE ATT&CK technique T1102.001. A reference object: the definition is on the ATT&CK page.",
    "external_references": [
     {
      "source_name": "mitre-attack",
@@ -218,6 +221,7 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "Stage Capabilities: Drive-by Target",
+   "description": "MITRE ATT&CK technique T1608.004. A reference object: the definition is on the ATT&CK page.",
    "external_references": [
     {
      "source_name": "mitre-attack",
@@ -1652,6 +1656,7 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "Masquerading",
+   "description": "MITRE ATT&CK technique T1036. A reference object: the definition is on the ATT&CK page.",
    "external_references": [
     {
      "source_name": "mitre-attack",
@@ -1915,6 +1920,7 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "Obfuscated Files or Information",
+   "description": "MITRE ATT&CK technique T1027. A reference object: the definition is on the ATT&CK page.",
    "external_references": [
     {
      "source_name": "mitre-attack",
@@ -2222,6 +2228,7 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "Drive-by Compromise",
+   "description": "MITRE ATT&CK technique T1189. A reference object: the definition is on the ATT&CK page.",
    "external_references": [
     {
      "source_name": "mitre-attack",
@@ -2255,6 +2262,7 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "User Execution: Malicious Copy and Paste",
+   "description": "MITRE ATT&CK technique T1204.004. A reference object: the definition is on the ATT&CK page.",
    "external_references": [
     {
      "source_name": "mitre-attack",
@@ -2600,6 +2608,7 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "Application Layer Protocol",
+   "description": "MITRE ATT&CK technique T1071. A reference object: the definition is on the ATT&CK page.",
    "external_references": [
     {
      "source_name": "mitre-attack",
@@ -2715,6 +2724,7 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "Supply Chain Compromise: Compromise Software Supply Chain",
+   "description": "MITRE ATT&CK technique T1195.002. A reference object: the definition is on the ATT&CK page.",
    "external_references": [
     {
      "source_name": "mitre-attack",
@@ -2776,6 +2786,7 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "Exfiltration Over C2 Channel",
+   "description": "MITRE ATT&CK technique T1041. A reference object: the definition is on the ATT&CK page.",
    "external_references": [
     {
      "source_name": "mitre-attack",
@@ -13705,6 +13716,7 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "Web Service",
+   "description": "MITRE ATT&CK technique T1102. A reference object: the definition is on the ATT&CK page.",
    "external_references": [
     {
      "source_name": "mitre-attack",
@@ -14328,6 +14340,7 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "Server Software Component",
+   "description": "MITRE ATT&CK technique T1505. A reference object: the definition is on the ATT&CK page.",
    "external_references": [
     {
      "source_name": "mitre-attack",
@@ -14697,6 +14710,7 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "User Execution: Malicious File",
+   "description": "MITRE ATT&CK technique T1204.002. A reference object: the definition is on the ATT&CK page.",
    "external_references": [
     {
      "source_name": "mitre-attack",
@@ -17350,6 +17364,7 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "Command and Scripting Interpreter: Python",
+   "description": "MITRE ATT&CK technique T1059.006. A reference object: the definition is on the ATT&CK page.",
    "external_references": [
     {
      "source_name": "mitre-attack",

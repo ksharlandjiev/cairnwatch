@@ -4,8 +4,11 @@
 1. Edit or add `campaigns/CW-C-NNNN.json` (or accept a file from `submissions/`). Facts only, each with source URL, date and quote.
 2. `node tools/validate.mjs`
 3. `node tools/build-indicators.mjs && node tools/build-exports.mjs`
-4. `node tests/run.mjs && node tests/exports.mjs && node tests/all-types.mjs && node tests/taxii.mjs && node tests/changelog.mjs`
+4. `node tests/run.mjs && node tests/exports.mjs && node tests/exports-stix.mjs && node tests/exports-detections.mjs && node tests/connectors.mjs && node tests/all-types.mjs && node tests/taxii.mjs && node tests/changelog.mjs`
 5. Commit with `git commit -s`, push. CI repeats every check and runs the OASIS STIX validator.
+
+## Refresh the detection packs and blocklist
+`node tools/build-exports.mjs` builds `exports/detections/` and `exports/blocklist/` for today's date and writes it to `exports/as-of.txt`. A value past its `valid_until` is left out, so rebuild and commit when a value expires (`tests/exports-detections.mjs` fails when a committed file still holds an expired value). CI rebuilds with `--as-of "$(cat exports/as-of.txt)"` and fails when the files differ. A new Sigma, Suricata, KQL or SPL rule type goes in `tools/build-exports-detections.mjs` with a test in `tests/exports-detections.mjs`. Connector examples are in `connectors/`; keep their dry-run mode free of network calls.
 
 ## Hash a prompt
 `node tools/hash-prompt.mjs < prompt.txt` prints the `prompt_sha256` value. It reads standard input, writes nothing and prints only the hash. Never save the prompt in the repository.

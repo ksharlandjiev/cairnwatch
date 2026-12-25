@@ -5,13 +5,17 @@
 //   exports/misp/manifest.json        MISP feed: one event per campaign
 //   exports/misp/<uuid>.json
 //   exports/csv/<type>.csv            plain CSV, one file per indicator type
+//   exports/detections/, exports/blocklist/   generated Sigma, Suricata, KQL and SPL packs, lookups, domain blocklist (tools/build-exports-detections.mjs)
+//   exports/as-of.txt                 the date used to decide what has expired; rebuild with --as-of <that date> for a repeatable result
 // The static TAXII 2.1 layout is built from the STIX bundle by buildTaxii() and written into the website by tools/build-site.mjs.
 // Ids are UUIDv5 from fixed names and timestamps come from the records, so the output only changes when the data does.
 // Node 20+, no dependencies.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { CASE_KEPT_TYPES, DEFAULT_ROOT, escapeRegex, TOOLS_DIR, deriveOutputs, lifecycleIndex, listJson, loadRoot, parseArgs, readJson, readLines } from './lib/common.mjs';
+import { attackName } from './lib/attack-names.mjs';
+import { buildDetections } from './build-exports-detections.mjs';
+import { CASE_KEPT_TYPES, DEFAULT_ROOT, escapeRegex, isDate, TOOLS_DIR, deriveOutputs, lifecycleIndex, listJson, loadRoot, parseArgs, readJson, readLines } from './lib/common.mjs';
 
 const args = parseArgs(process.argv.slice(2));
 const ROOT = path.resolve(args.root ?? DEFAULT_ROOT);
@@ -114,15 +118,17 @@ export function buildStix(campaigns, removals = []) {
     // related campaigns: a STIX related-to relationship, only when the other record is in the same bundle
     for (const other of c.related ?? []) {
       if (!campaigns.some((x) => x.id === other && active(x))) continue;
+      // The link is symmetric: when both records name each other, one relationship is written (from the lower id).
+      if (other < c.id && campaigns.some((x) => x.id === other && active(x) && (x.related ?? []).includes(c.id))) continue;
       objects.push({ type: 'relationship', spec_version: '2.1', id: `relationship--${uuid5(`related:${c.id}:${other}`)}`, created: t, modified: t, created_by_ref: IDENTITY_ID, object_marking_refs: [TLP.id], relationship_type: 'related-to', source_ref: cid, target_ref: `campaign--${uuid5(`campaign:${other}`)}` });
     }
-    for (const a of [...(c.attack ?? []), ...(c.attack_techniques ?? []).filter((id) => !(c.attack ?? []).some((x) => x.id === id)).map((id) => ({ id, name: `MITRE ATT&CK technique ${id}` }))]) {
+    for (const a of [...(c.attack ?? []), ...(c.attack_techniques ?? []).filter((id) => !(c.attack ?? []).some((x) => x.id === id)).map((id) => ({ id, name: attackName(id) }))]) {
       const aid = `attack-pattern--${uuid5(`attack:${a.id}`)}`;
       if (!patterns.has(aid)) {
         patterns.set(aid, true);
         objects.push({
           type: 'attack-pattern', spec_version: '2.1', id: aid, created: '2026-12-23T00:00:00.000Z', modified: '2026-12-23T00:00:00.000Z', created_by_ref: IDENTITY_ID, object_marking_refs: [TLP.id],
-          name: a.name, external_references: [{ source_name: 'mitre-attack', external_id: a.id, url: `https://attack.mitre.org/techniques/${a.id.replace('.', '/')}/` }],
+          name: a.name, description: `MITRE ATT&CK technique ${a.id}. A reference object: the definition is on the ATT&CK page.`, external_references: [{ source_name: 'mitre-attack', external_id: a.id, url: `https://attack.mitre.org/techniques/${a.id.replace('.', '/')}/` }],
         });
       }
       objects.push({ type: 'relationship', spec_version: '2.1', id: `relationship--${uuid5(`uses:${c.id}:${a.id}`)}`, created: t, modified: t, created_by_ref: IDENTITY_ID, object_marking_refs: [TLP.id], relationship_type: 'uses', source_ref: cid, target_ref: aid });
@@ -308,5 +314,17 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     fs.mkdirSync(path.join(OUT, 'csv'), { recursive: true });
     fs.writeFileSync(path.join(OUT, 'csv', name), text);
   }
+  // Generated detection packs and the domain blocklist. The as-of date decides what has expired. It defaults to today (UTC) and is
+  // written to exports/as-of.txt; CI rebuilds with the date in that file, so the check does not change from one day to the next.
+  const asOf = typeof args['as-of'] === 'string' ? args['as-of'] : new Date().toISOString().slice(0, 10);
+  if (!isDate(asOf)) throw new Error(`--as-of must be a date YYYY-MM-DD, got ${asOf}`);
+  fs.rmSync(path.join(OUT, 'detections'), { recursive: true, force: true });
+  fs.rmSync(path.join(OUT, 'blocklist'), { recursive: true, force: true });
+  const packs = buildDetections(deriveOutputs(loaded, loadedRemovals, held).rows, campaigns, asOf, path.join(TOOLS_DIR, 'allowlist.txt'));
+  for (const [rel, text] of Object.entries(packs)) {
+    fs.mkdirSync(path.dirname(path.join(OUT, rel)), { recursive: true });
+    fs.writeFileSync(path.join(OUT, rel), text);
+  }
+  fs.writeFileSync(path.join(OUT, 'as-of.txt'), `${asOf}\n`);
   console.log(`exports: STIX ${stix.objects.length} objects, MISP ${Object.keys(misp.events).length} events -> ${path.relative(ROOT, OUT) || '.'}`);
 }

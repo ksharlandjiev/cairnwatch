@@ -27,10 +27,16 @@ jobs:
       - name: Generated files are up to date
         run: |
           node tools/build-indicators.mjs
-          node tools/build-exports.mjs
+          node tools/build-exports.mjs --as-of "$(cat exports/as-of.txt)"
           git diff --exit-code -- indicators/ exports/
       - name: Export and website tests
         run: node tests/exports.mjs
+      - name: Detection pack and blocklist tests
+        run: node tests/exports-detections.mjs
+      - name: Connector example tests (dry run, fake HTTP, no network)
+        run: node tests/connectors.mjs
+      - name: STIX attack-pattern and relationship tests
+        run: node tests/exports-stix.mjs
       - name: All indicator types and optional fields (fixture)
         run: node tests/all-types.mjs "$RUNNER_TEMP/all-types-stix.json"
       - name: Static TAXII 2.1 layout tests (no network)
