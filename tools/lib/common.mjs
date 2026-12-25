@@ -53,7 +53,7 @@ export function refang(s) {
 export const hasDefang = (s) => refang(s) !== String(s);
 
 // Types whose values are compared in lower case.
-const LOWER_TYPES = new Set(['domain', 'eth_address', 'sha256', 'key_sha256', 'package', 'prompt_sha256']);
+const LOWER_TYPES = new Set(['domain', 'eth_address', 'sha256', 'md5', 'sha1', 'key_sha256', 'package', 'prompt_sha256']);
 
 export function keyOf(type, value) {
   const v = String(value);
@@ -81,9 +81,14 @@ export function independentPublisherCount(sources) {
   return new Set(sources.map((_, i) => find(i))).size;
 }
 
+// md5 and sha1 are weak: different files can share a value, so a match is a lead, never proof. They never rise above watch,
+// however many publishers list them. sha256 is the preferred hash type.
+export const WEAK_HASH_TYPES = new Set(['md5', 'sha1']);
+
 // Confidence is computed, never claimed.
 export function deriveLevel(indicator, heldSamples) {
   const sources = indicator.sources || [];
+  if (WEAK_HASH_TYPES.has(indicator.type)) return 'watch';
   if (independentPublisherCount(sources) >= 2) return 'critical';
   if (indicator.type === 'sha256' && indicator.role === 'sample' && heldSamples.has(String(indicator.value).toLowerCase())) return 'critical';
   return 'watch';
@@ -137,6 +142,8 @@ const FILES = {
   'domains.txt': (r) => r.type === 'domain',
   'contracts.txt': (r) => r.type === 'eth_address',
   'hashes.txt': (r) => r.type === 'sha256',
+  'md5.txt': (r) => r.type === 'md5',
+  'sha1.txt': (r) => r.type === 'sha1',
   'keys.txt': (r) => r.type === 'key_sha256',
   'markers.txt': (r) => r.type === 'marker',
   'packages.txt': (r) => r.type === 'package',

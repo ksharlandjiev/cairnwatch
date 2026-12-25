@@ -265,6 +265,8 @@
             "domain",
             "eth_address",
             "sha256",
+            "md5",
+            "sha1",
             "key_sha256",
             "marker",
             "package",

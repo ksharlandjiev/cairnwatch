@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   parseArgs, readJson, readLines, loadRoot, refang, hasDefang, keyOf, deriveLevel,
-  deriveOutputs, isDate, DEFAULT_ROOT, TOOLS_DIR, ACTIVE_REMOVAL_STATUS,
+  deriveOutputs, isDate, WEAK_HASH_TYPES, DEFAULT_ROOT, TOOLS_DIR, ACTIVE_REMOVAL_STATUS,
 } from './lib/common.mjs';
 import { validateSchema } from './lib/schema.mjs';
 import { scanString, makeAllowlist, makePopular } from './lib/rules.mjs';
@@ -41,6 +41,8 @@ const VALUE_FORMAT = {
   domain: /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/,
   eth_address: /^0x[0-9a-fA-F]{40}$/,
   sha256: /^[0-9a-f]{64}$/,
+  md5: /^[0-9a-f]{32}$/,
+  sha1: /^[0-9a-f]{40}$/,
   key_sha256: /^[0-9a-f]{64}$/,
   prompt_sha256: /^[0-9a-f]{64}$/,
   marker: /^[A-Za-z0-9_.:-]{8,64}$/,
@@ -93,7 +95,7 @@ function checkIndicator(file, label, ind, sources) {
   const fmt = ind.type === 'marker' && ind.kind === 'path' ? PATH_FORMAT : VALUE_FORMAT[ind.type];
   if (fmt && !fmt.test(ind.value)) {
     if (hasDefang(ind.value)) f(`value "${ind.value}" is defanged; store the normal form (defanging belongs only in quotes)`);
-    else f(`value "${ind.value}" is not a valid ${ind.type}${ind.kind ? ` of kind ${ind.kind}` : ''} (domains are lowercase, sha256 and key_sha256 are lowercase hex, addresses are 0x plus 40 hex, packages are ${PACKAGE_HINT})`);
+    else f(`value "${ind.value}" is not a valid ${ind.type}${ind.kind ? ` of kind ${ind.kind}` : ''} (domains are lowercase, hashes are lowercase hex of the right length (sha256 and key_sha256 64, sha1 40, md5 32), addresses are 0x plus 40 hex, packages are ${PACKAGE_HINT})`);
     return;
   }
   const problem = valueProblem(ind);
@@ -102,6 +104,8 @@ function checkIndicator(file, label, ind, sources) {
     domain: ['attacker_infra'],
     eth_address: ['contract', 'wallet'],
     sha256: ['sample'],
+    md5: ['sample'],
+    sha1: ['sample'],
     key_sha256: ['key'],
     marker: ['kit', 'persistence'],
     package: ['attacker_infra', 'kit'],
@@ -204,10 +208,12 @@ for (const { file, data: c } of campaigns) {
     const want = deriveLevel(ind, held);
     if (ind.confidence_level !== want) {
       err(file, `${label}: confidence_level is "${ind.confidence_level}" but the sources give "${want}" ` +
-        '(critical needs 2 independent publishers or a sample the project holds; everything else is watch)');
+        `(critical needs 2 independent publishers or a sample the project holds; everything else is watch${WEAK_HASH_TYPES.has(ind.type) ? '; md5 and sha1 are capped at watch' : ''})`);
     }
     if (want === 'critical') { hasCritical = true; nCritical++; } else nWatch++;
   });
+  const weak = c.indicators.filter((i) => WEAK_HASH_TYPES.has(i.type)).length;
+  if (weak) warn(file, `${weak} md5 or sha1 hash(es): confidence is capped at watch because the hash is weak. Prefer sha256 when a source gives one`);
   if (c.status === 'confirmed' && !hasCritical) err(file, 'status "confirmed" needs at least one critical indicator; use "watch"');
   if (c.status === 'watch' && hasCritical) err(file, 'record has a critical indicator; status must be "confirmed"');
 }

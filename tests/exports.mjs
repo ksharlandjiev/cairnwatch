@@ -103,6 +103,18 @@ t('the indicator page of a prompt hash shows the description and escapes it', ()
   const html = Object.values(buildSite([c])).join('\n');
   assert.ok(html.includes('Reads files &lt;b&gt;now&lt;/b&gt;') && !html.includes('<b>now</b>'));
 });
+// ---- md5 and sha1 ----
+t('md5 and sha1 get STIX file hash patterns and MISP md5 and sha1 attributes', () => {
+  assert.equal(stixPattern({ type: 'md5', value: 'AB' }), "[file:hashes.MD5 = 'ab']");
+  assert.equal(stixPattern({ type: 'sha1', value: 'AB' }), "[file:hashes.'SHA-1' = 'ab']");
+  const c = { ...campaigns[0], id: 'CW-C-9103', indicators: ['md5', 'sha1'].map((type) => ({ type, value: type === 'md5' ? 'a'.repeat(32) : 'b'.repeat(40), role: 'sample', confidence_level: 'watch', sources: pkgSrc })) };
+  assert.deepEqual(Object.values(buildMisp([c]).events)[0].Event.Attribute.map((a) => a.type), ['md5', 'sha1']);
+  assert.ok(Object.values(buildMisp([c]).events)[0].Event.Attribute.every((a) => a.to_ids === false));
+  assert.equal(buildStix([c]).objects.filter((o) => o.type === 'indicator').every((o) => o.confidence === 50), true);
+});
+t('md5.csv and sha1.csv exist and sha256 hashes.csv holds only sha256', () => {
+  assert.ok(CSV_FILES['md5.csv'] === 'md5' && CSV_FILES['sha1.csv'] === 'sha1' && CSV_FILES['hashes.csv'] === 'sha256');
+});
 t('the site has a packages page, a package indicator page with ecosystem and versions, and no page name clash', () => {
   const c = withPkg({ version_range: '>=1.0.0' });
   c.indicators.push({ ...c.indicators[0], value: 'npm:fixture-loader' }, { ...c.indicators[0], value: 'npm:@fixture-loader' });

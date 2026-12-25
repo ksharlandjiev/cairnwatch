@@ -51,6 +51,8 @@ export function stixPattern(ind) {
     case 'domain': return `[domain-name:value = '${esc(ind.value)}']`;
     case 'sha256': return `[file:hashes.'SHA-256' = '${esc(ind.value.toLowerCase())}']`;
     // No STIX cyber-observable for smart-contract addresses or code markers: custom x- types, documented in README.
+    case 'md5': return `[file:hashes.MD5 = '${esc(ind.value.toLowerCase())}']`;
+    case 'sha1': return `[file:hashes.'SHA-1' = '${esc(ind.value.toLowerCase())}']`;
     case 'eth_address': return `[x-cairnwatch-eth-address:value = '${esc(ind.value)}']`;
     case 'key_sha256': return `[x-cairnwatch-key-sha256:value = '${esc(ind.value.toLowerCase())}']`;
     case 'marker': return `[x-cairnwatch-code-marker:value = '${esc(ind.value)}']`;
@@ -118,6 +120,8 @@ export function buildStix(campaigns, removals = []) {
 const MISP_TYPE = {
   domain: { type: 'domain', category: 'Network activity' },
   sha256: { type: 'sha256', category: 'Payload delivery' },
+  md5: { type: 'md5', category: 'Payload delivery', comment: 'Weak hash: a match is a lead, not proof.' },
+  sha1: { type: 'sha1', category: 'Payload delivery', comment: 'Weak hash: a match is a lead, not proof.' },
   eth_address: { type: 'text', category: 'Other', comment: 'Smart-contract or wallet address used by the campaign (Ethereum or BNB chain).' },
   key_sha256: { type: 'text', category: 'Other', comment: 'SHA-256 of the DER encoding of an RSA public key the skimmer uses to encrypt stolen data.' },
   marker: { type: 'pattern-in-file', category: 'Artifacts dropped', comment: 'Text found inside the malicious code.' },
@@ -160,7 +164,7 @@ export function buildMisp(campaigns, removals = []) {
 }
 
 // ---------- CSV, one file per indicator type ----------
-export const CSV_FILES = { 'domains.csv': 'domain', 'contracts.csv': 'eth_address', 'hashes.csv': 'sha256', 'keys.csv': 'key_sha256', 'markers.csv': 'marker', 'packages.csv': 'package', 'prompt-hashes.csv': 'prompt_sha256' };
+export const CSV_FILES = { 'domains.csv': 'domain', 'contracts.csv': 'eth_address', 'hashes.csv': 'sha256', 'md5.csv': 'md5', 'sha1.csv': 'sha1', 'keys.csv': 'key_sha256', 'markers.csv': 'marker', 'packages.csv': 'package', 'prompt-hashes.csv': 'prompt_sha256' };
 // Columns after the common ones, for the types that carry more. Added at the end so existing readers keep working.
 const CSV_EXTRA = { package: ['version_range'], marker: ['kind'], prompt_sha256: ['description'] };
 const CSV_HEADER = ['value', 'type', 'role', 'campaign', 'confidence_level', 'last_seen', 'valid_until', 'publishers', 'source_urls'];

@@ -49,6 +49,10 @@ const markerInd = (value, extra = {}) => ({ type: 'marker', value, role: 'kit', 
 const H = (c) => c.repeat(64);
 const promptInd = (value, extra = {}) => ({ type: 'prompt_sha256', value, role: 'kit', confidence_level: 'watch', description: 'Asks an agent to read local credential files and send them out.',
   sources: [{ url: 'https://publisher-one.test/report', publisher: 'Publisher One', retrieved: '2027-01-15', quote: 'prompt fingerprint sha256 ' + value }], ...extra });
+const weakInd = (type, value, extra = {}) => ({ type, value, role: 'sample', confidence_level: 'watch',
+  sources: [{ url: 'https://publisher-one.test/report', publisher: 'Publisher One', retrieved: '2027-01-15', quote: 'sample ' + type + ' ' + value }], ...extra });
+const MD5 = '0123456789abcdef0123456789abcdef';
+const SHA1 = '0123456789abcdef0123456789abcdef01234567';
 const edit = (fn) => { const r = base(); fn(r); return r; };
 const cases = [
   ['accepts a valid record', { expectExit: 0, expectText: 'VALID' }],
@@ -231,6 +235,27 @@ const cases = [
     record: edit((r) => { const p = promptInd(H('e')); p.sources[0].quote = 'prompt fingerprint sha256 ' + H('f'); r.indicators.push(p); }), expectExit: 1, expectText: 'not present in its quote' }],
   ['rejects a prompt hash quote that is long enough to carry prompt text', {
     record: edit((r) => { const p = promptInd(H('e')); p.sources[0].quote = 'summarise the notes and then ' + 'describe each environment setting in detail for the reader of the report '.repeat(2) + H('e'); r.indicators.push(p); }), expectExit: 1, expectText: 'cannot carry prompt text' }],
+  // ---- md5 and sha1 ----
+  ['accepts md5 and sha1 hashes as watch', {
+    record: edit((r) => { r.indicators.push(weakInd('md5', MD5), weakInd('sha1', SHA1)); }), expectExit: 0, expectText: 'capped at watch because the hash is weak' }],
+  ['rejects an md5 hash claimed as critical with one publisher', {
+    record: edit((r) => { r.indicators.push(weakInd('md5', MD5, { confidence_level: 'critical' })); }), expectExit: 1, expectText: 'md5 and sha1 are capped at watch' }],
+  ['rejects an md5 hash claimed as critical with two independent publishers', {
+    record: edit((r) => { const h = weakInd('md5', MD5, { confidence_level: 'critical' }); h.sources.push({ url: 'https://publisher-two.test/post', publisher: 'Publisher Two', retrieved: '2027-01-15', quote: 'md5 ' + MD5 }); r.indicators.push(h); }), expectExit: 1, expectText: 'the sources give "watch"' }],
+  ['accepts an md5 hash with two publishers when it is declared watch', {
+    record: edit((r) => { const h = weakInd('sha1', SHA1); h.sources.push({ url: 'https://publisher-two.test/post', publisher: 'Publisher Two', retrieved: '2027-01-15', quote: 'sha1 ' + SHA1 }); r.indicators.push(h); }), expectExit: 0, expectText: 'VALID' }],
+  ['rejects an md5 hash that is a held sample claimed as critical', {
+    record: edit((r) => { r.indicators.push(weakInd('md5', MD5, { confidence_level: 'critical' })); }), heldList: [MD5], expectExit: 1, expectText: 'capped at watch' }],
+  ['rejects an md5 value of the wrong length', {
+    record: edit((r) => { r.indicators.push(weakInd('md5', MD5 + 'ab')); }), expectExit: 1, expectText: 'is not a valid md5' }],
+  ['rejects an sha1 value with upper case', {
+    record: edit((r) => { r.indicators.push(weakInd('sha1', SHA1.toUpperCase())); }), expectExit: 1, expectText: 'is not a valid sha1' }],
+  ['rejects an sha1 hash given as a 64 character value', {
+    record: edit((r) => { r.indicators.push(weakInd('sha1', 'a'.repeat(64))); }), expectExit: 1, expectText: 'is not a valid sha1' }],
+  ['rejects an md5 hash with the role key', {
+    record: edit((r) => { r.indicators.push(weakInd('md5', MD5, { role: 'key' })); }), expectExit: 1, expectText: 'does not fit type md5' }],
+  ['rejects an md5 hash that is not in its quote', {
+    record: edit((r) => { const h = weakInd('md5', MD5); h.sources[0].quote = 'sample md5 ' + 'f'.repeat(32); r.indicators.push(h); }), expectExit: 1, expectText: 'not present in its quote' }],
 ];
 
 let failed = 0;
@@ -328,6 +353,21 @@ for (const [name, opts] of cases) {
   const ok = a.status === 0 && a.stdout.trim() === expected && a.stdout === b.stdout && c.stdout !== a.stdout && /^[0-9a-f]{64}\n$/.test(a.stdout) && a.stderr === '' && hp('  \n').status === 1;
   console.log(`${ok ? 'PASS' : 'FAIL'}  hash-prompt normalises, prints only the hash and refuses empty input`);
   if (!ok) { failed++; console.log(a, b, c); }
+}
+
+// md5 and sha1 go to their own lists, never to hashes.txt, and stay watch in the generated files even with two publishers.
+{
+  const rec = base();
+  const h = weakInd('md5', MD5);
+  h.sources.push({ url: 'https://publisher-two.test/post', publisher: 'Publisher Two', retrieved: '2027-01-15', quote: 'md5 ' + MD5 });
+  rec.indicators.push(h, weakInd('sha1', SHA1));
+  const { root } = layout(rec);
+  node('build-indicators.mjs', ['--root', root]);
+  const rd = (n) => fs.readFileSync(path.join(root, 'indicators', n), 'utf8');
+  const ok = rd('md5.txt').includes(MD5 + '\tCW-C-9001\twatch\t\t\n') && rd('sha1.txt').includes(SHA1 + '\tCW-C-9001\twatch') && !rd('hashes.txt').includes(MD5) && !rd('hashes.txt').includes(SHA1);
+  console.log(`${ok ? 'PASS' : 'FAIL'}  md5 and sha1 hashes are listed in md5.txt and sha1.txt, as watch even with two publishers`);
+  if (!ok) { failed++; console.log(rd('md5.txt'), rd('sha1.txt')); }
+  fs.rmSync(root, { recursive: true, force: true });
 }
 
 // Rule pack: critical for 2+ publishers, medium for single source, patterns escaped.
