@@ -13,7 +13,7 @@ import {
   deriveOutputs, isDate, WEAK_HASH_TYPES, DEFAULT_ROOT, TOOLS_DIR, ACTIVE_REMOVAL_STATUS,
 } from './lib/common.mjs';
 import { validateSchema } from './lib/schema.mjs';
-import { scanString, makeAllowlist, makePopular, ipLiterals } from './lib/rules.mjs';
+import { scanString, makeAllowlist, makePopular, ipLiterals, INSTRUCTION_PATTERNS } from './lib/rules.mjs';
 
 const args = parseArgs(process.argv.slice(2));
 const ROOT = path.resolve(args.root || DEFAULT_ROOT);
@@ -51,10 +51,29 @@ const VALUE_FORMAT = {
 };
 // A path marker may hold "/" and "~". Everything else a marker can be keeps the plain marker format.
 const PATH_FORMAT = /^[A-Za-z0-9_.~@+/-]{8,128}$/;
+// Which kinds each type accepts. A type that is not here takes no kind. host_artifact needs one.
+const KINDS = {
+  marker: ['code_string', 'path', 'option_or_cron', 'http_marker', 'host_artifact'],
+  host_artifact: ['mutex', 'process', 'registry_key', 'scheduled_task', 'service', 'file_path'],
+};
+const KIND_REQUIRED = new Set(['host_artifact']);
+const HOST_FORMAT = {
+  mutex: /^[A-Za-z0-9_.{}:@$\\-]{4,128}$/,
+  process: /^[A-Za-z0-9_.+@-]{3,64}$/,
+  registry_key: /^HK(?:EY_[A-Z_]+|[A-Z]{2,3})\\[A-Za-z0-9_.\\ {}()$@+%-]{2,240}$/,
+  scheduled_task: /^[A-Za-z0-9_.\\ {}()$@+-]{3,128}$/,
+  service: /^[A-Za-z0-9_. @+-]{3,80}$/,
+  file_path: /^(?:[A-Za-z]:\\|\\\\|\/|%[A-Za-z0-9_]+%[\\/]|~\/)[A-Za-z0-9_.\\/ %$@+()~-]{2,230}$/,
+};
 const PACKAGE_HINT = 'ecosystem:name in lowercase, ecosystem one of npm, pypi, openvsx, vscode, rubygems, crates, composer, wordpress-plugin, wordpress-theme, skills-registry, mcp';
 
 // Extra shape rules that a single regular expression cannot state.
 function valueProblem(ind) {
+  if (ind.type === 'host_artifact') {
+    if (ind.value !== ind.value.trim() || /\s{2,}/.test(ind.value)) return 'no leading, trailing or repeated spaces';
+    if (/(^|[\\/])\.\.([\\/]|$)/.test(ind.value)) return 'must not contain ".." path segments';
+    if (INSTRUCTION_PATTERNS.some((x) => x.test(ind.value))) return 'looks like an instruction aimed at a tool or agent';
+  }
   if (ind.type === 'url') {
     let u;
     try { u = new URL(ind.value); } catch { return 'not a valid URL'; }
@@ -88,6 +107,7 @@ const quotedPart = (ind) => (ind.type === 'package' ? ind.value.slice(ind.value.
 const FILE_LIKE_KINDS = new Set(['path', 'host_artifact']);
 const urlTokens = (v) => { try { const u = new URL(v); return [u.hostname, ...u.pathname.split('/')]; } catch { return []; } };
 const ownTokens = (ind) => {
+  if (ind.type === 'host_artifact') return [ind.value, ...ind.value.split(/[\\/ ]+/)].map((x) => x.toLowerCase()).filter(Boolean);
   if (ind.type === 'package' || (ind.type === 'marker' && FILE_LIKE_KINDS.has(ind.kind))) return [quotedPart(ind), ...quotedPart(ind).split('/')].map((x) => x.toLowerCase());
   if (ind.type === 'url') return [ind.value, ...urlTokens(ind.value)].map((x) => x.toLowerCase()).filter(Boolean);
   return ind.type === 'domain' ? [ind.value.toLowerCase()] : [];
@@ -110,10 +130,13 @@ function walkStrings(obj, fn, p = '$') {
 function checkIndicator(file, label, ind, sources) {
   const f = (m) => err(file, `${label}: ${m}`);
   // IP addresses (IPv4 and IPv6) are never recorded, in any value. Quotes may name one, because a report may; the quote is not a value.
+  if (ind.kind !== undefined && !KINDS[ind.type]) { f(`kind is only for the types ${Object.keys(KINDS).join(', ')}`); return; }
+  if (ind.kind !== undefined && !KINDS[ind.type].includes(ind.kind)) { f(`kind "${ind.kind}" does not fit type ${ind.type} (allowed: ${KINDS[ind.type].join(', ')})`); return; }
+  if (KIND_REQUIRED.has(ind.type) && ind.kind === undefined) { f(`type ${ind.type} needs a kind (${KINDS[ind.type].join(', ')})`); return; }
   const ips = ipLiterals(ind.value, { versionSlash: ind.type === 'user_agent' });
   if (ips.length) { f(`value contains an IP address (${ips[0]}); IP addresses are never recorded`); return; }
   if (ind.type === 'url' && /^https?:\/\//.test(ind.value)) { const p = valueProblem(ind); if (p) { f(`value "${ind.value}": ${p}`); return; } }
-  const fmt = ind.type === 'marker' && ind.kind === 'path' ? PATH_FORMAT : VALUE_FORMAT[ind.type];
+  const fmt = ind.type === 'marker' && ind.kind === 'path' ? PATH_FORMAT : ind.type === 'host_artifact' ? HOST_FORMAT[ind.kind] : VALUE_FORMAT[ind.type];
   if (fmt && !fmt.test(ind.value)) {
     if (hasDefang(ind.value)) f(`value "${ind.value}" is defanged; store the normal form (defanging belongs only in quotes)`);
     else f(`value "${ind.value}" is not a valid ${ind.type}${ind.kind ? ` of kind ${ind.kind}` : ''} (domains are lowercase, hashes are lowercase hex of the right length (sha256 and key_sha256 64, sha1 40, md5 32), addresses are 0x plus 40 hex, packages are ${PACKAGE_HINT})`);
@@ -129,6 +152,7 @@ function checkIndicator(file, label, ind, sources) {
     sha1: ['sample'],
     key_sha256: ['key'],
     marker: ['kit', 'persistence'],
+    host_artifact: ['kit', 'persistence'],
     package: ['attacker_infra', 'kit'],
     prompt_sha256: ['kit'],
     url: ['attacker_infra', 'kit'],
@@ -150,7 +174,6 @@ function checkIndicator(file, label, ind, sources) {
       if (/["'\u201c\u201d\u2018\u2019`\n\r]/.test(ind.description)) f('description must not contain quotes, back ticks or line breaks (it describes the prompt, it does not quote it)');
     }
   } else if (ind.description !== undefined) f('description is only for type prompt_sha256');
-  if (ind.kind !== undefined && ind.type !== 'marker') f('kind is only for type marker');
   if (ind.version_range !== undefined && ind.type !== 'package') f('version_range is only for type package');
   sources.forEach((s, i) => {
     const sl = `${label} source[${i}]`;

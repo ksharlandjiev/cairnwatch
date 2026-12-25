@@ -46,6 +46,24 @@ const EXTENSION = {
   schema: `${PROJECT_URL}/blob/main/schema/campaign.schema.json`, version: '1.1.0', extension_types: ['property-extension'], object_marking_refs: [TLP.id],
 };
 
+// STIX has objects for most host artifacts. A scheduled task has none, so it is a custom type.
+function hostArtifactPattern(ind) {
+  const v = ind.value;
+  switch (ind.kind) {
+    case 'mutex': return `[mutex:name = '${esc(v)}']`;
+    case 'process': return `[process:image_ref.name = '${esc(v)}']`;
+    case 'registry_key': return `[windows-registry-key:key = '${esc(v)}']`;
+    case 'service': return `[process:extensions.'windows-service-ext'.service_name = '${esc(v)}']`;
+    case 'scheduled_task': return `[x-cairnwatch-scheduled-task:value = '${esc(v)}']`;
+    case 'file_path': {
+      const cut = Math.max(v.lastIndexOf('\\'), v.lastIndexOf('/'));
+      const dir = cut > 0 ? v.slice(0, cut) : '';
+      return `[file:name = '${esc(v.slice(cut + 1))}'${dir ? ` AND file:parent_directory_ref.path = '${esc(dir)}'` : ''}]`;
+    }
+    default: throw new Error(`no STIX pattern for host_artifact kind ${ind.kind}`);
+  }
+}
+
 export function stixPattern(ind) {
   switch (ind.type) {
     case 'domain': return `[domain-name:value = '${esc(ind.value)}']`;
@@ -57,6 +75,7 @@ export function stixPattern(ind) {
     case 'key_sha256': return `[x-cairnwatch-key-sha256:value = '${esc(ind.value.toLowerCase())}']`;
     case 'marker': return `[x-cairnwatch-code-marker:value = '${esc(ind.value)}']`;
     // A package is a STIX software object (name) plus one custom property for the ecosystem.
+    case 'host_artifact': return hostArtifactPattern(ind);
     case 'url': return `[url:value = '${esc(ind.value)}']`;
     case 'prompt_sha256': return `[x-cairnwatch-prompt-sha256:value = '${esc(ind.value.toLowerCase())}']`;
     case 'package': { const [eco, ...name] = ind.value.split(':'); return `[software:name = '${esc(name.join(':'))}' AND software:x_cairnwatch_ecosystem = '${esc(eco)}']`; }
@@ -114,7 +133,7 @@ export function buildStix(campaigns, removals = []) {
         name: `${ind.type} ${ind.value}`,
         description: `${ind.role.replace(/_/g, ' ')} of campaign ${c.id} (${c.name}). Confidence ${ind.confidence_level}: ${ind.confidence_level === 'critical' ? 'two or more independent publishers or a held sample' : 'one public source'}.${ind.version_range ? ` Affected versions: ${ind.version_range}.` : ''}${ind.description ? ` Prompt: ${ind.description}${/[.!?]$/.test(ind.description) ? '' : '.'}` : ''}${last_seen ? ` Last seen ${last_seen}.` : ''}`,
         indicator_types: ['malicious-activity'], pattern: stixPattern(ind), pattern_type: 'stix', valid_from: ts(first), ...until,
-        confidence: ind.confidence_level === 'critical' ? 85 : 50, labels: [`cairnwatch-${ind.confidence_level}`, `role-${ind.role}`, ...(ind.kind ? [`marker-kind-${ind.kind.replace(/_/g, '-')}`] : [])],
+        confidence: ind.confidence_level === 'critical' ? 85 : 50, labels: [`cairnwatch-${ind.confidence_level}`, `role-${ind.role}`, ...(ind.kind ? [`${ind.type === 'marker' ? 'marker' : ind.type.replace(/_/g, '-')}-kind-${ind.kind.replace(/_/g, '-')}`] : [])],
         external_references: srcRefs(ind.sources),
       });
       objects.push({ type: 'relationship', spec_version: '2.1', id: `relationship--${uuid5(`indicates:${c.id}:${ind.type}:${ind.value}`)}`, created: ts(first), modified: ts(first), created_by_ref: IDENTITY_ID, object_marking_refs: [TLP.id], relationship_type: 'indicates', source_ref: iid, target_ref: cid });
@@ -136,13 +155,21 @@ const MISP_TYPE = {
   package: { type: 'text', category: 'Payload delivery', comment: 'Malicious or abused software package, written ecosystem:name (for example npm:name).' },
 };
 // MISP attribute for a marker, by kind. code_string (the default) keeps the type used since the first release.
+const MISP_HOST_KIND = {
+  mutex: { type: 'mutex', category: 'Artifacts dropped', comment: 'Mutex name.' },
+  process: { type: 'text', category: 'Artifacts dropped', comment: 'Process name.' },
+  registry_key: { type: 'regkey', category: 'Persistence mechanism', comment: 'Windows registry key.' },
+  scheduled_task: { type: 'windows-scheduled-task', category: 'Persistence mechanism', comment: 'Scheduled task name.' },
+  service: { type: 'windows-service-name', category: 'Persistence mechanism', comment: 'Windows service name.' },
+  file_path: { type: 'filename', category: 'Artifacts dropped', comment: 'File path on the host.' },
+};
 const MISP_MARKER_KIND = {
   path: { type: 'filename', category: 'Artifacts dropped', comment: 'File path on the host.' },
   host_artifact: { type: 'filename', category: 'Artifacts dropped', comment: 'File, service or account name on the host.' },
   option_or_cron: { type: 'text', category: 'Persistence mechanism', comment: 'Database option name or scheduled task name.' },
   http_marker: { type: 'text', category: 'Network activity', comment: 'HTTP header or similar request or response marker.' },
 };
-export const mispTypeOf = (i) => (i.type === 'marker' && MISP_MARKER_KIND[i.kind]) || MISP_TYPE[i.type];
+export const mispTypeOf = (i) => (i.type === 'marker' && MISP_MARKER_KIND[i.kind]) || (i.type === 'host_artifact' && MISP_HOST_KIND[i.kind]) || MISP_TYPE[i.type];
 const ORGC = { name: 'Cairnwatch', uuid: uuid5('org:cairnwatch') };
 
 export function buildMisp(campaigns, removals = []) {
@@ -171,9 +198,9 @@ export function buildMisp(campaigns, removals = []) {
 }
 
 // ---------- CSV, one file per indicator type ----------
-export const CSV_FILES = { 'domains.csv': 'domain', 'contracts.csv': 'eth_address', 'hashes.csv': 'sha256', 'md5.csv': 'md5', 'sha1.csv': 'sha1', 'keys.csv': 'key_sha256', 'markers.csv': 'marker', 'packages.csv': 'package', 'prompt-hashes.csv': 'prompt_sha256', 'urls.csv': 'url' };
+export const CSV_FILES = { 'domains.csv': 'domain', 'contracts.csv': 'eth_address', 'hashes.csv': 'sha256', 'md5.csv': 'md5', 'sha1.csv': 'sha1', 'keys.csv': 'key_sha256', 'markers.csv': 'marker', 'packages.csv': 'package', 'prompt-hashes.csv': 'prompt_sha256', 'urls.csv': 'url', 'host-artifacts.csv': 'host_artifact' };
 // Columns after the common ones, for the types that carry more. Added at the end so existing readers keep working.
-const CSV_EXTRA = { package: ['version_range'], marker: ['kind'], prompt_sha256: ['description'] };
+const CSV_EXTRA = { package: ['version_range'], marker: ['kind'], host_artifact: ['kind'], prompt_sha256: ['description'] };
 const CSV_HEADER = ['value', 'type', 'role', 'campaign', 'confidence_level', 'last_seen', 'valid_until', 'publishers', 'source_urls'];
 // RFC 4180 quoting. A cell that starts with = + - @ or a control character gets a leading apostrophe so a spreadsheet does
 // not read it as a formula. The validator already limits values to safe characters; the guard is a second layer.

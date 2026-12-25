@@ -144,6 +144,21 @@ t('a URL becomes a STIX url pattern and a MISP url attribute; the path keeps its
   assert.ok(buildCsv([row])['urls.csv'].includes('https://loader-fixture.test/Path/Load.js,url,'));
   assert.ok(deriveOutputs([{ data: withUrl() }], [], new Set()).files['urls.txt'].includes('/Path/Load.js\tCW-C-9104'));
 });
+// ---- host_artifact ----
+t('host artifacts map to STIX objects and MISP types by kind', () => {
+  const p = (kind, value) => stixPattern({ type: 'host_artifact', kind, value });
+  assert.equal(p('mutex', 'Global\\X'), "[mutex:name = 'Global\\\\X']");
+  assert.equal(p('process', 'a.exe'), "[process:image_ref.name = 'a.exe']");
+  assert.equal(p('registry_key', 'HKCU\\Software\\X'), "[windows-registry-key:key = 'HKCU\\\\Software\\\\X']");
+  assert.equal(p('service', 'Fixture Svc'), "[process:extensions.'windows-service-ext'.service_name = 'Fixture Svc']");
+  assert.equal(p('scheduled_task', '\\A\\B'), "[x-cairnwatch-scheduled-task:value = '\\\\A\\\\B']");
+  assert.equal(p('file_path', 'C:\\Users\\Public\\a.exe'), "[file:name = 'a.exe' AND file:parent_directory_ref.path = 'C:\\\\Users\\\\Public']");
+  assert.equal(p('file_path', '/tmp/.x'), "[file:name = '.x' AND file:parent_directory_ref.path = '/tmp']");
+  const attr = (kind) => Object.values(buildMisp([{ ...campaigns[0], id: 'CW-C-9105', indicators: [{ type: 'host_artifact', kind, value: 'Fixture', role: 'persistence', confidence_level: 'watch', sources: pkgSrc }] }]).events)[0].Event.Attribute[0].type;
+  assert.deepEqual(['mutex', 'process', 'registry_key', 'scheduled_task', 'service', 'file_path'].map(attr), ['mutex', 'text', 'regkey', 'windows-scheduled-task', 'windows-service-name', 'filename']);
+  const o = buildStix([{ ...campaigns[0], id: 'CW-C-9105', indicators: [{ type: 'host_artifact', kind: 'registry_key', value: 'HKCU\\Software\\X', role: 'persistence', confidence_level: 'watch', sources: pkgSrc }] }]).objects.find((x) => x.type === 'indicator');
+  assert.ok(o.labels.includes('host-artifact-kind-registry-key') && o.labels.includes('role-persistence'));
+});
 t('the site has a packages page, a package indicator page with ecosystem and versions, and no page name clash', () => {
   const c = withPkg({ version_range: '>=1.0.0' });
   c.indicators.push({ ...c.indicators[0], value: 'npm:fixture-loader' }, { ...c.indicators[0], value: 'npm:@fixture-loader' });

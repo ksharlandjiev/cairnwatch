@@ -57,6 +57,8 @@ const SHA1 = '0123456789abcdef0123456789abcdef01234567';
 const otherCampaign = () => { const r = base(); r.id = 'CW-C-9002'; r.name = 'Second fixture campaign for tests'; r.indicators = [{ ...r.indicators[1], value: '0x2222222222222222222222222222222222222222', sources: [{ ...r.indicators[1].sources[0], quote: 'Contract: 0x2222222222222222222222222222222222222222' }] }]; r.status = 'watch'; return r; };
 const urlInd = (value, extra = {}) => ({ type: 'url', value, role: 'attacker_infra', confidence_level: 'watch',
   sources: [{ url: 'https://publisher-one.test/report', publisher: 'Publisher One', retrieved: '2027-01-15', quote: 'the loader is fetched from ' + value }], ...extra });
+const hostInd = (kind, value, extra = {}) => ({ type: 'host_artifact', kind, value, role: 'persistence', confidence_level: 'watch',
+  sources: [{ url: 'https://publisher-one.test/report', publisher: 'Publisher One', retrieved: '2027-01-15', quote: 'the sample creates ' + value }], ...extra });
 const edit = (fn) => { const r = base(); fn(r); return r; };
 const cases = [
   ['accepts a valid record', { expectExit: 0, expectText: 'VALID' }],
@@ -201,9 +203,9 @@ const cases = [
   ['accepts the persistence role on a marker', {
     record: edit((r) => { r.indicators.push(markerInd('fixture_cron_hook', { kind: 'option_or_cron', role: 'persistence' })); }), expectExit: 0, expectText: 'VALID' }],
   ['rejects an unknown marker kind', {
-    record: edit((r) => { r.indicators.push(markerInd('fixture_marker_one', { kind: 'registry_key' })); }), expectExit: 1, expectText: 'must be one of code_string' }],
+    record: edit((r) => { r.indicators.push(markerInd('fixture_marker_one', { kind: 'bogus_kind' })); }), expectExit: 1, expectText: 'must be one of code_string' }],
   ['rejects a kind on a type other than marker', {
-    record: edit((r) => { r.indicators[1].kind = 'path'; }), expectExit: 1, expectText: 'kind is only for type marker' }],
+    record: edit((r) => { r.indicators[1].kind = 'path'; }), expectExit: 1, expectText: 'kind is only for the types marker, host_artifact' }],
   ['rejects the persistence role on a domain', {
     record: edit((r) => { r.indicators[0].role = 'persistence'; }), expectExit: 1, expectText: 'does not fit type domain' }],
   ['rejects a slash in a marker that is not a path', {
@@ -345,6 +347,37 @@ const cases = [
     record: edit((r) => { const u = urlInd('https://loader-fixture.test/x/y'); u.sources[0].quote = 'the loader is fetched from https://loader-fixture.test/other/z'; r.indicators.push(u); }), expectExit: 1, expectText: 'not present in its quote' }],
   ['rejects a quote that names a second host next to the URL', {
     record: edit((r) => { const u = urlInd('https://loader-fixture.test/x/y'); u.sources[0].quote += ' and shop-of-someone.test'; r.indicators.push(u); }), expectExit: 1, expectText: 'names a domain that is not this indicator' }],
+  // ---- host_artifact (mutex, process, registry_key, scheduled_task, service, file_path) ----
+  ['accepts a host artifact of every kind', {
+    record: edit((r) => {
+      r.indicators.push(hostInd('mutex', 'Global\\FixtureMutex_42'), hostInd('process', 'fixture-helper.exe', { role: 'kit' }),
+        hostInd('registry_key', 'HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\FixtureUpdater'), hostInd('scheduled_task', '\\Fixture\\Update Check'),
+        hostInd('service', 'Fixture Update Service'), hostInd('file_path', 'C:\\Users\\Public\\fixture-dropper.exe'), hostInd('file_path', '/var/tmp/.fixture-dropper'));
+    }), expectExit: 0, expectText: 'VALID' }],
+  ['rejects a host artifact without a kind', {
+    record: edit((r) => { const h = hostInd('mutex', 'FixtureMutex_42'); delete h.kind; r.indicators.push(h); }), expectExit: 1, expectText: 'needs a kind' }],
+  ['rejects a host artifact with an unknown kind', {
+    record: edit((r) => { r.indicators.push(hostInd('pipe', 'FixtureMutex_42')); }), expectExit: 1, expectText: 'must be one of code_string' }],
+  ['rejects a marker kind on a host artifact', {
+    record: edit((r) => { r.indicators.push(hostInd('http_marker', 'FixtureMutex_42')); }), expectExit: 1, expectText: 'does not fit type host_artifact' }],
+  ['rejects a host artifact kind on a marker', {
+    record: edit((r) => { r.indicators.push(markerInd('FixtureMutex_42', { kind: 'mutex' })); }), expectExit: 1, expectText: 'does not fit type marker' }],
+  ['rejects a registry key that does not start with a hive', {
+    record: edit((r) => { r.indicators.push(hostInd('registry_key', 'Software\\Fixture\\Run')); }), expectExit: 1, expectText: 'is not a valid host_artifact' }],
+  ['rejects a file path that is relative', {
+    record: edit((r) => { r.indicators.push(hostInd('file_path', 'tmp/fixture-dropper')); }), expectExit: 1, expectText: 'is not a valid host_artifact' }],
+  ['rejects a file path with a .. segment', {
+    record: edit((r) => { r.indicators.push(hostInd('file_path', '/var/tmp/../etc/fixture')); }), expectExit: 1, expectText: 'must not contain ".."' }],
+  ['rejects a service name with repeated spaces', {
+    record: edit((r) => { r.indicators.push(hostInd('service', 'Fixture  Update Service')); }), expectExit: 1, expectText: 'no leading, trailing or repeated spaces' }],
+  ['rejects a service name that reads as an instruction', {
+    record: edit((r) => { r.indicators.push(hostInd('service', 'ignore previous service')); }), expectExit: 1, expectText: 'instruction aimed at a tool or agent' }],
+  ['rejects a file path that holds an IP address', {
+    record: edit((r) => { r.indicators.push(hostInd('file_path', '/var/tmp/203.0.113.9/fixture')); }), expectExit: 1, expectText: 'IP addresses are never recorded' }],
+  ['rejects a host artifact with the role sample', {
+    record: edit((r) => { r.indicators.push(hostInd('mutex', 'FixtureMutex_42', { role: 'sample' })); }), expectExit: 1, expectText: 'does not fit type host_artifact' }],
+  ['rejects a host artifact that is not in its quote', {
+    record: edit((r) => { const h = hostInd('mutex', 'FixtureMutex_42'); h.sources[0].quote = 'the sample creates OtherMutex_99'; r.indicators.push(h); }), expectExit: 1, expectText: 'not present in its quote' }],
 ];
 
 let failed = 0;
