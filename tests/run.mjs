@@ -122,6 +122,21 @@ const cases = [
   ['rejects a malformed valid_until', {
     record: edit((r) => { r.indicators[0].valid_until = 'next year'; }),
     expectExit: 1, expectText: 'does not match pattern' }],
+  ['accepts survives_file_restore unknown without a source', {
+    record: edit((r) => { r.survives_file_restore = { value: 'unknown', note: 'No public source says.' }; }),
+    expectExit: 0, expectText: 'VALID' }],
+  ['accepts survives_file_restore true with a source that is a reference', {
+    record: edit((r) => { r.survives_file_restore = { value: true, note: 'The report says the code is stored in the database.', source: r.references[0].url }; }),
+    expectExit: 0, expectText: 'VALID' }],
+  ['rejects survives_file_restore false without a source', {
+    record: edit((r) => { r.survives_file_restore = { value: false, note: 'Files only, according to nobody.' }; }),
+    expectExit: 1, expectText: 'needs a source URL' }],
+  ['rejects survives_file_restore with a source that is not a reference', {
+    record: edit((r) => { r.survives_file_restore = { value: true, note: 'Stored in the database.', source: 'https://elsewhere.test/post' }; }),
+    expectExit: 1, expectText: 'must be the URL of one of the references' }],
+  ['rejects an invalid survives_file_restore value', {
+    record: edit((r) => { r.survives_file_restore = { value: 'maybe', note: 'Unclear at best.' }; }),
+    expectExit: 1, expectText: 'must be one of' }],
   ['rejects a sample hash with role key', {
     record: edit((r) => { r.indicators.push({ ...keyInd('c'.repeat(64)), type: 'sha256' }); }),
     expectExit: 1, expectText: 'does not fit type sha256' }],

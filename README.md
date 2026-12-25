@@ -22,6 +22,7 @@ This database collects those facts in one machine-readable place, with a source 
 
 ## What is not in it
 - Victim sites, popular sites, shared services, CDNs, analytics, cloud or public RPC providers, domains we cannot resolve to an attacker role, and domains where sources disagree. When in doubt, it is held back.
+- Public RPC endpoints and other shared nodes. Contract and wallet addresses are a separate indicator type (`eth_address`), so only the attacker's own address is listed and a shared node is never blocked by mistake. See `CONTRIBUTING.md`.
 - Lists of infected sites. Names of vendors or customers.
 - Details of unpatched vulnerabilities. Report those to the vendor first.
 - Copied report text. We link and credit.
@@ -99,7 +100,7 @@ node tools/build-site.mjs               # build the website into _site/
 | rule pack (release asset `cairnwatch-rules.json`) | JSON regular-expression rules, severity from confidence | Scanners |
 
 Standard vocabularies used inside the records: MITRE ATT&CK technique ids (`attack`), TLP 2.0 (`tlp`, always CLEAR), ISO 8601 dates.
-Known gaps: STIX has no object type for smart-contract addresses or code markers, so they use the custom types `x-cairnwatch-eth-address` and `x-cairnwatch-code-marker`; MISP gets them as `text` and `pattern-in-file` attributes. RSA key hashes use `x-cairnwatch-key-sha256` in STIX and a `text` attribute in MISP. In the rule pack a key hash is a plain pattern, for scanners that compute key hashes. Our extra campaign fields travel in a STIX property extension.
+Known gaps: STIX has no object type for smart-contract addresses or code markers, so they use the custom types `x-cairnwatch-eth-address` and `x-cairnwatch-code-marker`; MISP gets them as `text` and `pattern-in-file` attributes. RSA key hashes use `x-cairnwatch-key-sha256` in STIX and a `text` attribute in MISP. In the rule pack a key hash is a plain pattern, for scanners that compute key hashes. Our extra campaign fields (platforms, steps, `survives_file_restore`) travel in a STIX property extension.
 
 The static TAXII layout has no server. Query filters (`match[]`, `added_after`, `limit`) have no effect, so a client always receives the whole collection, and GitHub Pages sends `application/json` instead of `application/taxii+json;version=2.1`. A client that checks the media type strictly will refuse it. It has not been tested against Microsoft Sentinel or OpenCTI. For those, the fallback is the STIX bundle (`cairnwatch-stix-2.1.json` in the release) or the CSV files, which Sentinel reads as a watchlist.
 

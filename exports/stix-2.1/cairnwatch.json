@@ -35,7 +35,7 @@
    "modified": "2026-12-23T00:00:00.000Z",
    "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
    "name": "Cairnwatch campaign details",
-   "description": "Platforms affected, plain check steps and fix steps for site owners.",
+   "description": "Platforms affected, plain check steps and fix steps for site owners, and whether the code survives a file restore (true, false or unknown).",
    "schema": "https://github.com/ksharlandjiev/cairnwatch/blob/main/schema/campaign.schema.json",
    "version": "1.0.0",
    "extension_types": [
@@ -102,7 +102,9 @@
       "Check templates, theme settings and custom HTML fields in the admin area and the database for the same code.",
       "If the checkout was affected, tell your payment provider and acquirer, and treat card data entered during the exposure window as exposed.",
       "Check again after 24 hours and watch the access log for new requests to files you did not deploy."
-     ]
+     ],
+     "survives_file_restore": "unknown",
+     "survives_file_restore_note": "No public source in this record says. Check the database and any external script settings as well as the files."
     }
    }
   },
@@ -1605,7 +1607,9 @@
       "Check templates, theme settings and custom HTML fields in the admin area and the database for the same code.",
       "If the checkout was affected, tell your payment provider and acquirer, and treat card data entered during the exposure window as exposed.",
       "Check again after 24 hours and watch the access log for new requests to files you did not deploy."
-     ]
+     ],
+     "survives_file_restore": "unknown",
+     "survives_file_restore_note": "No public source in this record says. Check the database and any external script settings as well as the files."
     }
    }
   },
@@ -1852,7 +1856,9 @@
       "Check templates, theme settings and custom HTML fields in the admin area and the database for the same code.",
       "If the checkout was affected, tell your payment provider and acquirer, and treat card data entered during the exposure window as exposed.",
       "Check again after 24 hours and watch the access log for new requests to files you did not deploy."
-     ]
+     ],
+     "survives_file_restore": "unknown",
+     "survives_file_restore_note": "No public source in this record says. Check the database and any external script settings as well as the files."
     }
    }
   },
@@ -2199,7 +2205,9 @@
       "Check templates, theme settings and custom HTML fields in the admin area and the database for the same code.",
       "If the checkout was affected, tell your payment provider and acquirer, and treat card data entered during the exposure window as exposed.",
       "Check again after 24 hours and watch the access log for new requests to files you did not deploy."
-     ]
+     ],
+     "survives_file_restore": "unknown",
+     "survives_file_restore_note": "No public source in this record says. Check the database and any external script settings as well as the files."
     }
    }
   },
@@ -2519,7 +2527,9 @@
       "Check templates, theme settings and custom HTML fields in the admin area and the database for the same code.",
       "If the checkout was affected, tell your payment provider and acquirer, and treat card data entered during the exposure window as exposed.",
       "Check again after 24 hours and watch the access log for new requests to files you did not deploy."
-     ]
+     ],
+     "survives_file_restore": "unknown",
+     "survives_file_restore_note": "No public source in this record says. Check the database and any external script settings as well as the files."
     }
    }
   },
@@ -2676,7 +2686,9 @@
       "Add Subresource Integrity to static scripts where the vendor allows it, and name script and connection hosts precisely in the Content Security Policy.",
       "Block WebRTC on payment pages that do not need it, using the Content Security Policy where the browser supports it.",
       "Tell your payment provider and follow their incident process if cards may have been exposed."
-     ]
+     ],
+     "survives_file_restore": "unknown",
+     "survives_file_restore_note": "No public source in this record says. Check the database and any external script settings as well as the files."
     }
    }
   },
@@ -8983,7 +8995,9 @@
       "Pin scripts to an exact version or commit with Subresource Integrity, and remove references to unreviewed code-hosting paths.",
       "Enforce a Content Security Policy that blocks string evaluation and inline event handlers, and restricts WebRTC on payment pages.",
       "Tell your payment provider and follow their incident process if cards may have been exposed."
-     ]
+     ],
+     "survives_file_restore": "unknown",
+     "survives_file_restore_note": "No public source in this record says. Check the database and any external script settings as well as the files."
     }
    }
   },

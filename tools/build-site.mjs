@@ -80,6 +80,7 @@ ${live.map((c) => `<tr><td class="mono"><a href="campaigns/${esc(c.id)}.html">${
 ${c.aliases?.length ? `<p class="muted">Also known as: ${esc(c.aliases.join(', '))}</p>` : ''}
 <p><b>Platforms:</b> ${esc(c.platforms.join(', '))}. <b>Entry:</b> ${esc(c.entry_vector)}</p>
 ${c.attack?.length ? `<p><b>MITRE ATT&amp;CK:</b> ${c.attack.map((a) => `<a href="https://attack.mitre.org/techniques/${esc(a.id.replace('.', '/'))}/">${esc(a.id)}</a> ${esc(a.name)}`).join('; ')}</p>` : ''}
+<p><b>Survives a file restore:</b> ${esc({ true: 'yes', false: 'no' }[String(c.survives_file_restore?.value)] ?? 'unknown')}. ${esc(c.survives_file_restore?.note ?? 'No public source in this record says. Check the database and any external script settings as well as the files.')}${c.survives_file_restore?.source ? ` <a href="${esc(c.survives_file_restore.source)}">Source</a>` : ''}</p>
 <h2>Check your site</h2>${list(c.check_steps)}
 <h2>Fix it</h2>${list(c.fix_steps)}
 ${c.detection_hints?.length ? `<h2>What it looks like</h2>${list(c.detection_hints)}` : ''}

@@ -139,6 +139,14 @@ for (const { file, data: c } of campaigns) {
     if (r.url) { try { if (new URL(r.url).protocol !== 'https:') err(file, `references[${i}].url must be https`); } catch { err(file, `references[${i}].url is not a valid URL`); } }
     else warn(file, `references[${i}]: url is null; add the URL`);
   });
+  if (c.survives_file_restore) {
+    const sr = c.survives_file_restore;
+    for (const e of scanString(sr.note, { kind: 'text', allowDomain: isAllowlisted })) err(file, `survives_file_restore.note: ${e}`);
+    if (sr.value !== 'unknown') {
+      if (!sr.source) err(file, `survives_file_restore: "${sr.value}" needs a source URL; use "unknown" when no public source says`);
+      else if (!c.references.some((r) => r.url === sr.source)) err(file, 'survives_file_restore.source must be the URL of one of the references');
+    }
+  }
   let hasCritical = false;
   c.indicators.forEach((ind, i) => {
     const label = `indicators[${i}] ${ind.type}:${ind.value}`;

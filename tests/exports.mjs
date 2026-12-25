@@ -151,4 +151,29 @@ t('static TAXII 2.1: discovery, API root, collections, manifest and objects agre
   for (const p of Object.keys(f).filter((x) => x.endsWith('index.json'))) assert.equal(f[p], f[p.replace(/json$/, 'html')], 'trailing-slash copy matches');
   assert.equal(Object.keys(f).length, 12);
 });
+// ---- survives_file_restore ----
+t('every campaign states survives_file_restore, and true or false always has a source from its references', () => {
+  for (const c of campaigns) {
+    const sr = c.survives_file_restore;
+    assert.ok(sr && [true, false, 'unknown'].includes(sr.value), c.id);
+    if (sr.value !== 'unknown') assert.ok(c.references.some((r) => r.url === sr.source), c.id);
+  }
+});
+t('the campaign page and the STIX extension carry survives_file_restore', () => {
+  const c = { ...campaigns[0], survives_file_restore: { value: true, note: 'The loader sits in a database setting.', source: campaigns[0].references[0].url } };
+  const html = buildSite([c])[`campaigns/${c.id}.html`];
+  assert.ok(html.includes('Survives a file restore:</b> yes. The loader sits in a database setting.'));
+  assert.ok(buildSite([{ ...c, survives_file_restore: undefined }])[`campaigns/${c.id}.html`].includes('Survives a file restore:</b> unknown.'));
+  const ext = Object.values(buildStix([c]).objects.find((o) => o.type === 'campaign').extensions)[0];
+  assert.equal(ext.survives_file_restore, true);
+  assert.equal(ext.survives_file_restore_note, 'The loader sits in a database setting.');
+});
+t('the OpenCart guide shows the same survives_file_restore answer as each OpenCart campaign record', () => {
+  const guide = fs.readFileSync(path.join(ROOT, 'guides', 'opencart-check-and-fix.md'), 'utf8');
+  for (const c of campaigns.filter((x) => x.platforms.includes('opencart') && guide.includes(`\`${x.id}\``))) {
+    const word = { true: 'yes', false: 'no' }[String(c.survives_file_restore.value)] ?? 'unknown';
+    const line = guide.split('\n').find((l) => l.startsWith(`- \`${c.id}\``));
+    assert.ok(line && line.includes(`Survives a file restore: ${word}.`), c.id);
+  }
+});
 console.log(`all ${n} export and site tests passed`);

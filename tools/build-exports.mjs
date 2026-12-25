@@ -42,7 +42,7 @@ const IDENTITY_ID = `identity--${uuid5('identity:cairnwatch')}`;
 const EXT_ID = `extension-definition--${uuid5('extension:cairnwatch-campaign:1')}`;
 const EXTENSION = {
   type: 'extension-definition', spec_version: '2.1', id: EXT_ID, created: '2026-12-23T00:00:00.000Z', modified: '2026-12-23T00:00:00.000Z',
-  created_by_ref: IDENTITY_ID, name: 'Cairnwatch campaign details', description: 'Platforms affected, plain check steps and fix steps for site owners.',
+  created_by_ref: IDENTITY_ID, name: 'Cairnwatch campaign details', description: 'Platforms affected, plain check steps and fix steps for site owners, and whether the code survives a file restore (true, false or unknown).',
   schema: `${PROJECT_URL}/blob/main/schema/campaign.schema.json`, version: '1.0.0', extension_types: ['property-extension'], object_marking_refs: [TLP.id],
 };
 
@@ -79,7 +79,7 @@ export function buildStix(campaigns, removals = []) {
       ...(c.first_seen ? { first_seen: ts(c.first_seen.length === 7 ? `${c.first_seen}-01` : c.first_seen) } : {}),
       ...(c.last_seen ? { last_seen: ts(c.last_seen.length === 7 ? `${c.last_seen}-01` : c.last_seen) } : {}),
       external_references: [{ source_name: 'cairnwatch', external_id: c.id, url: `${PROJECT_URL}/blob/main/campaigns/${c.id}.json` }, ...c.references.map((r) => ({ source_name: r.publisher, ...(r.url ? { url: r.url } : {}) }))],
-      extensions: { [EXT_ID]: { extension_type: 'property-extension', platforms: c.platforms, check_steps: c.check_steps, fix_steps: c.fix_steps } },
+      extensions: { [EXT_ID]: { extension_type: 'property-extension', platforms: c.platforms, check_steps: c.check_steps, fix_steps: c.fix_steps, ...(c.survives_file_restore ? { survives_file_restore: c.survives_file_restore.value, survives_file_restore_note: c.survives_file_restore.note } : {}) } },
     });
     for (const a of c.attack ?? []) {
       const aid = `attack-pattern--${uuid5(`attack:${a.id}`)}`;
