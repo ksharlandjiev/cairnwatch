@@ -365,4 +365,11 @@ t('the OpenCart guide shows the same survives_file_restore answer as each OpenCa
     assert.ok(line && line.includes(`Survives a file restore: ${word}.`), c.id);
   }
 });
+t('the site lists the detection packs and blocklist as links only, when there are any', () => {
+  assert.ok(!('exports.html' in buildSite(campaigns)));
+  const site = buildSite(campaigns, [], removals, ['detections/sigma/a.yml', 'blocklist/<x>.txt']);
+  assert.ok(site['exports.html'].includes('href="https://github.com/ksharlandjiev/cairnwatch/blob/main/exports/detections/sigma/a.yml"'));
+  assert.ok(site['exports.html'].includes('blocklist/&lt;x&gt;.txt') && !site['exports.html'].includes('<x>'));
+  assert.ok(site['index.html'].includes('href="exports.html"'));
+});
 console.log(`all ${n} export and site tests passed`);
