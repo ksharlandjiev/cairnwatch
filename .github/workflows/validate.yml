@@ -33,6 +33,8 @@ jobs:
         run: node tests/exports.mjs
       - name: Detection pack and blocklist tests
         run: node tests/exports-detections.mjs
+      - name: Connector example tests (dry run, fake HTTP, no network)
+        run: node tests/connectors.mjs
       - name: STIX attack-pattern and relationship tests
         run: node tests/exports-stix.mjs
       - name: All indicator types and optional fields (fixture)
