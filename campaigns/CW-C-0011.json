@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "id": "CW-C-0011",
+  "name": "Fake hosting-control WordPress plugin with a must-use copy, remote SEO spam and a page-publishing backdoor",
+  "aliases": [
+    "WP SiteGround Control"
+  ],
+  "summary": "A fake plugin that claims to fetch hosting plugin updates sits in the plugins folder and copies itself into the must-use plugins folder, so deactivating it does not stop it. It asks a remote server which links, pages or redirects to show visitors, hides itself in plugin lists, and publishes pages for anyone who sends a hard-coded secret. A password change does not remove it.",
+  "impact": [
+    "seo_spam",
+    "redirect",
+    "backdoor"
+  ],
+  "first_seen": "2026-10",
+  "last_seen": null,
+  "platforms": [
+    "wordpress"
+  ],
+  "attack": [
+    {
+      "id": "T1505",
+      "name": "Server Software Component"
+    }
+  ],
+  "entry_vector": "Not established. Routes to investigate include compromised administrator accounts, exposed hosting or file-transfer access, and flaws that allow file writes.",
+  "indicators": [
+    {
+      "type": "domain",
+      "value": "boston-hub.com",
+      "role": "attacker_infra",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "CleanTalk",
+          "url": "https://research.cleantalk.org/wp-siteground-control-malware/",
+          "retrieved": "2026-12-25",
+          "quote": "boston-hub[.]com"
+        }
+      ]
+    },
+    {
+      "type": "marker",
+      "value": "WP_SiteGround_Control",
+      "role": "kit",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "CleanTalk",
+          "url": "https://research.cleantalk.org/wp-siteground-control-malware/",
+          "retrieved": "2026-12-25",
+          "quote": "WP_SiteGround_Control"
+        }
+      ]
+    },
+    {
+      "type": "marker",
+      "value": "lf_sync_mu_plugin_copy",
+      "role": "kit",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "CleanTalk",
+          "url": "https://research.cleantalk.org/wp-siteground-control-malware/",
+          "retrieved": "2026-12-25",
+          "quote": "lf_sync_mu_plugin_copy"
+        }
+      ]
+    },
+    {
+      "type": "marker",
+      "value": "cache:bb4ca49b39",
+      "role": "kit",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "CleanTalk",
+          "url": "https://research.cleantalk.org/wp-siteground-control-malware/",
+          "retrieved": "2026-12-25",
+          "quote": "cache:bb4ca49b39"
+        }
+      ]
+    },
+    {
+      "type": "marker",
+      "value": "CURLOPT_LF_TEST",
+      "role": "kit",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "CleanTalk",
+          "url": "https://research.cleantalk.org/wp-siteground-control-malware/",
+          "retrieved": "2026-12-25",
+          "quote": "CURLOPT_LF_TEST"
+        }
+      ]
+    },
+    {
+      "type": "sha256",
+      "value": "2c76a9fecb2d29a3e74f102708ee682ae7ec429575c5d470b8a490da7e69a674",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "CleanTalk",
+          "url": "https://research.cleantalk.org/wp-siteground-control-malware/",
+          "retrieved": "2026-12-25",
+          "quote": "2c76a9fecb2d29a3e74f102708ee682ae7ec429575c5d470b8a490da7e69a674"
+        }
+      ]
+    }
+  ],
+  "detection_hints": [
+    "Two copies of a file named wp-siteground-control.php, one in the plugins folder and one in the must-use plugins folder.",
+    "A plugin or must-use entry that claims to fetch hosting plugin updates and does not come from the provider's official catalogue.",
+    "Output that depends on the visitor: links placed thousands of pixels off screen, replaced pages or redirects that a signed-in check does not show.",
+    "Pages published without a matching administrator login, with a marker comment and a metadata key named _sys_marker.",
+    "A cookie named http2_session_id that switches off most of the front-end behaviour."
+  ],
+  "check_steps": [
+    "Ask the host to list both plugin folders read-only, or list them through an existing file manager or SFTP session.",
+    "Compare unfamiliar components with the provider's official plugin catalogue and with clean copies of your own releases.",
+    "Check posts, pages, metadata, administrators and scheduled tasks, not only files.",
+    "Check inner pages while signed out, not only the home page."
+  ],
+  "fix_steps": [
+    "Contain the site first, and revoke known compromised accounts and sessions from a clean device.",
+    "Quarantine both copies together so the regular copy cannot recreate the must-use copy.",
+    "After removal, replace WordPress, hosting and file-transfer credentials and rotate the WordPress keys and salts.",
+    "Find how the file arrived: administrator accounts, upload events, hosting access logs and file-write rights.",
+    "Repeat the file and database checks over the following days."
+  ],
+  "references": [
+    {
+      "publisher": "CleanTalk",
+      "url": "https://research.cleantalk.org/wp-siteground-control-malware/",
+      "published": "2026-11-11",
+      "retrieved": "2026-12-25"
+    }
+  ],
+  "status": "watch",
+  "tlp": "CLEAR",
+  "survives_file_restore": {
+    "value": true,
+    "note": "Pages that the backdoor publishes are stored in the database, and the regular copy recreates the must-use copy. A file restore that leaves either behind brings it back.",
+    "source": "https://research.cleantalk.org/wp-siteground-control-malware/"
+  }
+}

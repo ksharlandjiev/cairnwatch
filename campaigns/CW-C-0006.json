@@ -82,13 +82,19 @@
       "type": "domain",
       "value": "northbridgeads.com",
       "role": "attacker_infra",
-      "confidence_level": "watch",
+      "confidence_level": "critical",
       "sources": [
         {
           "publisher": "Sansec",
           "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
           "retrieved": "2026-12-24",
           "quote": "northbridgeads.com"
+        },
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/",
+          "retrieved": "2026-12-25",
+          "quote": "northbridgeads[.]com"
         }
       ]
     },
@@ -96,13 +102,19 @@
       "type": "domain",
       "value": "selusogrowh.com",
       "role": "attacker_infra",
-      "confidence_level": "watch",
+      "confidence_level": "critical",
       "sources": [
         {
           "publisher": "Sansec",
           "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
           "retrieved": "2026-12-24",
           "quote": "selusogrowh.com"
+        },
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+          "retrieved": "2026-12-25",
+          "quote": "selusogrowh[.]com"
         }
       ]
     },
@@ -110,13 +122,19 @@
       "type": "domain",
       "value": "hgnklghtu.top",
       "role": "attacker_infra",
-      "confidence_level": "watch",
+      "confidence_level": "critical",
       "sources": [
         {
           "publisher": "Sansec",
           "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
           "retrieved": "2026-12-24",
           "quote": "hgnklghtu.top"
+        },
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/",
+          "retrieved": "2026-12-25",
+          "quote": "hgnklghtu[.]top"
         }
       ]
     },
@@ -124,13 +142,19 @@
       "type": "domain",
       "value": "libgyjka.top",
       "role": "attacker_infra",
-      "confidence_level": "watch",
+      "confidence_level": "critical",
       "sources": [
         {
           "publisher": "Sansec",
           "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
           "retrieved": "2026-12-24",
           "quote": "libgyjka.top"
+        },
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/",
+          "retrieved": "2026-12-25",
+          "quote": "libgyjka[.]top"
         }
       ]
     },
@@ -138,13 +162,19 @@
       "type": "domain",
       "value": "liveghotbfg.top",
       "role": "attacker_infra",
-      "confidence_level": "watch",
+      "confidence_level": "critical",
       "sources": [
         {
           "publisher": "Sansec",
           "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
           "retrieved": "2026-12-24",
           "quote": "liveghotbfg.top"
+        },
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/",
+          "retrieved": "2026-12-25",
+          "quote": "liveghotbfg[.]top"
         }
       ]
     },
@@ -171,6 +201,12 @@
           "url": "https://www.reflectiz.com/blog/userway-widget-compromised-webrtc-skimmer/",
           "retrieved": "2026-12-24",
           "quote": "The payload also connects to bigbullmarketing.com, a live attacker server that the loaders in that investigation contact as well."
+        },
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/",
+          "retrieved": "2026-12-25",
+          "quote": "bigbullmarketing[.]com"
         }
       ]
     },
@@ -178,13 +214,19 @@
       "type": "domain",
       "value": "balrim.com",
       "role": "attacker_infra",
-      "confidence_level": "watch",
+      "confidence_level": "critical",
       "sources": [
         {
           "publisher": "Sansec",
           "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
           "retrieved": "2026-12-24",
           "quote": "balrim.com"
+        },
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+          "retrieved": "2026-12-25",
+          "quote": "balrim[.]com"
         }
       ]
     },
@@ -444,13 +486,19 @@
       "type": "domain",
       "value": "gizade.com",
       "role": "attacker_infra",
-      "confidence_level": "watch",
+      "confidence_level": "critical",
       "sources": [
         {
           "publisher": "Sansec",
           "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
           "retrieved": "2026-12-24",
           "quote": "gizade.com"
+        },
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+          "retrieved": "2026-12-25",
+          "quote": "gizade[.]com"
         }
       ]
     },
@@ -710,13 +758,19 @@
       "type": "domain",
       "value": "kumrek.com",
       "role": "attacker_infra",
-      "confidence_level": "watch",
+      "confidence_level": "critical",
       "sources": [
         {
           "publisher": "Sansec",
           "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
           "retrieved": "2026-12-24",
           "quote": "kumrek.com"
+        },
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+          "retrieved": "2026-12-25",
+          "quote": "kumrek[.]com"
         }
       ]
     },
@@ -780,13 +834,19 @@
       "type": "domain",
       "value": "nakuwu.com",
       "role": "attacker_infra",
-      "confidence_level": "watch",
+      "confidence_level": "critical",
       "sources": [
         {
           "publisher": "Sansec",
           "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
           "retrieved": "2026-12-24",
           "quote": "nakuwu.com"
+        },
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+          "retrieved": "2026-12-25",
+          "quote": "nakuwu[.]com"
         }
       ]
     },
@@ -794,13 +854,19 @@
       "type": "domain",
       "value": "ninzov.com",
       "role": "attacker_infra",
-      "confidence_level": "watch",
+      "confidence_level": "critical",
       "sources": [
         {
           "publisher": "Sansec",
           "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
           "retrieved": "2026-12-24",
           "quote": "ninzov.com"
+        },
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+          "retrieved": "2026-12-25",
+          "quote": "ninzov[.]com"
         }
       ]
     },
@@ -850,13 +916,19 @@
       "type": "domain",
       "value": "penkoc.com",
       "role": "attacker_infra",
-      "confidence_level": "watch",
+      "confidence_level": "critical",
       "sources": [
         {
           "publisher": "Sansec",
           "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
           "retrieved": "2026-12-24",
           "quote": "penkoc.com"
+        },
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+          "retrieved": "2026-12-25",
+          "quote": "penkoc[.]com"
         }
       ]
     },
@@ -926,13 +998,19 @@
       "type": "domain",
       "value": "qjvuxi.com",
       "role": "attacker_infra",
-      "confidence_level": "watch",
+      "confidence_level": "critical",
       "sources": [
         {
           "publisher": "Sansec",
           "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
           "retrieved": "2026-12-24",
           "quote": "qjvuxi.com"
+        },
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+          "retrieved": "2026-12-25",
+          "quote": "qjvuxi[.]com"
         }
       ]
     },
@@ -982,13 +1060,19 @@
       "type": "domain",
       "value": "qzmxui.com",
       "role": "attacker_infra",
-      "confidence_level": "watch",
+      "confidence_level": "critical",
       "sources": [
         {
           "publisher": "Sansec",
           "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
           "retrieved": "2026-12-24",
           "quote": "qzmxui.com"
+        },
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+          "retrieved": "2026-12-25",
+          "quote": "qzmxui[.]com"
         }
       ]
     },
@@ -1024,13 +1108,19 @@
       "type": "domain",
       "value": "rafuhu.com",
       "role": "attacker_infra",
-      "confidence_level": "watch",
+      "confidence_level": "critical",
       "sources": [
         {
           "publisher": "Sansec",
           "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
           "retrieved": "2026-12-24",
           "quote": "rafuhu.com"
+        },
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+          "retrieved": "2026-12-25",
+          "quote": "rafuhu[.]com"
         }
       ]
     },
@@ -1052,13 +1142,19 @@
       "type": "domain",
       "value": "rimefo.com",
       "role": "attacker_infra",
-      "confidence_level": "watch",
+      "confidence_level": "critical",
       "sources": [
         {
           "publisher": "Sansec",
           "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
           "retrieved": "2026-12-24",
           "quote": "rimefo.com"
+        },
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+          "retrieved": "2026-12-25",
+          "quote": "rimefo[.]com"
         }
       ]
     },
@@ -1136,13 +1232,19 @@
       "type": "domain",
       "value": "sohetw.com",
       "role": "attacker_infra",
-      "confidence_level": "watch",
+      "confidence_level": "critical",
       "sources": [
         {
           "publisher": "Sansec",
           "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
           "retrieved": "2026-12-24",
           "quote": "sohetw.com"
+        },
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+          "retrieved": "2026-12-25",
+          "quote": "sohetw[.]com"
         }
       ]
     },
@@ -1206,13 +1308,19 @@
       "type": "domain",
       "value": "tasore.com",
       "role": "attacker_infra",
-      "confidence_level": "watch",
+      "confidence_level": "critical",
       "sources": [
         {
           "publisher": "Sansec",
           "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
           "retrieved": "2026-12-24",
           "quote": "tasore.com"
+        },
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+          "retrieved": "2026-12-25",
+          "quote": "tasore[.]com"
         }
       ]
     },
@@ -1268,13 +1376,19 @@
       "type": "domain",
       "value": "varece.com",
       "role": "attacker_infra",
-      "confidence_level": "watch",
+      "confidence_level": "critical",
       "sources": [
         {
           "publisher": "Sansec",
           "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
           "retrieved": "2026-12-24",
           "quote": "varece.com"
+        },
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+          "retrieved": "2026-12-25",
+          "quote": "varece[.]com"
         }
       ]
     },
@@ -1422,13 +1536,19 @@
       "type": "domain",
       "value": "woriha.com",
       "role": "attacker_infra",
-      "confidence_level": "watch",
+      "confidence_level": "critical",
       "sources": [
         {
           "publisher": "Sansec",
           "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
           "retrieved": "2026-12-24",
           "quote": "woriha.com"
+        },
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+          "retrieved": "2026-12-25",
+          "quote": "woriha[.]com"
         }
       ]
     },
@@ -1436,13 +1556,19 @@
       "type": "domain",
       "value": "woshib.com",
       "role": "attacker_infra",
-      "confidence_level": "watch",
+      "confidence_level": "critical",
       "sources": [
         {
           "publisher": "Sansec",
           "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
           "retrieved": "2026-12-24",
           "quote": "woshib.com"
+        },
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+          "retrieved": "2026-12-25",
+          "quote": "woshib[.]com"
         }
       ]
     },
@@ -1492,13 +1618,19 @@
       "type": "domain",
       "value": "wxqzav.com",
       "role": "attacker_infra",
-      "confidence_level": "watch",
+      "confidence_level": "critical",
       "sources": [
         {
           "publisher": "Sansec",
           "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
           "retrieved": "2026-12-24",
           "quote": "wxqzav.com"
+        },
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+          "retrieved": "2026-12-25",
+          "quote": "wxqzav[.]com"
         }
       ]
     },
@@ -1632,13 +1764,19 @@
       "type": "domain",
       "value": "yegeca.com",
       "role": "attacker_infra",
-      "confidence_level": "watch",
+      "confidence_level": "critical",
       "sources": [
         {
           "publisher": "Sansec",
           "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
           "retrieved": "2026-12-24",
           "quote": "yegeca.com"
+        },
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+          "retrieved": "2026-12-25",
+          "quote": "yegeca[.]com"
         }
       ]
     },
@@ -1646,13 +1784,19 @@
       "type": "domain",
       "value": "yomvul.com",
       "role": "attacker_infra",
-      "confidence_level": "watch",
+      "confidence_level": "critical",
       "sources": [
         {
           "publisher": "Sansec",
           "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
           "retrieved": "2026-12-24",
           "quote": "yomvul.com"
+        },
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+          "retrieved": "2026-12-25",
+          "quote": "yomvul[.]com"
         }
       ]
     },
@@ -1674,13 +1818,19 @@
       "type": "domain",
       "value": "yuklac.com",
       "role": "attacker_infra",
-      "confidence_level": "watch",
+      "confidence_level": "critical",
       "sources": [
         {
           "publisher": "Sansec",
           "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
           "retrieved": "2026-12-24",
           "quote": "yuklac.com"
+        },
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+          "retrieved": "2026-12-25",
+          "quote": "yuklac[.]com"
         }
       ]
     },
@@ -1716,13 +1866,19 @@
       "type": "domain",
       "value": "zjxwqa.com",
       "role": "attacker_infra",
-      "confidence_level": "watch",
+      "confidence_level": "critical",
       "sources": [
         {
           "publisher": "Sansec",
           "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
           "retrieved": "2026-12-24",
           "quote": "zjxwqa.com"
+        },
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+          "retrieved": "2026-12-25",
+          "quote": "zjxwqa[.]com"
         }
       ]
     },
@@ -1786,13 +1942,19 @@
       "type": "domain",
       "value": "donorprefect.net",
       "role": "attacker_infra",
-      "confidence_level": "watch",
+      "confidence_level": "critical",
       "sources": [
         {
           "publisher": "Sansec",
           "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
           "retrieved": "2026-12-24",
           "quote": "donorprefect.net"
+        },
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/",
+          "retrieved": "2026-12-25",
+          "quote": "donorprefect[.]net"
         }
       ]
     },
@@ -1946,13 +2108,19 @@
       "type": "sha256",
       "value": "29dc89246a8c1037735d668a982816f4ca3524a5d24f73faa187ff5d0c610c5a",
       "role": "sample",
-      "confidence_level": "watch",
+      "confidence_level": "critical",
       "sources": [
         {
           "publisher": "Report URI",
           "url": "https://blog.report-uri.com/magecart-supply-chain-attack-userway-accessibility-widget-compromised/",
           "retrieved": "2026-12-24",
           "quote": "SHA-256 29dc89246a8c1037735d668a982816f4ca3524a5d24f73faa187ff5d0c610c5a"
+        },
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/",
+          "retrieved": "2026-12-25",
+          "quote": "29dc89246a8c1037735d668a982816f4ca3524a5d24f73faa187ff5d0c610c5a"
         }
       ]
     },
@@ -2027,6 +2195,18 @@
       "url": "https://www.reflectiz.com/blog/userway-widget-compromised-webrtc-skimmer/",
       "published": "2026-12-17",
       "retrieved": "2026-12-24"
+    },
+    {
+      "publisher": "Ohey",
+      "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+      "published": "2026-12-24",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "publisher": "Ohey",
+      "url": "https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/",
+      "published": "2026-12-19",
+      "retrieved": "2026-12-25"
     }
   ],
   "status": "confirmed",

@@ -1,21 +1,37 @@
 value,type,role,campaign,confidence_level,last_seen,valid_until,publishers,source_urls
 allyouwant.online,domain,attacker_infra,CW-C-0001,watch,,,ThreatMon,https://threatmon.io/contractskim-a-blockchain-based-magecart-skimmer-campaign-and-cpp-analysis/
 amoneg.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
+aniolyzr.com,domain,attacker_infra,CW-C-0009,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/
 ashenravenfort.top,domain,attacker_infra,CW-C-0001,critical,,,Confiant;ThreatMon,https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart;https://threatmon.io/contractskim-a-blockchain-based-magecart-skimmer-campaign-and-cpp-analysis/
-balrim.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
-bigbullmarketing.com,domain,attacker_infra,CW-C-0006,critical,,,Sansec;Report URI;Reflectiz,https://sansec.io/research/quickfetch-supply-chain-attacks;https://blog.report-uri.com/magecart-supply-chain-attack-userway-accessibility-widget-compromised/;https://www.reflectiz.com/blog/userway-widget-compromised-webrtc-skimmer/
+awscloud.live,domain,attacker_infra,CW-C-0008,critical,,,Report URI;Ohey,https://report-uri.com/threat-intel/payhijack-card-skimmer;https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/
+balrim.com,domain,attacker_infra,CW-C-0006,critical,,,Sansec;Ohey,https://sansec.io/research/quickfetch-supply-chain-attacks;https://ohey.ca/research/christmas-2026-checkout-skimmers/
+bigbullmarketing.com,domain,attacker_infra,CW-C-0006,critical,,,Sansec;Report URI;Reflectiz;Ohey,https://sansec.io/research/quickfetch-supply-chain-attacks;https://blog.report-uri.com/magecart-supply-chain-attack-userway-accessibility-widget-compromised/;https://www.reflectiz.com/blog/userway-widget-compromised-webrtc-skimmer/;https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/
 bofagu.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
+boston-hub.com,domain,attacker_infra,CW-C-0011,watch,,,CleanTalk,https://research.cleantalk.org/wp-siteground-control-malware/
+buscalibre.online,domain,attacker_infra,CW-C-0008,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/
+cdn-etix.shop,domain,attacker_infra,CW-C-0008,critical,,,Report URI;Ohey,https://report-uri.com/threat-intel/payhijack-card-skimmer;https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/
+cdn-static.ink,domain,attacker_infra,CW-C-0008,watch,,,Report URI,https://report-uri.com/threat-intel/payhijack-card-skimmer
+cdn-vevor.top,domain,attacker_infra,CW-C-0008,critical,,,Report URI;Ohey,https://report-uri.com/threat-intel/payhijack-card-skimmer;https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/
+cdnjquery.net,domain,attacker_infra,CW-C-0008,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/
+cdnjs.ink,domain,attacker_infra,CW-C-0008,critical,,,Report URI;Ohey,https://report-uri.com/threat-intel/payhijack-card-skimmer;https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/
+cdnjs.shop,domain,attacker_infra,CW-C-0008,critical,,,Report URI;Ohey,https://report-uri.com/threat-intel/payhijack-card-skimmer;https://ohey.ca/research/christmas-2026-checkout-skimmers/
 cepeje.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
+clarityws.org,domain,attacker_infra,CW-C-0010,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/
 cuxjib.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
 dadeno.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
 debubo.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
 detuwi.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
-donorprefect.net,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
+donorprefect.net,domain,attacker_infra,CW-C-0006,critical,,,Sansec;Ohey,https://sansec.io/research/quickfetch-supply-chain-attacks;https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/
 dovuwu.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
 dowoji.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
+esashop.store,domain,attacker_infra,CW-C-0008,critical,,,Report URI;Ohey,https://report-uri.com/threat-intel/payhijack-card-skimmer;https://ohey.ca/research/christmas-2026-checkout-skimmers/
+evenue.site,domain,attacker_infra,CW-C-0008,watch,,,Report URI,https://report-uri.com/threat-intel/payhijack-card-skimmer
+fastcdn.ink,domain,attacker_infra,CW-C-0008,watch,,,Report URI,https://report-uri.com/threat-intel/payhijack-card-skimmer
 feheto.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
 fizqor.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
 fogeri.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
+fontuse.com,domain,attacker_infra,CW-C-0009,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/
+foxistog.com,domain,attacker_infra,CW-C-0009,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/
 fozite.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
 frozennebularhy.top,domain,attacker_infra,CW-C-0001,critical,,,Confiant;ThreatMon,https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart;https://threatmon.io/contractskim-a-blockchain-based-magecart-skimmer-campaign-and-cpp-analysis/
 fupitu.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
@@ -25,15 +41,18 @@ gazucu.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/rese
 gehedo.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
 gfhiko.xyz,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
 gilisu.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
-gizade.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
+gizade.com,domain,attacker_infra,CW-C-0006,critical,,,Sansec;Ohey,https://sansec.io/research/quickfetch-supply-chain-attacks;https://ohey.ca/research/christmas-2026-checkout-skimmers/
 gop4y.xyz,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
+gstatic-cloud.online,domain,attacker_infra,CW-C-0008,critical,,,Report URI;Ohey,https://report-uri.com/threat-intel/payhijack-card-skimmer;https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/
 gufitu.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
 hekogu.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
-hgnklghtu.top,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
+heliumcomedy.site,domain,attacker_infra,CW-C-0008,watch,,,Report URI,https://report-uri.com/threat-intel/payhijack-card-skimmer
+hgnklghtu.top,domain,attacker_infra,CW-C-0006,critical,,,Sansec;Ohey,https://sansec.io/research/quickfetch-supply-chain-attacks;https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/
 hiwifu.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
 hoguvi.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
 huhava.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
 hxjet.pics,domain,attacker_infra,CW-C-0002,watch,,,cside,https://cside.com/blog/magecart-targeting-east-asian-e-commerce-websites-on-opencart
+imgindexer.com,domain,attacker_infra,CW-C-0010,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/
 jadoje.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
 jakeve.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
 jehowo.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
@@ -43,60 +62,85 @@ jexqiv.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/rese
 jifupe.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
 jihiha.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
 jipavu.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
+jquerycloud.ink,domain,attacker_infra,CW-C-0008,critical,,,Report URI;Ohey,https://report-uri.com/threat-intel/payhijack-card-skimmer;https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/
 jqxvaz.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
 jqzwex.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
+jscdn.shop,domain,attacker_infra,CW-C-0008,critical,,,Report URI;Ohey,https://report-uri.com/threat-intel/payhijack-card-skimmer;https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/
+jsdeliver.site,domain,attacker_infra,CW-C-0008,watch,,,Report URI,https://report-uri.com/threat-intel/payhijack-card-skimmer
 jvzxoq.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
 jzvqex.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
-kumrek.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
+kalnapolis.com,domain,attacker_infra,CW-C-0009,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/
+kumrek.com,domain,attacker_infra,CW-C-0006,critical,,,Sansec;Ohey,https://sansec.io/research/quickfetch-supply-chain-attacks;https://ohey.ca/research/christmas-2026-checkout-skimmers/
 lahgev.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
 latket.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
-libgyjka.top,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
-liveghotbfg.top,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
+lepointdevente.site,domain,attacker_infra,CW-C-0008,critical,,,Report URI;Ohey,https://report-uri.com/threat-intel/payhijack-card-skimmer;https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/
+libgyjka.top,domain,attacker_infra,CW-C-0006,critical,,,Sansec;Ohey,https://sansec.io/research/quickfetch-supply-chain-attacks;https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/
+liveghotbfg.top,domain,attacker_infra,CW-C-0006,critical,,,Sansec;Ohey,https://sansec.io/research/quickfetch-supply-chain-attacks;https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/
+magadisi.com,domain,attacker_infra,CW-C-0009,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/
+maintenancesupply.online,domain,attacker_infra,CW-C-0008,watch,,,Report URI,https://report-uri.com/threat-intel/payhijack-card-skimmer
 mankev.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
 megudu.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
 metrics-onclick.com,domain,attacker_infra,CW-C-0003,watch,,,Report URI,https://blog.report-uri.com/superpixel-the-card-skimmer-hiding-inside-your-own-jquery/
-nakuwu.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
+miccostumes.online,domain,attacker_infra,CW-C-0008,watch,,,Report URI,https://report-uri.com/threat-intel/payhijack-card-skimmer
+nakuwu.com,domain,attacker_infra,CW-C-0006,critical,,,Sansec;Ohey,https://sansec.io/research/quickfetch-supply-chain-attacks;https://ohey.ca/research/christmas-2026-checkout-skimmers/
 nightstalkerwatch.top,domain,attacker_infra,CW-C-0001,critical,,,Confiant;ThreatMon,https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart;https://threatmon.io/contractskim-a-blockchain-based-magecart-skimmer-campaign-and-cpp-analysis/
-ninzov.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
+niinjapost.com,domain,attacker_infra,CW-C-0009,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/
+ninzov.com,domain,attacker_infra,CW-C-0006,critical,,,Sansec;Ohey,https://sansec.io/research/quickfetch-supply-chain-attacks;https://ohey.ca/research/christmas-2026-checkout-skimmers/
 nipuli.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
-northbridgeads.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
+northbridgeads.com,domain,attacker_infra,CW-C-0006,critical,,,Sansec;Ohey,https://sansec.io/research/quickfetch-supply-chain-attacks;https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/
 numumo.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
 nuvuki.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
-penkoc.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
+oss-nodejs.site,domain,attacker_infra,CW-C-0008,critical,,,Report URI;Ohey,https://report-uri.com/threat-intel/payhijack-card-skimmer;https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/
+pay-cloud.online,domain,attacker_infra,CW-C-0008,watch,,,Ohey,https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/
+penkoc.com,domain,attacker_infra,CW-C-0006,critical,,,Sansec;Ohey,https://sansec.io/research/quickfetch-supply-chain-attacks;https://ohey.ca/research/christmas-2026-checkout-skimmers/
 piwimi.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
+pogchatauth.com,domain,attacker_infra,CW-C-0010,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/
 puhomu.com,domain,attacker_infra,CW-C-0006,critical,,,Sansec;Source Defense,https://sansec.io/research/quickfetch-supply-chain-attacks;https://sourcedefense.com/resources/sd-research/card-skimmer-on-spectrums-checkout-used-webrtc-to-steal-payment-data/
 qevzum.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
 qirxul.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
-qjvuxi.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
+qjvuxi.com,domain,attacker_infra,CW-C-0006,critical,,,Sansec;Ohey,https://sansec.io/research/quickfetch-supply-chain-attacks;https://ohey.ca/research/christmas-2026-checkout-skimmers/
 qvzxen.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
 qwxjol.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
 qxwvri.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
-qzmxui.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
+qzmxui.com,domain,attacker_infra,CW-C-0006,critical,,,Sansec;Ohey,https://sansec.io/research/quickfetch-supply-chain-attacks;https://ohey.ca/research/christmas-2026-checkout-skimmers/
 qzxjiv.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
 qzxvra.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
-rafuhu.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
+rafuhu.com,domain,attacker_infra,CW-C-0006,critical,,,Sansec;Ohey,https://sansec.io/research/quickfetch-supply-chain-attacks;https://ohey.ca/research/christmas-2026-checkout-skimmers/
 ratyat.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
 ravenstonekeep.top,domain,attacker_infra,CW-C-0001,critical,,,Confiant;ThreatMon,https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart;https://threatmon.io/contractskim-a-blockchain-based-magecart-skimmer-campaign-and-cpp-analysis/
-rimefo.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
+rimefo.com,domain,attacker_infra,CW-C-0006,critical,,,Sansec;Ohey,https://sansec.io/research/quickfetch-supply-chain-attacks;https://ohey.ca/research/christmas-2026-checkout-skimmers/
 rojuso.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
 rudeve.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
 rugeja.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
-selusogrowh.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
+rum-metrics.com,domain,attacker_infra,CW-C-0010,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/
+s3-aws.site,domain,attacker_infra,CW-C-0008,watch,,,Report URI,https://report-uri.com/threat-intel/payhijack-card-skimmer
+sallexyhub.com,domain,attacker_infra,CW-C-0009,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/
+selusogrowh.com,domain,attacker_infra,CW-C-0006,critical,,,Sansec;Ohey,https://sansec.io/research/quickfetch-supply-chain-attacks;https://ohey.ca/research/christmas-2026-checkout-skimmers/
+setativve.com,domain,attacker_infra,CW-C-0009,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/
+shoesforcrews.ink,domain,attacker_infra,CW-C-0008,watch,,,Report URI,https://report-uri.com/threat-intel/payhijack-card-skimmer
 silubo.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
 sisipe.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
-sohetw.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
+sohetw.com,domain,attacker_infra,CW-C-0006,critical,,,Sansec;Ohey,https://sansec.io/research/quickfetch-supply-chain-attacks;https://ohey.ca/research/christmas-2026-checkout-skimmers/
+ssl.guardhub.info,domain,attacker_infra,CW-C-0010,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/
+staticjs.online,domain,attacker_infra,CW-C-0008,critical,,,Report URI;Ohey,https://report-uri.com/threat-intel/payhijack-card-skimmer;https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/
 styletimeset.com,domain,attacker_infra,CW-C-0001,watch,,,Confiant,https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart
+suaelexy.com,domain,attacker_infra,CW-C-0009,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/
 sugage.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
 sutevu.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
+synickspot.com,domain,attacker_infra,CW-C-0009,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/
 tagscart.shop,domain,attacker_infra,CW-C-0002,watch,,,cside,https://cside.com/blog/magecart-targeting-east-asian-e-commerce-websites-on-opencart
 taruke.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
 tasebe.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
-tasore.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
+tasore.com,domain,attacker_infra,CW-C-0006,critical,,,Sansec;Ohey,https://sansec.io/research/quickfetch-supply-chain-attacks;https://ohey.ca/research/christmas-2026-checkout-skimmers/
+tawoauth.com,domain,attacker_infra,CW-C-0010,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/
+ticketnet.site,domain,attacker_infra,CW-C-0008,critical,,,Report URI;Ohey,https://report-uri.com/threat-intel/payhijack-card-skimmer;https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/
+tomcat-cloud.online,domain,attacker_infra,CW-C-0008,critical,,,Report URI;Ohey,https://report-uri.com/threat-intel/payhijack-card-skimmer;https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/
 topadi.com,domain,attacker_infra,CW-C-0006,critical,,,Sansec;Report URI,https://sansec.io/research/quickfetch-supply-chain-attacks;https://blog.report-uri.com/magecart-supply-chain-attack-userway-accessibility-widget-compromised/
 tupegu.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
 ultracart.shop,domain,attacker_infra,CW-C-0002,watch,,,cside,https://cside.com/blog/magecart-targeting-east-asian-e-commerce-websites-on-opencart
 vafehi.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
-varece.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
+varece.com,domain,attacker_infra,CW-C-0006,critical,,,Sansec;Ohey,https://sansec.io/research/quickfetch-supply-chain-attacks;https://ohey.ca/research/christmas-2026-checkout-skimmers/
+vevorcdn.site,domain,attacker_infra,CW-C-0008,critical,,,Report URI;Ohey,https://report-uri.com/threat-intel/payhijack-card-skimmer;https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/
 viwefu.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
 vjxqor.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
 voidravenstorm.top,domain,attacker_infra,CW-C-0001,watch,,,ThreatMon,https://threatmon.io/contractskim-a-blockchain-based-magecart-skimmer-campaign-and-cpp-analysis/
@@ -107,14 +151,17 @@ vuhiwu.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/rese
 vuvemo.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
 vuzqak.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
 vzqxim.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
+webstatic.online,domain,attacker_infra,CW-C-0008,watch,,,Report URI,https://report-uri.com/threat-intel/payhijack-card-skimmer
 wexzup.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
+wiciauth.com,domain,attacker_infra,CW-C-0010,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/
+willer-travel.site,domain,attacker_infra,CW-C-0008,watch,,,Report URI,https://report-uri.com/threat-intel/payhijack-card-skimmer
 wivevi.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
-woriha.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
-woshib.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
+woriha.com,domain,attacker_infra,CW-C-0006,critical,,,Sansec;Ohey,https://sansec.io/research/quickfetch-supply-chain-attacks;https://ohey.ca/research/christmas-2026-checkout-skimmers/
+woshib.com,domain,attacker_infra,CW-C-0006,critical,,,Sansec;Ohey,https://sansec.io/research/quickfetch-supply-chain-attacks;https://ohey.ca/research/christmas-2026-checkout-skimmers/
 wqxzom.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
 wusefa.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
 wvxqaz.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
-wxqzav.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
+wxqzav.com,domain,attacker_infra,CW-C-0006,critical,,,Sansec;Ohey,https://sansec.io/research/quickfetch-supply-chain-attacks;https://ohey.ca/research/christmas-2026-checkout-skimmers/
 wzqvix.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
 xjvqur.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
 xjzqev.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
@@ -125,13 +172,13 @@ xvqnuz.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/rese
 xvqzui.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
 xzwqen.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
 xzx1.com,domain,attacker_infra,CW-C-0001,watch,,,ThreatMon,https://threatmon.io/contractskim-a-blockchain-based-magecart-skimmer-campaign-and-cpp-analysis/
-yegeca.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
-yomvul.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
+yegeca.com,domain,attacker_infra,CW-C-0006,critical,,,Sansec;Ohey,https://sansec.io/research/quickfetch-supply-chain-attacks;https://ohey.ca/research/christmas-2026-checkout-skimmers/
+yomvul.com,domain,attacker_infra,CW-C-0006,critical,,,Sansec;Ohey,https://sansec.io/research/quickfetch-supply-chain-attacks;https://ohey.ca/research/christmas-2026-checkout-skimmers/
 yovqem.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
-yuklac.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
+yuklac.com,domain,attacker_infra,CW-C-0006,critical,,,Sansec;Ohey,https://sansec.io/research/quickfetch-supply-chain-attacks;https://ohey.ca/research/christmas-2026-checkout-skimmers/
 zafqom.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
 zjxqav.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
-zjxwqa.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
+zjxwqa.com,domain,attacker_infra,CW-C-0006,critical,,,Sansec;Ohey,https://sansec.io/research/quickfetch-supply-chain-attacks;https://ohey.ca/research/christmas-2026-checkout-skimmers/
 zqjxun.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
 zqvjom.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
 zqwvex.com,domain,attacker_infra,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks

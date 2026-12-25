@@ -1,0 +1,121 @@
+{
+ "Event": {
+  "uuid": "ad26b830-e73b-4a6f-ab20-cfc11f8d6e72",
+  "info": "CW-C-0010: Inline loader that opens a WebSocket with a web fallback and runs the JavaScript it receives",
+  "Orgc": {
+   "name": "Cairnwatch",
+   "uuid": "9255d0bb-1900-4bf2-80d6-b5f42be02fe8"
+  },
+  "analysis": "2",
+  "threat_level_id": "2",
+  "timestamp": "1798156800",
+  "date": "2026-04-01",
+  "published": true,
+  "Tag": [
+   {
+    "name": "tlp:clear"
+   }
+  ],
+  "Attribute": [
+   {
+    "uuid": "9d95ce59-6652-4a0d-82e0-d86b6d7a4f80",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "clarityws.org",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Ohey"
+   },
+   {
+    "uuid": "bdd9c942-2830-4499-af9b-11612e975222",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "imgindexer.com",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Ohey"
+   },
+   {
+    "uuid": "47493b82-6074-4535-b7e4-6bf0e8631390",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "wiciauth.com",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Ohey"
+   },
+   {
+    "uuid": "423b7f3d-b891-454b-a373-a8280b79ca05",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "rum-metrics.com",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Ohey"
+   },
+   {
+    "uuid": "0c714020-4ecf-48fb-b43a-ca79ae1b3971",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "tawoauth.com",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Ohey"
+   },
+   {
+    "uuid": "1c5d4b01-f9fb-44a5-a67b-7d48759b1399",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "pogchatauth.com",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Ohey"
+   },
+   {
+    "uuid": "8abeffe1-68cb-441e-a28a-5626190642f2",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "ssl.guardhub.info",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Ohey"
+   },
+   {
+    "uuid": "b1163043-7797-40cd-894a-002d318a7a4c",
+    "type": "pattern-in-file",
+    "category": "Artifacts dropped",
+    "comment": "Text found inside the malicious code. watch; sources: Ohey",
+    "value": "__hybridWs",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "1a03406e-f237-4eb1-83a0-387ff117dfc1",
+    "type": "pattern-in-file",
+    "category": "Artifacts dropped",
+    "comment": "Text found inside the malicious code. watch; sources: Ohey",
+    "value": "_clar_ng",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "a260daf0-d5cf-40be-a2dd-1df07f1866f6",
+    "type": "pattern-in-file",
+    "category": "Artifacts dropped",
+    "comment": "Text found inside the malicious code. watch; sources: Ohey",
+    "value": "_gtag_ng",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "7157dc53-b036-45b2-b90b-e5785719ae2c",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "528cc98b21eaa91485f361ff7156891bfd6c02fe07ed001771f502989af88a16",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Ohey"
+   }
+  ]
+ }
+}

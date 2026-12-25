@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "submitted": "2026-12-25",
+  "submitter": {
+    "kind": "agent",
+    "handle": "kirocrew-agent"
+  },
+  "campaign": {
+    "name": "Inline loader that opens a WebSocket with a web fallback and runs the JavaScript it receives",
+    "summary": "A block of comma-separated numbers sits in the page HTML after the tag manager snippet. Read backwards and turned into text, it is a small loader that decodes a controller address, opens a WebSocket, falls back to a web POST, and runs any JavaScript that comes back. On some sites it imitates an analytics, advertising or social pixel. Several controller domains run the same setup. The publisher counts it as a card-skimming crew but describes no captured payload.",
+    "platforms": [
+      "any"
+    ],
+    "entry_vector": "unknown",
+    "detection_hints": [
+      "An inline block of comma-separated numbers in page HTML, right after the tag manager snippet, decoded with the fromCharCode function and reversed.",
+      "A window property named __hybridWs.",
+      "Look-alike analytics, advertising or pixel code that checks flags ending in _ng, such as _clar_ng and _gtag_ng.",
+      "A WebSocket to a controller host, with a web POST fallback to a path that ends in a short random string."
+    ],
+    "check_steps": [
+      "Search page HTML for long runs of comma-separated numbers near the tag manager snippet.",
+      "Compare analytics, advertising and pixel tags with the vendor snippets your team installed.",
+      "Match WebSocket and script requests in Content Security Policy reports against the domains in this record."
+    ],
+    "fix_steps": [
+      "Close the way in first: change credentials for the CMS, hosting and code repository that can edit page templates.",
+      "Remove the inline block from templates and any theme or plugin file that holds it.",
+      "Restrict script-src and connect-src to hosts you approve, and limit WebSocket targets.",
+      "Tell your payment provider and follow their incident process if cards may have been exposed."
+    ]
+  },
+  "indicators": [
+    {
+      "type": "domain",
+      "value": "clarityws.org",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+        "publisher": "Ohey",
+        "retrieved": "2026-12-25",
+        "quote": "clarityws[.]org"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "imgindexer.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+        "publisher": "Ohey",
+        "retrieved": "2026-12-25",
+        "quote": "imgindexer[.]com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "wiciauth.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+        "publisher": "Ohey",
+        "retrieved": "2026-12-25",
+        "quote": "wiciauth[.]com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "rum-metrics.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+        "publisher": "Ohey",
+        "retrieved": "2026-12-25",
+        "quote": "rum-metrics[.]com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "tawoauth.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+        "publisher": "Ohey",
+        "retrieved": "2026-12-25",
+        "quote": "tawoauth[.]com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "pogchatauth.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+        "publisher": "Ohey",
+        "retrieved": "2026-12-25",
+        "quote": "pogchatauth[.]com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "ssl.guardhub.info",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+        "publisher": "Ohey",
+        "retrieved": "2026-12-25",
+        "quote": "ssl.guardhub[.]info"
+      }
+    },
+    {
+      "type": "marker",
+      "value": "__hybridWs",
+      "role": "kit",
+      "source": {
+        "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+        "publisher": "Ohey",
+        "retrieved": "2026-12-25",
+        "quote": "__hybridWs"
+      }
+    },
+    {
+      "type": "marker",
+      "value": "_clar_ng",
+      "role": "kit",
+      "source": {
+        "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+        "publisher": "Ohey",
+        "retrieved": "2026-12-25",
+        "quote": "_clar_ng"
+      }
+    },
+    {
+      "type": "marker",
+      "value": "_gtag_ng",
+      "role": "kit",
+      "source": {
+        "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+        "publisher": "Ohey",
+        "retrieved": "2026-12-25",
+        "quote": "_gtag_ng"
+      }
+    },
+    {
+      "type": "sha256",
+      "value": "528cc98b21eaa91485f361ff7156891bfd6c02fe07ed001771f502989af88a16",
+      "role": "sample",
+      "source": {
+        "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+        "publisher": "Ohey",
+        "retrieved": "2026-12-25",
+        "quote": "528cc98b21eaa91485f361ff7156891bfd6c02fe07ed001771f502989af88a16"
+      }
+    }
+  ]
+}

@@ -75,7 +75,7 @@
   },
   "analysis": "2",
   "threat_level_id": "1",
-  "timestamp": "1798070400",
+  "timestamp": "1798156800",
   "date": "2026-06-01",
   "published": true,
   "Tag": [
@@ -92,8 +92,76 @@
   },
   "analysis": "2",
   "threat_level_id": "1",
-  "timestamp": "1798070400",
+  "timestamp": "1798156800",
   "date": "2026-11-13",
+  "published": true,
+  "Tag": [
+   {
+    "name": "tlp:clear"
+   }
+  ]
+ },
+ "56bfcaab-0be1-4b8e-8aa5-ca873dbcfd7b": {
+  "info": "CW-C-0008: Per-shop card skimmer posting RSA-encrypted chunks over HTTPS, loaded from look-alike CDN domains",
+  "Orgc": {
+   "name": "Cairnwatch",
+   "uuid": "9255d0bb-1900-4bf2-80d6-b5f42be02fe8"
+  },
+  "analysis": "2",
+  "threat_level_id": "1",
+  "timestamp": "1798156800",
+  "date": "2026-11-01",
+  "published": true,
+  "Tag": [
+   {
+    "name": "tlp:clear"
+   }
+  ]
+ },
+ "52124922-bb90-4e6f-9d41-ddf4f36461b7": {
+  "info": "CW-C-0009: Rogue tag manager containers that load a fake card box over the real payment form",
+  "Orgc": {
+   "name": "Cairnwatch",
+   "uuid": "9255d0bb-1900-4bf2-80d6-b5f42be02fe8"
+  },
+  "analysis": "2",
+  "threat_level_id": "2",
+  "timestamp": "1798156800",
+  "date": "2026-02-01",
+  "published": true,
+  "Tag": [
+   {
+    "name": "tlp:clear"
+   }
+  ]
+ },
+ "ad26b830-e73b-4a6f-ab20-cfc11f8d6e72": {
+  "info": "CW-C-0010: Inline loader that opens a WebSocket with a web fallback and runs the JavaScript it receives",
+  "Orgc": {
+   "name": "Cairnwatch",
+   "uuid": "9255d0bb-1900-4bf2-80d6-b5f42be02fe8"
+  },
+  "analysis": "2",
+  "threat_level_id": "2",
+  "timestamp": "1798156800",
+  "date": "2026-04-01",
+  "published": true,
+  "Tag": [
+   {
+    "name": "tlp:clear"
+   }
+  ]
+ },
+ "eca3225e-7db6-4962-a76a-727eb57c36e9": {
+  "info": "CW-C-0011: Fake hosting-control WordPress plugin with a must-use copy, remote SEO spam and a page-publishing backdoor",
+  "Orgc": {
+   "name": "Cairnwatch",
+   "uuid": "9255d0bb-1900-4bf2-80d6-b5f42be02fe8"
+  },
+  "analysis": "2",
+  "threat_level_id": "2",
+  "timestamp": "1798156800",
+  "date": "2026-10-01",
   "published": true,
   "Tag": [
    {
