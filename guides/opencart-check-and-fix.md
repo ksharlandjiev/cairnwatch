@@ -100,11 +100,12 @@ Do this after you have closed the way in (sections 1 to 8), or the new passwords
 5. Ask customers to change passwords if they reuse them elsewhere. Force every admin user to log in again by clearing the session data.
 
 ## 10. Look for recent changes in the database
-An attacker with admin access, or with database access, can make changes that no file check shows. Look at the tables in your database (the prefix is `oc_` by default) and compare them with what you expect:
+An attacker with admin access, or with database access, can make changes that no file check shows. Look at the tables in your database (the prefix is `oc_` by default) and compare them with what you expect. Code stored in the database is not touched when you restore files, so a skimmer kept there comes back after a clean file restore. Check this section even if the file checks found nothing, and repeat it after every restore.
 
 1. Admin users (`user`): new users, changed email addresses, recent logins (`date_added`, `ip`, `status`).
+   API users (`api`, and `api_ip` for the addresses they may use) need the same check: an unknown API user with a valid key is a way back in.
 2. User groups (`user_group`): a group with more permissions than before, or an unknown group.
-3. Settings (`setting`): changes to the header and footer code, custom scripts, analytics fields, payment and mail settings, and the maintenance and admin fields.
+3. Settings (`setting`): changes to the header and footer code, custom scripts, analytics fields, payment and mail settings, and the maintenance and admin fields. Header and footer code and the analytics code field are printed on the page as raw HTML, so a script tag there runs on every page, including checkout. Look for `<script`, `base64`, `atob(`, `eval(` and `fromCharCode`, also in the theme and layout settings.
 4. Modifications (`modification`): entries you do not know, and the XML in them.
 5. Events (`event`): any event that runs code you do not recognise. In OpenCart 4 and later, events can run code before or after almost any action.
 6. Extensions and their settings (`extension`, `module`): modules you did not install.
@@ -112,7 +113,7 @@ An attacker with admin access, or with database access, can make changes that no
 8. Search the whole dump for text that you do not expect in a database (the strings in section 1, point 5, and the indicators in section 13).
 
 ## 11. Remove what you found
-1. Restore changed core files from the official release archive or from your git history before the first sign of the compromise. Do not restore from a backup made after that date.
+1. Remove the malicious entries from the database as well as the files (section 10), because a file restore does not remove them. Restore changed core files from the official release archive or from your git history before the first sign of the compromise. Do not restore from a backup made after that date.
 2. Delete unknown files only after you have made your offline copy, and note their names and dates for your records.
 3. Reinstall extensions from their original packages, or remove the ones you do not use. Remove extensions that are no longer maintained.
 4. Update OpenCart, its extensions and the PHP version to supported releases. Remove old copies of the store, test installs and staging sites from the same server or account, because a forgotten copy is a common way back in.
