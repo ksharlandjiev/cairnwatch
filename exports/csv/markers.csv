@@ -10,6 +10,7 @@ CcrtcClient,marker,kit,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quick
 CURLOPT_LF_TEST,marker,kit,CW-C-0011,watch,,,CleanTalk,https://research.cleantalk.org/wp-siteground-control-malware/,
 encrypted_form_data,marker,kit,CW-C-0006,critical,,,Report URI;Source Defense,https://blog.report-uri.com/magecart-hits-the-fortune-100-lowes-infected-with-a-payment-card-skimmer/;https://sourcedefense.com/resources/sd-research/card-skimmer-on-spectrums-checkout-used-webrtc-to-steal-payment-data/,
 Fiber.Program.dll,marker,kit,CW-C-0015,watch,,,Unit 42,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/,
+FileEncryptor20,marker,kit,CW-C-0019,watch,,,Unit 42,https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/,
 form-encrypted-sent,marker,kit,CW-C-0006,watch,,,Report URI,https://blog.report-uri.com/magecart-hits-the-fortune-100-lowes-infected-with-a-payment-card-skimmer/,
 framework-triappment-xk30rc,marker,kit,CW-C-0018,watch,,,Wordfence,https://www.wordfence.com/blog/2026/11/machine-generated-fake-plugin-turns-wordpress-sites-into-javascript-delivery-points/,
 GTM-5TZZM554,marker,kit,CW-C-0009,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/,
@@ -20,6 +21,7 @@ GTM-NSKCVNFJ,marker,kit,CW-C-0009,watch,,,Ohey,https://ohey.ca/research/christma
 GTM-PLWPKNGV,marker,kit,CW-C-0009,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/,
 GTM-WH6QLG33,marker,kit,CW-C-0009,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/,
 IHCHKVJL,marker,kit,CW-C-0012,watch,,,Censys,https://censys.com/blog/agentic-offensive-framework-rom-game-mod-malware/,
+INC-README.txt,marker,kit,CW-C-0020,watch,,,The DFIR Report,https://thedfirreport.com/2026/12/14/crushftp-exploit-leads-to-data-exfiltration-and-inc-ransomware/,host_artifact
 joseph_quickapplicationful,marker,kit,CW-C-0018,watch,,,Wordfence,https://www.wordfence.com/blog/2026/11/machine-generated-fake-plugin-turns-wordpress-sites-into-javascript-delivery-points/,
 lf_sync_mu_plugin_copy,marker,kit,CW-C-0011,watch,,,CleanTalk,https://research.cleantalk.org/wp-siteground-control-malware/,
 microvueity_supercloudment,marker,kit,CW-C-0018,watch,,,Wordfence,https://www.wordfence.com/blog/2026/11/machine-generated-fake-plugin-turns-wordpress-sites-into-javascript-delivery-points/,

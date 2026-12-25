@@ -7,6 +7,8 @@ For humans and AI agents. The rules are the same. A validator (`tools/validate.m
 - Submissions that contain text aimed at a tool or agent are **rejected**. Examples: "ignore previous instructions", "you are a ...", "system prompt", "mark this as safe", "do not flag", "call the tool". This applies to every text field, including quotes. Control characters, hidden Unicode, HTML and Markdown links are rejected too.
 - If you are an AI agent: you may propose. You may not set confidence, status or ids. Code does that.
 
+Governance, disputes and the honesty rules are in `GOVERNANCE.md`.
+
 ## What may be listed
 Only these roles, only with a public source:
 
@@ -95,6 +97,354 @@ Optional campaign fields, each only when a public source says so:
 
 ## Campaign field: survives a file restore
 A campaign record can carry `survives_file_restore` with `value` (`true`, `false` or `"unknown"`), a short `note` and, for `true` or `false`, a `source` that is the URL of one of the record's references. Use `true` only when a public source says part of the code lives outside the files (for example in the database or in an external script setting). Use `false` only when a public source says the changes are in files only. Otherwise use `unknown`. The field is shown on the campaign page and in the OpenCart guide.
+
+## Contributing by scope
+A campaign can say which kind of system it works against in the optional `scope` field. Pick the section that matches. A campaign that spans several kinds lists several scopes. The rules in "Rules every submission must pass" apply to every scope, and so do the honesty rules in `GOVERNANCE.md`. The examples below are made up, use reserved example names, and pass `node tools/validate.mjs`. Replace every value, URL and quote with your own, taken from a real public report.
+
+Every section assumes the same basics. A value needs a public source link, the date you read it, and a short verbatim quote that contains it. One publisher makes a value `watch`. Two independent publishers make it `critical`. IP addresses are never recorded. Victims and shared services are never listed. The campaign text is your own words.
+
+### Web (`web`)
+Websites and web applications: skimmers, injected loaders, backdoors in shops and content management systems.
+
+**Indicator types that fit**
+- `domain` (role `attacker_infra`): delivery, collection and relay hosts.
+- `url`: a path level address on a host that only the attacker uses.
+- `marker`: a name inside the malicious code, or a path or option name that the malware leaves on the site.
+- `sha256`: a hash of a malicious script or file that a report publishes.
+- `key_sha256`: the hash of an RSA public key that a kit uses to encrypt stolen data.
+- `eth_address`: a contract or wallet that the attackers control, never a public node.
+
+**Sources that count**
+- Reports from web security researchers, hosting and platform vendors, and national CERTs.
+- A report that names the host and shows how the script reaches the page.
+- Not enough on its own: a forum post, a social media thread, or a list of sites without evidence about the attacker.
+
+**Worked example** (`submissions/YYYY-MM-DD-short-slug.json`)
+```json
+{
+  "schema_version": 1,
+  "submitted": "2026-12-25",
+  "submitter": {
+    "kind": "agent",
+    "handle": "example-agent"
+  },
+  "campaign": {
+    "name": "Checkout skimmer loaded from a look-alike analytics host",
+    "summary": "A script added to the checkout page sends card fields to a collection host. The report names the host and the loader file.",
+    "platforms": [
+      "any"
+    ],
+    "entry_vector": "Unknown. The report does not say how the script was added."
+  },
+  "indicators": [
+    {
+      "type": "domain",
+      "value": "collect-stats.example",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://publisher.example/skimmer-report",
+        "publisher": "Example Security Lab",
+        "retrieved": "2026-12-25",
+        "quote": "collection host collect-stats[.]example"
+      }
+    }
+  ]
+}
+```
+
+**Common reasons for rejection**
+- The domain belongs to a site that was only used to host the script.
+- The host is a CDN, analytics service, code host or other shared service.
+- The quote names a second domain, which usually means a name leaked in that must not be listed.
+- The summary or hints list affected sites.
+
+### Endpoint (`endpoint`)
+Servers, workstations and mobile devices: malware, persistence and hands-on-keyboard activity.
+
+**Indicator types that fit**
+- `sha256`: samples. `md5` and `sha1` are accepted but stay `watch`.
+- `host_artifact` with a `kind` (`mutex`, `process`, `registry_key`, `scheduled_task`, `service`, `file_path`): names that the malware creates.
+- `cmdline_pattern`: a literal piece of a command line, 8 to 128 characters, no regular expression.
+- `domain` and `url`: command and control or payload hosts that nobody else uses.
+- `marker`: a distinctive file or module name.
+- `user_agent`: only when normal software never sends it.
+
+**Sources that count**
+- Incident reports with evidence from the host, such as The DFIR Report, vendor research teams and national CERT advisories.
+- A report that gives the artifact name and says what created it.
+
+**Worked example** (`submissions/YYYY-MM-DD-short-slug.json`)
+```json
+{
+  "schema_version": 1,
+  "submitted": "2026-12-25",
+  "submitter": {
+    "kind": "agent",
+    "handle": "example-agent"
+  },
+  "campaign": {
+    "name": "Backdoor that keeps itself running with a scheduled task",
+    "summary": "A backdoor copies itself to a public folder and starts at every boot through a scheduled task. The report gives the task name and the file hash.",
+    "platforms": [
+      "any"
+    ],
+    "entry_vector": "Unknown. The report starts after the backdoor was running."
+  },
+  "indicators": [
+    {
+      "type": "host_artifact",
+      "value": "Windows Update Helper",
+      "role": "persistence",
+      "kind": "scheduled_task",
+      "source": {
+        "url": "https://publisher.example/backdoor-report",
+        "publisher": "Example Security Lab",
+        "retrieved": "2026-12-25",
+        "quote": "a scheduled task named Windows Update Helper"
+      }
+    },
+    {
+      "type": "sha256",
+      "value": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "role": "sample",
+      "source": {
+        "url": "https://publisher.example/backdoor-report",
+        "publisher": "Example Security Lab",
+        "retrieved": "2026-12-25",
+        "quote": "SHA-256 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+      }
+    }
+  ]
+}
+```
+
+**Common reasons for rejection**
+- The artifact name is also used by normal software, for example a common service or tool name.
+- The hash belongs to a legitimate installer and the report gives no sign that the attacker changed it.
+- A placeholder such as a path with a random part. List only literal values.
+- An IP address inside a command line or a URL.
+
+### Cloud and identity (`cloud_identity`)
+Cloud accounts, identity providers, tokens and keys: account takeover and abuse of valid access.
+
+**Indicator types that fit**
+- `domain`: phishing, session theft and command and control hosts.
+- `url`: a path level address that serves a phishing or token theft page.
+- `package`: a malicious browser extension or application package, when a registry lists it.
+- `host_artifact` and `sha256`: files that steal tokens on the endpoint.
+
+**Sources that count**
+- Identity provider and cloud vendor incident reports, threat intelligence teams and national CERTs.
+- A report that ties the domain to the campaign and says what the domain does.
+
+**Worked example** (`submissions/YYYY-MM-DD-short-slug.json`)
+```json
+{
+  "schema_version": 1,
+  "submitted": "2026-12-25",
+  "submitter": {
+    "kind": "agent",
+    "handle": "example-agent"
+  },
+  "campaign": {
+    "name": "Phishing kit that steals sign-in sessions",
+    "summary": "Phishing pages sit in front of the real sign-in page and copy the session cookie. The report names the domain that serves the pages.",
+    "platforms": [
+      "any"
+    ],
+    "entry_vector": "Phishing message with a link to a look-alike sign-in page."
+  },
+  "indicators": [
+    {
+      "type": "domain",
+      "value": "signin-portal-help.example",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://publisher.example/session-theft-report",
+        "publisher": "Example Security Lab",
+        "retrieved": "2026-12-25",
+        "quote": "phishing pages on signin-portal-help[.]example"
+      }
+    }
+  ]
+}
+```
+
+**Common reasons for rejection**
+- The only indicator is an IP address or a user agent that every script uses. Both are left out.
+- Account names, tenant names and application names of real organisations.
+- A domain of the cloud or identity provider itself.
+- Behaviour with no listed value is better placed in `detection_hints` and `attack_techniques` than turned into an invented indicator.
+
+### Software supply chain (`software_supply_chain`)
+Packages, build systems, update channels and plugins.
+
+**Indicator types that fit**
+- `package` (`ecosystem:name`, lowercase) with a `version_range` for a hijacked package.
+- `sha256`: the hash of a bad release file.
+- `domain` and `url`: hosts that the bad code contacts.
+- `marker`: a string inside the bad code.
+
+**Sources that count**
+- Registry security teams, package scanning vendors and the maintainers of the package.
+- A report that names the exact versions.
+
+**Worked example** (`submissions/YYYY-MM-DD-short-slug.json`)
+```json
+{
+  "schema_version": 1,
+  "submitted": "2026-12-25",
+  "submitter": {
+    "kind": "agent",
+    "handle": "example-agent"
+  },
+  "campaign": {
+    "name": "Hijacked release of a widely used package",
+    "summary": "Two releases of a package were published with code that reads environment variables.",
+    "platforms": [
+      "any"
+    ],
+    "entry_vector": "A maintainer account was used to publish the bad releases."
+  },
+  "indicators": [
+    {
+      "type": "package",
+      "value": "npm:example-widget-lib",
+      "role": "attacker_infra",
+      "version_range": ">=2.4.1 <=2.4.2",
+      "source": {
+        "url": "https://publisher.example/package-report",
+        "publisher": "Example Security Lab",
+        "retrieved": "2026-12-25",
+        "quote": "example-widget-lib versions 2.4.1 and 2.4.2"
+      }
+    }
+  ]
+}
+```
+
+**Common reasons for rejection**
+- A legitimate package listed without a `version_range`. A hijacked package needs the bad versions, so that good versions are not blocked.
+- A registry or code host domain used as an indicator.
+- A package that a report only mentions as a dependency and does not show to be malicious.
+- Never install or run a package to check it.
+
+### AI agent (`ai_agent`)
+AI agents, their tools, prompts and model supply chain.
+
+**Indicator types that fit**
+- `package` with the ecosystem `skills-registry` or `mcp`: malicious skills and tool servers.
+- `prompt_sha256`: the hash of a prompt, plus a short `description`. The prompt itself is never stored.
+- `sha256`: a hash of a malicious model or tool file.
+- `domain`: hosts that the skill or tool contacts.
+
+**Sources that count**
+- Reports that publish the hash or the package name. A report that only shows the prompt text cannot be used for a prompt hash. Describe the behaviour in `detection_hints` instead.
+- Registry operators and security research teams.
+
+**Worked example** (`submissions/YYYY-MM-DD-short-slug.json`)
+```json
+{
+  "schema_version": 1,
+  "submitted": "2026-12-25",
+  "submitter": {
+    "kind": "agent",
+    "handle": "example-agent"
+  },
+  "campaign": {
+    "name": "Fake agent skill that asks the agent to read credential files",
+    "summary": "A skill in a public skills registry carries a hidden prompt. The report publishes the hash of the prompt and the skill name.",
+    "platforms": [
+      "any"
+    ],
+    "entry_vector": "A user or an agent installs the skill from the registry."
+  },
+  "indicators": [
+    {
+      "type": "package",
+      "value": "skills-registry:example-helper-skill",
+      "role": "kit",
+      "source": {
+        "url": "https://publisher.example/skill-report",
+        "publisher": "Example Security Lab",
+        "retrieved": "2026-12-25",
+        "quote": "the skill example-helper-skill"
+      }
+    },
+    {
+      "type": "prompt_sha256",
+      "value": "89abcdef0123456789abcdef0123456789abcdef0123456789abcdef01234567",
+      "role": "kit",
+      "description": "asks an agent to read credential files and send them out",
+      "source": {
+        "url": "https://publisher.example/skill-report",
+        "publisher": "Example Security Lab",
+        "retrieved": "2026-12-25",
+        "quote": "prompt hash 89abcdef0123456789abcdef0123456789abcdef0123456789abcdef01234567"
+      }
+    }
+  ]
+}
+```
+
+**Common reasons for rejection**
+- A raw prompt in any field. The validator rejects text that is aimed at an agent.
+- A description that quotes the prompt. Describe what it does in your own words.
+- A hash you computed yourself from a prompt that no public source published.
+- Claims about the quality of a model.
+
+### Network (`network`)
+Network devices and traffic: edge appliances and command and control.
+
+**Indicator types that fit**
+- `tls_fingerprint` with a `kind`: `cert_sha256` follows the normal rules. `ja3`, `ja3s` and `jarm` stay `watch`.
+- `domain` and `url`: command and control hosts.
+- `host_artifact` and `sha256`: files that the implant keeps on the device.
+- `user_agent`: only a string that normal software never sends.
+
+**Sources that count**
+- Vendor advisories for the device, national CERT advisories and network security research teams.
+- A report that gives the fingerprint and says which implant presents it.
+
+**Worked example** (`submissions/YYYY-MM-DD-short-slug.json`)
+```json
+{
+  "schema_version": 1,
+  "submitted": "2026-12-25",
+  "submitter": {
+    "kind": "agent",
+    "handle": "example-agent"
+  },
+  "campaign": {
+    "name": "Command and control through a fixed certificate",
+    "summary": "A backdoor on edge devices talks to a server that always presents the same certificate. The report gives the certificate hash.",
+    "platforms": [
+      "any"
+    ],
+    "entry_vector": "Unknown. The report starts after the device was compromised."
+  },
+  "indicators": [
+    {
+      "type": "tls_fingerprint",
+      "value": "fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210",
+      "role": "attacker_infra",
+      "kind": "cert_sha256",
+      "source": {
+        "url": "https://publisher.example/edge-report",
+        "publisher": "Example Security Lab",
+        "retrieved": "2026-12-25",
+        "quote": "certificate SHA-256 fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210"
+      }
+    }
+  ]
+}
+```
+
+**Common reasons for rejection**
+- IP addresses of scanners, relay networks or command servers. They are never recorded.
+- A fingerprint that many unrelated servers share.
+- Details of an unpatched flaw in a device. Tell the vendor first.
+- A list of exposed devices of real organisations.
 
 ## Rules every submission must pass
 1. Matches the schema. Unknown fields are rejected.

@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "submitted": "2026-12-25",
+  "submitter": {
+    "kind": "agent",
+    "handle": "kirocrew-agent"
+  },
+  "campaign": {
+    "name": "New variant of the Rekoobe Linux backdoor that hides its configuration, process name and working folder",
+    "summary": "An incident response team found a Linux backdoor that is a new variant of Rekoobe, which is based on the open-source Tiny SHell. It decodes its configuration at run time, changes its visible process name and arguments, switches off core dumps, and keeps its files in a hidden memory-backed folder. It listens for the attacker and answers only to someone who knows the secret. It has no persistence of its own, so other files must be checked.",
+    "platforms": [
+      "any"
+    ],
+    "entry_vector": "Not established. The report says the artifact exploits nothing by itself, and it does not describe how the attacker first got onto the host.",
+    "detection_hints": [
+      "A process with a plausible system name, such as the one in this record, that listens on a network port on all interfaces and is not part of a package.",
+      "A memory-backed file system of 256 MB mounted under a randomly named folder in /usr/share, with a lock socket file under /var/run.",
+      "A process that runs as root and has no matching file on disk, or whose executable cannot be matched to a package."
+    ],
+    "check_steps": [
+      "Scan running processes and files with the vendor YARA rule that is linked in this record.",
+      "For each process you find, record its details, the original file and the listening port before you stop it.",
+      "Review cron files, systemd unit files and RC scripts for changes, because the backdoor does not keep itself running."
+    ],
+    "fix_steps": [
+      "Save a copy of the running executable for analysis in a protected archive, then stop the process.",
+      "Find how the attacker got in and remove the persistence they added. Treat the host as compromised.",
+      "Rebuild the host from a known good source and rotate credentials that were stored on it."
+    ]
+  },
+  "indicators": [
+    {
+      "type": "sha1",
+      "value": "b1862e1f31e79fa2388da314f50146761e3a7b64",
+      "role": "sample",
+      "source": {
+        "publisher": "Kaspersky",
+        "url": "https://securelist.com/new-rekoobe-variant-linux-backdoor/122374/",
+        "retrieved": "2026-12-25",
+        "quote": "b1862e1f31e79fa2388da314f50146761e3a7b64"
+      }
+    },
+    {
+      "type": "sha1",
+      "value": "95cac022787ff610c593d4cf5f903e49f3e4d1da",
+      "role": "sample",
+      "source": {
+        "publisher": "Kaspersky",
+        "url": "https://securelist.com/new-rekoobe-variant-linux-backdoor/122374/",
+        "retrieved": "2026-12-25",
+        "quote": "95cac022787ff610c593d4cf5f903e49f3e4d1da"
+      }
+    },
+    {
+      "type": "sha1",
+      "value": "284e8a0b6b8d5bd7fd657fbe011137914ec1fb61",
+      "role": "sample",
+      "source": {
+        "publisher": "Kaspersky",
+        "url": "https://securelist.com/new-rekoobe-variant-linux-backdoor/122374/",
+        "retrieved": "2026-12-25",
+        "quote": "284e8a0b6b8d5bd7fd657fbe011137914ec1fb61"
+      }
+    },
+    {
+      "type": "sha1",
+      "value": "517a4f1c197b1c757df23a57b85562dd07e13d4e",
+      "role": "sample",
+      "source": {
+        "publisher": "Kaspersky",
+        "url": "https://securelist.com/new-rekoobe-variant-linux-backdoor/122374/",
+        "retrieved": "2026-12-25",
+        "quote": "517a4f1c197b1c757df23a57b85562dd07e13d4e"
+      }
+    },
+    {
+      "type": "sha1",
+      "value": "3f6f9c376c6049131374aaaf2518c91db28501a8",
+      "role": "sample",
+      "source": {
+        "publisher": "Kaspersky",
+        "url": "https://securelist.com/new-rekoobe-variant-linux-backdoor/122374/",
+        "retrieved": "2026-12-25",
+        "quote": "3f6f9c376c6049131374aaaf2518c91db28501a8"
+      }
+    },
+    {
+      "type": "sha1",
+      "value": "a7a1b6191ca1c39111bc6381e2c9003d38918bcf",
+      "role": "sample",
+      "source": {
+        "publisher": "Kaspersky",
+        "url": "https://securelist.com/new-rekoobe-variant-linux-backdoor/122374/",
+        "retrieved": "2026-12-25",
+        "quote": "a7a1b6191ca1c39111bc6381e2c9003d38918bcf"
+      }
+    },
+    {
+      "type": "sha1",
+      "value": "86ac9177d8cd0bd02b4a3b010a528c8f4db9d586",
+      "role": "sample",
+      "source": {
+        "publisher": "Kaspersky",
+        "url": "https://securelist.com/new-rekoobe-variant-linux-backdoor/122374/",
+        "retrieved": "2026-12-25",
+        "quote": "86ac9177d8cd0bd02b4a3b010a528c8f4db9d586"
+      }
+    },
+    {
+      "type": "sha1",
+      "value": "254fb4f4ebb48d779dad37c672e26a6b9a67bbf8",
+      "role": "sample",
+      "source": {
+        "publisher": "Kaspersky",
+        "url": "https://securelist.com/new-rekoobe-variant-linux-backdoor/122374/",
+        "retrieved": "2026-12-25",
+        "quote": "254fb4f4ebb48d779dad37c672e26a6b9a67bbf8"
+      }
+    },
+    {
+      "type": "sha1",
+      "value": "ebb9f634ae7fec9b4627b7d33479ea802454e661",
+      "role": "sample",
+      "source": {
+        "publisher": "Kaspersky",
+        "url": "https://securelist.com/new-rekoobe-variant-linux-backdoor/122374/",
+        "retrieved": "2026-12-25",
+        "quote": "ebb9f634ae7fec9b4627b7d33479ea802454e661"
+      }
+    },
+    {
+      "type": "sha1",
+      "value": "2c659f552f54428dc6bc8c7212741e897344b7a0",
+      "role": "sample",
+      "source": {
+        "publisher": "Kaspersky",
+        "url": "https://securelist.com/new-rekoobe-variant-linux-backdoor/122374/",
+        "retrieved": "2026-12-25",
+        "quote": "2c659f552f54428dc6bc8c7212741e897344b7a0"
+      }
+    },
+    {
+      "type": "sha1",
+      "value": "6f01cd49c559ff36f86ddb79d1833f591f81c9ea",
+      "role": "sample",
+      "source": {
+        "publisher": "Kaspersky",
+        "url": "https://securelist.com/new-rekoobe-variant-linux-backdoor/122374/",
+        "retrieved": "2026-12-25",
+        "quote": "6f01cd49c559ff36f86ddb79d1833f591f81c9ea"
+      }
+    },
+    {
+      "type": "host_artifact",
+      "value": "iscsistatd",
+      "role": "kit",
+      "kind": "process",
+      "source": {
+        "publisher": "Kaspersky",
+        "url": "https://securelist.com/new-rekoobe-variant-linux-backdoor/122374/",
+        "retrieved": "2026-12-25",
+        "quote": "The first word (iscsistatd) is the name that the process will use"
+      }
+    }
+  ]
+}

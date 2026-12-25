@@ -1,0 +1,148 @@
+{
+ "Event": {
+  "uuid": "4f769431-243f-4954-b274-8d8f54ea5023",
+  "info": "CW-C-0019: Mass exploitation of a patched pre-authentication code execution flaw in .NET Framework on IIS web servers",
+  "Orgc": {
+   "name": "Cairnwatch",
+   "uuid": "9255d0bb-1900-4bf2-80d6-b5f42be02fe8"
+  },
+  "analysis": "2",
+  "threat_level_id": "2",
+  "timestamp": "1798156800",
+  "date": "2026-12-04",
+  "published": true,
+  "Tag": [
+   {
+    "name": "tlp:clear"
+   },
+   {
+    "name": "cairnwatch:scope=\"endpoint\""
+   },
+   {
+    "name": "cairnwatch:scope=\"web\""
+   },
+   {
+    "name": "cairnwatch:target=\"windows\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1190\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1505.003\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1059.003\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1059.001\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1127.001\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1620\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1486\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1496\""
+   },
+   {
+    "name": "cairnwatch:attack-technique=\"T1552.001\""
+   }
+  ],
+  "Attribute": [
+   {
+    "uuid": "41397796-d08a-4cfb-907c-d865244e86b3",
+    "type": "sha1",
+    "category": "Payload delivery",
+    "comment": "Weak hash: a match is a lead, not proof. watch; sources: ESET",
+    "value": "dc7354f29d4c16dd1311f0fe6cca734d297c321b",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "867a7e73-caa9-430d-b0c2-8ed79c9e1fdf",
+    "type": "sha1",
+    "category": "Payload delivery",
+    "comment": "Weak hash: a match is a lead, not proof. watch; sources: ESET",
+    "value": "9f958b7bc46e3f8cbf64a56523d261524f4f1d6e",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "a7200bd1-d5a0-4afc-990b-1919d688f101",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "i.jiancai008.com",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: ESET"
+   },
+   {
+    "uuid": "91667daf-eda7-47d3-86ec-95bca1c7287c",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "i.zhzy999.net",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: ESET"
+   },
+   {
+    "uuid": "b52bef6d-ce2c-496a-a578-d164b9e88fa0",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "x.trustx.cc",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: ESET"
+   },
+   {
+    "uuid": "313d1974-cad1-4e6e-bcb7-6eba460c4568",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "ftp.jiancai008.com",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: ESET"
+   },
+   {
+    "uuid": "1568c97d-da40-41c3-912a-0733a6385b08",
+    "type": "text",
+    "category": "Artifacts dropped",
+    "comment": "Process name. watch; sources: Unit 42",
+    "value": "iisexpress_worker.exe",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "c496def0-c4c6-473a-80d5-c0e4450b8e93",
+    "type": "pattern-in-file",
+    "category": "Artifacts dropped",
+    "comment": "Text found inside the malicious code. watch; sources: Unit 42",
+    "value": "FileEncryptor20",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "31fb7905-2eac-4016-bfa1-b8072e6e5826",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-142748",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "Patched. Advisory: https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+   },
+   {
+    "uuid": "9f92c23f-24cb-40d6-87bd-7f8044d7c033",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-105519",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "Patched. Advisory: https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519"
+   }
+  ]
+ }
+}

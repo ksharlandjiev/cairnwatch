@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "submitted": "2026-12-25",
+  "submitter": {
+    "kind": "agent",
+    "handle": "kirocrew-agent"
+  },
+  "campaign": {
+    "name": "Identity-centric data extortion that moves from stolen sessions and a malicious browser extension into cloud tenants",
+    "summary": "Criminal groups tied to an online community used valid identities to reach cloud and software-as-a-service data and then demanded payment without encrypting anything. One case used lures about passkeys and adversary-in-the-middle proxies to steal sessions, forged Kerberos tickets, registered new authenticator devices and gave an outside identity administrator rights over another user's files. A second case used a remote management tool to load a browser extension that harvested credentials, cookies and session tokens.",
+    "platforms": [
+      "any"
+    ],
+    "entry_vector": "Phishing lures that carry a proxy to steal sign-in sessions, and a remote management tool used to load a malicious browser extension.",
+    "detection_hints": [
+      "A new authenticator device registered on an account soon after administrative API calls from an unfamiliar location.",
+      "A role change that gives one account administrator rights over another user's cloud storage.",
+      "A Chromium extension loaded from an archive in a user's Downloads folder, followed by a connection to the domain in this record.",
+      "A session token used from commercial VPN addresses in the same country as the organisation.",
+      "Kerberos ticket use that has no matching ticket request at the domain controller."
+    ],
+    "check_steps": [
+      "Review recent authenticator device registrations and role assignments in your identity provider and cloud tenant.",
+      "List browser extensions on managed endpoints and compare them with your approved list.",
+      "Search DNS and proxy logs for the domain in this record."
+    ],
+    "fix_steps": [
+      "Revoke sessions and tokens for the affected accounts, remove unknown authenticator devices and undo unapproved role changes.",
+      "Reset passwords and the credentials of computer accounts that were exposed, and reset the Kerberos service account key where a forged ticket is suspected.",
+      "Allow only approved browser extensions, use phishing-resistant sign-in methods, and add controls that detect reuse of stolen tokens."
+    ]
+  },
+  "indicators": [
+    {
+      "type": "domain",
+      "value": "itkeyhelp.com",
+      "role": "attacker_infra",
+      "source": {
+        "publisher": "Unit 42",
+        "url": "https://unit42.paloaltonetworks.com/identity-extortion-cloud-lateral-movement/",
+        "retrieved": "2026-12-25",
+        "quote": "itkeyhelp[.]com"
+      }
+    }
+  ]
+}

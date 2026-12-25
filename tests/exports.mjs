@@ -230,7 +230,8 @@ t('the MISP feed has one event per campaign with indicators, TLP:CLEAR, critical
   const withInd = campaigns.filter((c) => c.status !== 'retired' && c.indicators.length);
   assert.equal(Object.keys(m.manifest).length, withInd.length);
   for (const e of Object.values(m.events)) {
-    assert.deepEqual(e.Event.Tag, [{ name: 'tlp:clear' }]);
+    assert.deepEqual(e.Event.Tag[0], { name: 'tlp:clear' });
+    assert.ok(e.Event.Tag.slice(1).every((g) => g.name.startsWith('cairnwatch:')), 'other tags are cairnwatch: tags (scope, target, technique, automation)');
     assert.ok(e.Event.Attribute.length > 0);
   }
   const all = Object.values(m.events).flatMap((e) => e.Event.Attribute);

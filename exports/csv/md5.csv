@@ -1,1 +1,36 @@
 value,type,role,campaign,confidence_level,last_seen,valid_until,publishers,source_urls
+00d3e394a6772d1ce995cf144b253773,md5,sample,CW-C-0023,watch,,,Kaspersky,https://securelist.com/python-pickle-exploitation/122317/
+024165b73797e5231a8802bb3cb96175,md5,sample,CW-C-0023,watch,,,Kaspersky,https://securelist.com/python-pickle-exploitation/122317/
+0577dc67598587cb042f3f2e3f4b611d,md5,sample,CW-C-0023,watch,,,Kaspersky,https://securelist.com/python-pickle-exploitation/122317/
+07b9e2b8be3bd690683ef0647c3b2034,md5,sample,CW-C-0023,watch,,,Kaspersky,https://securelist.com/python-pickle-exploitation/122317/
+10c50c794103cacdf73e9197dcd21cb3,md5,sample,CW-C-0023,watch,,,Kaspersky,https://securelist.com/python-pickle-exploitation/122317/
+129d8504b6c2dcacc2d58ad24183f28e,md5,sample,CW-C-0023,watch,,,Kaspersky,https://securelist.com/python-pickle-exploitation/122317/
+1d5a933bd2e5c0ffbaa1bba5a8085f3a,md5,sample,CW-C-0023,watch,,,Kaspersky,https://securelist.com/python-pickle-exploitation/122317/
+23304394a31721b54db7265c5c53e75f,md5,sample,CW-C-0023,watch,,,Kaspersky,https://securelist.com/python-pickle-exploitation/122317/
+24299f5060a6236ff88ab2057f37ccae,md5,sample,CW-C-0023,watch,,,Kaspersky,https://securelist.com/python-pickle-exploitation/122317/
+2b5748d1ee64a2ae2197e6e512eba7aa,md5,sample,CW-C-0023,watch,,,Kaspersky,https://securelist.com/python-pickle-exploitation/122317/
+3f6a7475cce2dc7d19bc393f4eb86207,md5,sample,CW-C-0023,watch,,,Kaspersky,https://securelist.com/python-pickle-exploitation/122317/
+44b8d4c1ec0c96876eb2c88a0e2b746f,md5,sample,CW-C-0023,watch,,,Kaspersky,https://securelist.com/python-pickle-exploitation/122317/
+49f1336d3e739947e825df8db0031376,md5,sample,CW-C-0023,watch,,,Kaspersky,https://securelist.com/python-pickle-exploitation/122317/
+68f8bf43cf72cdb0ef78ec6b21607b9f,md5,sample,CW-C-0023,watch,,,Kaspersky,https://securelist.com/python-pickle-exploitation/122317/
+78aed7b0705ee345f927d96f0e2c6f81,md5,sample,CW-C-0023,watch,,,Kaspersky,https://securelist.com/python-pickle-exploitation/122317/
+7a430925ec0a659f10951ab1afd77267,md5,sample,CW-C-0023,watch,,,Kaspersky,https://securelist.com/python-pickle-exploitation/122317/
+8f7f73004a1b6831ac40a18dd8394a7d,md5,sample,CW-C-0023,watch,,,Kaspersky,https://securelist.com/python-pickle-exploitation/122317/
+991b5a9910dd0897672f677135a9ee6e,md5,sample,CW-C-0023,watch,,,Kaspersky,https://securelist.com/python-pickle-exploitation/122317/
+a4be55834e30d708806f414431c8d2a6,md5,sample,CW-C-0023,watch,,,Kaspersky,https://securelist.com/python-pickle-exploitation/122317/
+a90e6fa01a309d6dc5dfc37b3ef5edfe,md5,sample,CW-C-0020,watch,,,The DFIR Report,https://thedfirreport.com/2026/12/14/crushftp-exploit-leads-to-data-exfiltration-and-inc-ransomware/
+acb196b12da39568e5260b54aa98440e,md5,sample,CW-C-0023,watch,,,Kaspersky,https://securelist.com/python-pickle-exploitation/122317/
+afaa2a54406b645e140a72cc6ede8fd2,md5,sample,CW-C-0023,watch,,,Kaspersky,https://securelist.com/python-pickle-exploitation/122317/
+bbba4243dd0bb8a3f8dc2bad5deae804,md5,sample,CW-C-0020,watch,,,The DFIR Report,https://thedfirreport.com/2026/12/14/crushftp-exploit-leads-to-data-exfiltration-and-inc-ransomware/
+c2b8a998030188c68cbd3da27d83bde4,md5,sample,CW-C-0023,watch,,,Kaspersky,https://securelist.com/python-pickle-exploitation/122317/
+c498087e04e8d188f659e3afd4a3b94e,md5,sample,CW-C-0023,watch,,,Kaspersky,https://securelist.com/python-pickle-exploitation/122317/
+cdc3d3710199eac37ec8711a0b22498d,md5,sample,CW-C-0023,watch,,,Kaspersky,https://securelist.com/python-pickle-exploitation/122317/
+d0171ad9a0a2c3da0eaa361be90a53c4,md5,sample,CW-C-0023,watch,,,Kaspersky,https://securelist.com/python-pickle-exploitation/122317/
+d227f21791eed8e6c65d206c61897f01,md5,sample,CW-C-0023,watch,,,Kaspersky,https://securelist.com/python-pickle-exploitation/122317/
+d9d8f097970610f8c1cb654f2fa2cda4,md5,sample,CW-C-0023,watch,,,Kaspersky,https://securelist.com/python-pickle-exploitation/122317/
+ea5927f1d03a5e9cf1f4d140e9987fa1,md5,sample,CW-C-0023,watch,,,Kaspersky,https://securelist.com/python-pickle-exploitation/122317/
+ed16139dace781005041578ae0d760ef,md5,sample,CW-C-0023,watch,,,Kaspersky,https://securelist.com/python-pickle-exploitation/122317/
+f11e538c403c773b86b774e06542f846,md5,sample,CW-C-0023,watch,,,Kaspersky,https://securelist.com/python-pickle-exploitation/122317/
+f27b50de271e886b0ab2eb426144be4d,md5,sample,CW-C-0023,watch,,,Kaspersky,https://securelist.com/python-pickle-exploitation/122317/
+f874aa1036dfe0cf6d9968e11943b012,md5,sample,CW-C-0023,watch,,,Kaspersky,https://securelist.com/python-pickle-exploitation/122317/
+f984e24930ed6fb4f94be93c60c84a48,md5,sample,CW-C-0023,watch,,,Kaspersky,https://securelist.com/python-pickle-exploitation/122317/

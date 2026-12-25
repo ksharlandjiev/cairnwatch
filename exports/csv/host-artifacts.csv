@@ -1,1 +1,6 @@
 value,type,role,campaign,confidence_level,last_seen,valid_until,publishers,source_urls,kind
+C:\PerfLogs\desk.exe,host_artifact,kit,CW-C-0020,watch,,,The DFIR Report,https://thedfirreport.com/2026/12/14/crushftp-exploit-leads-to-data-exfiltration-and-inc-ransomware/,file_path
+C:\Users\Public\Documents\new.ps1,host_artifact,kit,CW-C-0020,watch,,,The DFIR Report,https://thedfirreport.com/2026/12/14/crushftp-exploit-leads-to-data-exfiltration-and-inc-ransomware/,file_path
+iisexpress_worker.exe,host_artifact,kit,CW-C-0019,watch,,,Unit 42,https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/,process
+iscsistatd,host_artifact,kit,CW-C-0021,watch,,,Kaspersky,https://securelist.com/new-rekoobe-variant-linux-backdoor/122374/,process
+Recovery Diagnostics,host_artifact,persistence,CW-C-0020,watch,,,The DFIR Report,https://thedfirreport.com/2026/12/14/crushftp-exploit-leads-to-data-exfiltration-and-inc-ransomware/,scheduled_task

@@ -1,6 +1,6 @@
 {
  "type": "bundle",
- "id": "bundle--c7d9f4b3-d77a-4645-90f7-10320ef4355e",
+ "id": "bundle--b04cec46-295d-4148-a6e9-0143bd156063",
  "objects": [
   {
    "type": "marking-definition",
@@ -18060,6 +18060,4446 @@
    "relationship_type": "indicates",
    "source_ref": "indicator--12f0fa3b-47de-4d88-a6fb-0605da7e1aaf",
    "target_ref": "campaign--d5c35b00-6d3e-4f12-b79e-96336c88a715"
+  },
+  {
+   "type": "campaign",
+   "spec_version": "2.1",
+   "id": "campaign--9b4632a3-210b-4790-8f5f-d76c302dd84a",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Mass exploitation of a patched pre-authentication code execution flaw in .NET Framework on IIS web servers",
+   "description": "After Microsoft shipped a fix on 8 December 2026, many groups began to use a critical flaw in classic .NET Framework web applications on IIS to run code on internet-facing servers with one web request. Reports describe web shells, cryptocurrency miners, a worm that picks its own targets, theft of web application machine keys, remote access tools and ransomware that runs inside trusted Windows processes. Scanning began four days before the fix was released.",
+   "aliases": [
+    "NemesIIS",
+    "NemesIIS Autohunt"
+   ],
+   "first_seen": "2026-12-04T00:00:00.000Z",
+   "last_seen": "2026-12-15T00:00:00.000Z",
+   "external_references": [
+    {
+     "source_name": "cairnwatch",
+     "external_id": "CW-C-0019",
+     "url": "https://github.com/ksharlandjiev/cairnwatch/blob/main/campaigns/CW-C-0019.json"
+    },
+    {
+     "source_name": "ESET",
+     "url": "https://www.eset.com/blog/en/research/iis-servers-siege-week-nemesiis-exploitation/"
+    },
+    {
+     "source_name": "Unit 42",
+     "url": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/"
+    }
+   ],
+   "extensions": {
+    "extension-definition--1372c9cb-38b1-4cef-9245-08b8fcd29766": {
+     "extension_type": "property-extension",
+     "platforms": [
+      "any"
+     ],
+     "check_steps": [
+      "Confirm that the 8 December 2026 .NET Framework update and the 10 December 2026 out-of-band IIS update are installed on every IIS server that runs .NET Framework web applications, and that the server was restarted.",
+      "For servers that were exposed from 4 December 2026, review IIS logs and endpoint telemetry for child processes of the IIS worker process.",
+      "List local administrator accounts and look for accounts nobody created. Check web directories for files that nobody deployed.",
+      "Search DNS and proxy logs for the domains in this record."
+     ],
+     "fix_steps": [
+      "Install both Microsoft updates, restart the server, and restrict access to servers that cannot be patched at once.",
+      "Rotate the web application machine keys, and keep them identical across all servers of one application.",
+      "Rebuild any server where a web shell, miner or unknown administrator account was found, then rotate the credentials that were stored on it.",
+      "Remove web shells and persistence only after you have saved copies for the investigation."
+     ],
+     "survives_file_restore": "unknown",
+     "survives_file_restore_note": "The source does not say whether anything outlives a restore of the files.",
+     "scope": [
+      "endpoint",
+      "web"
+     ],
+     "targets": [
+      "windows"
+     ],
+     "tooling": [
+      "TDGate",
+      "FinalNimAgent",
+      "XMRig",
+      "MSBuild"
+     ]
+    }
+   }
+  },
+  {
+   "type": "attack-pattern",
+   "spec_version": "2.1",
+   "id": "attack-pattern--f3753160-4732-4b91-940b-1b9b477a70ff",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Exploit Public-Facing Application",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1190",
+     "url": "https://attack.mitre.org/techniques/T1190/"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--85252fdd-ff95-4d90-a643-242779628145",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--9b4632a3-210b-4790-8f5f-d76c302dd84a",
+   "target_ref": "attack-pattern--f3753160-4732-4b91-940b-1b9b477a70ff"
+  },
+  {
+   "type": "attack-pattern",
+   "spec_version": "2.1",
+   "id": "attack-pattern--ab352fa1-6924-4868-93da-16867b98c1c3",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Server Software Component: Web Shell",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1505.003",
+     "url": "https://attack.mitre.org/techniques/T1505/003/"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--e6580ef3-0caa-4245-8f12-b1d364ad3429",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--9b4632a3-210b-4790-8f5f-d76c302dd84a",
+   "target_ref": "attack-pattern--ab352fa1-6924-4868-93da-16867b98c1c3"
+  },
+  {
+   "type": "attack-pattern",
+   "spec_version": "2.1",
+   "id": "attack-pattern--dcf7243b-a20b-4dde-b5a7-db43e23bd43f",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Command and Scripting Interpreter: Windows Command Shell",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1059.003",
+     "url": "https://attack.mitre.org/techniques/T1059/003/"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--f5abb68a-4947-4977-9c6d-539ff2d648fe",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--9b4632a3-210b-4790-8f5f-d76c302dd84a",
+   "target_ref": "attack-pattern--dcf7243b-a20b-4dde-b5a7-db43e23bd43f"
+  },
+  {
+   "type": "attack-pattern",
+   "spec_version": "2.1",
+   "id": "attack-pattern--415fb7ba-274d-4e59-b49d-3fc862228504",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Command and Scripting Interpreter: PowerShell",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1059.001",
+     "url": "https://attack.mitre.org/techniques/T1059/001/"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--6f6028a3-3d9b-4bd2-b20c-d0fa38959531",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--9b4632a3-210b-4790-8f5f-d76c302dd84a",
+   "target_ref": "attack-pattern--415fb7ba-274d-4e59-b49d-3fc862228504"
+  },
+  {
+   "type": "attack-pattern",
+   "spec_version": "2.1",
+   "id": "attack-pattern--53b9d917-6d06-4c2b-a326-43d4238b9ab6",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Trusted Developer Utilities Proxy Execution: MSBuild",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1127.001",
+     "url": "https://attack.mitre.org/techniques/T1127/001/"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--5497bc32-dcb3-45e2-b3d5-e4c321ca091b",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--9b4632a3-210b-4790-8f5f-d76c302dd84a",
+   "target_ref": "attack-pattern--53b9d917-6d06-4c2b-a326-43d4238b9ab6"
+  },
+  {
+   "type": "attack-pattern",
+   "spec_version": "2.1",
+   "id": "attack-pattern--a9f1ead3-d457-4f12-82d7-7b38bea6892d",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Reflective Code Loading",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1620",
+     "url": "https://attack.mitre.org/techniques/T1620/"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--0e45e833-2da5-4cb2-a9e2-bb14f9f85bb6",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--9b4632a3-210b-4790-8f5f-d76c302dd84a",
+   "target_ref": "attack-pattern--a9f1ead3-d457-4f12-82d7-7b38bea6892d"
+  },
+  {
+   "type": "attack-pattern",
+   "spec_version": "2.1",
+   "id": "attack-pattern--d173cd8d-6c35-43ef-a8e5-89fcbc37e234",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Data Encrypted for Impact",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1486",
+     "url": "https://attack.mitre.org/techniques/T1486/"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--3b78a96e-1363-4d4c-a82d-45795aac0d4e",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--9b4632a3-210b-4790-8f5f-d76c302dd84a",
+   "target_ref": "attack-pattern--d173cd8d-6c35-43ef-a8e5-89fcbc37e234"
+  },
+  {
+   "type": "attack-pattern",
+   "spec_version": "2.1",
+   "id": "attack-pattern--07ef8455-636d-4a85-b88e-118535e13ad4",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Resource Hijacking",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1496",
+     "url": "https://attack.mitre.org/techniques/T1496/"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--220e1650-08b1-46fd-928a-f43674f57b3a",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--9b4632a3-210b-4790-8f5f-d76c302dd84a",
+   "target_ref": "attack-pattern--07ef8455-636d-4a85-b88e-118535e13ad4"
+  },
+  {
+   "type": "attack-pattern",
+   "spec_version": "2.1",
+   "id": "attack-pattern--3852f072-3ff5-4c32-a9b8-353b9d96e10a",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Unsecured Credentials: Credentials In Files",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1552.001",
+     "url": "https://attack.mitre.org/techniques/T1552/001/"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--9ec62782-ff54-4765-ab96-4fe607f7380c",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--9b4632a3-210b-4790-8f5f-d76c302dd84a",
+   "target_ref": "attack-pattern--3852f072-3ff5-4c32-a9b8-353b9d96e10a"
+  },
+  {
+   "type": "vulnerability",
+   "spec_version": "2.1",
+   "id": "vulnerability--329af75c-e1f8-4ada-a350-7e3a9bb69b8f",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "CVE-2026-142748",
+   "description": "A vulnerability that has a fix and a public advisory. Cairnwatch records no exploit details.",
+   "external_references": [
+    {
+     "source_name": "cve",
+     "external_id": "CVE-2026-142748"
+    },
+    {
+     "source_name": "advisory",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--0bad4b8d-3612-4b57-85c3-2b5a39c572d3",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "targets",
+   "source_ref": "campaign--9b4632a3-210b-4790-8f5f-d76c302dd84a",
+   "target_ref": "vulnerability--329af75c-e1f8-4ada-a350-7e3a9bb69b8f"
+  },
+  {
+   "type": "vulnerability",
+   "spec_version": "2.1",
+   "id": "vulnerability--7b8d43fd-5b30-477b-b33d-479fe92e0f6d",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "CVE-2026-105519",
+   "description": "A vulnerability that has a fix and a public advisory. Cairnwatch records no exploit details.",
+   "external_references": [
+    {
+     "source_name": "cve",
+     "external_id": "CVE-2026-105519"
+    },
+    {
+     "source_name": "advisory",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--5b843f3e-f893-499b-8afe-308f8aedbfb9",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "targets",
+   "source_ref": "campaign--9b4632a3-210b-4790-8f5f-d76c302dd84a",
+   "target_ref": "vulnerability--7b8d43fd-5b30-477b-b33d-479fe92e0f6d"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--72c8c014-3b89-454b-bb34-02e3971199fe",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "sha1 dc7354f29d4c16dd1311f0fe6cca734d297c321b",
+   "description": "sample of campaign CW-C-0019 (Mass exploitation of a patched pre-authentication code execution flaw in .NET Framework on IIS web servers). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-1' = 'dc7354f29d4c16dd1311f0fe6cca734d297c321b']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "ESET",
+     "url": "https://www.eset.com/blog/en/research/iis-servers-siege-week-nemesiis-exploitation/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--ebfc131c-c0a0-4446-929d-e34c4d579b24",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--72c8c014-3b89-454b-bb34-02e3971199fe",
+   "target_ref": "campaign--9b4632a3-210b-4790-8f5f-d76c302dd84a"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--5434a005-8ce7-4994-87c2-1e2a74534654",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "sha1 9f958b7bc46e3f8cbf64a56523d261524f4f1d6e",
+   "description": "sample of campaign CW-C-0019 (Mass exploitation of a patched pre-authentication code execution flaw in .NET Framework on IIS web servers). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-1' = '9f958b7bc46e3f8cbf64a56523d261524f4f1d6e']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "ESET",
+     "url": "https://www.eset.com/blog/en/research/iis-servers-siege-week-nemesiis-exploitation/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--0c123eee-95f4-468b-9e11-44093b7f7550",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--5434a005-8ce7-4994-87c2-1e2a74534654",
+   "target_ref": "campaign--9b4632a3-210b-4790-8f5f-d76c302dd84a"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--b24e3243-3c41-4f59-aaf7-0d8da499bb92",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "domain i.jiancai008.com",
+   "description": "attacker infra of campaign CW-C-0019 (Mass exploitation of a patched pre-authentication code execution flaw in .NET Framework on IIS web servers). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[domain-name:value = 'i.jiancai008.com']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-attacker_infra"
+   ],
+   "external_references": [
+    {
+     "source_name": "ESET",
+     "url": "https://www.eset.com/blog/en/research/iis-servers-siege-week-nemesiis-exploitation/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--8a973786-8d1f-46e4-aeac-4fc56df4ba2f",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--b24e3243-3c41-4f59-aaf7-0d8da499bb92",
+   "target_ref": "campaign--9b4632a3-210b-4790-8f5f-d76c302dd84a"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--6728b6a3-417a-4583-9bc6-1a7a3d496de2",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "domain i.zhzy999.net",
+   "description": "attacker infra of campaign CW-C-0019 (Mass exploitation of a patched pre-authentication code execution flaw in .NET Framework on IIS web servers). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[domain-name:value = 'i.zhzy999.net']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-attacker_infra"
+   ],
+   "external_references": [
+    {
+     "source_name": "ESET",
+     "url": "https://www.eset.com/blog/en/research/iis-servers-siege-week-nemesiis-exploitation/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--3d75d5b6-6f54-48e6-9538-a9c41e2f10dc",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--6728b6a3-417a-4583-9bc6-1a7a3d496de2",
+   "target_ref": "campaign--9b4632a3-210b-4790-8f5f-d76c302dd84a"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--16ed2b99-ca56-430a-bfa0-54f41c647ff1",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "domain x.trustx.cc",
+   "description": "attacker infra of campaign CW-C-0019 (Mass exploitation of a patched pre-authentication code execution flaw in .NET Framework on IIS web servers). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[domain-name:value = 'x.trustx.cc']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-attacker_infra"
+   ],
+   "external_references": [
+    {
+     "source_name": "ESET",
+     "url": "https://www.eset.com/blog/en/research/iis-servers-siege-week-nemesiis-exploitation/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--07bc9adb-9ab5-413f-b63d-3d20e223c14e",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--16ed2b99-ca56-430a-bfa0-54f41c647ff1",
+   "target_ref": "campaign--9b4632a3-210b-4790-8f5f-d76c302dd84a"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--e8f9ec1e-1572-4af6-9c79-fa55be505049",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "domain ftp.jiancai008.com",
+   "description": "attacker infra of campaign CW-C-0019 (Mass exploitation of a patched pre-authentication code execution flaw in .NET Framework on IIS web servers). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[domain-name:value = 'ftp.jiancai008.com']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-attacker_infra"
+   ],
+   "external_references": [
+    {
+     "source_name": "ESET",
+     "url": "https://www.eset.com/blog/en/research/iis-servers-siege-week-nemesiis-exploitation/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--4632e0dd-4420-46b0-97f7-aa45840cf46d",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--e8f9ec1e-1572-4af6-9c79-fa55be505049",
+   "target_ref": "campaign--9b4632a3-210b-4790-8f5f-d76c302dd84a"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--7a36d42c-df79-4697-9336-6f94d7559421",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "host_artifact iisexpress_worker.exe",
+   "description": "kit of campaign CW-C-0019 (Mass exploitation of a patched pre-authentication code execution flaw in .NET Framework on IIS web servers). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[process:image_ref.name = 'iisexpress_worker.exe']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-kit",
+    "host-artifact-kind-process"
+   ],
+   "external_references": [
+    {
+     "source_name": "Unit 42",
+     "url": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--fddbd060-b7c2-4a14-a49e-9bbd9c79da30",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--7a36d42c-df79-4697-9336-6f94d7559421",
+   "target_ref": "campaign--9b4632a3-210b-4790-8f5f-d76c302dd84a"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--efd0b2a4-7fed-4a51-b610-861b48c510b7",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "marker FileEncryptor20",
+   "description": "kit of campaign CW-C-0019 (Mass exploitation of a patched pre-authentication code execution flaw in .NET Framework on IIS web servers). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[x-cairnwatch-code-marker:value = 'FileEncryptor20']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-kit"
+   ],
+   "external_references": [
+    {
+     "source_name": "Unit 42",
+     "url": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--ae414286-3a9f-412b-b356-18620d54679d",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--efd0b2a4-7fed-4a51-b610-861b48c510b7",
+   "target_ref": "campaign--9b4632a3-210b-4790-8f5f-d76c302dd84a"
+  },
+  {
+   "type": "campaign",
+   "spec_version": "2.1",
+   "id": "campaign--78473503-cfc8-4c7d-baa0-060aa204ecd4",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Intrusion through a file-transfer server flaw, then remote access tools, cloud exfiltration and ransomware",
+   "description": "An attacker used a patched flaw in a public file-transfer server to create an administrator account, uploaded a renamed remote management installer, and spread through workstations, file servers, domain controllers, a backup server and a hypervisor. Data went out to cloud object storage with a backup tool, and the INC ransomware was started about 94 hours after the first activity. The report is a case study of one intrusion that began in September 2025.",
+   "first_seen": "2025-09-01T00:00:00.000Z",
+   "external_references": [
+    {
+     "source_name": "cairnwatch",
+     "external_id": "CW-C-0020",
+     "url": "https://github.com/ksharlandjiev/cairnwatch/blob/main/campaigns/CW-C-0020.json"
+    },
+    {
+     "source_name": "The DFIR Report",
+     "url": "https://thedfirreport.com/2026/12/14/crushftp-exploit-leads-to-data-exfiltration-and-inc-ransomware/"
+    },
+    {
+     "source_name": "sigma detection",
+     "url": "https://thedfirreport.com/2026/12/14/crushftp-exploit-leads-to-data-exfiltration-and-inc-ransomware/",
+     "description": "Remote Access Tool - Simple Help Execution"
+    },
+    {
+     "source_name": "sigma detection",
+     "url": "https://thedfirreport.com/2026/12/14/crushftp-exploit-leads-to-data-exfiltration-and-inc-ransomware/",
+     "description": "PUA - Restic Backup Tool Execution"
+    }
+   ],
+   "extensions": {
+    "extension-definition--1372c9cb-38b1-4cef-9245-08b8fcd29766": {
+     "extension_type": "property-extension",
+     "platforms": [
+      "any"
+     ],
+     "check_steps": [
+      "Confirm the file-transfer server runs a fixed version, and review its user list for administrator accounts that nobody created.",
+      "Search endpoints for the files, scheduled task and hashes in this record.",
+      "Review outbound connections from file servers to object storage services that your organisation does not use."
+     ],
+     "fix_steps": [
+      "Update the file-transfer server, remove unknown accounts, and do not expose its admin interface to the internet.",
+      "Remove unapproved remote management tools and the scheduled task, and reset the credentials of all accounts that were used on the affected hosts, including domain accounts.",
+      "Restore from backups that the attacker could not reach, and keep a backup copy offline."
+     ],
+     "survives_file_restore": "unknown",
+     "survives_file_restore_note": "The source does not say whether anything outlives a restore of the files.",
+     "scope": [
+      "endpoint"
+     ],
+     "targets": [
+      "windows"
+     ],
+     "tooling": [
+      "SimpleHelp",
+      "AnyDesk",
+      "Restic",
+      "Mimikatz",
+      "DonPAPI",
+      "SoftPerfect Network Scanner"
+     ]
+    }
+   }
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--afc5c0a1-44d0-48aa-af18-da1a16310332",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--78473503-cfc8-4c7d-baa0-060aa204ecd4",
+   "target_ref": "attack-pattern--f3753160-4732-4b91-940b-1b9b477a70ff"
+  },
+  {
+   "type": "attack-pattern",
+   "spec_version": "2.1",
+   "id": "attack-pattern--2bf0bb2d-bf4a-4f38-aa5b-f2e4ea5490b7",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Remote Access Tools",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1219",
+     "url": "https://attack.mitre.org/techniques/T1219/"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--9173d472-e177-4a42-91ac-108cd87b557e",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--78473503-cfc8-4c7d-baa0-060aa204ecd4",
+   "target_ref": "attack-pattern--2bf0bb2d-bf4a-4f38-aa5b-f2e4ea5490b7"
+  },
+  {
+   "type": "attack-pattern",
+   "spec_version": "2.1",
+   "id": "attack-pattern--89be209f-0ad8-4f4f-b222-5d60e18d998d",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Ingress Tool Transfer",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1105",
+     "url": "https://attack.mitre.org/techniques/T1105/"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--b5fcbe29-00e2-490f-8ab2-80bc32d8c04d",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--78473503-cfc8-4c7d-baa0-060aa204ecd4",
+   "target_ref": "attack-pattern--89be209f-0ad8-4f4f-b222-5d60e18d998d"
+  },
+  {
+   "type": "attack-pattern",
+   "spec_version": "2.1",
+   "id": "attack-pattern--edb2b9ef-ec2d-43e0-9cd0-4b4f5a436df8",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Exfiltration Over Web Service: Exfiltration to Cloud Storage",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1567.002",
+     "url": "https://attack.mitre.org/techniques/T1567/002/"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--2bad7523-8f29-4a22-9e86-ba3a34f8c655",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--78473503-cfc8-4c7d-baa0-060aa204ecd4",
+   "target_ref": "attack-pattern--edb2b9ef-ec2d-43e0-9cd0-4b4f5a436df8"
+  },
+  {
+   "type": "attack-pattern",
+   "spec_version": "2.1",
+   "id": "attack-pattern--45e76eb6-dbf0-44d5-9efd-2e104528df09",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Scheduled Task/Job: Scheduled Task",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1053.005",
+     "url": "https://attack.mitre.org/techniques/T1053/005/"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--9d72bc79-66b6-43cc-b9a5-2abb8db26d53",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--78473503-cfc8-4c7d-baa0-060aa204ecd4",
+   "target_ref": "attack-pattern--45e76eb6-dbf0-44d5-9efd-2e104528df09"
+  },
+  {
+   "type": "attack-pattern",
+   "spec_version": "2.1",
+   "id": "attack-pattern--3ff14501-4d80-4c4a-af78-539761d48731",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Create Account: Local Account",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1136.001",
+     "url": "https://attack.mitre.org/techniques/T1136/001/"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--a031ea1d-5d09-42ce-bd7f-8538e6fffa7e",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--78473503-cfc8-4c7d-baa0-060aa204ecd4",
+   "target_ref": "attack-pattern--3ff14501-4d80-4c4a-af78-539761d48731"
+  },
+  {
+   "type": "attack-pattern",
+   "spec_version": "2.1",
+   "id": "attack-pattern--15f66f0f-963c-46a5-b428-34fa118d0b5c",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "OS Credential Dumping: NTDS",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1003.003",
+     "url": "https://attack.mitre.org/techniques/T1003/003/"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--48d5e0ef-0372-49ab-9ea9-8f81250894b7",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--78473503-cfc8-4c7d-baa0-060aa204ecd4",
+   "target_ref": "attack-pattern--15f66f0f-963c-46a5-b428-34fa118d0b5c"
+  },
+  {
+   "type": "attack-pattern",
+   "spec_version": "2.1",
+   "id": "attack-pattern--a1ed7a3c-3018-4ba0-a2aa-585fe2ba0e0d",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Use Alternate Authentication Material: Pass the Hash",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1550.002",
+     "url": "https://attack.mitre.org/techniques/T1550/002/"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--d5c106d8-e4cc-4b87-9862-9cd246e1ff0d",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--78473503-cfc8-4c7d-baa0-060aa204ecd4",
+   "target_ref": "attack-pattern--a1ed7a3c-3018-4ba0-a2aa-585fe2ba0e0d"
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--697ffd7a-d9df-4591-818c-94bd9260d62b",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--78473503-cfc8-4c7d-baa0-060aa204ecd4",
+   "target_ref": "attack-pattern--d173cd8d-6c35-43ef-a8e5-89fcbc37e234"
+  },
+  {
+   "type": "vulnerability",
+   "spec_version": "2.1",
+   "id": "vulnerability--90a382d6-ee27-47f6-a378-020ab013e381",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "CVE-2025-54309",
+   "description": "A vulnerability that has a fix and a public advisory. Cairnwatch records no exploit details.",
+   "external_references": [
+    {
+     "source_name": "cve",
+     "external_id": "CVE-2025-54309"
+    },
+    {
+     "source_name": "advisory",
+     "url": "https://www.crushftp.com/crush11wiki/Wiki.jsp?page=Update"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--2ee9a579-4c06-479f-a2ad-262a15a786ee",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "targets",
+   "source_ref": "campaign--78473503-cfc8-4c7d-baa0-060aa204ecd4",
+   "target_ref": "vulnerability--90a382d6-ee27-47f6-a378-020ab013e381"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--01ba4fbc-611f-4355-9275-bf614b17c393",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "sha256 71ffcdf3d2720589acae0334a01429bfc4e71c30c453564f31be1d7c59146589",
+   "description": "sample of campaign CW-C-0020 (Intrusion through a file-transfer server flaw, then remote access tools, cloud exfiltration and ransomware). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-256' = '71ffcdf3d2720589acae0334a01429bfc4e71c30c453564f31be1d7c59146589']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "The DFIR Report",
+     "url": "https://thedfirreport.com/2026/12/14/crushftp-exploit-leads-to-data-exfiltration-and-inc-ransomware/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--6cb7b596-4caf-4842-80a2-b66bdab94ca3",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--01ba4fbc-611f-4355-9275-bf614b17c393",
+   "target_ref": "campaign--78473503-cfc8-4c7d-baa0-060aa204ecd4"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--70ffd34d-594f-4a71-aa8b-95850a26084a",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "sha1 026e560754cbd71c9c11c20ea9c5998af40c0b80",
+   "description": "sample of campaign CW-C-0020 (Intrusion through a file-transfer server flaw, then remote access tools, cloud exfiltration and ransomware). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-1' = '026e560754cbd71c9c11c20ea9c5998af40c0b80']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "The DFIR Report",
+     "url": "https://thedfirreport.com/2026/12/14/crushftp-exploit-leads-to-data-exfiltration-and-inc-ransomware/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--fd0516c0-be45-4ada-a94c-02531eeeab5f",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--70ffd34d-594f-4a71-aa8b-95850a26084a",
+   "target_ref": "campaign--78473503-cfc8-4c7d-baa0-060aa204ecd4"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--78042b0d-63b1-468f-ad99-ca2101f26485",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "md5 bbba4243dd0bb8a3f8dc2bad5deae804",
+   "description": "sample of campaign CW-C-0020 (Intrusion through a file-transfer server flaw, then remote access tools, cloud exfiltration and ransomware). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.MD5 = 'bbba4243dd0bb8a3f8dc2bad5deae804']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "The DFIR Report",
+     "url": "https://thedfirreport.com/2026/12/14/crushftp-exploit-leads-to-data-exfiltration-and-inc-ransomware/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--a68b03f6-39ce-44d3-b473-707b88862751",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--78042b0d-63b1-468f-ad99-ca2101f26485",
+   "target_ref": "campaign--78473503-cfc8-4c7d-baa0-060aa204ecd4"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--435c5601-1e85-4877-8324-67bdc47ade48",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "md5 a90e6fa01a309d6dc5dfc37b3ef5edfe",
+   "description": "sample of campaign CW-C-0020 (Intrusion through a file-transfer server flaw, then remote access tools, cloud exfiltration and ransomware). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.MD5 = 'a90e6fa01a309d6dc5dfc37b3ef5edfe']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "The DFIR Report",
+     "url": "https://thedfirreport.com/2026/12/14/crushftp-exploit-leads-to-data-exfiltration-and-inc-ransomware/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--e05a5775-f5c5-4273-a07f-50480c335307",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--435c5601-1e85-4877-8324-67bdc47ade48",
+   "target_ref": "campaign--78473503-cfc8-4c7d-baa0-060aa204ecd4"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--bb94a3cf-dc98-4d21-92bd-ddd593977f39",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "host_artifact C:\\PerfLogs\\desk.exe",
+   "description": "kit of campaign CW-C-0020 (Intrusion through a file-transfer server flaw, then remote access tools, cloud exfiltration and ransomware). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:name = 'desk.exe' AND file:parent_directory_ref.path = 'C:\\\\PerfLogs']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-kit",
+    "host-artifact-kind-file-path"
+   ],
+   "external_references": [
+    {
+     "source_name": "The DFIR Report",
+     "url": "https://thedfirreport.com/2026/12/14/crushftp-exploit-leads-to-data-exfiltration-and-inc-ransomware/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--aeee6b02-9d54-479f-8e1e-321ae49eadcb",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--bb94a3cf-dc98-4d21-92bd-ddd593977f39",
+   "target_ref": "campaign--78473503-cfc8-4c7d-baa0-060aa204ecd4"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--2f642084-42ca-4b8f-89c9-7c508c5cac2a",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "host_artifact Recovery Diagnostics",
+   "description": "persistence of campaign CW-C-0020 (Intrusion through a file-transfer server flaw, then remote access tools, cloud exfiltration and ransomware). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[x-cairnwatch-scheduled-task:value = 'Recovery Diagnostics']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-persistence",
+    "host-artifact-kind-scheduled-task"
+   ],
+   "external_references": [
+    {
+     "source_name": "The DFIR Report",
+     "url": "https://thedfirreport.com/2026/12/14/crushftp-exploit-leads-to-data-exfiltration-and-inc-ransomware/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--31c10a0d-9dc9-4fb8-b0aa-5587ecc41f83",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--2f642084-42ca-4b8f-89c9-7c508c5cac2a",
+   "target_ref": "campaign--78473503-cfc8-4c7d-baa0-060aa204ecd4"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--701c14cf-20e2-46d3-9ec4-746b970799c8",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "host_artifact C:\\Users\\Public\\Documents\\new.ps1",
+   "description": "kit of campaign CW-C-0020 (Intrusion through a file-transfer server flaw, then remote access tools, cloud exfiltration and ransomware). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:name = 'new.ps1' AND file:parent_directory_ref.path = 'C:\\\\Users\\\\Public\\\\Documents']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-kit",
+    "host-artifact-kind-file-path"
+   ],
+   "external_references": [
+    {
+     "source_name": "The DFIR Report",
+     "url": "https://thedfirreport.com/2026/12/14/crushftp-exploit-leads-to-data-exfiltration-and-inc-ransomware/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--bc1df895-620d-4751-9c3d-0d6528e65606",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--701c14cf-20e2-46d3-9ec4-746b970799c8",
+   "target_ref": "campaign--78473503-cfc8-4c7d-baa0-060aa204ecd4"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--7b340b04-696b-4b40-87e2-733c2b74adf2",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "marker INC-README.txt",
+   "description": "kit of campaign CW-C-0020 (Intrusion through a file-transfer server flaw, then remote access tools, cloud exfiltration and ransomware). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[x-cairnwatch-code-marker:value = 'INC-README.txt']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-kit",
+    "marker-kind-host-artifact"
+   ],
+   "external_references": [
+    {
+     "source_name": "The DFIR Report",
+     "url": "https://thedfirreport.com/2026/12/14/crushftp-exploit-leads-to-data-exfiltration-and-inc-ransomware/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--bb0ff228-2cb7-4121-b373-5d7b629e2425",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--7b340b04-696b-4b40-87e2-733c2b74adf2",
+   "target_ref": "campaign--78473503-cfc8-4c7d-baa0-060aa204ecd4"
+  },
+  {
+   "type": "campaign",
+   "spec_version": "2.1",
+   "id": "campaign--c1cd5c0d-88dd-4e97-b1b4-3325dc2c7880",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "New variant of the Rekoobe Linux backdoor that hides its configuration, process name and working folder",
+   "description": "An incident response team found a Linux backdoor that is a new variant of Rekoobe, which is based on the open-source Tiny SHell. It decodes its configuration at run time, changes its visible process name and arguments, switches off core dumps, and keeps its files in a hidden memory-backed folder. It listens for the attacker and answers only to someone who knows the secret. It has no persistence of its own, so other files must be checked.",
+   "aliases": [
+    "Rekoobe",
+    "Tiny SHell"
+   ],
+   "external_references": [
+    {
+     "source_name": "cairnwatch",
+     "external_id": "CW-C-0021",
+     "url": "https://github.com/ksharlandjiev/cairnwatch/blob/main/campaigns/CW-C-0021.json"
+    },
+    {
+     "source_name": "Kaspersky",
+     "url": "https://securelist.com/new-rekoobe-variant-linux-backdoor/122374/"
+    },
+    {
+     "source_name": "yara detection",
+     "url": "https://securelist.com/new-rekoobe-variant-linux-backdoor/122374/",
+     "description": "YARA rule for detecting this Rekoobe variant in Linux systems"
+    }
+   ],
+   "extensions": {
+    "extension-definition--1372c9cb-38b1-4cef-9245-08b8fcd29766": {
+     "extension_type": "property-extension",
+     "platforms": [
+      "any"
+     ],
+     "check_steps": [
+      "Scan running processes and files with the vendor YARA rule that is linked in this record.",
+      "For each process you find, record its details, the original file and the listening port before you stop it.",
+      "Review cron files, systemd unit files and RC scripts for changes, because the backdoor does not keep itself running."
+     ],
+     "fix_steps": [
+      "Save a copy of the running executable for analysis in a protected archive, then stop the process.",
+      "Find how the attacker got in and remove the persistence they added. Treat the host as compromised.",
+      "Rebuild the host from a known good source and rotate credentials that were stored on it."
+     ],
+     "survives_file_restore": "unknown",
+     "survives_file_restore_note": "The source does not say whether anything outlives a restore of the files.",
+     "scope": [
+      "endpoint"
+     ],
+     "targets": [
+      "linux"
+     ]
+    }
+   }
+  },
+  {
+   "type": "attack-pattern",
+   "spec_version": "2.1",
+   "id": "attack-pattern--8feb7840-3c01-4571-a902-7a0a8268a549",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Command and Scripting Interpreter: Unix Shell",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1059.004",
+     "url": "https://attack.mitre.org/techniques/T1059/004/"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--fadfd17f-e486-4353-b78e-dc9db04804cc",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--c1cd5c0d-88dd-4e97-b1b4-3325dc2c7880",
+   "target_ref": "attack-pattern--8feb7840-3c01-4571-a902-7a0a8268a549"
+  },
+  {
+   "type": "attack-pattern",
+   "spec_version": "2.1",
+   "id": "attack-pattern--8fb56d48-4e8c-43d0-9666-89569bd9be15",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Masquerading: Overwrite Process Arguments",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1036.011",
+     "url": "https://attack.mitre.org/techniques/T1036/011/"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--a69d6e5c-d2b2-426f-bdf7-94a77a21ecf5",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--c1cd5c0d-88dd-4e97-b1b4-3325dc2c7880",
+   "target_ref": "attack-pattern--8fb56d48-4e8c-43d0-9666-89569bd9be15"
+  },
+  {
+   "type": "attack-pattern",
+   "spec_version": "2.1",
+   "id": "attack-pattern--6764c841-4642-409c-9388-c4dae10be63d",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Hide Artifacts: Ignore Process Interrupts",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1564.011",
+     "url": "https://attack.mitre.org/techniques/T1564/011/"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--a690ff60-c31b-4154-a4be-e804b085455a",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--c1cd5c0d-88dd-4e97-b1b4-3325dc2c7880",
+   "target_ref": "attack-pattern--6764c841-4642-409c-9388-c4dae10be63d"
+  },
+  {
+   "type": "attack-pattern",
+   "spec_version": "2.1",
+   "id": "attack-pattern--fab8d29b-6371-4d39-90f2-743fdb39b075",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Obfuscated Files or Information: Encrypted/Encoded File",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1027.013",
+     "url": "https://attack.mitre.org/techniques/T1027/013/"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--23e209bf-eae4-4d41-aca6-afd1cdb9425e",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--c1cd5c0d-88dd-4e97-b1b4-3325dc2c7880",
+   "target_ref": "attack-pattern--fab8d29b-6371-4d39-90f2-743fdb39b075"
+  },
+  {
+   "type": "attack-pattern",
+   "spec_version": "2.1",
+   "id": "attack-pattern--4d49bbf5-7e12-4faa-ab6a-e411f344741e",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Deobfuscate/Decode Files or Information",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1140",
+     "url": "https://attack.mitre.org/techniques/T1140/"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--e76473ef-bb84-4754-a7d6-50da5c682a67",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--c1cd5c0d-88dd-4e97-b1b4-3325dc2c7880",
+   "target_ref": "attack-pattern--4d49bbf5-7e12-4faa-ab6a-e411f344741e"
+  },
+  {
+   "type": "attack-pattern",
+   "spec_version": "2.1",
+   "id": "attack-pattern--62ddffb3-7c7f-45be-92fb-c2e14719918f",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Disable or Modify Tools",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1685",
+     "url": "https://attack.mitre.org/techniques/T1685/"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--f4a7b267-0527-4d55-b72f-4cfdcd547100",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--c1cd5c0d-88dd-4e97-b1b4-3325dc2c7880",
+   "target_ref": "attack-pattern--62ddffb3-7c7f-45be-92fb-c2e14719918f"
+  },
+  {
+   "type": "attack-pattern",
+   "spec_version": "2.1",
+   "id": "attack-pattern--a2d26e66-203d-4862-a1e4-41f24c608506",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Prevent Command History Logging",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1690",
+     "url": "https://attack.mitre.org/techniques/T1690/"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--6f7d0e33-a1cb-45b1-98bb-bdd9bcddb683",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--c1cd5c0d-88dd-4e97-b1b4-3325dc2c7880",
+   "target_ref": "attack-pattern--a2d26e66-203d-4862-a1e4-41f24c608506"
+  },
+  {
+   "type": "attack-pattern",
+   "spec_version": "2.1",
+   "id": "attack-pattern--d96e6ad0-220f-4410-8af1-da3491e0917b",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Encrypted Channel: Symmetric Cryptography",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1573.001",
+     "url": "https://attack.mitre.org/techniques/T1573/001/"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--0d227f0b-f003-43cf-8404-2b0e6392e1b3",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--c1cd5c0d-88dd-4e97-b1b4-3325dc2c7880",
+   "target_ref": "attack-pattern--d96e6ad0-220f-4410-8af1-da3491e0917b"
+  },
+  {
+   "type": "attack-pattern",
+   "spec_version": "2.1",
+   "id": "attack-pattern--771b4fe9-08fc-4fe3-9c82-0ebf0f5675cd",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Non-Standard Port",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1571",
+     "url": "https://attack.mitre.org/techniques/T1571/"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--b2229cf9-b42d-4cc2-a61c-d43ec63f640b",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--c1cd5c0d-88dd-4e97-b1b4-3325dc2c7880",
+   "target_ref": "attack-pattern--771b4fe9-08fc-4fe3-9c82-0ebf0f5675cd"
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--5e9883fa-695a-4ae1-b336-815dbf2c55b0",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--c1cd5c0d-88dd-4e97-b1b4-3325dc2c7880",
+   "target_ref": "attack-pattern--06e4ddbd-2e39-4d12-a22d-e20d14d27c62"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--9b116a2c-ce03-4b02-80c6-2bc99141caae",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "sha1 b1862e1f31e79fa2388da314f50146761e3a7b64",
+   "description": "sample of campaign CW-C-0021 (New variant of the Rekoobe Linux backdoor that hides its configuration, process name and working folder). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-1' = 'b1862e1f31e79fa2388da314f50146761e3a7b64']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Kaspersky",
+     "url": "https://securelist.com/new-rekoobe-variant-linux-backdoor/122374/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--56fb11f6-d630-481e-83aa-a0c159b24ecf",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--9b116a2c-ce03-4b02-80c6-2bc99141caae",
+   "target_ref": "campaign--c1cd5c0d-88dd-4e97-b1b4-3325dc2c7880"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--88c1892d-8823-4a2e-b8a2-9df9500d2dcd",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "sha1 95cac022787ff610c593d4cf5f903e49f3e4d1da",
+   "description": "sample of campaign CW-C-0021 (New variant of the Rekoobe Linux backdoor that hides its configuration, process name and working folder). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-1' = '95cac022787ff610c593d4cf5f903e49f3e4d1da']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Kaspersky",
+     "url": "https://securelist.com/new-rekoobe-variant-linux-backdoor/122374/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--d3a40abd-8ebf-418a-b280-7b2461696df8",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--88c1892d-8823-4a2e-b8a2-9df9500d2dcd",
+   "target_ref": "campaign--c1cd5c0d-88dd-4e97-b1b4-3325dc2c7880"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--c5bca7a6-7526-406d-9283-5db6b0cab84d",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "sha1 284e8a0b6b8d5bd7fd657fbe011137914ec1fb61",
+   "description": "sample of campaign CW-C-0021 (New variant of the Rekoobe Linux backdoor that hides its configuration, process name and working folder). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-1' = '284e8a0b6b8d5bd7fd657fbe011137914ec1fb61']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Kaspersky",
+     "url": "https://securelist.com/new-rekoobe-variant-linux-backdoor/122374/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--b80b431e-8f62-4873-b3a5-44e6485d3077",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--c5bca7a6-7526-406d-9283-5db6b0cab84d",
+   "target_ref": "campaign--c1cd5c0d-88dd-4e97-b1b4-3325dc2c7880"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--c948c712-cef8-49dd-8fed-a9262b8e584d",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "sha1 517a4f1c197b1c757df23a57b85562dd07e13d4e",
+   "description": "sample of campaign CW-C-0021 (New variant of the Rekoobe Linux backdoor that hides its configuration, process name and working folder). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-1' = '517a4f1c197b1c757df23a57b85562dd07e13d4e']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Kaspersky",
+     "url": "https://securelist.com/new-rekoobe-variant-linux-backdoor/122374/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--783e5895-00f9-46c1-b260-abb0d542b107",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--c948c712-cef8-49dd-8fed-a9262b8e584d",
+   "target_ref": "campaign--c1cd5c0d-88dd-4e97-b1b4-3325dc2c7880"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--2870dc6d-d48b-48a6-9fda-64ca6cb0937b",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "sha1 3f6f9c376c6049131374aaaf2518c91db28501a8",
+   "description": "sample of campaign CW-C-0021 (New variant of the Rekoobe Linux backdoor that hides its configuration, process name and working folder). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-1' = '3f6f9c376c6049131374aaaf2518c91db28501a8']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Kaspersky",
+     "url": "https://securelist.com/new-rekoobe-variant-linux-backdoor/122374/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--9100a0a1-70cc-4250-8d54-84f1b5806322",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--2870dc6d-d48b-48a6-9fda-64ca6cb0937b",
+   "target_ref": "campaign--c1cd5c0d-88dd-4e97-b1b4-3325dc2c7880"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--802fc152-294b-47bf-aa42-3eedae896c3c",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "sha1 a7a1b6191ca1c39111bc6381e2c9003d38918bcf",
+   "description": "sample of campaign CW-C-0021 (New variant of the Rekoobe Linux backdoor that hides its configuration, process name and working folder). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-1' = 'a7a1b6191ca1c39111bc6381e2c9003d38918bcf']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Kaspersky",
+     "url": "https://securelist.com/new-rekoobe-variant-linux-backdoor/122374/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--48d0a6ca-b8a9-45ca-acc5-d6be822c7f16",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--802fc152-294b-47bf-aa42-3eedae896c3c",
+   "target_ref": "campaign--c1cd5c0d-88dd-4e97-b1b4-3325dc2c7880"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--b398b996-26e8-4544-87ce-d1d468930006",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "sha1 86ac9177d8cd0bd02b4a3b010a528c8f4db9d586",
+   "description": "sample of campaign CW-C-0021 (New variant of the Rekoobe Linux backdoor that hides its configuration, process name and working folder). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-1' = '86ac9177d8cd0bd02b4a3b010a528c8f4db9d586']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Kaspersky",
+     "url": "https://securelist.com/new-rekoobe-variant-linux-backdoor/122374/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--2fd08a41-0da7-498c-9462-0617e94f2cd6",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--b398b996-26e8-4544-87ce-d1d468930006",
+   "target_ref": "campaign--c1cd5c0d-88dd-4e97-b1b4-3325dc2c7880"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--5191db92-e250-48b2-b011-9048c8111cd1",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "sha1 254fb4f4ebb48d779dad37c672e26a6b9a67bbf8",
+   "description": "sample of campaign CW-C-0021 (New variant of the Rekoobe Linux backdoor that hides its configuration, process name and working folder). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-1' = '254fb4f4ebb48d779dad37c672e26a6b9a67bbf8']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Kaspersky",
+     "url": "https://securelist.com/new-rekoobe-variant-linux-backdoor/122374/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--6d5fefb4-439b-43b5-aa47-3ec886968731",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--5191db92-e250-48b2-b011-9048c8111cd1",
+   "target_ref": "campaign--c1cd5c0d-88dd-4e97-b1b4-3325dc2c7880"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--bfa39aef-b22d-4753-8eb5-caa0e4a55ade",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "sha1 ebb9f634ae7fec9b4627b7d33479ea802454e661",
+   "description": "sample of campaign CW-C-0021 (New variant of the Rekoobe Linux backdoor that hides its configuration, process name and working folder). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-1' = 'ebb9f634ae7fec9b4627b7d33479ea802454e661']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Kaspersky",
+     "url": "https://securelist.com/new-rekoobe-variant-linux-backdoor/122374/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--d7629479-9cfd-49e4-bec0-78dcb87a5fb9",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--bfa39aef-b22d-4753-8eb5-caa0e4a55ade",
+   "target_ref": "campaign--c1cd5c0d-88dd-4e97-b1b4-3325dc2c7880"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--35340239-0cdb-4bd6-9629-d87ced8b81d2",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "sha1 2c659f552f54428dc6bc8c7212741e897344b7a0",
+   "description": "sample of campaign CW-C-0021 (New variant of the Rekoobe Linux backdoor that hides its configuration, process name and working folder). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-1' = '2c659f552f54428dc6bc8c7212741e897344b7a0']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Kaspersky",
+     "url": "https://securelist.com/new-rekoobe-variant-linux-backdoor/122374/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--f134978a-e029-43c2-9bf6-8ae5767ee070",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--35340239-0cdb-4bd6-9629-d87ced8b81d2",
+   "target_ref": "campaign--c1cd5c0d-88dd-4e97-b1b4-3325dc2c7880"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--278cf618-32fc-49a5-9576-a7c5154fe33d",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "sha1 6f01cd49c559ff36f86ddb79d1833f591f81c9ea",
+   "description": "sample of campaign CW-C-0021 (New variant of the Rekoobe Linux backdoor that hides its configuration, process name and working folder). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-1' = '6f01cd49c559ff36f86ddb79d1833f591f81c9ea']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Kaspersky",
+     "url": "https://securelist.com/new-rekoobe-variant-linux-backdoor/122374/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--89ea9236-2c91-41ef-a626-b2c5a995c525",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--278cf618-32fc-49a5-9576-a7c5154fe33d",
+   "target_ref": "campaign--c1cd5c0d-88dd-4e97-b1b4-3325dc2c7880"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--c78535cb-7171-4e65-a3f5-09057f4c960a",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "host_artifact iscsistatd",
+   "description": "kit of campaign CW-C-0021 (New variant of the Rekoobe Linux backdoor that hides its configuration, process name and working folder). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[process:image_ref.name = 'iscsistatd']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-kit",
+    "host-artifact-kind-process"
+   ],
+   "external_references": [
+    {
+     "source_name": "Kaspersky",
+     "url": "https://securelist.com/new-rekoobe-variant-linux-backdoor/122374/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--73fe7191-0277-4260-b6cc-3f26d36c2af4",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--c78535cb-7171-4e65-a3f5-09057f4c960a",
+   "target_ref": "campaign--c1cd5c0d-88dd-4e97-b1b4-3325dc2c7880"
+  },
+  {
+   "type": "campaign",
+   "spec_version": "2.1",
+   "id": "campaign--40a2da1f-1a86-42b2-a236-340311b48877",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Identity-centric data extortion that moves from stolen sessions and a malicious browser extension into cloud tenants",
+   "description": "Criminal groups tied to an online community used valid identities to reach cloud and software-as-a-service data and then demanded payment without encrypting anything. One case used lures about passkeys and adversary-in-the-middle proxies to steal sessions, forged Kerberos tickets, registered new authenticator devices and gave an outside identity administrator rights over another user's files. A second case used a remote management tool to load a browser extension that harvested credentials, cookies and session tokens.",
+   "aliases": [
+    "CL-CRI-1116",
+    "BlackFile",
+    "CL-CRI-1192",
+    "Helix"
+   ],
+   "external_references": [
+    {
+     "source_name": "cairnwatch",
+     "external_id": "CW-C-0022",
+     "url": "https://github.com/ksharlandjiev/cairnwatch/blob/main/campaigns/CW-C-0022.json"
+    },
+    {
+     "source_name": "Unit 42",
+     "url": "https://unit42.paloaltonetworks.com/identity-extortion-cloud-lateral-movement/"
+    }
+   ],
+   "extensions": {
+    "extension-definition--1372c9cb-38b1-4cef-9245-08b8fcd29766": {
+     "extension_type": "property-extension",
+     "platforms": [
+      "any"
+     ],
+     "check_steps": [
+      "Review recent authenticator device registrations and role assignments in your identity provider and cloud tenant.",
+      "List browser extensions on managed endpoints and compare them with your approved list.",
+      "Search DNS and proxy logs for the domain in this record."
+     ],
+     "fix_steps": [
+      "Revoke sessions and tokens for the affected accounts, remove unknown authenticator devices and undo unapproved role changes.",
+      "Reset passwords and the credentials of computer accounts that were exposed, and reset the Kerberos service account key where a forged ticket is suspected.",
+      "Allow only approved browser extensions, use phishing-resistant sign-in methods, and add controls that detect reuse of stolen tokens."
+     ],
+     "survives_file_restore": "unknown",
+     "survives_file_restore_note": "The source does not say whether anything outlives a restore of the files.",
+     "scope": [
+      "cloud_identity"
+     ],
+     "targets": [
+      "entra",
+      "windows"
+     ]
+    }
+   }
+  },
+  {
+   "type": "attack-pattern",
+   "spec_version": "2.1",
+   "id": "attack-pattern--d5d8179a-50d1-4faa-b7a1-4a516af8f1ee",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Valid Accounts",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1078",
+     "url": "https://attack.mitre.org/techniques/T1078/"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--72258a32-dc07-40e9-a09f-9077701f4af3",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--40a2da1f-1a86-42b2-a236-340311b48877",
+   "target_ref": "attack-pattern--d5d8179a-50d1-4faa-b7a1-4a516af8f1ee"
+  },
+  {
+   "type": "attack-pattern",
+   "spec_version": "2.1",
+   "id": "attack-pattern--7d013ce4-b60b-4449-8d5f-c926102a63e1",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Use Alternate Authentication Material: Application Access Token",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1550.001",
+     "url": "https://attack.mitre.org/techniques/T1550/001/"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--bea7753b-0ec3-46be-85bb-efb9c8242c43",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--40a2da1f-1a86-42b2-a236-340311b48877",
+   "target_ref": "attack-pattern--7d013ce4-b60b-4449-8d5f-c926102a63e1"
+  },
+  {
+   "type": "attack-pattern",
+   "spec_version": "2.1",
+   "id": "attack-pattern--0b2bc0bf-0387-45e0-aba7-bd3e9844efea",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Use Alternate Authentication Material: Web Session Cookie",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1550.004",
+     "url": "https://attack.mitre.org/techniques/T1550/004/"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--f0ec74b8-fdcf-4833-ab2b-21af780402cc",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--40a2da1f-1a86-42b2-a236-340311b48877",
+   "target_ref": "attack-pattern--0b2bc0bf-0387-45e0-aba7-bd3e9844efea"
+  },
+  {
+   "type": "attack-pattern",
+   "spec_version": "2.1",
+   "id": "attack-pattern--80ed21a7-c8c8-4c5f-a55a-99c4eb1603af",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Steal or Forge Kerberos Tickets: Silver Ticket",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1558.002",
+     "url": "https://attack.mitre.org/techniques/T1558/002/"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--c8eb36d7-65a1-411b-b854-824d41ffaa73",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--40a2da1f-1a86-42b2-a236-340311b48877",
+   "target_ref": "attack-pattern--80ed21a7-c8c8-4c5f-a55a-99c4eb1603af"
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--adf8cc64-b3be-488e-90e2-59412ca901d5",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--40a2da1f-1a86-42b2-a236-340311b48877",
+   "target_ref": "attack-pattern--a1ed7a3c-3018-4ba0-a2aa-585fe2ba0e0d"
+  },
+  {
+   "type": "attack-pattern",
+   "spec_version": "2.1",
+   "id": "attack-pattern--8c1272a3-76a1-4dea-9086-151998aaf692",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Internal Spearphishing",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1534",
+     "url": "https://attack.mitre.org/techniques/T1534/"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--5575ba55-5130-41d0-b5e5-aa938b4877c6",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--40a2da1f-1a86-42b2-a236-340311b48877",
+   "target_ref": "attack-pattern--8c1272a3-76a1-4dea-9086-151998aaf692"
+  },
+  {
+   "type": "attack-pattern",
+   "spec_version": "2.1",
+   "id": "attack-pattern--945ad3cd-5e88-41ab-8fb2-85ac953ed775",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Valid Accounts: Cloud Accounts",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1078.004",
+     "url": "https://attack.mitre.org/techniques/T1078/004/"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--890d80a5-d332-48ad-8b05-93cef10d795e",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--40a2da1f-1a86-42b2-a236-340311b48877",
+   "target_ref": "attack-pattern--945ad3cd-5e88-41ab-8fb2-85ac953ed775"
+  },
+  {
+   "type": "attack-pattern",
+   "spec_version": "2.1",
+   "id": "attack-pattern--7568a93c-387d-4d76-9200-49c5bcd5b45c",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Modify Authentication Process: Multi-Factor Authentication",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1556.006",
+     "url": "https://attack.mitre.org/techniques/T1556/006/"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--ffb4460d-f144-4007-8484-da53f65f512d",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--40a2da1f-1a86-42b2-a236-340311b48877",
+   "target_ref": "attack-pattern--7568a93c-387d-4d76-9200-49c5bcd5b45c"
+  },
+  {
+   "type": "attack-pattern",
+   "spec_version": "2.1",
+   "id": "attack-pattern--1627c1db-2a33-4862-b6a8-03fd313671c7",
+   "created": "2026-12-23T00:00:00.000Z",
+   "modified": "2026-12-23T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Account Manipulation: Additional Cloud Roles",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1098.003",
+     "url": "https://attack.mitre.org/techniques/T1098/003/"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--337e9fec-2a78-4ec4-a6d9-ac558ea703c9",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--40a2da1f-1a86-42b2-a236-340311b48877",
+   "target_ref": "attack-pattern--1627c1db-2a33-4862-b6a8-03fd313671c7"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--7d14ec3c-fc4f-4b39-9c15-1152233acb51",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "domain itkeyhelp.com",
+   "description": "attacker infra of campaign CW-C-0022 (Identity-centric data extortion that moves from stolen sessions and a malicious browser extension into cloud tenants). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[domain-name:value = 'itkeyhelp.com']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-attacker_infra"
+   ],
+   "external_references": [
+    {
+     "source_name": "Unit 42",
+     "url": "https://unit42.paloaltonetworks.com/identity-extortion-cloud-lateral-movement/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--a365008b-7a67-4f32-bc7a-ef4aa5ea23b5",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--7d14ec3c-fc4f-4b39-9c15-1152233acb51",
+   "target_ref": "campaign--40a2da1f-1a86-42b2-a236-340311b48877"
+  },
+  {
+   "type": "campaign",
+   "spec_version": "2.1",
+   "id": "campaign--a725e2b1-924a-4eec-afd9-5f7e431ee307",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Malicious pickle files in AI model archives and packaged executables that run attacker code when loaded",
+   "description": "Researchers found pickle files that run attacker code as soon as they are loaded. They sit in small model archives on a public model hosting site and in executables built with PyInstaller. Some open a reverse shell, some download a shell script that installs a cryptocurrency miner, and some download shellcode or a second Python stage. The report lists file hashes only as MD5, so every value here is capped at watch.",
+   "external_references": [
+    {
+     "source_name": "cairnwatch",
+     "external_id": "CW-C-0023",
+     "url": "https://github.com/ksharlandjiev/cairnwatch/blob/main/campaigns/CW-C-0023.json"
+    },
+    {
+     "source_name": "Kaspersky",
+     "url": "https://securelist.com/python-pickle-exploitation/122317/"
+    }
+   ],
+   "extensions": {
+    "extension-definition--1372c9cb-38b1-4cef-9245-08b8fcd29766": {
+     "extension_type": "property-extension",
+     "platforms": [
+      "any"
+     ],
+     "check_steps": [
+      "Compare the MD5 values in this record with model files and executables in your caches and build artifacts.",
+      "Inspect pickle files with a tool that lists their instructions before you load them. Never load an untrusted pickle to check it."
+     ],
+     "fix_steps": [
+      "Delete or quarantine matching files, and rotate credentials on any machine that loaded them.",
+      "Prefer model formats that cannot run code, such as safetensors, and load models only from sources you have checked."
+     ],
+     "survives_file_restore": "unknown",
+     "survives_file_restore_note": "The source does not say whether anything outlives a restore of the files.",
+     "scope": [
+      "ai_agent",
+      "software_supply_chain"
+     ],
+     "targets": [
+      "windows",
+      "linux"
+     ]
+    }
+   }
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--6b5b6992-a0fa-48fa-b09d-036fd5fd0ac5",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--a725e2b1-924a-4eec-afd9-5f7e431ee307",
+   "target_ref": "attack-pattern--10c602a9-f945-4bc4-8cab-e4ce43a3679d"
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--61631237-46b5-4df4-9f1c-ca37930f1d9b",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--a725e2b1-924a-4eec-afd9-5f7e431ee307",
+   "target_ref": "attack-pattern--a16cee84-ff72-450f-b2da-ba9924c810b9"
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--bc7b3449-cd57-449e-a85c-9e9f7e89336f",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--a725e2b1-924a-4eec-afd9-5f7e431ee307",
+   "target_ref": "attack-pattern--8feb7840-3c01-4571-a902-7a0a8268a549"
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--fbbd9998-645f-449e-84d2-dd0f173890dd",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--a725e2b1-924a-4eec-afd9-5f7e431ee307",
+   "target_ref": "attack-pattern--415fb7ba-274d-4e59-b49d-3fc862228504"
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--9eb00d33-aad2-47db-92c7-87d982fb3145",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--a725e2b1-924a-4eec-afd9-5f7e431ee307",
+   "target_ref": "attack-pattern--89be209f-0ad8-4f4f-b222-5d60e18d998d"
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--47bac91e-408e-4ea5-9649-6f6e6eb1c93b",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--a725e2b1-924a-4eec-afd9-5f7e431ee307",
+   "target_ref": "attack-pattern--07ef8455-636d-4a85-b88e-118535e13ad4"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--c19d6387-82f8-40fa-825a-a30eb1d388f6",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "md5 24299f5060a6236ff88ab2057f37ccae",
+   "description": "sample of campaign CW-C-0023 (Malicious pickle files in AI model archives and packaged executables that run attacker code when loaded). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.MD5 = '24299f5060a6236ff88ab2057f37ccae']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Kaspersky",
+     "url": "https://securelist.com/python-pickle-exploitation/122317/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--9993485c-e426-43c3-bd9e-3d28affe7aaf",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--c19d6387-82f8-40fa-825a-a30eb1d388f6",
+   "target_ref": "campaign--a725e2b1-924a-4eec-afd9-5f7e431ee307"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--36646e17-6936-4cfa-905b-27c8a1923cfb",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "md5 991b5a9910dd0897672f677135a9ee6e",
+   "description": "sample of campaign CW-C-0023 (Malicious pickle files in AI model archives and packaged executables that run attacker code when loaded). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.MD5 = '991b5a9910dd0897672f677135a9ee6e']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Kaspersky",
+     "url": "https://securelist.com/python-pickle-exploitation/122317/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--4a66dbed-752c-44a5-8dd7-728381a5c0a4",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--36646e17-6936-4cfa-905b-27c8a1923cfb",
+   "target_ref": "campaign--a725e2b1-924a-4eec-afd9-5f7e431ee307"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--eeb538a5-dc07-4bba-83f3-c53ba538442d",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "md5 129d8504b6c2dcacc2d58ad24183f28e",
+   "description": "sample of campaign CW-C-0023 (Malicious pickle files in AI model archives and packaged executables that run attacker code when loaded). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.MD5 = '129d8504b6c2dcacc2d58ad24183f28e']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Kaspersky",
+     "url": "https://securelist.com/python-pickle-exploitation/122317/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--c9422982-1c8d-4acc-835b-f02ff30b15fe",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--eeb538a5-dc07-4bba-83f3-c53ba538442d",
+   "target_ref": "campaign--a725e2b1-924a-4eec-afd9-5f7e431ee307"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--7b6d1613-4199-4e98-9474-b24cad790d50",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "md5 f984e24930ed6fb4f94be93c60c84a48",
+   "description": "sample of campaign CW-C-0023 (Malicious pickle files in AI model archives and packaged executables that run attacker code when loaded). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.MD5 = 'f984e24930ed6fb4f94be93c60c84a48']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Kaspersky",
+     "url": "https://securelist.com/python-pickle-exploitation/122317/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--a1fad0c3-7af6-44fa-ae88-353a68e5529e",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--7b6d1613-4199-4e98-9474-b24cad790d50",
+   "target_ref": "campaign--a725e2b1-924a-4eec-afd9-5f7e431ee307"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--17bdf2df-cf8e-430f-8c79-367515ea56d7",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "md5 d9d8f097970610f8c1cb654f2fa2cda4",
+   "description": "sample of campaign CW-C-0023 (Malicious pickle files in AI model archives and packaged executables that run attacker code when loaded). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.MD5 = 'd9d8f097970610f8c1cb654f2fa2cda4']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Kaspersky",
+     "url": "https://securelist.com/python-pickle-exploitation/122317/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--6717e5b7-a60a-4678-9954-0475365a1426",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--17bdf2df-cf8e-430f-8c79-367515ea56d7",
+   "target_ref": "campaign--a725e2b1-924a-4eec-afd9-5f7e431ee307"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--dfa65a24-3d58-48d7-a020-f31efafb29fc",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "md5 3f6a7475cce2dc7d19bc393f4eb86207",
+   "description": "sample of campaign CW-C-0023 (Malicious pickle files in AI model archives and packaged executables that run attacker code when loaded). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.MD5 = '3f6a7475cce2dc7d19bc393f4eb86207']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Kaspersky",
+     "url": "https://securelist.com/python-pickle-exploitation/122317/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--aa055e92-1312-4455-b5f8-0cb96dae8d86",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--dfa65a24-3d58-48d7-a020-f31efafb29fc",
+   "target_ref": "campaign--a725e2b1-924a-4eec-afd9-5f7e431ee307"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--3ff13092-4e37-481a-ad0b-a64f3068ba1a",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "md5 f27b50de271e886b0ab2eb426144be4d",
+   "description": "sample of campaign CW-C-0023 (Malicious pickle files in AI model archives and packaged executables that run attacker code when loaded). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.MD5 = 'f27b50de271e886b0ab2eb426144be4d']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Kaspersky",
+     "url": "https://securelist.com/python-pickle-exploitation/122317/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--08aa2a41-d4a2-4b3d-84a0-1c60c9064705",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--3ff13092-4e37-481a-ad0b-a64f3068ba1a",
+   "target_ref": "campaign--a725e2b1-924a-4eec-afd9-5f7e431ee307"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--ff6053ac-3bbd-4b68-b7fb-3a4cc249dd81",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "md5 ea5927f1d03a5e9cf1f4d140e9987fa1",
+   "description": "sample of campaign CW-C-0023 (Malicious pickle files in AI model archives and packaged executables that run attacker code when loaded). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.MD5 = 'ea5927f1d03a5e9cf1f4d140e9987fa1']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Kaspersky",
+     "url": "https://securelist.com/python-pickle-exploitation/122317/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--b9561ef3-2b18-497e-81e6-4f6d0364c84a",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--ff6053ac-3bbd-4b68-b7fb-3a4cc249dd81",
+   "target_ref": "campaign--a725e2b1-924a-4eec-afd9-5f7e431ee307"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--b541ebca-731c-43e8-b8b4-e9a4b8f9a1a5",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "md5 78aed7b0705ee345f927d96f0e2c6f81",
+   "description": "sample of campaign CW-C-0023 (Malicious pickle files in AI model archives and packaged executables that run attacker code when loaded). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.MD5 = '78aed7b0705ee345f927d96f0e2c6f81']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Kaspersky",
+     "url": "https://securelist.com/python-pickle-exploitation/122317/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--1c29da45-3ecd-44be-b897-48bd2759ebb2",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--b541ebca-731c-43e8-b8b4-e9a4b8f9a1a5",
+   "target_ref": "campaign--a725e2b1-924a-4eec-afd9-5f7e431ee307"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--689b99de-43ec-4d5f-ae8b-31793758e97d",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "md5 1d5a933bd2e5c0ffbaa1bba5a8085f3a",
+   "description": "sample of campaign CW-C-0023 (Malicious pickle files in AI model archives and packaged executables that run attacker code when loaded). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.MD5 = '1d5a933bd2e5c0ffbaa1bba5a8085f3a']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Kaspersky",
+     "url": "https://securelist.com/python-pickle-exploitation/122317/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--5d359a7e-3fb5-46b0-9f1c-f17d96f095f1",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--689b99de-43ec-4d5f-ae8b-31793758e97d",
+   "target_ref": "campaign--a725e2b1-924a-4eec-afd9-5f7e431ee307"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--8d3099c3-bc12-4a12-85bb-41789d4a47bc",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "md5 a4be55834e30d708806f414431c8d2a6",
+   "description": "sample of campaign CW-C-0023 (Malicious pickle files in AI model archives and packaged executables that run attacker code when loaded). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.MD5 = 'a4be55834e30d708806f414431c8d2a6']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Kaspersky",
+     "url": "https://securelist.com/python-pickle-exploitation/122317/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--b098af6a-910e-430a-9562-c04bf6f29efa",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--8d3099c3-bc12-4a12-85bb-41789d4a47bc",
+   "target_ref": "campaign--a725e2b1-924a-4eec-afd9-5f7e431ee307"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--f998b392-a50f-4ad8-b9bb-34529b19aed1",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "md5 cdc3d3710199eac37ec8711a0b22498d",
+   "description": "sample of campaign CW-C-0023 (Malicious pickle files in AI model archives and packaged executables that run attacker code when loaded). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.MD5 = 'cdc3d3710199eac37ec8711a0b22498d']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Kaspersky",
+     "url": "https://securelist.com/python-pickle-exploitation/122317/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--67a71488-30dd-45ae-a4c1-331b2b056210",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--f998b392-a50f-4ad8-b9bb-34529b19aed1",
+   "target_ref": "campaign--a725e2b1-924a-4eec-afd9-5f7e431ee307"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--0de2abcf-4dbc-43bf-9808-c98bf18daca8",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "md5 acb196b12da39568e5260b54aa98440e",
+   "description": "sample of campaign CW-C-0023 (Malicious pickle files in AI model archives and packaged executables that run attacker code when loaded). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.MD5 = 'acb196b12da39568e5260b54aa98440e']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Kaspersky",
+     "url": "https://securelist.com/python-pickle-exploitation/122317/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--f50fae1b-d788-490a-8a1f-b72b58d8f85b",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--0de2abcf-4dbc-43bf-9808-c98bf18daca8",
+   "target_ref": "campaign--a725e2b1-924a-4eec-afd9-5f7e431ee307"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--981e8b96-1f88-4ce2-8a45-2a254bd0bf0a",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "md5 afaa2a54406b645e140a72cc6ede8fd2",
+   "description": "sample of campaign CW-C-0023 (Malicious pickle files in AI model archives and packaged executables that run attacker code when loaded). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.MD5 = 'afaa2a54406b645e140a72cc6ede8fd2']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Kaspersky",
+     "url": "https://securelist.com/python-pickle-exploitation/122317/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--862a647c-e00e-41c7-a140-6f371ac99a49",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--981e8b96-1f88-4ce2-8a45-2a254bd0bf0a",
+   "target_ref": "campaign--a725e2b1-924a-4eec-afd9-5f7e431ee307"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--73ad7117-a183-4a10-9848-773410947119",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "md5 7a430925ec0a659f10951ab1afd77267",
+   "description": "sample of campaign CW-C-0023 (Malicious pickle files in AI model archives and packaged executables that run attacker code when loaded). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.MD5 = '7a430925ec0a659f10951ab1afd77267']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Kaspersky",
+     "url": "https://securelist.com/python-pickle-exploitation/122317/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--cf13ccae-8d16-4e35-adc7-9a33e8a1e903",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--73ad7117-a183-4a10-9848-773410947119",
+   "target_ref": "campaign--a725e2b1-924a-4eec-afd9-5f7e431ee307"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--e2546c6b-c04b-4bde-a68f-17c386ed6695",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "md5 44b8d4c1ec0c96876eb2c88a0e2b746f",
+   "description": "sample of campaign CW-C-0023 (Malicious pickle files in AI model archives and packaged executables that run attacker code when loaded). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.MD5 = '44b8d4c1ec0c96876eb2c88a0e2b746f']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Kaspersky",
+     "url": "https://securelist.com/python-pickle-exploitation/122317/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--e15b062b-7f9c-4f3b-ae3e-cc0a5bc68a8e",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--e2546c6b-c04b-4bde-a68f-17c386ed6695",
+   "target_ref": "campaign--a725e2b1-924a-4eec-afd9-5f7e431ee307"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--1eaf6169-28e2-4985-90fa-0406e4f6b094",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "md5 2b5748d1ee64a2ae2197e6e512eba7aa",
+   "description": "sample of campaign CW-C-0023 (Malicious pickle files in AI model archives and packaged executables that run attacker code when loaded). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.MD5 = '2b5748d1ee64a2ae2197e6e512eba7aa']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Kaspersky",
+     "url": "https://securelist.com/python-pickle-exploitation/122317/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--fd6d6a78-565e-42dd-9458-cabe58d6b6c8",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--1eaf6169-28e2-4985-90fa-0406e4f6b094",
+   "target_ref": "campaign--a725e2b1-924a-4eec-afd9-5f7e431ee307"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--96cbad8d-4e47-4ce9-9c32-85838d7d99af",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "md5 8f7f73004a1b6831ac40a18dd8394a7d",
+   "description": "sample of campaign CW-C-0023 (Malicious pickle files in AI model archives and packaged executables that run attacker code when loaded). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.MD5 = '8f7f73004a1b6831ac40a18dd8394a7d']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Kaspersky",
+     "url": "https://securelist.com/python-pickle-exploitation/122317/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--0a03bd95-0ffc-4a2d-acb7-04821a8f6fa7",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--96cbad8d-4e47-4ce9-9c32-85838d7d99af",
+   "target_ref": "campaign--a725e2b1-924a-4eec-afd9-5f7e431ee307"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--d9274032-1b39-4118-8711-bb7161166be4",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "md5 10c50c794103cacdf73e9197dcd21cb3",
+   "description": "sample of campaign CW-C-0023 (Malicious pickle files in AI model archives and packaged executables that run attacker code when loaded). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.MD5 = '10c50c794103cacdf73e9197dcd21cb3']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Kaspersky",
+     "url": "https://securelist.com/python-pickle-exploitation/122317/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--18739213-2da9-42d8-a606-0ff0674240da",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--d9274032-1b39-4118-8711-bb7161166be4",
+   "target_ref": "campaign--a725e2b1-924a-4eec-afd9-5f7e431ee307"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--e1c29504-32d4-4e2b-9828-1d2c1b32eb11",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "md5 f11e538c403c773b86b774e06542f846",
+   "description": "sample of campaign CW-C-0023 (Malicious pickle files in AI model archives and packaged executables that run attacker code when loaded). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.MD5 = 'f11e538c403c773b86b774e06542f846']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Kaspersky",
+     "url": "https://securelist.com/python-pickle-exploitation/122317/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--59eb9c95-2955-4f9c-b92e-86ed671276d7",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--e1c29504-32d4-4e2b-9828-1d2c1b32eb11",
+   "target_ref": "campaign--a725e2b1-924a-4eec-afd9-5f7e431ee307"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--eed4c1c3-eac5-4c0c-80b6-b845dc860cd4",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "md5 49f1336d3e739947e825df8db0031376",
+   "description": "sample of campaign CW-C-0023 (Malicious pickle files in AI model archives and packaged executables that run attacker code when loaded). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.MD5 = '49f1336d3e739947e825df8db0031376']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Kaspersky",
+     "url": "https://securelist.com/python-pickle-exploitation/122317/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--83cc4597-5936-41ac-8489-1fd3130d3607",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--eed4c1c3-eac5-4c0c-80b6-b845dc860cd4",
+   "target_ref": "campaign--a725e2b1-924a-4eec-afd9-5f7e431ee307"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--62225450-f253-4d7a-a8c3-007569e7f57c",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "md5 c498087e04e8d188f659e3afd4a3b94e",
+   "description": "sample of campaign CW-C-0023 (Malicious pickle files in AI model archives and packaged executables that run attacker code when loaded). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.MD5 = 'c498087e04e8d188f659e3afd4a3b94e']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Kaspersky",
+     "url": "https://securelist.com/python-pickle-exploitation/122317/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--b43f1c4b-7a82-4b5a-a615-d1a2f887db27",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--62225450-f253-4d7a-a8c3-007569e7f57c",
+   "target_ref": "campaign--a725e2b1-924a-4eec-afd9-5f7e431ee307"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--02a81c32-c577-4edd-9233-d43333e832e9",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "md5 ed16139dace781005041578ae0d760ef",
+   "description": "sample of campaign CW-C-0023 (Malicious pickle files in AI model archives and packaged executables that run attacker code when loaded). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.MD5 = 'ed16139dace781005041578ae0d760ef']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Kaspersky",
+     "url": "https://securelist.com/python-pickle-exploitation/122317/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--0c779ff9-35ab-45cc-8698-2aae5c1a3f89",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--02a81c32-c577-4edd-9233-d43333e832e9",
+   "target_ref": "campaign--a725e2b1-924a-4eec-afd9-5f7e431ee307"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--4e5abf1d-89a9-40c8-a979-3ac8d401d0d5",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "md5 0577dc67598587cb042f3f2e3f4b611d",
+   "description": "sample of campaign CW-C-0023 (Malicious pickle files in AI model archives and packaged executables that run attacker code when loaded). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.MD5 = '0577dc67598587cb042f3f2e3f4b611d']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Kaspersky",
+     "url": "https://securelist.com/python-pickle-exploitation/122317/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--638734fb-47ca-433a-96f5-490fbadb3459",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--4e5abf1d-89a9-40c8-a979-3ac8d401d0d5",
+   "target_ref": "campaign--a725e2b1-924a-4eec-afd9-5f7e431ee307"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--50f4736e-7bf5-4abe-a2c9-3d7c1f4ffac3",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "md5 00d3e394a6772d1ce995cf144b253773",
+   "description": "sample of campaign CW-C-0023 (Malicious pickle files in AI model archives and packaged executables that run attacker code when loaded). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.MD5 = '00d3e394a6772d1ce995cf144b253773']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Kaspersky",
+     "url": "https://securelist.com/python-pickle-exploitation/122317/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--85fd30ab-c9d7-45e0-850b-ca0d1dcb5d90",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--50f4736e-7bf5-4abe-a2c9-3d7c1f4ffac3",
+   "target_ref": "campaign--a725e2b1-924a-4eec-afd9-5f7e431ee307"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--a66bf715-a913-49d1-9dc3-14205be90114",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "md5 68f8bf43cf72cdb0ef78ec6b21607b9f",
+   "description": "sample of campaign CW-C-0023 (Malicious pickle files in AI model archives and packaged executables that run attacker code when loaded). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.MD5 = '68f8bf43cf72cdb0ef78ec6b21607b9f']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Kaspersky",
+     "url": "https://securelist.com/python-pickle-exploitation/122317/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--d20b6428-af30-475a-ae02-76d6271406e8",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--a66bf715-a913-49d1-9dc3-14205be90114",
+   "target_ref": "campaign--a725e2b1-924a-4eec-afd9-5f7e431ee307"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--29faf805-2263-4bdf-b442-4ab9cc35e5a0",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "md5 d0171ad9a0a2c3da0eaa361be90a53c4",
+   "description": "sample of campaign CW-C-0023 (Malicious pickle files in AI model archives and packaged executables that run attacker code when loaded). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.MD5 = 'd0171ad9a0a2c3da0eaa361be90a53c4']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Kaspersky",
+     "url": "https://securelist.com/python-pickle-exploitation/122317/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--c0b7cb54-6994-421c-8de2-3220770d88ef",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--29faf805-2263-4bdf-b442-4ab9cc35e5a0",
+   "target_ref": "campaign--a725e2b1-924a-4eec-afd9-5f7e431ee307"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--1e16409d-928f-4a28-b677-e0f5e5f24a36",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "md5 d227f21791eed8e6c65d206c61897f01",
+   "description": "sample of campaign CW-C-0023 (Malicious pickle files in AI model archives and packaged executables that run attacker code when loaded). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.MD5 = 'd227f21791eed8e6c65d206c61897f01']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Kaspersky",
+     "url": "https://securelist.com/python-pickle-exploitation/122317/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--892ded21-362c-4739-a88a-2b262d9bc206",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--1e16409d-928f-4a28-b677-e0f5e5f24a36",
+   "target_ref": "campaign--a725e2b1-924a-4eec-afd9-5f7e431ee307"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--b371a0e8-64c9-4695-9dbf-a1be776e98f4",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "md5 23304394a31721b54db7265c5c53e75f",
+   "description": "sample of campaign CW-C-0023 (Malicious pickle files in AI model archives and packaged executables that run attacker code when loaded). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.MD5 = '23304394a31721b54db7265c5c53e75f']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Kaspersky",
+     "url": "https://securelist.com/python-pickle-exploitation/122317/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--29c31ccf-3c15-4e23-879d-e0436aa2d714",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--b371a0e8-64c9-4695-9dbf-a1be776e98f4",
+   "target_ref": "campaign--a725e2b1-924a-4eec-afd9-5f7e431ee307"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--d6b344f5-f222-4589-bd18-4a1ddf0dc7e8",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "md5 c2b8a998030188c68cbd3da27d83bde4",
+   "description": "sample of campaign CW-C-0023 (Malicious pickle files in AI model archives and packaged executables that run attacker code when loaded). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.MD5 = 'c2b8a998030188c68cbd3da27d83bde4']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Kaspersky",
+     "url": "https://securelist.com/python-pickle-exploitation/122317/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--29743b1b-b8b2-4443-8c1e-cc5554728f7c",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--d6b344f5-f222-4589-bd18-4a1ddf0dc7e8",
+   "target_ref": "campaign--a725e2b1-924a-4eec-afd9-5f7e431ee307"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--f31cf9c6-6d44-4d85-be61-5678583d5735",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "md5 f874aa1036dfe0cf6d9968e11943b012",
+   "description": "sample of campaign CW-C-0023 (Malicious pickle files in AI model archives and packaged executables that run attacker code when loaded). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.MD5 = 'f874aa1036dfe0cf6d9968e11943b012']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Kaspersky",
+     "url": "https://securelist.com/python-pickle-exploitation/122317/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--a7c69f1f-e044-4d9d-81b3-7e14d4f556b3",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--f31cf9c6-6d44-4d85-be61-5678583d5735",
+   "target_ref": "campaign--a725e2b1-924a-4eec-afd9-5f7e431ee307"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--d3db84dd-d374-43d8-8396-993e1d8bc79c",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "md5 07b9e2b8be3bd690683ef0647c3b2034",
+   "description": "sample of campaign CW-C-0023 (Malicious pickle files in AI model archives and packaged executables that run attacker code when loaded). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.MD5 = '07b9e2b8be3bd690683ef0647c3b2034']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Kaspersky",
+     "url": "https://securelist.com/python-pickle-exploitation/122317/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--62f99f21-48c6-4549-ac00-4e918b10b3d5",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--d3db84dd-d374-43d8-8396-993e1d8bc79c",
+   "target_ref": "campaign--a725e2b1-924a-4eec-afd9-5f7e431ee307"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--1f91cc9f-40aa-4f5e-a0cb-69c5876425b2",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "md5 024165b73797e5231a8802bb3cb96175",
+   "description": "sample of campaign CW-C-0023 (Malicious pickle files in AI model archives and packaged executables that run attacker code when loaded). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.MD5 = '024165b73797e5231a8802bb3cb96175']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Kaspersky",
+     "url": "https://securelist.com/python-pickle-exploitation/122317/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--d0388740-8731-4bc9-aca7-3c18b2de6d59",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--1f91cc9f-40aa-4f5e-a0cb-69c5876425b2",
+   "target_ref": "campaign--a725e2b1-924a-4eec-afd9-5f7e431ee307"
   }
  ]
 }

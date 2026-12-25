@@ -26,6 +26,7 @@ value,type,role,campaign,confidence_level,last_seen,valid_until,publishers,sourc
 680bfb216921e55e4447aaf0a3ec44184772dd2119089a7bcff4ca343c066883,sha256,sample,CW-C-0007,watch,2026-12-23,2027-06-21,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/
 6eb26be78a5dbf7c9d9e37009bdf1d6d599896c0ec76c5bc42bc23af34cbc1ed,sha256,sample,CW-C-0007,watch,,,Guardio Labs,https://guard.io/labs/papercut---80-us-newspaper-websites-served-a-credit-card-stealer
 709e574a7e2820704430eae61326a9d1a3ac143a56578d344f3be9e62a76675e,sha256,sample,CW-C-0008,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/
+71ffcdf3d2720589acae0334a01429bfc4e71c30c453564f31be1d7c59146589,sha256,sample,CW-C-0020,watch,,,The DFIR Report,https://thedfirreport.com/2026/12/14/crushftp-exploit-leads-to-data-exfiltration-and-inc-ransomware/
 75676dd5c762a3370d54e297f938aafbe8a39928e0e59e0bbbc33bbda6713b5a,sha256,sample,CW-C-0009,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/
 7afe112159cfbf2c7dfb274e9a1c949fba4f884c49de1e5ac99dec831b3695d4,sha256,sample,CW-C-0008,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/
 7c058808b2c4d0bd18649b123f2b7fb46324063a589a8cdd1407782fe0d7fdcf,sha256,sample,CW-C-0008,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/

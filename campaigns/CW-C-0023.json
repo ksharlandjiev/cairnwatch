@@ -1,0 +1,551 @@
+{
+  "schema_version": 1,
+  "id": "CW-C-0023",
+  "name": "Malicious pickle files in AI model archives and packaged executables that run attacker code when loaded",
+  "aliases": [],
+  "summary": "Researchers found pickle files that run attacker code as soon as they are loaded. They sit in small model archives on a public model hosting site and in executables built with PyInstaller. Some open a reverse shell, some download a shell script that installs a cryptocurrency miner, and some download shellcode or a second Python stage. The report lists file hashes only as MD5, so every value here is capped at watch.",
+  "impact": [
+    "loader_or_bot",
+    "backdoor",
+    "supply_chain"
+  ],
+  "first_seen": null,
+  "last_seen": null,
+  "platforms": [
+    "any"
+  ],
+  "scope": [
+    "ai_agent",
+    "software_supply_chain"
+  ],
+  "targets": [
+    "windows",
+    "linux"
+  ],
+  "attack": [
+    {
+      "id": "T1204.002",
+      "name": "User Execution: Malicious File"
+    },
+    {
+      "id": "T1059.006",
+      "name": "Command and Scripting Interpreter: Python"
+    },
+    {
+      "id": "T1059.004",
+      "name": "Command and Scripting Interpreter: Unix Shell"
+    },
+    {
+      "id": "T1059.001",
+      "name": "Command and Scripting Interpreter: PowerShell"
+    },
+    {
+      "id": "T1105",
+      "name": "Ingress Tool Transfer"
+    },
+    {
+      "id": "T1496",
+      "name": "Resource Hijacking"
+    }
+  ],
+  "attack_techniques": [
+    "T1204.002",
+    "T1059.006",
+    "T1059.004",
+    "T1059.001",
+    "T1105",
+    "T1496"
+  ],
+  "entry_vector": "A developer or an automated pipeline loads a model file or runs an executable from an unverified source.",
+  "indicators": [
+    {
+      "type": "md5",
+      "value": "24299f5060a6236ff88ab2057f37ccae",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Kaspersky",
+          "url": "https://securelist.com/python-pickle-exploitation/122317/",
+          "retrieved": "2026-12-25",
+          "quote": "24299F5060A6236FF88AB2057F37CCAE"
+        }
+      ]
+    },
+    {
+      "type": "md5",
+      "value": "991b5a9910dd0897672f677135a9ee6e",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Kaspersky",
+          "url": "https://securelist.com/python-pickle-exploitation/122317/",
+          "retrieved": "2026-12-25",
+          "quote": "991B5A9910DD0897672F677135A9EE6E"
+        }
+      ]
+    },
+    {
+      "type": "md5",
+      "value": "129d8504b6c2dcacc2d58ad24183f28e",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Kaspersky",
+          "url": "https://securelist.com/python-pickle-exploitation/122317/",
+          "retrieved": "2026-12-25",
+          "quote": "129D8504B6C2DCACC2D58AD24183F28E"
+        }
+      ]
+    },
+    {
+      "type": "md5",
+      "value": "f984e24930ed6fb4f94be93c60c84a48",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Kaspersky",
+          "url": "https://securelist.com/python-pickle-exploitation/122317/",
+          "retrieved": "2026-12-25",
+          "quote": "F984E24930ED6FB4F94BE93C60C84A48"
+        }
+      ]
+    },
+    {
+      "type": "md5",
+      "value": "d9d8f097970610f8c1cb654f2fa2cda4",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Kaspersky",
+          "url": "https://securelist.com/python-pickle-exploitation/122317/",
+          "retrieved": "2026-12-25",
+          "quote": "D9D8F097970610F8C1CB654F2FA2CDA4"
+        }
+      ]
+    },
+    {
+      "type": "md5",
+      "value": "3f6a7475cce2dc7d19bc393f4eb86207",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Kaspersky",
+          "url": "https://securelist.com/python-pickle-exploitation/122317/",
+          "retrieved": "2026-12-25",
+          "quote": "3F6A7475CCE2DC7D19BC393F4EB86207"
+        }
+      ]
+    },
+    {
+      "type": "md5",
+      "value": "f27b50de271e886b0ab2eb426144be4d",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Kaspersky",
+          "url": "https://securelist.com/python-pickle-exploitation/122317/",
+          "retrieved": "2026-12-25",
+          "quote": "F27B50DE271E886B0AB2EB426144BE4D"
+        }
+      ]
+    },
+    {
+      "type": "md5",
+      "value": "ea5927f1d03a5e9cf1f4d140e9987fa1",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Kaspersky",
+          "url": "https://securelist.com/python-pickle-exploitation/122317/",
+          "retrieved": "2026-12-25",
+          "quote": "EA5927F1D03A5E9CF1F4D140E9987FA1"
+        }
+      ]
+    },
+    {
+      "type": "md5",
+      "value": "78aed7b0705ee345f927d96f0e2c6f81",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Kaspersky",
+          "url": "https://securelist.com/python-pickle-exploitation/122317/",
+          "retrieved": "2026-12-25",
+          "quote": "78AED7B0705EE345F927D96F0E2C6F81"
+        }
+      ]
+    },
+    {
+      "type": "md5",
+      "value": "1d5a933bd2e5c0ffbaa1bba5a8085f3a",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Kaspersky",
+          "url": "https://securelist.com/python-pickle-exploitation/122317/",
+          "retrieved": "2026-12-25",
+          "quote": "1D5A933BD2E5C0FFBAA1BBA5A8085F3A"
+        }
+      ]
+    },
+    {
+      "type": "md5",
+      "value": "a4be55834e30d708806f414431c8d2a6",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Kaspersky",
+          "url": "https://securelist.com/python-pickle-exploitation/122317/",
+          "retrieved": "2026-12-25",
+          "quote": "A4BE55834E30D708806F414431C8D2A6"
+        }
+      ]
+    },
+    {
+      "type": "md5",
+      "value": "cdc3d3710199eac37ec8711a0b22498d",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Kaspersky",
+          "url": "https://securelist.com/python-pickle-exploitation/122317/",
+          "retrieved": "2026-12-25",
+          "quote": "CDC3D3710199EAC37EC8711A0B22498D"
+        }
+      ]
+    },
+    {
+      "type": "md5",
+      "value": "acb196b12da39568e5260b54aa98440e",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Kaspersky",
+          "url": "https://securelist.com/python-pickle-exploitation/122317/",
+          "retrieved": "2026-12-25",
+          "quote": "ACB196B12DA39568E5260B54AA98440E"
+        }
+      ]
+    },
+    {
+      "type": "md5",
+      "value": "afaa2a54406b645e140a72cc6ede8fd2",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Kaspersky",
+          "url": "https://securelist.com/python-pickle-exploitation/122317/",
+          "retrieved": "2026-12-25",
+          "quote": "AFAA2A54406B645E140A72CC6EDE8FD2"
+        }
+      ]
+    },
+    {
+      "type": "md5",
+      "value": "7a430925ec0a659f10951ab1afd77267",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Kaspersky",
+          "url": "https://securelist.com/python-pickle-exploitation/122317/",
+          "retrieved": "2026-12-25",
+          "quote": "7A430925EC0A659F10951AB1AFD77267"
+        }
+      ]
+    },
+    {
+      "type": "md5",
+      "value": "44b8d4c1ec0c96876eb2c88a0e2b746f",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Kaspersky",
+          "url": "https://securelist.com/python-pickle-exploitation/122317/",
+          "retrieved": "2026-12-25",
+          "quote": "44B8D4C1EC0C96876EB2C88A0E2B746F"
+        }
+      ]
+    },
+    {
+      "type": "md5",
+      "value": "2b5748d1ee64a2ae2197e6e512eba7aa",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Kaspersky",
+          "url": "https://securelist.com/python-pickle-exploitation/122317/",
+          "retrieved": "2026-12-25",
+          "quote": "2B5748D1EE64A2AE2197E6E512EBA7AA"
+        }
+      ]
+    },
+    {
+      "type": "md5",
+      "value": "8f7f73004a1b6831ac40a18dd8394a7d",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Kaspersky",
+          "url": "https://securelist.com/python-pickle-exploitation/122317/",
+          "retrieved": "2026-12-25",
+          "quote": "8F7F73004A1B6831AC40A18DD8394A7D"
+        }
+      ]
+    },
+    {
+      "type": "md5",
+      "value": "10c50c794103cacdf73e9197dcd21cb3",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Kaspersky",
+          "url": "https://securelist.com/python-pickle-exploitation/122317/",
+          "retrieved": "2026-12-25",
+          "quote": "10C50C794103CACDF73E9197DCD21CB3"
+        }
+      ]
+    },
+    {
+      "type": "md5",
+      "value": "f11e538c403c773b86b774e06542f846",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Kaspersky",
+          "url": "https://securelist.com/python-pickle-exploitation/122317/",
+          "retrieved": "2026-12-25",
+          "quote": "F11E538C403C773B86B774E06542F846"
+        }
+      ]
+    },
+    {
+      "type": "md5",
+      "value": "49f1336d3e739947e825df8db0031376",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Kaspersky",
+          "url": "https://securelist.com/python-pickle-exploitation/122317/",
+          "retrieved": "2026-12-25",
+          "quote": "49F1336D3E739947E825DF8DB0031376"
+        }
+      ]
+    },
+    {
+      "type": "md5",
+      "value": "c498087e04e8d188f659e3afd4a3b94e",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Kaspersky",
+          "url": "https://securelist.com/python-pickle-exploitation/122317/",
+          "retrieved": "2026-12-25",
+          "quote": "C498087E04E8D188F659E3AFD4A3B94E"
+        }
+      ]
+    },
+    {
+      "type": "md5",
+      "value": "ed16139dace781005041578ae0d760ef",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Kaspersky",
+          "url": "https://securelist.com/python-pickle-exploitation/122317/",
+          "retrieved": "2026-12-25",
+          "quote": "ED16139DACE781005041578AE0D760EF"
+        }
+      ]
+    },
+    {
+      "type": "md5",
+      "value": "0577dc67598587cb042f3f2e3f4b611d",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Kaspersky",
+          "url": "https://securelist.com/python-pickle-exploitation/122317/",
+          "retrieved": "2026-12-25",
+          "quote": "0577DC67598587CB042F3F2E3F4B611D"
+        }
+      ]
+    },
+    {
+      "type": "md5",
+      "value": "00d3e394a6772d1ce995cf144b253773",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Kaspersky",
+          "url": "https://securelist.com/python-pickle-exploitation/122317/",
+          "retrieved": "2026-12-25",
+          "quote": "00D3E394A6772D1CE995CF144B253773"
+        }
+      ]
+    },
+    {
+      "type": "md5",
+      "value": "68f8bf43cf72cdb0ef78ec6b21607b9f",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Kaspersky",
+          "url": "https://securelist.com/python-pickle-exploitation/122317/",
+          "retrieved": "2026-12-25",
+          "quote": "68F8BF43CF72CDB0EF78EC6B21607B9F"
+        }
+      ]
+    },
+    {
+      "type": "md5",
+      "value": "d0171ad9a0a2c3da0eaa361be90a53c4",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Kaspersky",
+          "url": "https://securelist.com/python-pickle-exploitation/122317/",
+          "retrieved": "2026-12-25",
+          "quote": "D0171AD9A0A2C3DA0EAA361BE90A53C4"
+        }
+      ]
+    },
+    {
+      "type": "md5",
+      "value": "d227f21791eed8e6c65d206c61897f01",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Kaspersky",
+          "url": "https://securelist.com/python-pickle-exploitation/122317/",
+          "retrieved": "2026-12-25",
+          "quote": "D227F21791EED8E6C65D206C61897F01"
+        }
+      ]
+    },
+    {
+      "type": "md5",
+      "value": "23304394a31721b54db7265c5c53e75f",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Kaspersky",
+          "url": "https://securelist.com/python-pickle-exploitation/122317/",
+          "retrieved": "2026-12-25",
+          "quote": "23304394A31721B54DB7265C5C53E75F"
+        }
+      ]
+    },
+    {
+      "type": "md5",
+      "value": "c2b8a998030188c68cbd3da27d83bde4",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Kaspersky",
+          "url": "https://securelist.com/python-pickle-exploitation/122317/",
+          "retrieved": "2026-12-25",
+          "quote": "C2B8A998030188C68CBD3DA27D83BDE4"
+        }
+      ]
+    },
+    {
+      "type": "md5",
+      "value": "f874aa1036dfe0cf6d9968e11943b012",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Kaspersky",
+          "url": "https://securelist.com/python-pickle-exploitation/122317/",
+          "retrieved": "2026-12-25",
+          "quote": "F874AA1036DFE0CF6D9968E11943B012"
+        }
+      ]
+    },
+    {
+      "type": "md5",
+      "value": "07b9e2b8be3bd690683ef0647c3b2034",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Kaspersky",
+          "url": "https://securelist.com/python-pickle-exploitation/122317/",
+          "retrieved": "2026-12-25",
+          "quote": "07B9E2B8BE3BD690683EF0647C3B2034"
+        }
+      ]
+    },
+    {
+      "type": "md5",
+      "value": "024165b73797e5231a8802bb3cb96175",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Kaspersky",
+          "url": "https://securelist.com/python-pickle-exploitation/122317/",
+          "retrieved": "2026-12-25",
+          "quote": "024165B73797E5231A8802BB3CB96175"
+        }
+      ]
+    }
+  ],
+  "detection_hints": [
+    "A model archive whose main pickle file calls exec, eval or a system command when it is loaded.",
+    "A Python process that opens a network socket and starts a shell or PowerShell, soon after a model was loaded.",
+    "A PyInstaller executable that contains a Base64-encoded pickle object."
+  ],
+  "check_steps": [
+    "Compare the MD5 values in this record with model files and executables in your caches and build artifacts.",
+    "Inspect pickle files with a tool that lists their instructions before you load them. Never load an untrusted pickle to check it."
+  ],
+  "fix_steps": [
+    "Delete or quarantine matching files, and rotate credentials on any machine that loaded them.",
+    "Prefer model formats that cannot run code, such as safetensors, and load models only from sources you have checked."
+  ],
+  "references": [
+    {
+      "publisher": "Kaspersky",
+      "url": "https://securelist.com/python-pickle-exploitation/122317/",
+      "published": "2026-12-16",
+      "retrieved": "2026-12-25"
+    }
+  ],
+  "status": "watch",
+  "tlp": "CLEAR",
+  "survives_file_restore": {
+    "value": "unknown",
+    "note": "The source does not say whether anything outlives a restore of the files."
+  }
+}

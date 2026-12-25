@@ -37,6 +37,7 @@ foxistog.com	CW-C-0009	critical
 fozite.com	CW-C-0006	watch		
 frozennebularhy.top	CW-C-0001	critical		
 fruit9.wiki	CW-C-0013	watch		
+ftp.jiancai008.com	CW-C-0019	watch		
 fupitu.com	CW-C-0006	watch		
 fuporo.com	CW-C-0006	watch		
 gamnas.com	CW-C-0006	watch		
@@ -55,8 +56,11 @@ hiwifu.com	CW-C-0006	watch
 hoguvi.com	CW-C-0006	watch		
 huhava.com	CW-C-0006	watch		
 hxjet.pics	CW-C-0002	watch		
+i.jiancai008.com	CW-C-0019	watch		
+i.zhzy999.net	CW-C-0019	watch		
 imgindexer.com	CW-C-0010	watch		
 intelij.cv	CW-C-0012	critical		
+itkeyhelp.com	CW-C-0022	watch		
 jadoje.com	CW-C-0006	watch		
 jakeve.com	CW-C-0006	watch		
 jehowo.com	CW-C-0006	watch		
@@ -178,6 +182,7 @@ wusefa.com	CW-C-0006	watch
 wvxqaz.com	CW-C-0006	watch		
 wxqzav.com	CW-C-0006	critical		
 wzqvix.com	CW-C-0006	watch		
+x.trustx.cc	CW-C-0019	watch		
 xjvqur.com	CW-C-0006	watch		
 xjzqev.com	CW-C-0006	watch		
 xojqer.com	CW-C-0006	watch		
