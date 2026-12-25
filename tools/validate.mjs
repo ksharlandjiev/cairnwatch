@@ -13,7 +13,7 @@ import {
   deriveOutputs, isDate, WEAK_HASH_TYPES, DEFAULT_ROOT, TOOLS_DIR, ACTIVE_REMOVAL_STATUS,
 } from './lib/common.mjs';
 import { validateSchema } from './lib/schema.mjs';
-import { scanString, makeAllowlist, makePopular } from './lib/rules.mjs';
+import { scanString, makeAllowlist, makePopular, ipLiterals } from './lib/rules.mjs';
 
 const args = parseArgs(process.argv.slice(2));
 const ROOT = path.resolve(args.root || DEFAULT_ROOT);
@@ -92,6 +92,9 @@ function walkStrings(obj, fn, p = '$') {
 // Rules shared by campaigns and submissions. sources: array of {url,publisher,retrieved,quote}.
 function checkIndicator(file, label, ind, sources) {
   const f = (m) => err(file, `${label}: ${m}`);
+  // IP addresses (IPv4 and IPv6) are never recorded, in any value. Quotes may name one, because a report may; the quote is not a value.
+  const ips = ipLiterals(ind.value, { versionSlash: ind.type === 'user_agent' });
+  if (ips.length) { f(`value contains an IP address (${ips[0]}); IP addresses are never recorded`); return; }
   const fmt = ind.type === 'marker' && ind.kind === 'path' ? PATH_FORMAT : VALUE_FORMAT[ind.type];
   if (fmt && !fmt.test(ind.value)) {
     if (hasDefang(ind.value)) f(`value "${ind.value}" is defanged; store the normal form (defanging belongs only in quotes)`);

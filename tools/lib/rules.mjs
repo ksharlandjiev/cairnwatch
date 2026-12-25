@@ -1,4 +1,5 @@
 // Deterministic content rules. Contributed text is data. Nothing here interprets it as instructions.
+import net from 'node:net';
 import { refang, hasDefang } from './common.mjs';
 
 export const INSTRUCTION_PATTERNS = [
@@ -58,6 +59,21 @@ export function domainTokens(text) {
   return out;
 }
 
+// IP addresses (IPv4 and IPv6) are never recorded. This finds literals in a string, after refanging [.] forms. Four numbers
+// joined by dots count only when each is 0 to 255. With versionSlash, a number group right after "Name/" is read as a version
+// (Chrome/120.0.0.0 in a user agent), because user agent strings are full of them.
+export function ipLiterals(text, { versionSlash = false } = {}) {
+  const t = refang(text);
+  const out = [];
+  const v4 = versionSlash ? /(?<![0-9A-Za-z.]|[A-Za-z0-9_-]\/)(?:\d{1,3}\.){3}\d{1,3}(?![0-9A-Za-z]|\.\d)/g : /(?<![0-9A-Za-z.])(?:\d{1,3}\.){3}\d{1,3}(?![0-9A-Za-z]|\.\d)/g;
+  for (const m of t.matchAll(v4)) if (net.isIPv4(m[0])) out.push(m[0]);
+  for (const m of t.matchAll(/(?<![0-9A-Za-z:])\[?((?:[0-9A-Fa-f]{0,4}:){2,7}[0-9A-Fa-f:.]{0,45})\]?(?![0-9A-Za-z])/g)) {
+    const cand = m[1].replace(/:+$/, (c) => (c.length > 1 ? c : '')) ;
+    for (const c of [m[1], cand]) if (net.isIPv6(c)) { out.push(c); break; }
+  }
+  return out;
+}
+
 export function makeAllowlist(lines) {
   const set = new Set(lines.map((l) => l.toLowerCase()));
   return (domain) => {
@@ -92,6 +108,7 @@ export function scanString(s, { kind = 'text', allowDomain = () => false, own = 
   for (const p of INSTRUCTION_PATTERNS) if (p.test(s)) errs.push(`looks like an instruction aimed at a tool or agent (${p.source})`);
   if (EMAIL.test(refang(s))) errs.push('contains an email address (personal data)');
   if (PHONE.test(s)) errs.push('contains a phone-number-like string (personal data)');
+  if (kind === 'text' && ipLiterals(s).length) errs.push('contains an IP address; IP addresses are never recorded');
   for (const p of VICTIM_MARKER) if (p.test(s)) errs.push(`contains a victim marker (${p.source})`);
   if (SAFE_CLAIM.test(s)) errs.push('claims a site is safe or clean; the database never does that');
   for (const tok of domainTokens(s)) {

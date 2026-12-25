@@ -172,7 +172,7 @@ const cases = [
   ['rejects a URL as a package value', {
     record: edit((r) => { r.indicators.push(pkgInd('npm:https://fixture.test/pkg.tgz')); }), expectExit: 1, expectText: 'is not a valid package' }],
   ['rejects an IP address as a package name', {
-    record: edit((r) => { r.indicators.push(pkgInd('npm:10.20.30.40')); }), expectExit: 1, expectText: 'must not be an IP address' }],
+    record: edit((r) => { r.indicators.push(pkgInd('npm:10.20.30.40')); }), expectExit: 1, expectText: 'IP addresses are never recorded' }],
   ['rejects a package name with two slashes', {
     record: edit((r) => { r.indicators.push(pkgInd('npm:@scope/name/extra')); }), expectExit: 1, expectText: 'at most one "/"' }],
   ['rejects a package with the role sample', {
@@ -291,6 +291,21 @@ const cases = [
     record: edit((r) => { r.related = ['campaign-2']; }), expectExit: 1, expectText: 'does not match pattern' }],
   ['rejects a related id listed twice', {
     record: edit((r) => { r.related = ['CW-C-9002', 'CW-C-9002']; }), others: [otherCampaign()], expectExit: 1, expectText: 'items must be unique' }],
+  // ---- IP addresses are never recorded ----
+  ['rejects an IPv4 address as a domain value', {
+    record: edit((r) => { r.indicators[0].value = '203.0.113.7'; r.indicators[0].sources.forEach((x) => { x.quote = 'server 203.0.113.7 serves it'; }); }), expectExit: 1, expectText: 'IP addresses are never recorded' }],
+  ['rejects a defanged IPv4 address as a value', {
+    record: edit((r) => { r.indicators[0].value = '203[.]0[.]113[.]7'; }), expectExit: 1, expectText: 'IP addresses are never recorded' }],
+  ['rejects an IPv6 address as a marker value', {
+    record: edit((r) => { r.indicators.push(markerInd('2001:db8::dead:beef')); }), expectExit: 1, expectText: 'IP addresses are never recorded' }],
+  ['rejects an IPv4 address as a package name', {
+    record: edit((r) => { r.indicators.push(pkgInd('npm:198.51.100.9')); }), expectExit: 1, expectText: 'IP addresses are never recorded' }],
+  ['rejects an IPv4 address in the summary', {
+    record: edit((r) => { r.summary = 'The loader talks to 198.51.100.23 after the page has loaded in the browser.'; }), expectExit: 1, expectText: 'IP addresses are never recorded' }],
+  ['rejects an IPv6 address in a check step', {
+    record: edit((r) => { r.check_steps = ['Look for traffic to 2001:db8::1 in your firewall log.']; }), expectExit: 1, expectText: 'IP addresses are never recorded' }],
+  ['accepts a version number that is not an address in the summary', {
+    record: edit((r) => { r.summary = 'The fixture affects version 300.1.1.1 and later builds of the product.'; }), expectExit: 0, expectText: 'VALID' }],
 ];
 
 let failed = 0;
