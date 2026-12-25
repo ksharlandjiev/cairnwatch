@@ -8,6 +8,7 @@
 //   3. 7 days or more old, no proof, two or more independent publishers list the value, and every lookup gave a clear
 //      answer: status kept, kept_basis two_independent_publishers_and_no_ownership_proof.
 //   4. 14 days or more old and nothing settled it: status removed (silence; the safe default is not to list).
+// A request with reason "expired" (written by tools/expire.mjs) is skipped: a maintainer settles it by hand.
 // "removed" also deletes the value from campaigns/, because the validator requires it.
 // The only network access is the proof lookup for the domain named in its own request: one DNS TXT query and one HTTPS GET of
 // /.well-known/cw-removal.txt (no redirects, 4 KB at most, never executed). A request is looked up only when its value is
@@ -96,6 +97,7 @@ export async function checkRemovals({ root, today, apply = false, deps, allowlis
   for (const file of listJson(path.join(root, 'removals'))) {
     const req = readJson(file);
     if (!['open', 'suspended'].includes(req.status)) continue;
+    if (req.reason === 'expired') continue; // flagged by tools/expire.mjs: a maintainer settles it by hand (kept after re-verifying, or removed)
     if (!req.id || !req.type || typeof req.value !== 'string' || !DATE.test(req.requested ?? '')) { results.push({ id: req.id ?? file, action: 'none', note: 'invalid request, skipped (the validator names the error)' }); continue; }
     const indicator = byKey.get(keyOf(req.type, req.value));
     const d = await decide(req, { today, listed: Boolean(indicator), isAllowlisted, popular, indicator, deps });
