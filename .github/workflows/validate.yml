@@ -27,10 +27,12 @@ jobs:
       - name: Generated files are up to date
         run: |
           node tools/build-indicators.mjs
-          node tools/build-exports.mjs
+          node tools/build-exports.mjs --as-of "$(cat exports/as-of.txt)"
           git diff --exit-code -- indicators/ exports/
       - name: Export and website tests
         run: node tests/exports.mjs
+      - name: Detection pack and blocklist tests
+        run: node tests/exports-detections.mjs
       - name: STIX attack-pattern and relationship tests
         run: node tests/exports-stix.mjs
       - name: All indicator types and optional fields (fixture)
