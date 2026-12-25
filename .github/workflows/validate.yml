@@ -45,6 +45,10 @@ jobs:
         run: node tests/changelog.mjs
       - name: Removal checker tests (fake network, no network calls)
         run: node tests/check-removals.mjs
+      - name: Expiry tool and quality report tests (temporary directories, no network)
+        run: |
+          node tests/expire.mjs
+          node tests/quality-report.mjs
       - name: STIX 2.1 bundle passes the OASIS validator
         run: |
           python3 -m pip install --quiet stix2-validator

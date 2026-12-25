@@ -308,6 +308,10 @@
           "minLength": 4,
           "maxLength": 240,
           "description": "Short verbatim excerpt that contains the indicator value. Defanged forms are allowed here."
+        },
+        "tier": {
+          "enum": [1, 2, 3, 4],
+          "description": "Optional. Source tier, see docs/SOURCE-TIERS.md. When absent the tier comes from tools/source-tiers.txt by the host of the URL (3 when the host is not listed). A value can only lower trust (a larger number); the validator rejects a tier above the host list."
         }
       }
     },

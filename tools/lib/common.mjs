@@ -88,11 +88,77 @@ export const WEAK_HASH_TYPES = new Set(['md5', 'sha1']);
 // A certificate hash (cert_sha256) identifies one certificate and can reach critical like any other hash.
 export const isCappedAtWatch = (ind) => WEAK_HASH_TYPES.has(ind.type) || (ind.type === 'tls_fingerprint' && ind.kind !== 'cert_sha256');
 
+// Registry hosts for package removal proofs (tools/registry-hosts.txt): ecosystem -> allowed hosts.
+export const REGISTRY_FILE = path.join(TOOLS_DIR, 'registry-hosts.txt');
+export function registryHosts(file = REGISTRY_FILE) {
+  const map = new Map();
+  for (const l of readLines(file)) {
+    const [eco, host] = l.split(/\s+/);
+    if (eco && host) map.set(eco, [...(map.get(eco) ?? []), host.toLowerCase()]);
+  }
+  return map;
+}
+// ecosystem and package name of a package value (ecosystem:name).
+export const splitPackage = (value) => { const i = String(value).indexOf(':'); return { ecosystem: String(value).slice(0, i), name: String(value).slice(i + 1).toLowerCase() }; };
+// Checks a registry proof URL for a package value. Returns null when fine, else a short reason.
+export function registryUrlProblem(value, url, hosts = registryHosts()) {
+  const { ecosystem, name } = splitPackage(value);
+  const allowed = hosts.get(ecosystem);
+  if (!allowed) return `ecosystem ${ecosystem} has no registry domain in tools/registry-hosts.txt, so it has no registry proof`;
+  let u;
+  try { u = new URL(url); } catch { return 'proof.url is not a valid URL'; }
+  if (u.protocol !== 'https:' || u.username || u.password || u.port) return 'proof.url must be a plain https URL on the default port, without credentials';
+  if (!allowed.includes(u.hostname.toLowerCase())) return `proof.url host ${u.hostname} is not a registry host for ${ecosystem} (allowed: ${allowed.join(', ')})`;
+  if (!decodeURIComponent(u.pathname + u.search).toLowerCase().includes(name)) return 'proof.url must name the package in its path or query';
+  return null;
+}
+
+// Source tiers (docs/SOURCE-TIERS.md). 1 = government and CERT advisories, primary vendor reports about their own product;
+// 2 = established security vendor and research blogs, registry security notices; 3 = community and press that cite a primary
+// source (the default for a host that is not listed); 4 = forums, social posts, unattributed pages.
+export const DEFAULT_TIER = 3;
+export const TIERS = [1, 2, 3, 4];
+export const TIER_FILE = path.join(TOOLS_DIR, 'source-tiers.txt');
+
+// Parses the host list (host<TAB>tier per line). Returns a function host -> tier; the longest matching host entry wins.
+export function makeTierTable(lines) {
+  const entries = new Map();
+  for (const l of lines) {
+    const [host, tier] = l.split(/\s+/);
+    if (host && TIERS.includes(Number(tier))) entries.set(host.toLowerCase(), Number(tier));
+  }
+  return (host) => {
+    let h = String(host || '').toLowerCase().replace(/\.$/, '').replace(/^www\./, '');
+    while (h) {
+      if (entries.has(h)) return entries.get(h);
+      const dot = h.indexOf('.');
+      if (dot < 0) break;
+      h = h.slice(dot + 1);
+    }
+    return DEFAULT_TIER;
+  };
+}
+let defaultTierTable = null;
+export const loadTierTable = (file = TIER_FILE) => makeTierTable(readLines(file));
+const tierTable = () => (defaultTierTable ??= loadTierTable());
+
+export function sourceHost(source) {
+  try { return new URL(source.url).hostname.toLowerCase().replace(/^www\./, ''); } catch { return ''; }
+}
+// The tier the host list gives a source (a source without a usable URL is tier 3).
+export const derivedTier = (source, table = tierTable()) => (sourceHost(source) ? table(sourceHost(source)) : DEFAULT_TIER);
+// The tier that counts. A source may lower its own trust with "tier" but can never raise it above the host list.
+export const effectiveTier = (source, table = tierTable()) => Math.max(derivedTier(source, table), TIERS.includes(source.tier) ? source.tier : 0);
+
 // Confidence is computed, never claimed.
-export function deriveLevel(indicator, heldSamples) {
+//   critical: two independent publishers among the sources of tier 1 to 3, and at least one source of tier 1 or 2.
+//   A tier 4 source never counts as a publisher for corroboration. Tier 3 alone is watch at most.
+//   A sample the project holds is critical on its own.
+export function deriveLevel(indicator, heldSamples, table = tierTable()) {
   const sources = indicator.sources || [];
   if (isCappedAtWatch(indicator)) return 'watch';
-  if (independentPublisherCount(sources) >= 2) return 'critical';
+  const counted = sources.filter((s) => effectiveTier(s, table) <= 3);
+  if (independentPublisherCount(counted) >= 2 && counted.some((s) => effectiveTier(s, table) <= 2)) return 'critical';
   if (indicator.type === 'sha256' && indicator.role === 'sample' && heldSamples.has(String(indicator.value).toLowerCase())) return 'critical';
   return 'watch';
 }
@@ -114,6 +180,14 @@ export function suspendedKeys(removals) {
     if (data && ACTIVE_REMOVAL_STATUS.has(data.status)) keys.add(keyOf(data.type, data.value));
   }
   return keys;
+}
+
+// Campaign records with every value that a removal request holds back (open, suspended or removed, which includes the
+// values flagged by tools/expire.mjs) taken out. Used by the exports that read campaigns directly, so no export lists a held value.
+export function withoutSuspended(campaigns, removals = []) {
+  const held = suspendedKeys(removals.map((r) => (r?.data ? r : { data: r })));
+  if (!held.size) return campaigns;
+  return campaigns.map((c) => ({ ...c, indicators: (c.indicators || []).filter((i) => !held.has(keyOf(i.type, i.value))) }));
 }
 
 // Indicator lifecycle. last_seen and valid_until are never guessed.

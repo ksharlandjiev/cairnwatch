@@ -7,10 +7,10 @@ Built for 2026-12-25. Values past their valid_until are left out. IP addresses a
 
 | Folder | Files | Contents |
 | --- | --- | --- |
-| `sigma/` | 40 | Sigma rules, one file per campaign, event type and confidence |
-| `suricata/` | 14 | Suricata rules per campaign: dns.query, tls.sni, http.user_agent, ja3.hash, ja3s.hash |
-| `kql/` | 14 | Microsoft Sentinel and Defender queries per campaign |
-| `spl/` | 14 | Splunk searches per campaign |
+| `sigma/` | 47 | Sigma rules, one file per campaign, event type and confidence |
+| `suricata/` | 16 | Suricata rules per campaign: dns.query, tls.sni, http.user_agent, ja3.hash, ja3s.hash |
+| `kql/` | 18 | Microsoft Sentinel and Defender queries per campaign |
+| `spl/` | 18 | Splunk searches per campaign |
 | `lookups/` | 2 | sha256 and package lists as plain files |
 
 The domain blocklist is in `exports/blocklist/`.

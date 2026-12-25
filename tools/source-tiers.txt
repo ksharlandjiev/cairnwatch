@@ -1,0 +1,87 @@
+# Source tiers by publisher host. One line per host: host<TAB>tier. See docs/SOURCE-TIERS.md.
+# A host matches itself and every subdomain; the longest matching line wins. A host that is not listed is tier 3.
+# A source may carry its own "tier" field, but only to LOWER its trust (a larger number). It can never raise it above this list.
+# Maintainers add a host only after reading the publisher. Tier 1 is for government and CERT advisories and for primary vendor
+# incident reports about the vendor's own product. Tier 4 is for forums, social posts and unattributed pages.
+
+# Tier 1: government and CERT advisories, and vendor reports about the vendor's own product.
+cisa.gov	1
+us-cert.gov	1
+fbi.gov	1
+ic3.gov	1
+nist.gov	1
+ncsc.gov.uk	1
+cert.europa.eu	1
+enisa.europa.eu	1
+cert.ssi.gouv.fr	1
+ssi.gouv.fr	1
+bsi.bund.de	1
+jpcert.or.jp	1
+cert.pl	1
+cert.at	1
+cyber.gov.au	1
+cyber.gc.ca	1
+ncsc.nl	1
+ncsc.admin.ch	1
+cert.gov.ua	1
+msrc.microsoft.com	1
+
+# Tier 2: established security vendor and research blogs, and the security notices of package registries.
+blog.confiant.com	2
+blog.report-uri.com	2
+report-uri.com	2
+censys.com	2
+cside.com	2
+guard.io	2
+jscrambler.com	2
+ohey.ca	2
+research.cleantalk.org	2
+research.jfrog.com	2
+safedep.io	2
+sansec.io	2
+socket.dev	2
+sourcedefense.com	2
+threatmon.io	2
+unit42.paloaltonetworks.com	2
+aikido.dev	2
+reflectiz.com	2
+trendaisecurity.com	2
+wordfence.com	2
+thedfirreport.com	2
+mandiant.com	2
+cloud.google.com	2
+microsoft.com	2
+crowdstrike.com	2
+talosintelligence.com	2
+welivesecurity.com	2
+securelist.com	2
+sophos.com	2
+proofpoint.com	2
+sucuri.net	2
+blog.pypi.org	2
+blog.rubygems.org	2
+rustsec.org	2
+# Reserved test names (RFC 2606). They exist only in test fixtures and can never be a real publisher.
+test	2
+invalid	2
+
+# Tier 3 is the default for a host that is not listed. These are listed so the choice is visible: press that cites a primary source.
+bleepingcomputer.com	3
+thehackernews.com	3
+theregister.com	3
+securityweek.com	3
+therecord.media	3
+arstechnica.com	3
+krebsonsecurity.com	3
+
+# Tier 4: forums, social posts and unattributed pages. Never a sole source, and never a second publisher.
+reddit.com	4
+x.com	4
+twitter.com	4
+facebook.com	4
+t.me	4
+discord.com	4
+pastebin.com	4
+news.ycombinator.com	4
+stackoverflow.com	4
+medium.com	4

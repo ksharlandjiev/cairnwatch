@@ -5,7 +5,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { buildStix, buildTaxii } from './build-exports.mjs';
-import { DEFAULT_ROOT, listJson, lifecycleIndex, parseArgs, readJson } from './lib/common.mjs';
+import { DEFAULT_ROOT, listJson, lifecycleIndex, parseArgs, readJson, withoutSuspended } from './lib/common.mjs';
 
 const args = parseArgs(process.argv.slice(2));
 const ROOT = path.resolve(args.root ?? DEFAULT_ROOT);
@@ -62,7 +62,8 @@ export function mdToHtml(md) {
   return out.join('\n');
 }
 
-export function buildSite(campaigns, guides = [], removals = [], exportFiles = []) {
+export function buildSite(allCampaigns, guides = [], removals = [], exportFiles = []) {
+  const campaigns = withoutSuspended(allCampaigns, removals);
   const life = lifecycleIndex(removals);
   const seen = (i) => life(i).last_seen ?? 'not recorded';
   const until = (i) => life(i).valid_until ?? 'not set';

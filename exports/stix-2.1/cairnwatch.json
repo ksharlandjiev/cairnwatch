@@ -18141,6 +18141,7 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "Exploit Public-Facing Application",
+   "description": "MITRE ATT&CK technique T1190. A reference object: the definition is on the ATT&CK page.",
    "external_references": [
     {
      "source_name": "mitre-attack",
@@ -18174,6 +18175,7 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "Server Software Component: Web Shell",
+   "description": "MITRE ATT&CK technique T1505.003. A reference object: the definition is on the ATT&CK page.",
    "external_references": [
     {
      "source_name": "mitre-attack",
@@ -18207,6 +18209,7 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "Command and Scripting Interpreter: Windows Command Shell",
+   "description": "MITRE ATT&CK technique T1059.003. A reference object: the definition is on the ATT&CK page.",
    "external_references": [
     {
      "source_name": "mitre-attack",
@@ -18240,6 +18243,7 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "Command and Scripting Interpreter: PowerShell",
+   "description": "MITRE ATT&CK technique T1059.001. A reference object: the definition is on the ATT&CK page.",
    "external_references": [
     {
      "source_name": "mitre-attack",
@@ -18273,6 +18277,7 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "Trusted Developer Utilities Proxy Execution: MSBuild",
+   "description": "MITRE ATT&CK technique T1127.001. A reference object: the definition is on the ATT&CK page.",
    "external_references": [
     {
      "source_name": "mitre-attack",
@@ -18306,6 +18311,7 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "Reflective Code Loading",
+   "description": "MITRE ATT&CK technique T1620. A reference object: the definition is on the ATT&CK page.",
    "external_references": [
     {
      "source_name": "mitre-attack",
@@ -18339,6 +18345,7 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "Data Encrypted for Impact",
+   "description": "MITRE ATT&CK technique T1486. A reference object: the definition is on the ATT&CK page.",
    "external_references": [
     {
      "source_name": "mitre-attack",
@@ -18372,6 +18379,7 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "Resource Hijacking",
+   "description": "MITRE ATT&CK technique T1496. A reference object: the definition is on the ATT&CK page.",
    "external_references": [
     {
      "source_name": "mitre-attack",
@@ -18405,6 +18413,7 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "Unsecured Credentials: Credentials In Files",
+   "description": "MITRE ATT&CK technique T1552.001. A reference object: the definition is on the ATT&CK page.",
    "external_references": [
     {
      "source_name": "mitre-attack",
@@ -18956,6 +18965,7 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "Remote Access Tools",
+   "description": "MITRE ATT&CK technique T1219. A reference object: the definition is on the ATT&CK page.",
    "external_references": [
     {
      "source_name": "mitre-attack",
@@ -18989,6 +18999,7 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "Ingress Tool Transfer",
+   "description": "MITRE ATT&CK technique T1105. A reference object: the definition is on the ATT&CK page.",
    "external_references": [
     {
      "source_name": "mitre-attack",
@@ -19022,6 +19033,7 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "Exfiltration Over Web Service: Exfiltration to Cloud Storage",
+   "description": "MITRE ATT&CK technique T1567.002. A reference object: the definition is on the ATT&CK page.",
    "external_references": [
     {
      "source_name": "mitre-attack",
@@ -19055,6 +19067,7 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "Scheduled Task/Job: Scheduled Task",
+   "description": "MITRE ATT&CK technique T1053.005. A reference object: the definition is on the ATT&CK page.",
    "external_references": [
     {
      "source_name": "mitre-attack",
@@ -19088,6 +19101,7 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "Create Account: Local Account",
+   "description": "MITRE ATT&CK technique T1136.001. A reference object: the definition is on the ATT&CK page.",
    "external_references": [
     {
      "source_name": "mitre-attack",
@@ -19121,6 +19135,7 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "OS Credential Dumping: NTDS",
+   "description": "MITRE ATT&CK technique T1003.003. A reference object: the definition is on the ATT&CK page.",
    "external_references": [
     {
      "source_name": "mitre-attack",
@@ -19154,6 +19169,7 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "Use Alternate Authentication Material: Pass the Hash",
+   "description": "MITRE ATT&CK technique T1550.002. A reference object: the definition is on the ATT&CK page.",
    "external_references": [
     {
      "source_name": "mitre-attack",
@@ -19661,6 +19677,7 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "Command and Scripting Interpreter: Unix Shell",
+   "description": "MITRE ATT&CK technique T1059.004. A reference object: the definition is on the ATT&CK page.",
    "external_references": [
     {
      "source_name": "mitre-attack",
@@ -19694,6 +19711,7 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "Masquerading: Overwrite Process Arguments",
+   "description": "MITRE ATT&CK technique T1036.011. A reference object: the definition is on the ATT&CK page.",
    "external_references": [
     {
      "source_name": "mitre-attack",
@@ -19727,6 +19745,7 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "Hide Artifacts: Ignore Process Interrupts",
+   "description": "MITRE ATT&CK technique T1564.011. A reference object: the definition is on the ATT&CK page.",
    "external_references": [
     {
      "source_name": "mitre-attack",
@@ -19760,6 +19779,7 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "Obfuscated Files or Information: Encrypted/Encoded File",
+   "description": "MITRE ATT&CK technique T1027.013. A reference object: the definition is on the ATT&CK page.",
    "external_references": [
     {
      "source_name": "mitre-attack",
@@ -19793,6 +19813,7 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "Deobfuscate/Decode Files or Information",
+   "description": "MITRE ATT&CK technique T1140. A reference object: the definition is on the ATT&CK page.",
    "external_references": [
     {
      "source_name": "mitre-attack",
@@ -19826,6 +19847,7 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "Disable or Modify Tools",
+   "description": "MITRE ATT&CK technique T1685. A reference object: the definition is on the ATT&CK page.",
    "external_references": [
     {
      "source_name": "mitre-attack",
@@ -19859,6 +19881,7 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "Prevent Command History Logging",
+   "description": "MITRE ATT&CK technique T1690. A reference object: the definition is on the ATT&CK page.",
    "external_references": [
     {
      "source_name": "mitre-attack",
@@ -19892,6 +19915,7 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "Encrypted Channel: Symmetric Cryptography",
+   "description": "MITRE ATT&CK technique T1573.001. A reference object: the definition is on the ATT&CK page.",
    "external_references": [
     {
      "source_name": "mitre-attack",
@@ -19925,6 +19949,7 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "Non-Standard Port",
+   "description": "MITRE ATT&CK technique T1571. A reference object: the definition is on the ATT&CK page.",
    "external_references": [
     {
      "source_name": "mitre-attack",
@@ -20570,6 +20595,7 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "Valid Accounts",
+   "description": "MITRE ATT&CK technique T1078. A reference object: the definition is on the ATT&CK page.",
    "external_references": [
     {
      "source_name": "mitre-attack",
@@ -20603,6 +20629,7 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "Use Alternate Authentication Material: Application Access Token",
+   "description": "MITRE ATT&CK technique T1550.001. A reference object: the definition is on the ATT&CK page.",
    "external_references": [
     {
      "source_name": "mitre-attack",
@@ -20636,6 +20663,7 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "Use Alternate Authentication Material: Web Session Cookie",
+   "description": "MITRE ATT&CK technique T1550.004. A reference object: the definition is on the ATT&CK page.",
    "external_references": [
     {
      "source_name": "mitre-attack",
@@ -20669,6 +20697,7 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "Steal or Forge Kerberos Tickets: Silver Ticket",
+   "description": "MITRE ATT&CK technique T1558.002. A reference object: the definition is on the ATT&CK page.",
    "external_references": [
     {
      "source_name": "mitre-attack",
@@ -20716,6 +20745,7 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "Internal Spearphishing",
+   "description": "MITRE ATT&CK technique T1534. A reference object: the definition is on the ATT&CK page.",
    "external_references": [
     {
      "source_name": "mitre-attack",
@@ -20749,6 +20779,7 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "Valid Accounts: Cloud Accounts",
+   "description": "MITRE ATT&CK technique T1078.004. A reference object: the definition is on the ATT&CK page.",
    "external_references": [
     {
      "source_name": "mitre-attack",
@@ -20782,6 +20813,7 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "Modify Authentication Process: Multi-Factor Authentication",
+   "description": "MITRE ATT&CK technique T1556.006. A reference object: the definition is on the ATT&CK page.",
    "external_references": [
     {
      "source_name": "mitre-attack",
@@ -20815,6 +20847,7 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "Account Manipulation: Additional Cloud Roles",
+   "description": "MITRE ATT&CK technique T1098.003. A reference object: the definition is on the ATT&CK page.",
    "external_references": [
     {
      "source_name": "mitre-attack",

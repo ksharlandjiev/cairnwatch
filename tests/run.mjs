@@ -66,6 +66,7 @@ const uaInd = (value, extra = {}) => ({ type: 'user_agent', value, role: 'kit', 
 const tlsInd = (kind, value, extra = {}) => ({ type: 'tls_fingerprint', kind, value, role: 'attacker_infra', confidence_level: 'watch',
   sources: [{ url: 'https://publisher-one.test/report', publisher: 'Publisher One', retrieved: '2027-01-15', quote: 'the server shows ' + kind + ' ' + value }], ...extra });
 const twoPub = (ind, quote) => { ind.sources.push({ url: 'https://publisher-two.test/post', publisher: 'Publisher Two', retrieved: '2027-01-15', quote }); return ind; };
+const rm = (o) => ({ schema_version: 1, id: 'RM-0001', reason: 'not_malicious', requested: '2027-01-16', status: 'open', ...o });
 const edit = (fn) => { const r = base(); fn(r); return r; };
 const cases = [
   ['accepts a valid record', { expectExit: 0, expectText: 'VALID' }],
@@ -494,6 +495,74 @@ const cases = [
     record: edit((r) => { r.detections = [{ kind: 'sigma', url: 'http://detections-fixture.test/a', retrieved: '2027-01-16', quote: 'Rule title: fixture' }]; }), expectExit: 1, expectText: 'does not match pattern' }],
   ['rejects a detection with a rule text field', {
     record: edit((r) => { r.detections = [{ kind: 'sigma', url: 'https://detections-fixture.test/a', retrieved: '2027-01-16', quote: 'Rule title: fixture', rule: 'title: x' }]; }), expectExit: 1, expectText: 'unknown property "rule"' }],
+  // Source tiers (docs/SOURCE-TIERS.md, tools/source-tiers.txt). Hosts ending in .test are tier 2 for the fixtures.
+  ['tier 4: a sole forum or social source is rejected', {
+    record: edit((r) => { r.indicators[1].sources[0].url = 'https://www.reddit.com/r/netsec/comments/abc/post'; }),
+    expectExit: 1, expectText: 'a tier 4 source is never a sole source' }],
+  ['tier 4: a tier 4 source never corroborates a tier 2 source', {
+    record: edit((r) => { r.indicators[0].sources[1].url = 'https://news.ycombinator.com/item?id=1'; }),
+    expectExit: 1, expectText: 'the sources give "watch"' }],
+  ['tier 4: a tier 4 source next to a tier 2 source is accepted as watch', {
+    record: edit((r) => { const i = r.indicators[0]; i.sources[1].url = 'https://news.ycombinator.com/item?id=1'; i.confidence_level = 'watch'; r.status = 'watch'; }),
+    expectExit: 0, expectText: 'VALID' }],
+  ['tier 3 alone: two press sources are watch at most', {
+    record: edit((r) => { const i = r.indicators[0]; i.sources[0].url = 'https://www.bleepingcomputer.com/news/a'; i.sources[1].url = 'https://www.theregister.com/2027/01/a'; }),
+    expectExit: 1, expectText: 'the sources give "watch"' }],
+  ['tier 3 alone: an unlisted host is tier 3, so two unlisted hosts are watch at most', {
+    record: edit((r) => { const i = r.indicators[0]; i.sources[0].url = 'https://blog-one.example/a'; i.sources[1].url = 'https://blog-two.example/b'; }),
+    expectExit: 1, expectText: 'the sources give "watch"' }],
+  ['tier 3 and tier 2 from two publishers is critical', {
+    record: edit((r) => { r.indicators[0].sources[1].url = 'https://www.bleepingcomputer.com/news/a'; r.indicators[0].sources[1].publisher = 'BleepingComputer'; }),
+    expectExit: 0, expectText: 'VALID' }],
+  ['tier 1 (a CERT) and tier 3 from two publishers is critical', {
+    record: edit((r) => { const i = r.indicators[0]; i.sources[0].url = 'https://www.cisa.gov/news-events/a'; i.sources[0].publisher = 'CISA'; i.sources[1].url = 'https://blog-two.example/b'; }),
+    expectExit: 0, expectText: 'VALID' }],
+  ['tier field: lowering trust is allowed and changes the level', {
+    record: edit((r) => { const i = r.indicators[0]; i.sources[0].tier = 3; i.sources[1].tier = 3; }),
+    expectExit: 1, expectText: 'the sources give "watch"' }],
+  ['tier field: raising a listed host above its tier is rejected', {
+    record: edit((r) => { r.indicators[1].sources[0].tier = 1; }),
+    expectExit: 1, expectText: 'tier 1 is higher than the host list allows (tier 2 for this host)' }],
+  ['tier field: raising an unlisted host to tier 1 is rejected', {
+    record: edit((r) => { const s = r.indicators[0].sources[1]; s.url = 'https://blog-two.example/b'; s.tier = 1; }),
+    expectExit: 1, expectText: 'a tier field can only lower trust' }],
+  ['tier field: a value outside 1 to 4 is rejected by the schema', {
+    record: edit((r) => { r.indicators[1].sources[0].tier = 5; }),
+    expectExit: 1, expectText: 'must be one of 1, 2, 3, 4' }],
+  ['same vendor republished under two names is one publisher', {
+    record: edit((r) => { const s = r.indicators[0].sources[1]; s.url = 'https://publisher-one.test/mirror'; }),
+    expectExit: 1, expectText: 'the sources give "watch"' }],
+  // Removal proof methods for packages, urls and host artifacts.
+  ['removal: a package registry statement on the registry domain is accepted', {
+    removals: [rm({ type: 'package', value: 'npm:fixture-bad-pkg', proof: { method: 'registry_statement', token: 'Abcdef0123456789Abcdef0123456789', url: 'https://www.npmjs.com/package/fixture-bad-pkg' } })],
+    expectExit: 0, expectText: 'VALID' }],
+  ['removal: a registry statement on another host is rejected', {
+    removals: [rm({ type: 'package', value: 'npm:fixture-bad-pkg', proof: { method: 'registry_statement', token: 'Abcdef0123456789Abcdef0123456789', url: 'https://example.test/package/fixture-bad-pkg' } })],
+    expectExit: 1, expectText: 'is not a registry host for npm' }],
+  ['removal: a registry statement must name the package', {
+    removals: [rm({ type: 'package', value: 'npm:fixture-bad-pkg', proof: { method: 'registry_statement', token: 'Abcdef0123456789Abcdef0123456789', url: 'https://www.npmjs.com/package/other' } })],
+    expectExit: 1, expectText: 'must name the package' }],
+  ['removal: a registry statement is only for packages', {
+    removals: [rm({ type: 'domain', value: 'delivery-fixture.test', proof: { method: 'registry_statement', token: 'Abcdef0123456789Abcdef0123456789', url: 'https://www.npmjs.com/package/x' } })],
+    expectExit: 1, expectText: 'only for type package' }],
+  ['removal: a registry statement needs a url', {
+    removals: [rm({ type: 'package', value: 'npm:fixture-bad-pkg', proof: { method: 'registry_statement', token: 'Abcdef0123456789Abcdef0123456789' } })],
+    expectExit: 1, expectText: 'proof.url is required' }],
+  ['removal: an ecosystem without a registry domain has no registry proof', {
+    removals: [rm({ type: 'package', value: 'mcp:fixture-bad-pkg', proof: { method: 'registry_statement', token: 'Abcdef0123456789Abcdef0123456789', url: 'https://www.npmjs.com/package/fixture-bad-pkg' } })],
+    expectExit: 1, expectText: 'has no registry domain' }],
+  ['removal: a host artifact proof needs a domain', {
+    removals: [rm({ type: 'host_artifact', value: 'FixtureMutex99', proof: { method: 'well_known_file', token: 'Abcdef0123456789Abcdef0123456789' } })],
+    expectExit: 1, expectText: 'proof.domain is required' }],
+  ['removal: a host artifact proof with a domain is accepted', {
+    removals: [rm({ type: 'host_artifact', value: 'FixtureMutex99', proof: { method: 'well_known_file', token: 'Abcdef0123456789Abcdef0123456789', domain: 'owner-fixture.test' } })],
+    expectExit: 0, expectText: 'VALID' }],
+  ['removal: an IP address is not a proof domain', {
+    removals: [rm({ type: 'host_artifact', value: 'FixtureMutex99', proof: { method: 'well_known_file', token: 'Abcdef0123456789Abcdef0123456789', domain: '192.0.2.10' } })],
+    expectExit: 1, expectText: 'does not match pattern' }],
+  ['removal: a well-known file proof for a url is accepted, for an address it is not', {
+    removals: [rm({ type: 'url', value: 'https://delivery-fixture.test/payload/loader.js', proof: { method: 'well_known_file', token: 'Abcdef0123456789Abcdef0123456789' } }), rm({ id: 'RM-0002', type: 'eth_address', value: '0x1111111111111111111111111111111111111111', proof: { method: 'well_known_file', token: 'Abcdef0123456789Abcdef0123456789' } })],
+    expectExit: 1, expectText: 'does not apply to type eth_address' }],
 ];
 
 let failed = 0;

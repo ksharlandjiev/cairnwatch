@@ -134,4 +134,114 @@ await t('requests that are already resolved are ignored', async () => {
   assert.deepEqual(await run(root, '2027-03-01', deps()), []);
 });
 
+
+// ---- packages, urls and host artifacts ----
+const src = (quote) => ({ url: 'https://publisher-one.test/report', publisher: 'Publisher One', retrieved: '2027-01-15', quote });
+function layoutTypes(removals) {
+  const root = layout(removals);
+  const f = path.join(root, 'campaigns', 'CW-C-9001.json');
+  const c = JSON.parse(fs.readFileSync(f, 'utf8'));
+  c.indicators.push(
+    { type: 'package', value: 'npm:fixture-bad-pkg', role: 'attacker_infra', confidence_level: 'watch', sources: [src('the package fixture-bad-pkg steals data')] },
+    { type: 'url', value: 'https://delivery-fixture.test/payload/loader.js', role: 'attacker_infra', confidence_level: 'watch', sources: [src('loaded from https://delivery-fixture.test/payload/loader.js')] },
+    { type: 'host_artifact', kind: 'mutex', value: 'FixtureMutex99', role: 'persistence', confidence_level: 'watch', sources: [src('the sample creates FixtureMutex99')] },
+  );
+  fs.writeFileSync(f, JSON.stringify(c, null, 2));
+  return root;
+}
+const PKG_URL = 'https://www.npmjs.com/package/fixture-bad-pkg';
+const pkgReq = (o = {}) => req({ type: 'package', value: 'npm:fixture-bad-pkg', proof: { method: 'registry_statement', token: TOKEN, url: PKG_URL }, ...o });
+const page = (body, status = 200) => ({ status, body });
+
+await t('package: a registry page that shows the token and names the package removes the value', async () => {
+  calls.length = 0;
+  const root = layoutTypes([pkgReq()]);
+  const [r] = await run(root, '2027-01-17', deps({ file: page(`<h1>fixture-bad-pkg</h1><p>Maintainer note: ${TOKEN}</p>`) }), true);
+  assert.equal(r.action, 'removed');
+  assert.match(r.note, /registry_statement/);
+  assert.deepEqual(calls, [['get', PKG_URL]], 'only the registry URL is fetched, no DNS');
+  assert.equal(readReq(root).status, 'removed');
+  assert.equal(campaign(root).indicators.some((i) => i.type === 'package'), false);
+});
+
+await t('package: a security advisory page on the registry domain works too', async () => {
+  const root = layoutTypes([pkgReq({ proof: { method: 'registry_statement', token: TOKEN, url: 'https://blog.pypi.org/posts/fixture-bad-pkg-advisory/' }, type: 'package', value: 'pypi:fixture-bad-pkg' })]);
+  const f = path.join(root, 'campaigns', 'CW-C-9001.json');
+  const c = JSON.parse(fs.readFileSync(f, 'utf8'));
+  c.indicators.find((i) => i.type === 'package').value = 'pypi:fixture-bad-pkg';
+  fs.writeFileSync(f, JSON.stringify(c, null, 2));
+  const [r] = await run(root, '2027-01-17', deps({ file: page(`Advisory for fixture-bad-pkg. ${TOKEN}`) }));
+  assert.equal(r.action, 'removed');
+});
+
+await t('package: no token on the page, a missing page, or a page that does not name the package prove nothing', async () => {
+  for (const file of [page('fixture-bad-pkg is fine'), page('', 404), page(`${TOKEN}`), page(`x${TOKEN}y fixture-bad-pkg`)]) {
+    const root = layoutTypes([pkgReq()]);
+    const [r] = await run(root, '2027-01-17', deps({ file }));
+    assert.equal(r.action, 'none');
+  }
+});
+
+await t('package: a URL outside the registry domain is never fetched', async () => {
+  for (const url of ['https://evil.test/fixture-bad-pkg', 'https://github.com/x/fixture-bad-pkg', 'http://www.npmjs.com/package/fixture-bad-pkg', 'https://www.npmjs.com.evil.test/package/fixture-bad-pkg', 'https://www.npmjs.com/package/other-package', 'https://user@www.npmjs.com/package/fixture-bad-pkg', 'https://127.0.0.1/fixture-bad-pkg']) {
+    calls.length = 0;
+    const root = layoutTypes([pkgReq({ proof: { method: 'registry_statement', token: TOKEN, url } })]);
+    const [r] = await run(root, '2027-01-17', deps({ file: page(`fixture-bad-pkg ${TOKEN}`) }));
+    assert.equal(r.action, 'none', url);
+    assert.equal(calls.length, 0, url);
+  }
+});
+
+await t('package: a package that is not listed is never looked up; an unreachable registry is inconclusive and never kept', async () => {
+  calls.length = 0;
+  let root = layoutTypes([pkgReq({ value: 'npm:not-listed-pkg', proof: { method: 'registry_statement', token: TOKEN, url: 'https://www.npmjs.com/package/not-listed-pkg' } })]);
+  await run(root, '2027-01-17', deps({ file: page(`not-listed-pkg ${TOKEN}`) }));
+  assert.equal(calls.length, 0);
+  root = layoutTypes([pkgReq()]);
+  const [r] = await run(root, '2027-01-23', deps({ fileError: Object.assign(new Error('x'), { code: 'ECONNREFUSED' }) }));
+  assert.equal(r.action, 'none');
+});
+
+await t('url: the well-known file on the host of the URL removes the value; DNS is not asked', async () => {
+  calls.length = 0;
+  const root = layoutTypes([req({ type: 'url', value: 'https://delivery-fixture.test/payload/loader.js', proof: proof('well_known_file') })]);
+  const [r] = await run(root, '2027-01-17', deps({ file: page(`${TOKEN}\n`) }), true);
+  assert.equal(r.action, 'removed');
+  assert.deepEqual(calls, [['get', 'https://delivery-fixture.test/.well-known/cw-removal.txt']]);
+  assert.equal(campaign(root).indicators.some((i) => i.type === 'url'), false);
+});
+
+await t('url: a DNS TXT record alone is not accepted for a url', async () => {
+  const root = layoutTypes([req({ type: 'url', value: 'https://delivery-fixture.test/payload/loader.js', proof: proof('dns_txt') })]);
+  const [r] = await run(root, '2027-01-17', deps({ txt: [[`cw-removal=${TOKEN}`]] }));
+  assert.equal(r.action, 'none');
+});
+
+await t('host artifact: the well-known file on proof.domain removes the value', async () => {
+  calls.length = 0;
+  const root = layoutTypes([req({ type: 'host_artifact', value: 'FixtureMutex99', proof: { method: 'well_known_file', token: TOKEN, domain: 'owner-fixture.test' } })]);
+  const [r] = await run(root, '2027-01-17', deps({ file: page(TOKEN) }));
+  assert.equal(r.action, 'removed');
+  assert.deepEqual(calls, [['get', 'https://owner-fixture.test/.well-known/cw-removal.txt']]);
+});
+
+await t('host artifact: no domain, an IP address as domain, or the wrong token means no lookup or no proof', async () => {
+  for (const p of [{ method: 'well_known_file', token: TOKEN }, { method: 'well_known_file', token: TOKEN, domain: '192.0.2.10' }]) {
+    calls.length = 0;
+    const root = layoutTypes([req({ type: 'host_artifact', value: 'FixtureMutex99', proof: p })]);
+    const [r] = await run(root, '2027-01-17', deps({ file: page(TOKEN) }));
+    assert.equal(r.action, 'none');
+    assert.equal(calls.length, 0);
+  }
+  const root = layoutTypes([req({ type: 'host_artifact', value: 'FixtureMutex99', proof: { method: 'well_known_file', token: TOKEN, domain: 'owner-fixture.test' } })]);
+  assert.equal((await run(root, '2027-01-17', deps({ file: page('Zzzzzzzzzzzzzzzzzzzzzzzzzzzz') })))[0].action, 'none');
+});
+
+await t('other types have no proof method: no network call, ever', async () => {
+  calls.length = 0;
+  const root = layoutTypes([req({ type: 'eth_address', value: '0x1111111111111111111111111111111111111111', proof: { method: 'registry_statement', token: TOKEN, url: PKG_URL } })]);
+  await run(root, '2027-01-17', deps({ file: page(TOKEN) }));
+  assert.equal(calls.length, 0);
+});
+
 console.log(`all ${n} removal checker tests passed`);

@@ -41,3 +41,5 @@ A prompt hash is the SHA-256 of the prompt after Unicode NFKC, lower casing, col
 ## Submissions and removals
 
 `submission.schema.json` accepts the same indicator types, the roles `persistence`, the optional `kind`, `version_range` and `description`, and the new platforms. `removal.schema.json` accepts the new indicator types.
+
+Source tier: every source may carry an optional `tier` (1 to 4). It defaults from the host list `tools/source-tiers.txt` and can only lower trust. See `docs/SOURCE-TIERS.md`.
