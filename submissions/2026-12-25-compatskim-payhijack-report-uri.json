@@ -1,0 +1,324 @@
+{
+  "schema_version": 1,
+  "submitted": "2026-12-25",
+  "submitter": {
+    "kind": "agent",
+    "handle": "kirocrew-agent"
+  },
+  "campaign": {
+    "name": "Per-shop card skimmer posting RSA-encrypted chunks over HTTPS, loaded from look-alike CDN domains",
+    "summary": "The operator builds one skimmer file per target shop and names it after the shop. A one-line loader is appended to a script that the shop or a shared platform already serves, or written inline into a page. On cart and checkout pages the skimmer checks the card number, encrypts the data in chunks with an RSA public key and posts it over ordinary HTTPS to look-alike CDN domains, rotating between them. Builds on different domains share one key.",
+    "platforms": [
+      "any"
+    ],
+    "entry_vector": "A line added to a script that the shop or a shared platform serves, or to page markup. How write access was obtained is not established.",
+    "detection_hints": [
+      "One extra line at the very end of a JavaScript file the shop serves, referencing a CDN-looking host that nobody added.",
+      "A loader address that carries the shop's own name, as a subdomain or as a path such as /js/SITE/SITE.js.",
+      "A POST of JSON to /cart or /x from a cart or checkout page, sent to the same host family that served the loader.",
+      "A sessionStorage key named pj_idx, and an x-script-version header on the loader response.",
+      "A script-src or connect-src report from a payment page that names a host nobody added."
+    ],
+    "check_steps": [
+      "Compare every JavaScript file served on cart and checkout pages with your build output or version control, and look for one extra line at the end.",
+      "Search page templates, footers, country drop-downs and blog summaries for inline script references to hosts nobody added.",
+      "Check marketing and form-validation scripts in your own storage buckets for recent changes.",
+      "Match the script hosts in your Content Security Policy reports against the domain list in this record."
+    ],
+    "fix_steps": [
+      "Close the way in first: change credentials and keys for the hosting, code repository, storage bucket and shared script platform that can write your files.",
+      "Restore changed files from a clean release and remove inline references to unknown hosts.",
+      "Enforce a Content Security Policy on payment pages with connect-src limited to your payment provider.",
+      "Pin scripts with Subresource Integrity and review who can change them.",
+      "Tell your payment provider and follow their incident process if cards may have been exposed."
+    ]
+  },
+  "indicators": [
+    {
+      "type": "domain",
+      "value": "awscloud.live",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+        "publisher": "Report URI",
+        "retrieved": "2026-12-25",
+        "quote": "awscloud.live"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "cdn-etix.shop",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+        "publisher": "Report URI",
+        "retrieved": "2026-12-25",
+        "quote": "cdn-etix.shop"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "cdn-static.ink",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+        "publisher": "Report URI",
+        "retrieved": "2026-12-25",
+        "quote": "cdn-static.ink"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "cdn-vevor.top",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+        "publisher": "Report URI",
+        "retrieved": "2026-12-25",
+        "quote": "cdn-vevor.top"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "cdnjs.ink",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+        "publisher": "Report URI",
+        "retrieved": "2026-12-25",
+        "quote": "cdnjs.ink"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "cdnjs.shop",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+        "publisher": "Report URI",
+        "retrieved": "2026-12-25",
+        "quote": "cdnjs.shop"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "esashop.store",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+        "publisher": "Report URI",
+        "retrieved": "2026-12-25",
+        "quote": "esashop.store"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "evenue.site",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+        "publisher": "Report URI",
+        "retrieved": "2026-12-25",
+        "quote": "evenue.site"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "fastcdn.ink",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+        "publisher": "Report URI",
+        "retrieved": "2026-12-25",
+        "quote": "fastcdn.ink"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "gstatic-cloud.online",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+        "publisher": "Report URI",
+        "retrieved": "2026-12-25",
+        "quote": "gstatic-cloud.online"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "heliumcomedy.site",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+        "publisher": "Report URI",
+        "retrieved": "2026-12-25",
+        "quote": "heliumcomedy.site"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "jquerycloud.ink",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+        "publisher": "Report URI",
+        "retrieved": "2026-12-25",
+        "quote": "jquerycloud.ink"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "jscdn.shop",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+        "publisher": "Report URI",
+        "retrieved": "2026-12-25",
+        "quote": "jscdn.shop"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "jsdeliver.site",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+        "publisher": "Report URI",
+        "retrieved": "2026-12-25",
+        "quote": "jsdeliver.site"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "lepointdevente.site",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+        "publisher": "Report URI",
+        "retrieved": "2026-12-25",
+        "quote": "lepointdevente.site"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "maintenancesupply.online",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+        "publisher": "Report URI",
+        "retrieved": "2026-12-25",
+        "quote": "maintenancesupply.online"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "miccostumes.online",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+        "publisher": "Report URI",
+        "retrieved": "2026-12-25",
+        "quote": "miccostumes.online"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "oss-nodejs.site",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+        "publisher": "Report URI",
+        "retrieved": "2026-12-25",
+        "quote": "oss-nodejs.site"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "s3-aws.site",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+        "publisher": "Report URI",
+        "retrieved": "2026-12-25",
+        "quote": "s3-aws.site"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "shoesforcrews.ink",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+        "publisher": "Report URI",
+        "retrieved": "2026-12-25",
+        "quote": "shoesforcrews.ink"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "staticjs.online",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+        "publisher": "Report URI",
+        "retrieved": "2026-12-25",
+        "quote": "staticjs.online"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "ticketnet.site",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+        "publisher": "Report URI",
+        "retrieved": "2026-12-25",
+        "quote": "ticketnet.site"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "tomcat-cloud.online",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+        "publisher": "Report URI",
+        "retrieved": "2026-12-25",
+        "quote": "tomcat-cloud.online"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "vevorcdn.site",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+        "publisher": "Report URI",
+        "retrieved": "2026-12-25",
+        "quote": "vevorcdn.site"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "webstatic.online",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+        "publisher": "Report URI",
+        "retrieved": "2026-12-25",
+        "quote": "webstatic.online"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "willer-travel.site",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+        "publisher": "Report URI",
+        "retrieved": "2026-12-25",
+        "quote": "willer-travel.site"
+      }
+    }
+  ]
+}

@@ -1,0 +1,409 @@
+{
+ "Event": {
+  "uuid": "56bfcaab-0be1-4b8e-8aa5-ca873dbcfd7b",
+  "info": "CW-C-0008: Per-shop card skimmer posting RSA-encrypted chunks over HTTPS, loaded from look-alike CDN domains",
+  "Orgc": {
+   "name": "Cairnwatch",
+   "uuid": "9255d0bb-1900-4bf2-80d6-b5f42be02fe8"
+  },
+  "analysis": "2",
+  "threat_level_id": "1",
+  "timestamp": "1798156800",
+  "date": "2026-11-01",
+  "published": true,
+  "Tag": [
+   {
+    "name": "tlp:clear"
+   }
+  ],
+  "Attribute": [
+   {
+    "uuid": "6bb0eec1-8ab9-4c80-9d97-9482081b58ec",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "awscloud.live",
+    "to_ids": true,
+    "timestamp": "1798156800",
+    "comment": "critical; sources: Report URI, Ohey"
+   },
+   {
+    "uuid": "712e90f8-1fb1-4bf2-b271-b2b03783b080",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "cdn-etix.shop",
+    "to_ids": true,
+    "timestamp": "1798156800",
+    "comment": "critical; sources: Report URI, Ohey"
+   },
+   {
+    "uuid": "03139799-d50b-4b18-9a7d-2bbf8c6aa8df",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "cdn-static.ink",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Report URI"
+   },
+   {
+    "uuid": "392db249-3a24-459b-ae49-8f516e589e35",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "cdn-vevor.top",
+    "to_ids": true,
+    "timestamp": "1798156800",
+    "comment": "critical; sources: Report URI, Ohey"
+   },
+   {
+    "uuid": "456fe14d-47e5-43da-bc49-4a02f338a01b",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "cdnjs.ink",
+    "to_ids": true,
+    "timestamp": "1798156800",
+    "comment": "critical; sources: Report URI, Ohey"
+   },
+   {
+    "uuid": "7041a944-e784-4daa-9ab5-588b0968fdf6",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "cdnjs.shop",
+    "to_ids": true,
+    "timestamp": "1798156800",
+    "comment": "critical; sources: Report URI, Ohey"
+   },
+   {
+    "uuid": "7af1bcbb-c271-49d5-84e7-5fec45a945b7",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "esashop.store",
+    "to_ids": true,
+    "timestamp": "1798156800",
+    "comment": "critical; sources: Report URI, Ohey"
+   },
+   {
+    "uuid": "37fec8b3-2118-4236-a4e8-912671124798",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "evenue.site",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Report URI"
+   },
+   {
+    "uuid": "550d9ae5-08a0-49aa-9288-6856aeaa2b46",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "fastcdn.ink",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Report URI"
+   },
+   {
+    "uuid": "e50eb108-6a88-4255-bb22-860da0e68dae",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "gstatic-cloud.online",
+    "to_ids": true,
+    "timestamp": "1798156800",
+    "comment": "critical; sources: Report URI, Ohey"
+   },
+   {
+    "uuid": "f4258a92-8d03-4c0d-a6cd-f446e7b92692",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "heliumcomedy.site",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Report URI"
+   },
+   {
+    "uuid": "0497ebb2-8e16-4f65-b0c4-2c284a8d0fe8",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "jquerycloud.ink",
+    "to_ids": true,
+    "timestamp": "1798156800",
+    "comment": "critical; sources: Report URI, Ohey"
+   },
+   {
+    "uuid": "37d874f4-1395-4e3c-9576-2a333cd51f10",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "jscdn.shop",
+    "to_ids": true,
+    "timestamp": "1798156800",
+    "comment": "critical; sources: Report URI, Ohey"
+   },
+   {
+    "uuid": "d07264fc-66e7-4782-8dee-4f515cfcf23c",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "jsdeliver.site",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Report URI"
+   },
+   {
+    "uuid": "d166fa2e-dbe7-4c1d-ba95-09cbbe1dc7b6",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "lepointdevente.site",
+    "to_ids": true,
+    "timestamp": "1798156800",
+    "comment": "critical; sources: Report URI, Ohey"
+   },
+   {
+    "uuid": "9be22e8d-83d2-44e6-9eee-c450d200fc11",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "maintenancesupply.online",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Report URI"
+   },
+   {
+    "uuid": "8852b411-0166-49e8-bf60-8fa0c0bfb2da",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "miccostumes.online",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Report URI"
+   },
+   {
+    "uuid": "cd42e635-0944-4742-b0f4-70c8e091c15c",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "oss-nodejs.site",
+    "to_ids": true,
+    "timestamp": "1798156800",
+    "comment": "critical; sources: Report URI, Ohey"
+   },
+   {
+    "uuid": "68d31490-710f-4264-847d-e36e131d7e7a",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "s3-aws.site",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Report URI"
+   },
+   {
+    "uuid": "7d138c67-9d9b-4d9f-a22a-ff5a4c2cc61a",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "shoesforcrews.ink",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Report URI"
+   },
+   {
+    "uuid": "adab1fdd-ba4b-4598-b247-ad5c0e50fa5f",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "staticjs.online",
+    "to_ids": true,
+    "timestamp": "1798156800",
+    "comment": "critical; sources: Report URI, Ohey"
+   },
+   {
+    "uuid": "491a0b1d-58b2-4502-9386-617ebc9ed822",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "ticketnet.site",
+    "to_ids": true,
+    "timestamp": "1798156800",
+    "comment": "critical; sources: Report URI, Ohey"
+   },
+   {
+    "uuid": "5510939c-bae2-4fb7-8580-9c4b409a7cb0",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "tomcat-cloud.online",
+    "to_ids": true,
+    "timestamp": "1798156800",
+    "comment": "critical; sources: Report URI, Ohey"
+   },
+   {
+    "uuid": "af9edf00-47e5-45a9-9646-9b439a74f46f",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "vevorcdn.site",
+    "to_ids": true,
+    "timestamp": "1798156800",
+    "comment": "critical; sources: Report URI, Ohey"
+   },
+   {
+    "uuid": "4dc701cf-e4ae-47b2-9b04-2aecca92ea5a",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "webstatic.online",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Report URI"
+   },
+   {
+    "uuid": "2b8f703b-d806-4f9e-b542-5b5620343749",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "willer-travel.site",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Report URI"
+   },
+   {
+    "uuid": "5b541c73-2d42-4bd2-95cc-30ea3862164f",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "pay-cloud.online",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Ohey"
+   },
+   {
+    "uuid": "e2d8be84-f11c-4677-8086-1ae6d985e9ce",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "buscalibre.online",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Ohey"
+   },
+   {
+    "uuid": "63e2dc7d-d8d5-4646-95c2-cdf87caafdae",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "cdnjquery.net",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Ohey"
+   },
+   {
+    "uuid": "307867dc-15b6-4ebe-b4f0-9b2cce3697f6",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "855025da93a6704d21b943894a68ae595dfb640d7978fe75b1f2d48686433fb3",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Ohey"
+   },
+   {
+    "uuid": "4b3e2eb4-3f98-4d73-9eb8-4164aa9da0ee",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "499c65e3945c961d2b51f77a27d9982d192d545f6cc3761b9519359c7ef5f793",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Ohey"
+   },
+   {
+    "uuid": "935b338e-89d9-464e-b853-6a32d9a52dae",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "ef10f1816f048383cc3323fac5cb258df395109608930ba25797285698ca09e3",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Ohey"
+   },
+   {
+    "uuid": "2f6e4935-9c1b-470b-9092-c3fccefefd01",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "02877b57289c6ed63fc9076c6a5581f0c7731b2f0502c2065652eedd2dc39a19",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Ohey"
+   },
+   {
+    "uuid": "7dd433cd-f5ff-4a34-887e-5390464a16fe",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "43aa2a9d41d73178d049a120a138e6e27502924bbff6ee081cf92ae2de06c674",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Ohey"
+   },
+   {
+    "uuid": "6cea9437-5883-4cca-987d-c3c79973f0b8",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "90be9537969da123a97987dad4d814883c0356ed2bbe50c527100f2f15d87565",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Ohey"
+   },
+   {
+    "uuid": "8ef5c766-0c0b-495a-a707-a72f96fa15ec",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "a3161e4737dbf0fc576cec1d4d69e74309b7a62ef7cbd50e353a274f1be2376f",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Ohey"
+   },
+   {
+    "uuid": "3d495bb0-bc7a-409b-b90e-13fc56c0726d",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "cd8c7ae6c76efe7b100e1fedbb9a94496560ac409964ebb101f2569cbd444214",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Ohey"
+   },
+   {
+    "uuid": "0ab41ce6-851a-445c-b1fd-c8f7c8371479",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "7afe112159cfbf2c7dfb274e9a1c949fba4f884c49de1e5ac99dec831b3695d4",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Ohey"
+   },
+   {
+    "uuid": "e78d2f55-6f8f-44c2-a064-3f6038131959",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "709e574a7e2820704430eae61326a9d1a3ac143a56578d344f3be9e62a76675e",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Ohey"
+   },
+   {
+    "uuid": "370c3f05-dcf7-4481-97ee-b5d646c97c64",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "7c058808b2c4d0bd18649b123f2b7fb46324063a589a8cdd1407782fe0d7fdcf",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Ohey"
+   },
+   {
+    "uuid": "90668318-fc20-42b0-a740-3c25816753e5",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "bc0fd017d46e608bacd210e996e925071c1a9b76cdc7298e31ddbe2bf1b15a50",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Ohey"
+   },
+   {
+    "uuid": "14ecaeb0-1643-45e6-b57e-b7351244e87e",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "26d753566eff44570684bcf4232cddb751aa46b1035cf674e672b8e57f2170d8",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Ohey"
+   },
+   {
+    "uuid": "cdf9b060-08c9-4e95-8cea-c19da367bb6d",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "c7703cdc99f2b84081a8a75cca5f14481bd3f6da9cc8da63a4c0ca2e8c8d21cd",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Ohey"
+   }
+  ]
+ }
+}

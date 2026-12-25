@@ -1,0 +1,238 @@
+{
+ "Event": {
+  "uuid": "52124922-bb90-4e6f-9d41-ddf4f36461b7",
+  "info": "CW-C-0009: Rogue tag manager containers that load a fake card box over the real payment form",
+  "Orgc": {
+   "name": "Cairnwatch",
+   "uuid": "9255d0bb-1900-4bf2-80d6-b5f42be02fe8"
+  },
+  "analysis": "2",
+  "threat_level_id": "2",
+  "timestamp": "1798156800",
+  "date": "2026-02-01",
+  "published": true,
+  "Tag": [
+   {
+    "name": "tlp:clear"
+   }
+  ],
+  "Attribute": [
+   {
+    "uuid": "e9f6d619-ea29-45b0-86cd-8f7c19a4ce61",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "setativve.com",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Ohey"
+   },
+   {
+    "uuid": "445f6524-0b1b-4de9-b47b-3b72ac1cece4",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "suaelexy.com",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Ohey"
+   },
+   {
+    "uuid": "f4c6db4b-bbc5-47f2-a17d-f36b3a09da0f",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "magadisi.com",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Ohey"
+   },
+   {
+    "uuid": "b6bc7f29-2b3d-488d-8d67-f87e434e258a",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "kalnapolis.com",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Ohey"
+   },
+   {
+    "uuid": "60e13983-d54f-4165-ae9d-b8b4e443a80a",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "sallexyhub.com",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Ohey"
+   },
+   {
+    "uuid": "b0e8992c-a09d-46f7-aaac-68e2ac3384aa",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "niinjapost.com",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Ohey"
+   },
+   {
+    "uuid": "cd62a88d-d36c-4f1f-b1c8-fd557c869d40",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "aniolyzr.com",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Ohey"
+   },
+   {
+    "uuid": "762f5128-3086-4b1d-b8cb-e46589cefefe",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "foxistog.com",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Ohey"
+   },
+   {
+    "uuid": "7fa39baf-9001-4687-bb67-5ca950c2ee7f",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "synickspot.com",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Ohey"
+   },
+   {
+    "uuid": "b0cd673c-e293-4c88-a1a0-c58d742d6972",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "fontuse.com",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Ohey"
+   },
+   {
+    "uuid": "33bd01fe-c090-423e-8660-90806ff41fd2",
+    "type": "pattern-in-file",
+    "category": "Artifacts dropped",
+    "comment": "Text found inside the malicious code. watch; sources: Ohey",
+    "value": "GTM-NM55SS96",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "cf5343d0-c551-4d12-a2c0-b1f22f76f5af",
+    "type": "pattern-in-file",
+    "category": "Artifacts dropped",
+    "comment": "Text found inside the malicious code. watch; sources: Ohey",
+    "value": "GTM-5TZZM554",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "7ed73227-222c-4361-ac95-71b88e09ff89",
+    "type": "pattern-in-file",
+    "category": "Artifacts dropped",
+    "comment": "Text found inside the malicious code. watch; sources: Ohey",
+    "value": "GTM-NSKCVNFJ",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "c09caf4a-bedb-4f03-9897-86fe84e1c8e4",
+    "type": "pattern-in-file",
+    "category": "Artifacts dropped",
+    "comment": "Text found inside the malicious code. watch; sources: Ohey",
+    "value": "GTM-PLWPKNGV",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "3f2ee34d-da0f-4341-9d3c-81b3d25103fd",
+    "type": "pattern-in-file",
+    "category": "Artifacts dropped",
+    "comment": "Text found inside the malicious code. watch; sources: Ohey",
+    "value": "GTM-WH6QLG33",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "8d50f1e5-47f2-4809-b9f4-5ee67a29606e",
+    "type": "pattern-in-file",
+    "category": "Artifacts dropped",
+    "comment": "Text found inside the malicious code. watch; sources: Ohey",
+    "value": "GTM-KJB8F6F5",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "59a97be3-26f6-48aa-9dae-0b6960ccf906",
+    "type": "pattern-in-file",
+    "category": "Artifacts dropped",
+    "comment": "Text found inside the malicious code. watch; sources: Ohey",
+    "value": "GTM-NF4ZKC7M",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "e90ef931-2f43-4639-b67f-803bd180d9c2",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "2a70077f14498b1630f1468c0230fd6f71883bcd1a59f21ed2ab8931d787b47e",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Ohey"
+   },
+   {
+    "uuid": "3b85bd8f-2ed9-4129-8aae-bbddc0b1977e",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "04a91ae7d855ffae804e10acee3e20a72a49e266792e6bbc3a96b0fee4c87959",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Ohey"
+   },
+   {
+    "uuid": "8a80899a-a6a9-4524-b197-5160f834c4f1",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "9e9ddfddc7fe2f64f373e12e00e24cc0c6cdfbd3c98f5735efd57453a4e87bc8",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Ohey"
+   },
+   {
+    "uuid": "a55002ec-a38d-48b5-a8da-2c81394e9aac",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "3a8f385cc9e48972e2f43f3178f54bc0f5fc1020bf57e322fa94fa39a8c87349",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Ohey"
+   },
+   {
+    "uuid": "b4745b86-5456-4d29-8131-a095a13da758",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "cb633f1e5cbef1891a16d21095518bc06a87d022123ce310298a2fac6a61fbb1",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Ohey"
+   },
+   {
+    "uuid": "46171f9d-8b94-4f20-967d-684e24aadaea",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "75676dd5c762a3370d54e297f938aafbe8a39928e0e59e0bbbc33bbda6713b5a",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Ohey"
+   },
+   {
+    "uuid": "954ce6dc-374b-4936-b6a0-3a45eb5185a1",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "875120523cba4f20d5e72b90558732aa6cbee3a75605745fa456a12417d6917f",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Ohey"
+   }
+  ]
+ }
+}

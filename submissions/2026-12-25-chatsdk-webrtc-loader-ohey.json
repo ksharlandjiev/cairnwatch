@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "submitted": "2026-12-25",
+  "submitter": {
+    "kind": "agent",
+    "handle": "kirocrew-agent"
+  },
+  "campaign": {
+    "name": "WebRTC card skimmer loader presented as a chat library, served from shared scripts and public code hosting",
+    "summary": "A roughly 12 KB loader that calls itself ChatSDK is planted in a shared jQuery file, a payment form hosted for many sites, or a fake library file served from public code hosting. On a card form it opens a WebRTC data channel to a hard-coded server, runs the skimmer it receives with eval, and sends card details back over the same channel. Researchers link the cases by shared code and servers, but have not shown a single operator.",
+    "platforms": [
+      "any"
+    ],
+    "entry_vector": "A changed shared script or hosted payment form, a stored text field, or a fake library file referenced from page markup. How write access was obtained is not established.",
+    "detection_hints": [
+      "A global object named ChatSDK on a checkout page that has no chat feature.",
+      "A file named like a popular library (jQuery, Vue, Bootstrap) of about 12 KB that holds no library code, loaded from a public code-hosting CDN path that points to an unfamiliar account and the main branch.",
+      "An RTCPeerConnection to a bare IP address on UDP port 40000, and a message handler that passes received text to eval.",
+      "A shared jQuery file whose hash differs from the vendor release and ends with an obfuscated block.",
+      "A file of about 12 KB named like a library (a jQuery, Vue or Modernizr build) in a storage bucket or code-hosting path, where the real library is far larger.",
+      "A newer build that waits for the CVV field and uses UDP port 45179 instead of 40000.",
+      "Injector code that builds the script address from character codes, uses a reverse call and creates a script element, so a search for the CDN name finds nothing.",
+      "Library files loaded from app-hosting or pages.dev subdomains that nobody added."
+    ],
+    "check_steps": [
+      "Compare the jQuery and other shared scripts your checkout loads with the vendor release hashes.",
+      "Search page templates, footers and hosted payment forms for script references to public code-hosting CDN paths you did not add.",
+      "Search page markup for image tags with an unexpected onload attribute that loads JavaScript.",
+      "In Chrome, open chrome://webrtc-internals on the payment page and look for data channels the shop does not need.",
+      "Search your own storage buckets for library files of about 12 KB, and search stored page text and your own JavaScript for injectors that build script addresses from character codes."
+    ],
+    "fix_steps": [
+      "Close the way in first: rotate credentials and keys for the storage, CDN account and payment-form host that serve the shared files.",
+      "Restore the changed files from a clean release, purge CDN caches, and serve them under a new URL.",
+      "Pin scripts to an exact version or commit with Subresource Integrity, and remove references to unreviewed code-hosting paths.",
+      "Enforce a Content Security Policy that blocks string evaluation and inline event handlers, and restricts WebRTC on payment pages.",
+      "Tell your payment provider and follow their incident process if cards may have been exposed."
+    ],
+    "existing_id": "CW-C-0007"
+  },
+  "indicators": [
+    {
+      "type": "sha256",
+      "value": "e62495e1e7195c1dbcec684d15e62944d4986fb2d1d05e1523c3f723ec7f3038",
+      "role": "sample",
+      "source": {
+        "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+        "publisher": "Ohey",
+        "retrieved": "2026-12-25",
+        "quote": "e62495e1e7195c1dbcec684d15e62944d4986fb2d1d05e1523c3f723ec7f3038"
+      }
+    },
+    {
+      "type": "sha256",
+      "value": "d75cbe861f66224023c73af9d8173b02f554eee52b7979953869d99aa56c31d0",
+      "role": "sample",
+      "source": {
+        "url": "https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/",
+        "publisher": "Ohey",
+        "retrieved": "2026-12-25",
+        "quote": "d75cbe861f66224023c73af9d8173b02f554eee52b7979953869d99aa56c31d0"
+      }
+    },
+    {
+      "type": "sha256",
+      "value": "fd31f49c37ee628ea98d18a0130d8dd5c11a8f16149431cc67cea970379f0aa1",
+      "role": "sample",
+      "source": {
+        "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+        "publisher": "Ohey",
+        "retrieved": "2026-12-25",
+        "quote": "fd31f49c37ee628ea98d18a0130d8dd5c11a8f16149431cc67cea970379f0aa1"
+      }
+    }
+  ]
+}

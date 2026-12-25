@@ -1,0 +1,300 @@
+{
+  "schema_version": 1,
+  "submitted": "2026-12-25",
+  "submitter": {
+    "kind": "agent",
+    "handle": "kirocrew-agent"
+  },
+  "campaign": {
+    "name": "Rogue tag manager containers that load a fake card box over the real payment form",
+    "summary": "Single-tag containers in a public tag manager are planted on shops. A container loads a first stage from one of several attacker domains, which checks a server-side target list. On matching checkout pages the script moves the real card box off screen, shows a look-alike payment frame, and sends the card and billing fields in the background to a collection host. The operator edits containers in place to swap loader domains.",
+    "platforms": [
+      "any"
+    ],
+    "entry_vector": "A rogue container added to the shop's tag manager setup. How the operator gained that access is not established.",
+    "detection_hints": [
+      "A tag manager container ID on a checkout page that your team did not create, or a container whose published version changed without a change request.",
+      "The real card payment box pushed far off screen with a large negative left offset while a look-alike frame sits in its place.",
+      "Captured fields scrambled with a fixed 62-character substitution and sent in the background with a beacon request to a collection host.",
+      "A global variable named MasB on the checkout page."
+    ],
+    "check_steps": [
+      "List every tag manager container loaded on payment pages and compare it with the containers your team owns.",
+      "Open the published version history of each container and look for custom HTML tags that load a script from an unknown domain.",
+      "Look for a payment frame that JavaScript creates, instead of the payment provider's own frame.",
+      "Match the domains and container IDs in this record against page source and Content Security Policy reports."
+    ],
+    "fix_steps": [
+      "Close the way in first: remove unknown users and change credentials for the tag manager account and the shop admin.",
+      "Delete or unpublish rogue containers and remove their tag from page templates.",
+      "Restrict script-src and connect-src on payment pages to hosts you approve.",
+      "Tell your payment provider and follow their incident process if cards may have been exposed."
+    ]
+  },
+  "indicators": [
+    {
+      "type": "domain",
+      "value": "setativve.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+        "publisher": "Ohey",
+        "retrieved": "2026-12-25",
+        "quote": "setativve[.]com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "suaelexy.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+        "publisher": "Ohey",
+        "retrieved": "2026-12-25",
+        "quote": "suaelexy[.]com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "magadisi.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+        "publisher": "Ohey",
+        "retrieved": "2026-12-25",
+        "quote": "magadisi[.]com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "kalnapolis.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+        "publisher": "Ohey",
+        "retrieved": "2026-12-25",
+        "quote": "kalnapolis[.]com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "sallexyhub.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+        "publisher": "Ohey",
+        "retrieved": "2026-12-25",
+        "quote": "sallexyhub[.]com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "niinjapost.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+        "publisher": "Ohey",
+        "retrieved": "2026-12-25",
+        "quote": "niinjapost[.]com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "aniolyzr.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+        "publisher": "Ohey",
+        "retrieved": "2026-12-25",
+        "quote": "aniolyzr[.]com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "foxistog.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+        "publisher": "Ohey",
+        "retrieved": "2026-12-25",
+        "quote": "foxistog[.]com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "synickspot.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+        "publisher": "Ohey",
+        "retrieved": "2026-12-25",
+        "quote": "synickspot[.]com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "fontuse.com",
+      "role": "attacker_infra",
+      "source": {
+        "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+        "publisher": "Ohey",
+        "retrieved": "2026-12-25",
+        "quote": "fontuse[.]com"
+      }
+    },
+    {
+      "type": "marker",
+      "value": "GTM-NM55SS96",
+      "role": "kit",
+      "source": {
+        "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+        "publisher": "Ohey",
+        "retrieved": "2026-12-25",
+        "quote": "GTM-NM55SS96"
+      }
+    },
+    {
+      "type": "marker",
+      "value": "GTM-5TZZM554",
+      "role": "kit",
+      "source": {
+        "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+        "publisher": "Ohey",
+        "retrieved": "2026-12-25",
+        "quote": "GTM-5TZZM554"
+      }
+    },
+    {
+      "type": "marker",
+      "value": "GTM-NSKCVNFJ",
+      "role": "kit",
+      "source": {
+        "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+        "publisher": "Ohey",
+        "retrieved": "2026-12-25",
+        "quote": "GTM-NSKCVNFJ"
+      }
+    },
+    {
+      "type": "marker",
+      "value": "GTM-PLWPKNGV",
+      "role": "kit",
+      "source": {
+        "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+        "publisher": "Ohey",
+        "retrieved": "2026-12-25",
+        "quote": "GTM-PLWPKNGV"
+      }
+    },
+    {
+      "type": "marker",
+      "value": "GTM-WH6QLG33",
+      "role": "kit",
+      "source": {
+        "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+        "publisher": "Ohey",
+        "retrieved": "2026-12-25",
+        "quote": "GTM-WH6QLG33"
+      }
+    },
+    {
+      "type": "marker",
+      "value": "GTM-KJB8F6F5",
+      "role": "kit",
+      "source": {
+        "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+        "publisher": "Ohey",
+        "retrieved": "2026-12-25",
+        "quote": "GTM-KJB8F6F5"
+      }
+    },
+    {
+      "type": "marker",
+      "value": "GTM-NF4ZKC7M",
+      "role": "kit",
+      "source": {
+        "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+        "publisher": "Ohey",
+        "retrieved": "2026-12-25",
+        "quote": "GTM-NF4ZKC7M"
+      }
+    },
+    {
+      "type": "sha256",
+      "value": "2a70077f14498b1630f1468c0230fd6f71883bcd1a59f21ed2ab8931d787b47e",
+      "role": "sample",
+      "source": {
+        "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+        "publisher": "Ohey",
+        "retrieved": "2026-12-25",
+        "quote": "2a70077f14498b1630f1468c0230fd6f71883bcd1a59f21ed2ab8931d787b47e"
+      }
+    },
+    {
+      "type": "sha256",
+      "value": "04a91ae7d855ffae804e10acee3e20a72a49e266792e6bbc3a96b0fee4c87959",
+      "role": "sample",
+      "source": {
+        "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+        "publisher": "Ohey",
+        "retrieved": "2026-12-25",
+        "quote": "04a91ae7d855ffae804e10acee3e20a72a49e266792e6bbc3a96b0fee4c87959"
+      }
+    },
+    {
+      "type": "sha256",
+      "value": "9e9ddfddc7fe2f64f373e12e00e24cc0c6cdfbd3c98f5735efd57453a4e87bc8",
+      "role": "sample",
+      "source": {
+        "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+        "publisher": "Ohey",
+        "retrieved": "2026-12-25",
+        "quote": "9e9ddfddc7fe2f64f373e12e00e24cc0c6cdfbd3c98f5735efd57453a4e87bc8"
+      }
+    },
+    {
+      "type": "sha256",
+      "value": "3a8f385cc9e48972e2f43f3178f54bc0f5fc1020bf57e322fa94fa39a8c87349",
+      "role": "sample",
+      "source": {
+        "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+        "publisher": "Ohey",
+        "retrieved": "2026-12-25",
+        "quote": "3a8f385cc9e48972e2f43f3178f54bc0f5fc1020bf57e322fa94fa39a8c87349"
+      }
+    },
+    {
+      "type": "sha256",
+      "value": "cb633f1e5cbef1891a16d21095518bc06a87d022123ce310298a2fac6a61fbb1",
+      "role": "sample",
+      "source": {
+        "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+        "publisher": "Ohey",
+        "retrieved": "2026-12-25",
+        "quote": "cb633f1e5cbef1891a16d21095518bc06a87d022123ce310298a2fac6a61fbb1"
+      }
+    },
+    {
+      "type": "sha256",
+      "value": "75676dd5c762a3370d54e297f938aafbe8a39928e0e59e0bbbc33bbda6713b5a",
+      "role": "sample",
+      "source": {
+        "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+        "publisher": "Ohey",
+        "retrieved": "2026-12-25",
+        "quote": "75676dd5c762a3370d54e297f938aafbe8a39928e0e59e0bbbc33bbda6713b5a"
+      }
+    },
+    {
+      "type": "sha256",
+      "value": "875120523cba4f20d5e72b90558732aa6cbee3a75605745fa456a12417d6917f",
+      "role": "sample",
+      "source": {
+        "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+        "publisher": "Ohey",
+        "retrieved": "2026-12-25",
+        "quote": "875120523cba4f20d5e72b90558732aa6cbee3a75605745fa456a12417d6917f"
+      }
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+ "Event": {
+  "uuid": "eca3225e-7db6-4962-a76a-727eb57c36e9",
+  "info": "CW-C-0011: Fake hosting-control WordPress plugin with a must-use copy, remote SEO spam and a page-publishing backdoor",
+  "Orgc": {
+   "name": "Cairnwatch",
+   "uuid": "9255d0bb-1900-4bf2-80d6-b5f42be02fe8"
+  },
+  "analysis": "2",
+  "threat_level_id": "2",
+  "timestamp": "1798156800",
+  "date": "2026-10-01",
+  "published": true,
+  "Tag": [
+   {
+    "name": "tlp:clear"
+   }
+  ],
+  "Attribute": [
+   {
+    "uuid": "21375778-25ef-41ca-b94c-b77d0fd8d003",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "boston-hub.com",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: CleanTalk"
+   },
+   {
+    "uuid": "53284903-5f94-48fe-9bc1-8b789d2861f9",
+    "type": "pattern-in-file",
+    "category": "Artifacts dropped",
+    "comment": "Text found inside the malicious code. watch; sources: CleanTalk",
+    "value": "WP_SiteGround_Control",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "dd4f2301-2411-4ee8-b935-9084c3f423e5",
+    "type": "pattern-in-file",
+    "category": "Artifacts dropped",
+    "comment": "Text found inside the malicious code. watch; sources: CleanTalk",
+    "value": "lf_sync_mu_plugin_copy",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "e2aa6127-139e-4e4e-8d35-04ed03feb350",
+    "type": "pattern-in-file",
+    "category": "Artifacts dropped",
+    "comment": "Text found inside the malicious code. watch; sources: CleanTalk",
+    "value": "cache:bb4ca49b39",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "9fffe720-6519-4653-92b8-90aac188d856",
+    "type": "pattern-in-file",
+    "category": "Artifacts dropped",
+    "comment": "Text found inside the malicious code. watch; sources: CleanTalk",
+    "value": "CURLOPT_LF_TEST",
+    "to_ids": false,
+    "timestamp": "1798156800"
+   },
+   {
+    "uuid": "cc7b7ce2-3ed5-4188-aadc-7520108e0adf",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "2c76a9fecb2d29a3e74f102708ee682ae7ec429575c5d470b8a490da7e69a674",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: CleanTalk"
+   }
+  ]
+ }
+}

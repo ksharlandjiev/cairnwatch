@@ -8,7 +8,7 @@
   },
   "analysis": "2",
   "threat_level_id": "1",
-  "timestamp": "1798070400",
+  "timestamp": "1798156800",
   "date": "2026-06-01",
   "published": true,
   "Tag": [
@@ -23,7 +23,7 @@
     "category": "Network activity",
     "value": "gop4y.xyz",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -32,7 +32,7 @@
     "category": "Network activity",
     "value": "gfhiko.xyz",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -41,7 +41,7 @@
     "category": "Network activity",
     "value": "amoneg.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -49,45 +49,45 @@
     "type": "domain",
     "category": "Network activity",
     "value": "northbridgeads.com",
-    "to_ids": false,
-    "timestamp": "1798070400",
-    "comment": "watch; sources: Sansec"
+    "to_ids": true,
+    "timestamp": "1798156800",
+    "comment": "critical; sources: Sansec, Ohey"
    },
    {
     "uuid": "7616a95b-545f-407f-923d-abee35b9d940",
     "type": "domain",
     "category": "Network activity",
     "value": "selusogrowh.com",
-    "to_ids": false,
-    "timestamp": "1798070400",
-    "comment": "watch; sources: Sansec"
+    "to_ids": true,
+    "timestamp": "1798156800",
+    "comment": "critical; sources: Sansec, Ohey"
    },
    {
     "uuid": "36ebe19f-e9d3-4a5e-8bbc-73b1b3b4e02f",
     "type": "domain",
     "category": "Network activity",
     "value": "hgnklghtu.top",
-    "to_ids": false,
-    "timestamp": "1798070400",
-    "comment": "watch; sources: Sansec"
+    "to_ids": true,
+    "timestamp": "1798156800",
+    "comment": "critical; sources: Sansec, Ohey"
    },
    {
     "uuid": "ffb71eee-5cc4-427f-b337-42cd87584e3b",
     "type": "domain",
     "category": "Network activity",
     "value": "libgyjka.top",
-    "to_ids": false,
-    "timestamp": "1798070400",
-    "comment": "watch; sources: Sansec"
+    "to_ids": true,
+    "timestamp": "1798156800",
+    "comment": "critical; sources: Sansec, Ohey"
    },
    {
     "uuid": "4b5606fc-c09a-401f-9fc6-539275fa27bc",
     "type": "domain",
     "category": "Network activity",
     "value": "liveghotbfg.top",
-    "to_ids": false,
-    "timestamp": "1798070400",
-    "comment": "watch; sources: Sansec"
+    "to_ids": true,
+    "timestamp": "1798156800",
+    "comment": "critical; sources: Sansec, Ohey"
    },
    {
     "uuid": "c0409fdd-fb4e-4e79-b24b-b9ddc0ac93c8",
@@ -95,17 +95,17 @@
     "category": "Network activity",
     "value": "bigbullmarketing.com",
     "to_ids": true,
-    "timestamp": "1798070400",
-    "comment": "critical; sources: Sansec, Report URI, Reflectiz"
+    "timestamp": "1798156800",
+    "comment": "critical; sources: Sansec, Report URI, Reflectiz, Ohey"
    },
    {
     "uuid": "f45c1ebd-a4bd-491b-9b96-7e9b5a6aa8cc",
     "type": "domain",
     "category": "Network activity",
     "value": "balrim.com",
-    "to_ids": false,
-    "timestamp": "1798070400",
-    "comment": "watch; sources: Sansec"
+    "to_ids": true,
+    "timestamp": "1798156800",
+    "comment": "critical; sources: Sansec, Ohey"
    },
    {
     "uuid": "03f39d54-0a1a-4207-b8f0-0bbc58ffd46d",
@@ -113,7 +113,7 @@
     "category": "Network activity",
     "value": "bofagu.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -122,7 +122,7 @@
     "category": "Network activity",
     "value": "cepeje.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -131,7 +131,7 @@
     "category": "Network activity",
     "value": "cuxjib.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -140,7 +140,7 @@
     "category": "Network activity",
     "value": "dadeno.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -149,7 +149,7 @@
     "category": "Network activity",
     "value": "debubo.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -158,7 +158,7 @@
     "category": "Network activity",
     "value": "detuwi.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -167,7 +167,7 @@
     "category": "Network activity",
     "value": "dovuwu.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -176,7 +176,7 @@
     "category": "Network activity",
     "value": "dowoji.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -185,7 +185,7 @@
     "category": "Network activity",
     "value": "feheto.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -194,7 +194,7 @@
     "category": "Network activity",
     "value": "fizqor.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -203,7 +203,7 @@
     "category": "Network activity",
     "value": "fogeri.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -212,7 +212,7 @@
     "category": "Network activity",
     "value": "fozite.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -221,7 +221,7 @@
     "category": "Network activity",
     "value": "fupitu.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -230,7 +230,7 @@
     "category": "Network activity",
     "value": "fuporo.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -239,7 +239,7 @@
     "category": "Network activity",
     "value": "gamnas.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -248,7 +248,7 @@
     "category": "Network activity",
     "value": "gazucu.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -257,7 +257,7 @@
     "category": "Network activity",
     "value": "gehedo.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -266,7 +266,7 @@
     "category": "Network activity",
     "value": "gilisu.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -274,9 +274,9 @@
     "type": "domain",
     "category": "Network activity",
     "value": "gizade.com",
-    "to_ids": false,
-    "timestamp": "1798070400",
-    "comment": "watch; sources: Sansec"
+    "to_ids": true,
+    "timestamp": "1798156800",
+    "comment": "critical; sources: Sansec, Ohey"
    },
    {
     "uuid": "323716f7-f2df-411e-a25b-f158e18fbda3",
@@ -284,7 +284,7 @@
     "category": "Network activity",
     "value": "gufitu.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -293,7 +293,7 @@
     "category": "Network activity",
     "value": "hekogu.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -302,7 +302,7 @@
     "category": "Network activity",
     "value": "hiwifu.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -311,7 +311,7 @@
     "category": "Network activity",
     "value": "hoguvi.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -320,7 +320,7 @@
     "category": "Network activity",
     "value": "huhava.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -329,7 +329,7 @@
     "category": "Network activity",
     "value": "jadoje.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -338,7 +338,7 @@
     "category": "Network activity",
     "value": "jakeve.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -347,7 +347,7 @@
     "category": "Network activity",
     "value": "jehowo.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -356,7 +356,7 @@
     "category": "Network activity",
     "value": "jesumu.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -365,7 +365,7 @@
     "category": "Network activity",
     "value": "jevafe.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -374,7 +374,7 @@
     "category": "Network activity",
     "value": "jexqiv.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -383,7 +383,7 @@
     "category": "Network activity",
     "value": "jifupe.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -392,7 +392,7 @@
     "category": "Network activity",
     "value": "jihiha.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -401,7 +401,7 @@
     "category": "Network activity",
     "value": "jipavu.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -410,7 +410,7 @@
     "category": "Network activity",
     "value": "jqxvaz.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -419,7 +419,7 @@
     "category": "Network activity",
     "value": "jqzwex.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -428,7 +428,7 @@
     "category": "Network activity",
     "value": "jvzxoq.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -437,7 +437,7 @@
     "category": "Network activity",
     "value": "jzvqex.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -445,9 +445,9 @@
     "type": "domain",
     "category": "Network activity",
     "value": "kumrek.com",
-    "to_ids": false,
-    "timestamp": "1798070400",
-    "comment": "watch; sources: Sansec"
+    "to_ids": true,
+    "timestamp": "1798156800",
+    "comment": "critical; sources: Sansec, Ohey"
    },
    {
     "uuid": "5175ef06-6093-4140-ba7e-db6cf5dded60",
@@ -455,7 +455,7 @@
     "category": "Network activity",
     "value": "lahgev.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -464,7 +464,7 @@
     "category": "Network activity",
     "value": "latket.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -473,7 +473,7 @@
     "category": "Network activity",
     "value": "mankev.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -482,7 +482,7 @@
     "category": "Network activity",
     "value": "megudu.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -490,18 +490,18 @@
     "type": "domain",
     "category": "Network activity",
     "value": "nakuwu.com",
-    "to_ids": false,
-    "timestamp": "1798070400",
-    "comment": "watch; sources: Sansec"
+    "to_ids": true,
+    "timestamp": "1798156800",
+    "comment": "critical; sources: Sansec, Ohey"
    },
    {
     "uuid": "40fc550a-57d0-4fa4-acae-10235efb2b98",
     "type": "domain",
     "category": "Network activity",
     "value": "ninzov.com",
-    "to_ids": false,
-    "timestamp": "1798070400",
-    "comment": "watch; sources: Sansec"
+    "to_ids": true,
+    "timestamp": "1798156800",
+    "comment": "critical; sources: Sansec, Ohey"
    },
    {
     "uuid": "49698ac5-673f-482e-a43a-e7e75c36c1d3",
@@ -509,7 +509,7 @@
     "category": "Network activity",
     "value": "nipuli.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -518,7 +518,7 @@
     "category": "Network activity",
     "value": "numumo.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -527,7 +527,7 @@
     "category": "Network activity",
     "value": "nuvuki.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -535,9 +535,9 @@
     "type": "domain",
     "category": "Network activity",
     "value": "penkoc.com",
-    "to_ids": false,
-    "timestamp": "1798070400",
-    "comment": "watch; sources: Sansec"
+    "to_ids": true,
+    "timestamp": "1798156800",
+    "comment": "critical; sources: Sansec, Ohey"
    },
    {
     "uuid": "0a83ab51-fed3-423f-81a1-d383daf4d8ed",
@@ -545,7 +545,7 @@
     "category": "Network activity",
     "value": "piwimi.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -554,7 +554,7 @@
     "category": "Network activity",
     "value": "puhomu.com",
     "to_ids": true,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "critical; sources: Sansec, Source Defense"
    },
    {
@@ -563,7 +563,7 @@
     "category": "Network activity",
     "value": "qevzum.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -572,7 +572,7 @@
     "category": "Network activity",
     "value": "qirxul.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -580,9 +580,9 @@
     "type": "domain",
     "category": "Network activity",
     "value": "qjvuxi.com",
-    "to_ids": false,
-    "timestamp": "1798070400",
-    "comment": "watch; sources: Sansec"
+    "to_ids": true,
+    "timestamp": "1798156800",
+    "comment": "critical; sources: Sansec, Ohey"
    },
    {
     "uuid": "c77874ab-c890-49c0-bd30-7e8938e3573d",
@@ -590,7 +590,7 @@
     "category": "Network activity",
     "value": "qvzxen.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -599,7 +599,7 @@
     "category": "Network activity",
     "value": "qwxjol.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -608,7 +608,7 @@
     "category": "Network activity",
     "value": "qxwvri.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -616,9 +616,9 @@
     "type": "domain",
     "category": "Network activity",
     "value": "qzmxui.com",
-    "to_ids": false,
-    "timestamp": "1798070400",
-    "comment": "watch; sources: Sansec"
+    "to_ids": true,
+    "timestamp": "1798156800",
+    "comment": "critical; sources: Sansec, Ohey"
    },
    {
     "uuid": "dbce40c8-2e36-459c-8d91-02b8f2f9baf0",
@@ -626,7 +626,7 @@
     "category": "Network activity",
     "value": "qzxjiv.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -635,7 +635,7 @@
     "category": "Network activity",
     "value": "qzxvra.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -643,9 +643,9 @@
     "type": "domain",
     "category": "Network activity",
     "value": "rafuhu.com",
-    "to_ids": false,
-    "timestamp": "1798070400",
-    "comment": "watch; sources: Sansec"
+    "to_ids": true,
+    "timestamp": "1798156800",
+    "comment": "critical; sources: Sansec, Ohey"
    },
    {
     "uuid": "443f952a-be70-4ecf-836a-089736ba9a7a",
@@ -653,7 +653,7 @@
     "category": "Network activity",
     "value": "ratyat.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -661,9 +661,9 @@
     "type": "domain",
     "category": "Network activity",
     "value": "rimefo.com",
-    "to_ids": false,
-    "timestamp": "1798070400",
-    "comment": "watch; sources: Sansec"
+    "to_ids": true,
+    "timestamp": "1798156800",
+    "comment": "critical; sources: Sansec, Ohey"
    },
    {
     "uuid": "aefc88a3-dd85-4592-a7f6-ee4f1edc0b17",
@@ -671,7 +671,7 @@
     "category": "Network activity",
     "value": "rojuso.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -680,7 +680,7 @@
     "category": "Network activity",
     "value": "rudeve.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -689,7 +689,7 @@
     "category": "Network activity",
     "value": "rugeja.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -698,7 +698,7 @@
     "category": "Network activity",
     "value": "silubo.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -707,7 +707,7 @@
     "category": "Network activity",
     "value": "sisipe.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -715,9 +715,9 @@
     "type": "domain",
     "category": "Network activity",
     "value": "sohetw.com",
-    "to_ids": false,
-    "timestamp": "1798070400",
-    "comment": "watch; sources: Sansec"
+    "to_ids": true,
+    "timestamp": "1798156800",
+    "comment": "critical; sources: Sansec, Ohey"
    },
    {
     "uuid": "a8a9e84d-14f2-4528-b676-e73bfdcb41f7",
@@ -725,7 +725,7 @@
     "category": "Network activity",
     "value": "sugage.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -734,7 +734,7 @@
     "category": "Network activity",
     "value": "sutevu.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -743,7 +743,7 @@
     "category": "Network activity",
     "value": "taruke.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -752,7 +752,7 @@
     "category": "Network activity",
     "value": "tasebe.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -760,9 +760,9 @@
     "type": "domain",
     "category": "Network activity",
     "value": "tasore.com",
-    "to_ids": false,
-    "timestamp": "1798070400",
-    "comment": "watch; sources: Sansec"
+    "to_ids": true,
+    "timestamp": "1798156800",
+    "comment": "critical; sources: Sansec, Ohey"
    },
    {
     "uuid": "c6f1561e-ca3e-4c04-996f-3038edab25bc",
@@ -770,7 +770,7 @@
     "category": "Network activity",
     "value": "topadi.com",
     "to_ids": true,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "critical; sources: Sansec, Report URI"
    },
    {
@@ -779,7 +779,7 @@
     "category": "Network activity",
     "value": "tupegu.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -788,7 +788,7 @@
     "category": "Network activity",
     "value": "vafehi.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -796,9 +796,9 @@
     "type": "domain",
     "category": "Network activity",
     "value": "varece.com",
-    "to_ids": false,
-    "timestamp": "1798070400",
-    "comment": "watch; sources: Sansec"
+    "to_ids": true,
+    "timestamp": "1798156800",
+    "comment": "critical; sources: Sansec, Ohey"
    },
    {
     "uuid": "e6aa7ae2-d231-48fd-98ca-813beaf54686",
@@ -806,7 +806,7 @@
     "category": "Network activity",
     "value": "viwefu.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -815,7 +815,7 @@
     "category": "Network activity",
     "value": "vjxqor.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -824,7 +824,7 @@
     "category": "Network activity",
     "value": "vonuti.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -833,7 +833,7 @@
     "category": "Network activity",
     "value": "vugoju.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -842,7 +842,7 @@
     "category": "Network activity",
     "value": "vuhiwu.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -851,7 +851,7 @@
     "category": "Network activity",
     "value": "vuvemo.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -860,7 +860,7 @@
     "category": "Network activity",
     "value": "vuzqak.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -869,7 +869,7 @@
     "category": "Network activity",
     "value": "vzqxim.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -878,7 +878,7 @@
     "category": "Network activity",
     "value": "wexzup.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -887,7 +887,7 @@
     "category": "Network activity",
     "value": "wivevi.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -895,18 +895,18 @@
     "type": "domain",
     "category": "Network activity",
     "value": "woriha.com",
-    "to_ids": false,
-    "timestamp": "1798070400",
-    "comment": "watch; sources: Sansec"
+    "to_ids": true,
+    "timestamp": "1798156800",
+    "comment": "critical; sources: Sansec, Ohey"
    },
    {
     "uuid": "6cac6698-797e-47aa-ac23-9761e71ed5a6",
     "type": "domain",
     "category": "Network activity",
     "value": "woshib.com",
-    "to_ids": false,
-    "timestamp": "1798070400",
-    "comment": "watch; sources: Sansec"
+    "to_ids": true,
+    "timestamp": "1798156800",
+    "comment": "critical; sources: Sansec, Ohey"
    },
    {
     "uuid": "5c927568-a04b-4823-be8c-fa673710328d",
@@ -914,7 +914,7 @@
     "category": "Network activity",
     "value": "wqxzom.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -923,7 +923,7 @@
     "category": "Network activity",
     "value": "wusefa.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -932,7 +932,7 @@
     "category": "Network activity",
     "value": "wvxqaz.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -940,9 +940,9 @@
     "type": "domain",
     "category": "Network activity",
     "value": "wxqzav.com",
-    "to_ids": false,
-    "timestamp": "1798070400",
-    "comment": "watch; sources: Sansec"
+    "to_ids": true,
+    "timestamp": "1798156800",
+    "comment": "critical; sources: Sansec, Ohey"
    },
    {
     "uuid": "f966f839-983e-4e2e-87f2-342f4e559afa",
@@ -950,7 +950,7 @@
     "category": "Network activity",
     "value": "wzqvix.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -959,7 +959,7 @@
     "category": "Network activity",
     "value": "xjvqur.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -968,7 +968,7 @@
     "category": "Network activity",
     "value": "xjzqev.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -977,7 +977,7 @@
     "category": "Network activity",
     "value": "xojqer.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -986,7 +986,7 @@
     "category": "Network activity",
     "value": "xqjvuz.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -995,7 +995,7 @@
     "category": "Network activity",
     "value": "xqzmir.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -1004,7 +1004,7 @@
     "category": "Network activity",
     "value": "xvqnuz.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -1013,7 +1013,7 @@
     "category": "Network activity",
     "value": "xvqzui.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -1022,7 +1022,7 @@
     "category": "Network activity",
     "value": "xzwqen.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -1030,18 +1030,18 @@
     "type": "domain",
     "category": "Network activity",
     "value": "yegeca.com",
-    "to_ids": false,
-    "timestamp": "1798070400",
-    "comment": "watch; sources: Sansec"
+    "to_ids": true,
+    "timestamp": "1798156800",
+    "comment": "critical; sources: Sansec, Ohey"
    },
    {
     "uuid": "6bb50cec-1b12-453f-9f0c-969c8a14c883",
     "type": "domain",
     "category": "Network activity",
     "value": "yomvul.com",
-    "to_ids": false,
-    "timestamp": "1798070400",
-    "comment": "watch; sources: Sansec"
+    "to_ids": true,
+    "timestamp": "1798156800",
+    "comment": "critical; sources: Sansec, Ohey"
    },
    {
     "uuid": "f17136f6-879d-4e85-97e6-aa1cc3407600",
@@ -1049,7 +1049,7 @@
     "category": "Network activity",
     "value": "yovqem.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -1057,9 +1057,9 @@
     "type": "domain",
     "category": "Network activity",
     "value": "yuklac.com",
-    "to_ids": false,
-    "timestamp": "1798070400",
-    "comment": "watch; sources: Sansec"
+    "to_ids": true,
+    "timestamp": "1798156800",
+    "comment": "critical; sources: Sansec, Ohey"
    },
    {
     "uuid": "2669ee07-663c-4e55-b392-b7364d0dbe3a",
@@ -1067,7 +1067,7 @@
     "category": "Network activity",
     "value": "zafqom.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -1076,7 +1076,7 @@
     "category": "Network activity",
     "value": "zjxqav.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -1084,9 +1084,9 @@
     "type": "domain",
     "category": "Network activity",
     "value": "zjxwqa.com",
-    "to_ids": false,
-    "timestamp": "1798070400",
-    "comment": "watch; sources: Sansec"
+    "to_ids": true,
+    "timestamp": "1798156800",
+    "comment": "critical; sources: Sansec, Ohey"
    },
    {
     "uuid": "707feddb-c728-493e-b371-26b5074eacda",
@@ -1094,7 +1094,7 @@
     "category": "Network activity",
     "value": "zqjxun.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -1103,7 +1103,7 @@
     "category": "Network activity",
     "value": "zqvjom.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -1112,7 +1112,7 @@
     "category": "Network activity",
     "value": "zqwvex.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -1121,7 +1121,7 @@
     "category": "Network activity",
     "value": "zvxqur.com",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
    },
    {
@@ -1129,9 +1129,9 @@
     "type": "domain",
     "category": "Network activity",
     "value": "donorprefect.net",
-    "to_ids": false,
-    "timestamp": "1798070400",
-    "comment": "watch; sources: Sansec"
+    "to_ids": true,
+    "timestamp": "1798156800",
+    "comment": "critical; sources: Sansec, Ohey"
    },
    {
     "uuid": "c9b71b89-949c-4687-8f32-218c9c265498",
@@ -1140,7 +1140,7 @@
     "comment": "Text found inside the malicious code. watch; sources: Sansec",
     "value": "CcrtcClient",
     "to_ids": false,
-    "timestamp": "1798070400"
+    "timestamp": "1798156800"
    },
    {
     "uuid": "2d716edc-cd2b-413f-82b0-eda91b4196ec",
@@ -1149,7 +1149,7 @@
     "comment": "Text found inside the malicious code. critical; sources: Report URI, Source Defense",
     "value": "encrypted_form_data",
     "to_ids": true,
-    "timestamp": "1798070400"
+    "timestamp": "1798156800"
    },
    {
     "uuid": "059dab04-872c-4643-8d89-b6e377baf1bc",
@@ -1158,7 +1158,7 @@
     "comment": "Text found inside the malicious code. watch; sources: Report URI",
     "value": "form-encrypted-sent",
     "to_ids": false,
-    "timestamp": "1798070400"
+    "timestamp": "1798156800"
    },
    {
     "uuid": "9bf08049-99d2-45d7-8419-74688b9ee46e",
@@ -1166,7 +1166,7 @@
     "category": "Payload delivery",
     "value": "8048135b73831d35b970a3475e40329ac921d602b8be108fd365a8f8b8ff7771",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Source Defense"
    },
    {
@@ -1175,7 +1175,7 @@
     "category": "Payload delivery",
     "value": "0606632a82730e1c9de47abe351a91ccf7e4e0e7e045746b14553189cb2c90af",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Source Defense"
    },
    {
@@ -1184,7 +1184,7 @@
     "category": "Payload delivery",
     "value": "51ca67b56b90c78678ae8acd659f9638d9bb0a56a9f65d9eb0ea39ffa63a2d39",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Report URI"
    },
    {
@@ -1193,7 +1193,7 @@
     "category": "Payload delivery",
     "value": "38f156af3c5b98443ee5dade6cd5141ae244234b0642e0e1fab5016ef2ab1dce",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Report URI"
    },
    {
@@ -1202,7 +1202,7 @@
     "category": "Payload delivery",
     "value": "e6f7bbdf1f8433693966cbd234208bb11a5e4bd65e52f0a18ec8121a805b597b",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Report URI"
    },
    {
@@ -1211,7 +1211,7 @@
     "category": "Payload delivery",
     "value": "aa6beb5938036cde14fe4406a0b490088ffc1d3cc30f34debf2467c09054c305",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Report URI"
    },
    {
@@ -1220,7 +1220,7 @@
     "category": "Payload delivery",
     "value": "98f1eedc43c89696bb8b09dec53c3fc1df66e316e89289193bf4e8f90f1174b6",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Report URI"
    },
    {
@@ -1228,9 +1228,9 @@
     "type": "sha256",
     "category": "Payload delivery",
     "value": "29dc89246a8c1037735d668a982816f4ca3524a5d24f73faa187ff5d0c610c5a",
-    "to_ids": false,
-    "timestamp": "1798070400",
-    "comment": "watch; sources: Report URI"
+    "to_ids": true,
+    "timestamp": "1798156800",
+    "comment": "critical; sources: Report URI, Ohey"
    },
    {
     "uuid": "5f6ebfa8-29f9-4ed8-a299-666602b5715a",
@@ -1239,7 +1239,7 @@
     "comment": "SHA-256 of the DER encoding of an RSA public key the skimmer uses to encrypt stolen data. critical; sources: Sansec, Report URI",
     "value": "789dbf42834d7ec7a8a103be4e59830778ec925cebafdb5e911ee067634466b3",
     "to_ids": true,
-    "timestamp": "1798070400"
+    "timestamp": "1798156800"
    }
   ]
  }

@@ -11,7 +11,7 @@
     "card_skimming"
   ],
   "first_seen": "2026-11-13",
-  "last_seen": "2026-12-18",
+  "last_seen": "2026-12-23",
   "platforms": [
     "any"
   ],
@@ -33,7 +33,7 @@
       "name": "Exfiltration Over C2 Channel"
     }
   ],
-  "entry_vector": "A changed shared script or hosted payment form, or a fake library file referenced from page markup. How write access was obtained is not established.",
+  "entry_vector": "A changed shared script or hosted payment form, a stored text field, or a fake library file referenced from page markup. How write access was obtained is not established.",
   "indicators": [
     {
       "type": "marker",
@@ -121,13 +121,25 @@
       "type": "sha256",
       "value": "e62495e1e7195c1dbcec684d15e62944d4986fb2d1d05e1523c3f723ec7f3038",
       "role": "sample",
-      "confidence_level": "watch",
+      "confidence_level": "critical",
       "sources": [
         {
           "publisher": "Sansec",
           "url": "https://sansec.io/research/rencommerce-webrtc-skimmer",
           "retrieved": "2026-12-24",
           "quote": "Infected jQuery file e62495e1e7195c1dbcec684d15e62944d4986fb2d1d05e1523c3f723ec7f3038"
+        },
+        {
+          "publisher": "Guardio Labs",
+          "url": "https://guard.io/labs/partyline---the-card-skimming-crew-behind-papercut-on-300-payment-pages",
+          "retrieved": "2026-12-25",
+          "quote": "e62495e1e7195c1dbcec684d15e62944d4986fb2d1d05e1523c3f723ec7f3038"
+        },
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+          "retrieved": "2026-12-25",
+          "quote": "e62495e1e7195c1dbcec684d15e62944d4986fb2d1d05e1523c3f723ec7f3038"
         }
       ]
     },
@@ -135,13 +147,19 @@
       "type": "sha256",
       "value": "d75cbe861f66224023c73af9d8173b02f554eee52b7979953869d99aa56c31d0",
       "role": "sample",
-      "confidence_level": "watch",
+      "confidence_level": "critical",
       "sources": [
         {
           "publisher": "Sansec",
           "url": "https://sansec.io/research/rencommerce-webrtc-skimmer",
           "retrieved": "2026-12-24",
           "quote": "ChatSDK loader (the code the attacker added) d75cbe861f66224023c73af9d8173b02f554eee52b7979953869d99aa56c31d0"
+        },
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/",
+          "retrieved": "2026-12-25",
+          "quote": "d75cbe861f66224023c73af9d8173b02f554eee52b7979953869d99aa56c31d0"
         }
       ]
     },
@@ -158,19 +176,128 @@
           "quote": "Skimmer received over WebRTC ead90362e3f9feb4fd6dbc186a2f7a4d79c84b63416b1140fba5a135c429ddd2"
         }
       ]
+    },
+    {
+      "type": "sha256",
+      "value": "adb120c7f4d0e5c6e1f45adc2b0b66ee98a06c4d17ac292fb98c13bc24e7ad44",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Guardio Labs",
+          "url": "https://guard.io/labs/partyline---the-card-skimming-crew-behind-papercut-on-300-payment-pages",
+          "retrieved": "2026-12-25",
+          "quote": "adb120c7f4d0e5c6e1f45adc2b0b66ee98a06c4d17ac292fb98c13bc24e7ad44"
+        }
+      ]
+    },
+    {
+      "type": "sha256",
+      "value": "2770dcd770fa9496052807c254282f0a3ec1456997e378bb7d8812f54e9b4080",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Guardio Labs",
+          "url": "https://guard.io/labs/partyline---the-card-skimming-crew-behind-papercut-on-300-payment-pages",
+          "retrieved": "2026-12-25",
+          "quote": "2770dcd770fa9496052807c254282f0a3ec1456997e378bb7d8812f54e9b4080"
+        }
+      ]
+    },
+    {
+      "type": "sha256",
+      "value": "b277973f676bf7b0733c1aa87c55546e3d230552f4031678d8774910e60248f9",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Guardio Labs",
+          "url": "https://guard.io/labs/partyline---the-card-skimming-crew-behind-papercut-on-300-payment-pages",
+          "retrieved": "2026-12-25",
+          "quote": "b277973f676bf7b0733c1aa87c55546e3d230552f4031678d8774910e60248f9"
+        }
+      ]
+    },
+    {
+      "type": "sha256",
+      "value": "8c5dd3705afa36a9eaf2cff33143bf1045645b040eaed0e52f1d80e610cd9d20",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Guardio Labs",
+          "url": "https://guard.io/labs/partyline---the-card-skimming-crew-behind-papercut-on-300-payment-pages",
+          "retrieved": "2026-12-25",
+          "quote": "8c5dd3705afa36a9eaf2cff33143bf1045645b040eaed0e52f1d80e610cd9d20"
+        }
+      ]
+    },
+    {
+      "type": "sha256",
+      "value": "c502f584207055059f8d867878efad849f2093bece41da2b30d59040dc686077",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Guardio Labs",
+          "url": "https://guard.io/labs/partyline---the-card-skimming-crew-behind-papercut-on-300-payment-pages",
+          "retrieved": "2026-12-25",
+          "quote": "c502f584207055059f8d867878efad849f2093bece41da2b30d59040dc686077"
+        }
+      ]
+    },
+    {
+      "type": "sha256",
+      "value": "1f170f6c87a6ec2845af22aa25cfaf66361cfe590c2e4c1443aab6ad8dddab18",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Guardio Labs",
+          "url": "https://guard.io/labs/partyline---the-card-skimming-crew-behind-papercut-on-300-payment-pages",
+          "retrieved": "2026-12-25",
+          "quote": "1f170f6c87a6ec2845af22aa25cfaf66361cfe590c2e4c1443aab6ad8dddab18"
+        }
+      ]
+    },
+    {
+      "type": "sha256",
+      "value": "fd31f49c37ee628ea98d18a0130d8dd5c11a8f16149431cc67cea970379f0aa1",
+      "role": "sample",
+      "confidence_level": "critical",
+      "sources": [
+        {
+          "publisher": "Guardio Labs",
+          "url": "https://guard.io/labs/partyline---the-card-skimming-crew-behind-papercut-on-300-payment-pages",
+          "retrieved": "2026-12-25",
+          "quote": "fd31f49c37ee628ea98d18a0130d8dd5c11a8f16149431cc67cea970379f0aa1"
+        },
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+          "retrieved": "2026-12-25",
+          "quote": "fd31f49c37ee628ea98d18a0130d8dd5c11a8f16149431cc67cea970379f0aa1"
+        }
+      ]
     }
   ],
   "detection_hints": [
     "A global object named ChatSDK on a checkout page that has no chat feature.",
     "A file named like a popular library (jQuery, Vue, Bootstrap) of about 12 KB that holds no library code, loaded from a public code-hosting CDN path that points to an unfamiliar account and the main branch.",
     "An RTCPeerConnection to a bare IP address on UDP port 40000, and a message handler that passes received text to eval.",
-    "A shared jQuery file whose hash differs from the vendor release and ends with an obfuscated block."
+    "A shared jQuery file whose hash differs from the vendor release and ends with an obfuscated block.",
+    "A file of about 12 KB named like a library (a jQuery, Vue or Modernizr build) in a storage bucket or code-hosting path, where the real library is far larger.",
+    "A newer build that waits for the CVV field and uses UDP port 45179 instead of 40000.",
+    "Injector code that builds the script address from character codes, uses a reverse call and creates a script element, so a search for the CDN name finds nothing.",
+    "Library files loaded from app-hosting or pages.dev subdomains that nobody added."
   ],
   "check_steps": [
     "Compare the jQuery and other shared scripts your checkout loads with the vendor release hashes.",
     "Search page templates, footers and hosted payment forms for script references to public code-hosting CDN paths you did not add.",
     "Search page markup for image tags with an unexpected onload attribute that loads JavaScript.",
-    "In Chrome, open chrome://webrtc-internals on the payment page and look for data channels the shop does not need."
+    "In Chrome, open chrome://webrtc-internals on the payment page and look for data channels the shop does not need.",
+    "Search your own storage buckets for library files of about 12 KB, and search stored page text and your own JavaScript for injectors that build script addresses from character codes."
   ],
   "fix_steps": [
     "Close the way in first: rotate credentials and keys for the storage, CDN account and payment-form host that serve the shared files.",
@@ -203,6 +330,18 @@
       "url": "https://blog.report-uri.com/over-a-million-loads-the-payment-card-skimmers-hiding-on-jsdelivr/",
       "published": "2026-12-18",
       "retrieved": "2026-12-24"
+    },
+    {
+      "publisher": "Guardio Labs",
+      "url": "https://guard.io/labs/partyline---the-card-skimming-crew-behind-papercut-on-300-payment-pages",
+      "published": "2026-12-24",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "publisher": "Ohey",
+      "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+      "published": "2026-12-24",
+      "retrieved": "2026-12-25"
     }
   ],
   "status": "confirmed",

@@ -1,0 +1,777 @@
+{
+  "schema_version": 1,
+  "id": "CW-C-0008",
+  "name": "Per-shop card skimmer posting RSA-encrypted chunks over HTTPS, loaded from look-alike CDN domains",
+  "aliases": [
+    "CompatSkim",
+    "Payhijack"
+  ],
+  "summary": "The operator builds one skimmer file per target shop and names it after the shop. A one-line loader is appended to a script that the shop or a shared platform already serves, or written inline into a page. On cart and checkout pages the skimmer checks the card number, encrypts the data in chunks with an RSA public key and posts it over ordinary HTTPS to look-alike CDN domains, rotating between them. Builds on different domains share one key.",
+  "impact": [
+    "card_skimming"
+  ],
+  "first_seen": "2026-11",
+  "last_seen": "2026-12-25",
+  "platforms": [
+    "any"
+  ],
+  "attack": [
+    {
+      "id": "T1195.002",
+      "name": "Supply Chain Compromise: Compromise Software Supply Chain"
+    },
+    {
+      "id": "T1059.007",
+      "name": "Command and Scripting Interpreter: JavaScript"
+    },
+    {
+      "id": "T1056.003",
+      "name": "Input Capture: Web Portal Capture"
+    },
+    {
+      "id": "T1041",
+      "name": "Exfiltration Over C2 Channel"
+    }
+  ],
+  "entry_vector": "A line added to a script that the shop or a shared platform serves, or to page markup. How write access was obtained is not established.",
+  "indicators": [
+    {
+      "type": "domain",
+      "value": "awscloud.live",
+      "role": "attacker_infra",
+      "confidence_level": "critical",
+      "sources": [
+        {
+          "publisher": "Report URI",
+          "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+          "retrieved": "2026-12-25",
+          "quote": "awscloud.live"
+        },
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/",
+          "retrieved": "2026-12-25",
+          "quote": "awscloud[.]live"
+        }
+      ]
+    },
+    {
+      "type": "domain",
+      "value": "cdn-etix.shop",
+      "role": "attacker_infra",
+      "confidence_level": "critical",
+      "sources": [
+        {
+          "publisher": "Report URI",
+          "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+          "retrieved": "2026-12-25",
+          "quote": "cdn-etix.shop"
+        },
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/",
+          "retrieved": "2026-12-25",
+          "quote": "cdn-etix[.]shop"
+        }
+      ]
+    },
+    {
+      "type": "domain",
+      "value": "cdn-static.ink",
+      "role": "attacker_infra",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Report URI",
+          "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+          "retrieved": "2026-12-25",
+          "quote": "cdn-static.ink"
+        }
+      ]
+    },
+    {
+      "type": "domain",
+      "value": "cdn-vevor.top",
+      "role": "attacker_infra",
+      "confidence_level": "critical",
+      "sources": [
+        {
+          "publisher": "Report URI",
+          "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+          "retrieved": "2026-12-25",
+          "quote": "cdn-vevor.top"
+        },
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/",
+          "retrieved": "2026-12-25",
+          "quote": "cdn-vevor[.]top"
+        }
+      ]
+    },
+    {
+      "type": "domain",
+      "value": "cdnjs.ink",
+      "role": "attacker_infra",
+      "confidence_level": "critical",
+      "sources": [
+        {
+          "publisher": "Report URI",
+          "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+          "retrieved": "2026-12-25",
+          "quote": "cdnjs.ink"
+        },
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/",
+          "retrieved": "2026-12-25",
+          "quote": "cdnjs[.]ink"
+        }
+      ]
+    },
+    {
+      "type": "domain",
+      "value": "cdnjs.shop",
+      "role": "attacker_infra",
+      "confidence_level": "critical",
+      "sources": [
+        {
+          "publisher": "Report URI",
+          "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+          "retrieved": "2026-12-25",
+          "quote": "cdnjs.shop"
+        },
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+          "retrieved": "2026-12-25",
+          "quote": "cdnjs[.]shop"
+        }
+      ]
+    },
+    {
+      "type": "domain",
+      "value": "esashop.store",
+      "role": "attacker_infra",
+      "confidence_level": "critical",
+      "sources": [
+        {
+          "publisher": "Report URI",
+          "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+          "retrieved": "2026-12-25",
+          "quote": "esashop.store"
+        },
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+          "retrieved": "2026-12-25",
+          "quote": "esashop[.]store"
+        }
+      ]
+    },
+    {
+      "type": "domain",
+      "value": "evenue.site",
+      "role": "attacker_infra",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Report URI",
+          "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+          "retrieved": "2026-12-25",
+          "quote": "evenue.site"
+        }
+      ]
+    },
+    {
+      "type": "domain",
+      "value": "fastcdn.ink",
+      "role": "attacker_infra",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Report URI",
+          "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+          "retrieved": "2026-12-25",
+          "quote": "fastcdn.ink"
+        }
+      ]
+    },
+    {
+      "type": "domain",
+      "value": "gstatic-cloud.online",
+      "role": "attacker_infra",
+      "confidence_level": "critical",
+      "sources": [
+        {
+          "publisher": "Report URI",
+          "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+          "retrieved": "2026-12-25",
+          "quote": "gstatic-cloud.online"
+        },
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/",
+          "retrieved": "2026-12-25",
+          "quote": "gstatic-cloud[.]online"
+        }
+      ]
+    },
+    {
+      "type": "domain",
+      "value": "heliumcomedy.site",
+      "role": "attacker_infra",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Report URI",
+          "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+          "retrieved": "2026-12-25",
+          "quote": "heliumcomedy.site"
+        }
+      ]
+    },
+    {
+      "type": "domain",
+      "value": "jquerycloud.ink",
+      "role": "attacker_infra",
+      "confidence_level": "critical",
+      "sources": [
+        {
+          "publisher": "Report URI",
+          "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+          "retrieved": "2026-12-25",
+          "quote": "jquerycloud.ink"
+        },
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/",
+          "retrieved": "2026-12-25",
+          "quote": "jquerycloud[.]ink"
+        }
+      ]
+    },
+    {
+      "type": "domain",
+      "value": "jscdn.shop",
+      "role": "attacker_infra",
+      "confidence_level": "critical",
+      "sources": [
+        {
+          "publisher": "Report URI",
+          "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+          "retrieved": "2026-12-25",
+          "quote": "jscdn.shop"
+        },
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/",
+          "retrieved": "2026-12-25",
+          "quote": "jscdn[.]shop"
+        }
+      ]
+    },
+    {
+      "type": "domain",
+      "value": "jsdeliver.site",
+      "role": "attacker_infra",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Report URI",
+          "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+          "retrieved": "2026-12-25",
+          "quote": "jsdeliver.site"
+        }
+      ]
+    },
+    {
+      "type": "domain",
+      "value": "lepointdevente.site",
+      "role": "attacker_infra",
+      "confidence_level": "critical",
+      "sources": [
+        {
+          "publisher": "Report URI",
+          "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+          "retrieved": "2026-12-25",
+          "quote": "lepointdevente.site"
+        },
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/",
+          "retrieved": "2026-12-25",
+          "quote": "lepointdevente[.]site"
+        }
+      ]
+    },
+    {
+      "type": "domain",
+      "value": "maintenancesupply.online",
+      "role": "attacker_infra",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Report URI",
+          "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+          "retrieved": "2026-12-25",
+          "quote": "maintenancesupply.online"
+        }
+      ]
+    },
+    {
+      "type": "domain",
+      "value": "miccostumes.online",
+      "role": "attacker_infra",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Report URI",
+          "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+          "retrieved": "2026-12-25",
+          "quote": "miccostumes.online"
+        }
+      ]
+    },
+    {
+      "type": "domain",
+      "value": "oss-nodejs.site",
+      "role": "attacker_infra",
+      "confidence_level": "critical",
+      "sources": [
+        {
+          "publisher": "Report URI",
+          "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+          "retrieved": "2026-12-25",
+          "quote": "oss-nodejs.site"
+        },
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/",
+          "retrieved": "2026-12-25",
+          "quote": "oss-nodejs[.]site"
+        }
+      ]
+    },
+    {
+      "type": "domain",
+      "value": "s3-aws.site",
+      "role": "attacker_infra",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Report URI",
+          "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+          "retrieved": "2026-12-25",
+          "quote": "s3-aws.site"
+        }
+      ]
+    },
+    {
+      "type": "domain",
+      "value": "shoesforcrews.ink",
+      "role": "attacker_infra",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Report URI",
+          "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+          "retrieved": "2026-12-25",
+          "quote": "shoesforcrews.ink"
+        }
+      ]
+    },
+    {
+      "type": "domain",
+      "value": "staticjs.online",
+      "role": "attacker_infra",
+      "confidence_level": "critical",
+      "sources": [
+        {
+          "publisher": "Report URI",
+          "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+          "retrieved": "2026-12-25",
+          "quote": "staticjs.online"
+        },
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/",
+          "retrieved": "2026-12-25",
+          "quote": "staticjs[.]online"
+        }
+      ]
+    },
+    {
+      "type": "domain",
+      "value": "ticketnet.site",
+      "role": "attacker_infra",
+      "confidence_level": "critical",
+      "sources": [
+        {
+          "publisher": "Report URI",
+          "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+          "retrieved": "2026-12-25",
+          "quote": "ticketnet.site"
+        },
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/",
+          "retrieved": "2026-12-25",
+          "quote": "ticketnet[.]site"
+        }
+      ]
+    },
+    {
+      "type": "domain",
+      "value": "tomcat-cloud.online",
+      "role": "attacker_infra",
+      "confidence_level": "critical",
+      "sources": [
+        {
+          "publisher": "Report URI",
+          "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+          "retrieved": "2026-12-25",
+          "quote": "tomcat-cloud.online"
+        },
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/",
+          "retrieved": "2026-12-25",
+          "quote": "tomcat-cloud[.]online"
+        }
+      ]
+    },
+    {
+      "type": "domain",
+      "value": "vevorcdn.site",
+      "role": "attacker_infra",
+      "confidence_level": "critical",
+      "sources": [
+        {
+          "publisher": "Report URI",
+          "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+          "retrieved": "2026-12-25",
+          "quote": "vevorcdn.site"
+        },
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/",
+          "retrieved": "2026-12-25",
+          "quote": "vevorcdn[.]site"
+        }
+      ]
+    },
+    {
+      "type": "domain",
+      "value": "webstatic.online",
+      "role": "attacker_infra",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Report URI",
+          "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+          "retrieved": "2026-12-25",
+          "quote": "webstatic.online"
+        }
+      ]
+    },
+    {
+      "type": "domain",
+      "value": "willer-travel.site",
+      "role": "attacker_infra",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Report URI",
+          "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+          "retrieved": "2026-12-25",
+          "quote": "willer-travel.site"
+        }
+      ]
+    },
+    {
+      "type": "domain",
+      "value": "pay-cloud.online",
+      "role": "attacker_infra",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/",
+          "retrieved": "2026-12-25",
+          "quote": "pay-cloud[.]online"
+        }
+      ]
+    },
+    {
+      "type": "domain",
+      "value": "buscalibre.online",
+      "role": "attacker_infra",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+          "retrieved": "2026-12-25",
+          "quote": "buscalibre[.]online"
+        }
+      ]
+    },
+    {
+      "type": "domain",
+      "value": "cdnjquery.net",
+      "role": "attacker_infra",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+          "retrieved": "2026-12-25",
+          "quote": "cdnjquery[.]net"
+        }
+      ]
+    },
+    {
+      "type": "sha256",
+      "value": "855025da93a6704d21b943894a68ae595dfb640d7978fe75b1f2d48686433fb3",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/",
+          "retrieved": "2026-12-25",
+          "quote": "855025da93a6704d21b943894a68ae595dfb640d7978fe75b1f2d48686433fb3"
+        }
+      ]
+    },
+    {
+      "type": "sha256",
+      "value": "499c65e3945c961d2b51f77a27d9982d192d545f6cc3761b9519359c7ef5f793",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/",
+          "retrieved": "2026-12-25",
+          "quote": "499c65e3945c961d2b51f77a27d9982d192d545f6cc3761b9519359c7ef5f793"
+        }
+      ]
+    },
+    {
+      "type": "sha256",
+      "value": "ef10f1816f048383cc3323fac5cb258df395109608930ba25797285698ca09e3",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/",
+          "retrieved": "2026-12-25",
+          "quote": "ef10f1816f048383cc3323fac5cb258df395109608930ba25797285698ca09e3"
+        }
+      ]
+    },
+    {
+      "type": "sha256",
+      "value": "02877b57289c6ed63fc9076c6a5581f0c7731b2f0502c2065652eedd2dc39a19",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/",
+          "retrieved": "2026-12-25",
+          "quote": "02877b57289c6ed63fc9076c6a5581f0c7731b2f0502c2065652eedd2dc39a19"
+        }
+      ]
+    },
+    {
+      "type": "sha256",
+      "value": "43aa2a9d41d73178d049a120a138e6e27502924bbff6ee081cf92ae2de06c674",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/",
+          "retrieved": "2026-12-25",
+          "quote": "43aa2a9d41d73178d049a120a138e6e27502924bbff6ee081cf92ae2de06c674"
+        }
+      ]
+    },
+    {
+      "type": "sha256",
+      "value": "90be9537969da123a97987dad4d814883c0356ed2bbe50c527100f2f15d87565",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/",
+          "retrieved": "2026-12-25",
+          "quote": "90be9537969da123a97987dad4d814883c0356ed2bbe50c527100f2f15d87565"
+        }
+      ]
+    },
+    {
+      "type": "sha256",
+      "value": "a3161e4737dbf0fc576cec1d4d69e74309b7a62ef7cbd50e353a274f1be2376f",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/",
+          "retrieved": "2026-12-25",
+          "quote": "a3161e4737dbf0fc576cec1d4d69e74309b7a62ef7cbd50e353a274f1be2376f"
+        }
+      ]
+    },
+    {
+      "type": "sha256",
+      "value": "cd8c7ae6c76efe7b100e1fedbb9a94496560ac409964ebb101f2569cbd444214",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+          "retrieved": "2026-12-25",
+          "quote": "cd8c7ae6c76efe7b100e1fedbb9a94496560ac409964ebb101f2569cbd444214"
+        }
+      ]
+    },
+    {
+      "type": "sha256",
+      "value": "7afe112159cfbf2c7dfb274e9a1c949fba4f884c49de1e5ac99dec831b3695d4",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+          "retrieved": "2026-12-25",
+          "quote": "7afe112159cfbf2c7dfb274e9a1c949fba4f884c49de1e5ac99dec831b3695d4"
+        }
+      ]
+    },
+    {
+      "type": "sha256",
+      "value": "709e574a7e2820704430eae61326a9d1a3ac143a56578d344f3be9e62a76675e",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+          "retrieved": "2026-12-25",
+          "quote": "709e574a7e2820704430eae61326a9d1a3ac143a56578d344f3be9e62a76675e"
+        }
+      ]
+    },
+    {
+      "type": "sha256",
+      "value": "7c058808b2c4d0bd18649b123f2b7fb46324063a589a8cdd1407782fe0d7fdcf",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+          "retrieved": "2026-12-25",
+          "quote": "7c058808b2c4d0bd18649b123f2b7fb46324063a589a8cdd1407782fe0d7fdcf"
+        }
+      ]
+    },
+    {
+      "type": "sha256",
+      "value": "bc0fd017d46e608bacd210e996e925071c1a9b76cdc7298e31ddbe2bf1b15a50",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+          "retrieved": "2026-12-25",
+          "quote": "bc0fd017d46e608bacd210e996e925071c1a9b76cdc7298e31ddbe2bf1b15a50"
+        }
+      ]
+    },
+    {
+      "type": "sha256",
+      "value": "26d753566eff44570684bcf4232cddb751aa46b1035cf674e672b8e57f2170d8",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+          "retrieved": "2026-12-25",
+          "quote": "26d753566eff44570684bcf4232cddb751aa46b1035cf674e672b8e57f2170d8"
+        }
+      ]
+    },
+    {
+      "type": "sha256",
+      "value": "c7703cdc99f2b84081a8a75cca5f14481bd3f6da9cc8da63a4c0ca2e8c8d21cd",
+      "role": "sample",
+      "confidence_level": "watch",
+      "sources": [
+        {
+          "publisher": "Ohey",
+          "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+          "retrieved": "2026-12-25",
+          "quote": "c7703cdc99f2b84081a8a75cca5f14481bd3f6da9cc8da63a4c0ca2e8c8d21cd"
+        }
+      ]
+    }
+  ],
+  "detection_hints": [
+    "One extra line at the very end of a JavaScript file the shop serves, referencing a CDN-looking host that nobody added.",
+    "A loader address that carries the shop's own name, as a subdomain or as a path such as /js/SITE/SITE.js.",
+    "A POST of JSON to /cart or /x from a cart or checkout page, sent to the same host family that served the loader.",
+    "A sessionStorage key named pj_idx, and an x-script-version header on the loader response.",
+    "A script-src or connect-src report from a payment page that names a host nobody added."
+  ],
+  "check_steps": [
+    "Compare every JavaScript file served on cart and checkout pages with your build output or version control, and look for one extra line at the end.",
+    "Search page templates, footers, country drop-downs and blog summaries for inline script references to hosts nobody added.",
+    "Check marketing and form-validation scripts in your own storage buckets for recent changes.",
+    "Match the script hosts in your Content Security Policy reports against the domain list in this record."
+  ],
+  "fix_steps": [
+    "Close the way in first: change credentials and keys for the hosting, code repository, storage bucket and shared script platform that can write your files.",
+    "Restore changed files from a clean release and remove inline references to unknown hosts.",
+    "Enforce a Content Security Policy on payment pages with connect-src limited to your payment provider.",
+    "Pin scripts with Subresource Integrity and review who can change them.",
+    "Tell your payment provider and follow their incident process if cards may have been exposed."
+  ],
+  "references": [
+    {
+      "publisher": "Report URI",
+      "url": "https://report-uri.com/threat-intel/payhijack-card-skimmer",
+      "published": "2026-12-18",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "publisher": "Ohey",
+      "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+      "published": "2026-12-24",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "publisher": "Ohey",
+      "url": "https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/",
+      "published": "2026-12-19",
+      "retrieved": "2026-12-25"
+    }
+  ],
+  "status": "confirmed",
+  "tlp": "CLEAR",
+  "survives_file_restore": {
+    "value": "unknown",
+    "note": "No public source in this record says. Check the database and any external script settings as well as the files."
+  }
+}

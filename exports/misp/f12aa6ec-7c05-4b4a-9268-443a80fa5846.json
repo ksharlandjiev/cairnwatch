@@ -8,7 +8,7 @@
   },
   "analysis": "2",
   "threat_level_id": "1",
-  "timestamp": "1798070400",
+  "timestamp": "1798156800",
   "date": "2026-11-13",
   "published": true,
   "Tag": [
@@ -24,7 +24,7 @@
     "comment": "Text found inside the malicious code. critical; sources: Guardio Labs, Sansec",
     "value": "__chatFormMessageTemplate",
     "to_ids": true,
-    "timestamp": "1798070400"
+    "timestamp": "1798156800"
    },
    {
     "uuid": "38882bc6-ad51-40eb-8cfa-7bf358a81968",
@@ -32,7 +32,7 @@
     "category": "Payload delivery",
     "value": "c96423e1cf2b1296e27ee61685f16154839366bdbf9b973cb090892b314633d2",
     "to_ids": true,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "critical; sources: Reflectiz, Report URI"
    },
    {
@@ -41,7 +41,7 @@
     "category": "Payload delivery",
     "value": "6eb26be78a5dbf7c9d9e37009bdf1d6d599896c0ec76c5bc42bc23af34cbc1ed",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Guardio Labs"
    },
    {
@@ -50,7 +50,7 @@
     "category": "Payload delivery",
     "value": "bea71e248fc90b54bbd4db74570d1497a519b9323bbe6020332f533238f22e2d",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Guardio Labs"
    },
    {
@@ -59,7 +59,7 @@
     "category": "Payload delivery",
     "value": "c6ec5da078e07a4895282a2a792caf1fe5f793a97894c64c43428b243a626a2b",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Guardio Labs"
    },
    {
@@ -67,18 +67,18 @@
     "type": "sha256",
     "category": "Payload delivery",
     "value": "e62495e1e7195c1dbcec684d15e62944d4986fb2d1d05e1523c3f723ec7f3038",
-    "to_ids": false,
-    "timestamp": "1798070400",
-    "comment": "watch; sources: Sansec"
+    "to_ids": true,
+    "timestamp": "1798156800",
+    "comment": "critical; sources: Sansec, Guardio Labs, Ohey"
    },
    {
     "uuid": "e3295bf3-5039-4dfa-afa2-f9ccf1ea25d7",
     "type": "sha256",
     "category": "Payload delivery",
     "value": "d75cbe861f66224023c73af9d8173b02f554eee52b7979953869d99aa56c31d0",
-    "to_ids": false,
-    "timestamp": "1798070400",
-    "comment": "watch; sources: Sansec"
+    "to_ids": true,
+    "timestamp": "1798156800",
+    "comment": "critical; sources: Sansec, Ohey"
    },
    {
     "uuid": "bf213e0a-1644-4317-b499-0311dbe2b50d",
@@ -86,8 +86,71 @@
     "category": "Payload delivery",
     "value": "ead90362e3f9feb4fd6dbc186a2f7a4d79c84b63416b1140fba5a135c429ddd2",
     "to_ids": false,
-    "timestamp": "1798070400",
+    "timestamp": "1798156800",
     "comment": "watch; sources: Sansec"
+   },
+   {
+    "uuid": "ea302bcc-a2f7-4907-bb7a-aad51e978821",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "adb120c7f4d0e5c6e1f45adc2b0b66ee98a06c4d17ac292fb98c13bc24e7ad44",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Guardio Labs"
+   },
+   {
+    "uuid": "3e59d0dd-40ad-4138-ae88-4cff7ba01e5d",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "2770dcd770fa9496052807c254282f0a3ec1456997e378bb7d8812f54e9b4080",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Guardio Labs"
+   },
+   {
+    "uuid": "0d4355bb-4309-4539-9da7-50d62a68d554",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "b277973f676bf7b0733c1aa87c55546e3d230552f4031678d8774910e60248f9",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Guardio Labs"
+   },
+   {
+    "uuid": "13542e0d-4ec3-422a-94b2-aa9d424e65db",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "8c5dd3705afa36a9eaf2cff33143bf1045645b040eaed0e52f1d80e610cd9d20",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Guardio Labs"
+   },
+   {
+    "uuid": "cff27dc6-59e2-4df6-94ec-17b497ffbf78",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "c502f584207055059f8d867878efad849f2093bece41da2b30d59040dc686077",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Guardio Labs"
+   },
+   {
+    "uuid": "7712b198-e55d-4d25-9db3-934e8f5cdec6",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "1f170f6c87a6ec2845af22aa25cfaf66361cfe590c2e4c1443aab6ad8dddab18",
+    "to_ids": false,
+    "timestamp": "1798156800",
+    "comment": "watch; sources: Guardio Labs"
+   },
+   {
+    "uuid": "85ce2b64-81ad-4613-ac5f-494a265ca950",
+    "type": "sha256",
+    "category": "Payload delivery",
+    "value": "fd31f49c37ee628ea98d18a0130d8dd5c11a8f16149431cc67cea970379f0aa1",
+    "to_ids": true,
+    "timestamp": "1798156800",
+    "comment": "critical; sources: Guardio Labs, Ohey"
    }
   ]
  }

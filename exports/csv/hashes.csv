@@ -1,17 +1,47 @@
 value,type,role,campaign,confidence_level,last_seen,valid_until,publishers,source_urls
+02877b57289c6ed63fc9076c6a5581f0c7731b2f0502c2065652eedd2dc39a19,sha256,sample,CW-C-0008,watch,,,Ohey,https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/
+04a91ae7d855ffae804e10acee3e20a72a49e266792e6bbc3a96b0fee4c87959,sha256,sample,CW-C-0009,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/
 0606632a82730e1c9de47abe351a91ccf7e4e0e7e045746b14553189cb2c90af,sha256,sample,CW-C-0006,watch,,,Source Defense,https://sourcedefense.com/resources/sd-research/card-skimmer-on-spectrums-checkout-used-webrtc-to-steal-payment-data/
-29dc89246a8c1037735d668a982816f4ca3524a5d24f73faa187ff5d0c610c5a,sha256,sample,CW-C-0006,watch,,,Report URI,https://blog.report-uri.com/magecart-supply-chain-attack-userway-accessibility-widget-compromised/
+1f170f6c87a6ec2845af22aa25cfaf66361cfe590c2e4c1443aab6ad8dddab18,sha256,sample,CW-C-0007,watch,,,Guardio Labs,https://guard.io/labs/partyline---the-card-skimming-crew-behind-papercut-on-300-payment-pages
+26d753566eff44570684bcf4232cddb751aa46b1035cf674e672b8e57f2170d8,sha256,sample,CW-C-0008,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/
+2770dcd770fa9496052807c254282f0a3ec1456997e378bb7d8812f54e9b4080,sha256,sample,CW-C-0007,watch,,,Guardio Labs,https://guard.io/labs/partyline---the-card-skimming-crew-behind-papercut-on-300-payment-pages
+29dc89246a8c1037735d668a982816f4ca3524a5d24f73faa187ff5d0c610c5a,sha256,sample,CW-C-0006,critical,,,Report URI;Ohey,https://blog.report-uri.com/magecart-supply-chain-attack-userway-accessibility-widget-compromised/;https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/
+2a70077f14498b1630f1468c0230fd6f71883bcd1a59f21ed2ab8931d787b47e,sha256,sample,CW-C-0009,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/
+2c76a9fecb2d29a3e74f102708ee682ae7ec429575c5d470b8a490da7e69a674,sha256,sample,CW-C-0011,watch,,,CleanTalk,https://research.cleantalk.org/wp-siteground-control-malware/
 38f156af3c5b98443ee5dade6cd5141ae244234b0642e0e1fab5016ef2ab1dce,sha256,sample,CW-C-0006,watch,,,Report URI,https://blog.report-uri.com/magecart-supply-chain-attack-userway-accessibility-widget-compromised/
+3a8f385cc9e48972e2f43f3178f54bc0f5fc1020bf57e322fa94fa39a8c87349,sha256,sample,CW-C-0009,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/
+43aa2a9d41d73178d049a120a138e6e27502924bbff6ee081cf92ae2de06c674,sha256,sample,CW-C-0008,watch,,,Ohey,https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/
+499c65e3945c961d2b51f77a27d9982d192d545f6cc3761b9519359c7ef5f793,sha256,sample,CW-C-0008,watch,,,Ohey,https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/
 51ca67b56b90c78678ae8acd659f9638d9bb0a56a9f65d9eb0ea39ffa63a2d39,sha256,sample,CW-C-0006,watch,,,Report URI,https://blog.report-uri.com/magecart-supply-chain-attack-userway-accessibility-widget-compromised/
+528cc98b21eaa91485f361ff7156891bfd6c02fe07ed001771f502989af88a16,sha256,sample,CW-C-0010,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/
 6eb26be78a5dbf7c9d9e37009bdf1d6d599896c0ec76c5bc42bc23af34cbc1ed,sha256,sample,CW-C-0007,watch,,,Guardio Labs,https://guard.io/labs/papercut---80-us-newspaper-websites-served-a-credit-card-stealer
+709e574a7e2820704430eae61326a9d1a3ac143a56578d344f3be9e62a76675e,sha256,sample,CW-C-0008,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/
+75676dd5c762a3370d54e297f938aafbe8a39928e0e59e0bbbc33bbda6713b5a,sha256,sample,CW-C-0009,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/
+7afe112159cfbf2c7dfb274e9a1c949fba4f884c49de1e5ac99dec831b3695d4,sha256,sample,CW-C-0008,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/
+7c058808b2c4d0bd18649b123f2b7fb46324063a589a8cdd1407782fe0d7fdcf,sha256,sample,CW-C-0008,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/
 8048135b73831d35b970a3475e40329ac921d602b8be108fd365a8f8b8ff7771,sha256,sample,CW-C-0006,watch,,,Source Defense,https://sourcedefense.com/resources/sd-research/card-skimmer-on-spectrums-checkout-used-webrtc-to-steal-payment-data/
 84a8e7a07890558fe82d53d4d0c8f65341fa4275b627b4466f61997ee2bbbbc5,sha256,sample,CW-C-0001,watch,,,Confiant,https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart
+855025da93a6704d21b943894a68ae595dfb640d7978fe75b1f2d48686433fb3,sha256,sample,CW-C-0008,watch,,,Ohey,https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/
+875120523cba4f20d5e72b90558732aa6cbee3a75605745fa456a12417d6917f,sha256,sample,CW-C-0009,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/
+8c5dd3705afa36a9eaf2cff33143bf1045645b040eaed0e52f1d80e610cd9d20,sha256,sample,CW-C-0007,watch,,,Guardio Labs,https://guard.io/labs/partyline---the-card-skimming-crew-behind-papercut-on-300-payment-pages
+90be9537969da123a97987dad4d814883c0356ed2bbe50c527100f2f15d87565,sha256,sample,CW-C-0008,watch,,,Ohey,https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/
 98f1eedc43c89696bb8b09dec53c3fc1df66e316e89289193bf4e8f90f1174b6,sha256,sample,CW-C-0006,watch,,,Report URI,https://blog.report-uri.com/magecart-supply-chain-attack-userway-accessibility-widget-compromised/
+9e9ddfddc7fe2f64f373e12e00e24cc0c6cdfbd3c98f5735efd57453a4e87bc8,sha256,sample,CW-C-0009,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/
+a3161e4737dbf0fc576cec1d4d69e74309b7a62ef7cbd50e353a274f1be2376f,sha256,sample,CW-C-0008,watch,,,Ohey,https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/
 aa6beb5938036cde14fe4406a0b490088ffc1d3cc30f34debf2467c09054c305,sha256,sample,CW-C-0006,watch,,,Report URI,https://blog.report-uri.com/magecart-supply-chain-attack-userway-accessibility-widget-compromised/
+adb120c7f4d0e5c6e1f45adc2b0b66ee98a06c4d17ac292fb98c13bc24e7ad44,sha256,sample,CW-C-0007,watch,,,Guardio Labs,https://guard.io/labs/partyline---the-card-skimming-crew-behind-papercut-on-300-payment-pages
+b277973f676bf7b0733c1aa87c55546e3d230552f4031678d8774910e60248f9,sha256,sample,CW-C-0007,watch,,,Guardio Labs,https://guard.io/labs/partyline---the-card-skimming-crew-behind-papercut-on-300-payment-pages
+bc0fd017d46e608bacd210e996e925071c1a9b76cdc7298e31ddbe2bf1b15a50,sha256,sample,CW-C-0008,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/
 bea71e248fc90b54bbd4db74570d1497a519b9323bbe6020332f533238f22e2d,sha256,sample,CW-C-0007,watch,,,Guardio Labs,https://guard.io/labs/papercut---80-us-newspaper-websites-served-a-credit-card-stealer
+c502f584207055059f8d867878efad849f2093bece41da2b30d59040dc686077,sha256,sample,CW-C-0007,watch,,,Guardio Labs,https://guard.io/labs/partyline---the-card-skimming-crew-behind-papercut-on-300-payment-pages
 c6ec5da078e07a4895282a2a792caf1fe5f793a97894c64c43428b243a626a2b,sha256,sample,CW-C-0007,watch,,,Guardio Labs,https://guard.io/labs/papercut---80-us-newspaper-websites-served-a-credit-card-stealer
+c7703cdc99f2b84081a8a75cca5f14481bd3f6da9cc8da63a4c0ca2e8c8d21cd,sha256,sample,CW-C-0008,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/
 c96423e1cf2b1296e27ee61685f16154839366bdbf9b973cb090892b314633d2,sha256,sample,CW-C-0007,critical,,,Reflectiz;Report URI,https://www.reflectiz.com/blog/webrtc-skimmer-github-jsdelivr/;https://blog.report-uri.com/over-a-million-loads-the-payment-card-skimmers-hiding-on-jsdelivr/
-d75cbe861f66224023c73af9d8173b02f554eee52b7979953869d99aa56c31d0,sha256,sample,CW-C-0007,watch,,,Sansec,https://sansec.io/research/rencommerce-webrtc-skimmer
-e62495e1e7195c1dbcec684d15e62944d4986fb2d1d05e1523c3f723ec7f3038,sha256,sample,CW-C-0007,watch,,,Sansec,https://sansec.io/research/rencommerce-webrtc-skimmer
+cb633f1e5cbef1891a16d21095518bc06a87d022123ce310298a2fac6a61fbb1,sha256,sample,CW-C-0009,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/
+cd8c7ae6c76efe7b100e1fedbb9a94496560ac409964ebb101f2569cbd444214,sha256,sample,CW-C-0008,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/
+d75cbe861f66224023c73af9d8173b02f554eee52b7979953869d99aa56c31d0,sha256,sample,CW-C-0007,critical,,,Sansec;Ohey,https://sansec.io/research/rencommerce-webrtc-skimmer;https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/
+e62495e1e7195c1dbcec684d15e62944d4986fb2d1d05e1523c3f723ec7f3038,sha256,sample,CW-C-0007,critical,,,Sansec;Guardio Labs;Ohey,https://sansec.io/research/rencommerce-webrtc-skimmer;https://guard.io/labs/partyline---the-card-skimming-crew-behind-papercut-on-300-payment-pages;https://ohey.ca/research/christmas-2026-checkout-skimmers/
 e6f7bbdf1f8433693966cbd234208bb11a5e4bd65e52f0a18ec8121a805b597b,sha256,sample,CW-C-0006,watch,,,Report URI,https://blog.report-uri.com/magecart-supply-chain-attack-userway-accessibility-widget-compromised/
 ead90362e3f9feb4fd6dbc186a2f7a4d79c84b63416b1140fba5a135c429ddd2,sha256,sample,CW-C-0007,watch,,,Sansec,https://sansec.io/research/rencommerce-webrtc-skimmer
+ef10f1816f048383cc3323fac5cb258df395109608930ba25797285698ca09e3,sha256,sample,CW-C-0008,watch,,,Ohey,https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/
+fd31f49c37ee628ea98d18a0130d8dd5c11a8f16149431cc67cea970379f0aa1,sha256,sample,CW-C-0007,critical,,,Guardio Labs;Ohey,https://guard.io/labs/partyline---the-card-skimming-crew-behind-papercut-on-300-payment-pages;https://ohey.ca/research/christmas-2026-checkout-skimmers/
