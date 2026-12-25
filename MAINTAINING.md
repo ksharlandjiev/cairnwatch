@@ -4,7 +4,7 @@
 1. Edit or add `campaigns/CW-C-NNNN.json` (or accept a file from `submissions/`). Facts only, each with source URL, date and quote.
 2. `node tools/validate.mjs`
 3. `node tools/build-indicators.mjs && node tools/build-exports.mjs`
-4. `node tests/run.mjs && node tests/exports.mjs && node tests/taxii.mjs`
+4. `node tests/run.mjs && node tests/exports.mjs && node tests/taxii.mjs && node tests/changelog.mjs`
 5. Commit with `git commit -s`, push. CI repeats every check and runs the OASIS STIX validator.
 
 ## Release
@@ -15,6 +15,9 @@ Consumers pin a tag. Change the record format only with a `schema_version` bump 
 
 ## Website
 `node tools/build-site.mjs` writes `_site/`. The `pages` workflow publishes it on every push to `main` once the repository is public and Pages is set to "GitHub Actions". `node tools/build-site.mjs --base <url>` sets the absolute URLs inside the static TAXII files, for a local test or a copy on your own host (see `guides/taxii-media-type.md`).
+
+## Monthly change note
+After a month ends, run `node tools/build-changelog.mjs YYYY-MM` and commit `changes/YYYY-MM.md`. It compares the data at the end of the previous month with the data at the end of the given month, using local git history (no network; it needs a full clone, not a shallow one). The note holds counts and campaign ids only, and the tool refuses to write IP addresses, long dashes or emoji. Check the note before you commit it. A note for a month that is still running is a draft: run the tool again after the last merge of the month. `node tests/changelog.mjs` runs in CI.
 
 ## Removals
 See `removals/README.md`. A removal accepted by the validator takes effect in the next commit and the next release.
