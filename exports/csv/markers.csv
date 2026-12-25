@@ -1,9 +1,9 @@
 value,type,role,campaign,confidence_level,last_seen,valid_until,publishers,source_urls
 __chatFormMessageTemplate,marker,kit,CW-C-0007,critical,,,Guardio Labs;Sansec,https://guard.io/labs/papercut---80-us-newspaper-websites-served-a-credit-card-stealer;https://sansec.io/research/rencommerce-webrtc-skimmer
-__hybridWs,marker,kit,CW-C-0010,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/
+__hybridWs,marker,kit,CW-C-0010,critical,,,Ohey;Report URI,https://ohey.ca/research/christmas-2026-checkout-skimmers/;https://report-uri.com/threat-intel/hybridws-websocket-loader
 __SuperPixelRunning,marker,kit,CW-C-0003,watch,,,Report URI,https://blog.report-uri.com/superpixel-the-card-skimmer-hiding-inside-your-own-jquery/
 _clar_ng,marker,kit,CW-C-0010,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/
-_gtag_ng,marker,kit,CW-C-0010,watch,,,Ohey,https://ohey.ca/research/christmas-2026-checkout-skimmers/
+_gtag_ng,marker,kit,CW-C-0010,critical,,,Ohey;Report URI,https://ohey.ca/research/christmas-2026-checkout-skimmers/;https://report-uri.com/threat-intel/hybridws-websocket-loader
 cache:bb4ca49b39,marker,kit,CW-C-0011,watch,,,CleanTalk,https://research.cleantalk.org/wp-siteground-control-malware/
 CcrtcClient,marker,kit,CW-C-0006,watch,,,Sansec,https://sansec.io/research/quickfetch-supply-chain-attacks
 CURLOPT_LF_TEST,marker,kit,CW-C-0011,watch,,,CleanTalk,https://research.cleantalk.org/wp-siteground-control-malware/

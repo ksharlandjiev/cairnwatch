@@ -1,6 +1,6 @@
 {
  "type": "bundle",
- "id": "bundle--c7f42e96-c302-4e0f-988c-b0fcdda858b6",
+ "id": "bundle--3cfeb375-6aaf-4c3f-9be0-521a3a1f078f",
  "objects": [
   {
    "type": "marking-definition",
@@ -2672,6 +2672,10 @@
     {
      "source_name": "Ohey",
      "url": "https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/"
+    },
+    {
+     "source_name": "Jscrambler",
+     "url": "https://jscrambler.com/blog/card-skimming-off-the-record/"
     }
    ],
    "extensions": {
@@ -2962,6 +2966,11 @@
      "source_name": "Ohey",
      "url": "https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/",
      "description": "retrieved 2026-12-25"
+    },
+    {
+     "source_name": "Jscrambler",
+     "url": "https://jscrambler.com/blog/card-skimming-off-the-record/",
+     "description": "retrieved 2026-12-25"
     }
    ]
   },
@@ -3062,6 +3071,11 @@
      "source_name": "Ohey",
      "url": "https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/",
      "description": "retrieved 2026-12-25"
+    },
+    {
+     "source_name": "Jscrambler",
+     "url": "https://jscrambler.com/blog/card-skimming-off-the-record/",
+     "description": "retrieved 2026-12-25"
     }
    ]
   },
@@ -3112,6 +3126,11 @@
      "source_name": "Ohey",
      "url": "https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/",
      "description": "retrieved 2026-12-25"
+    },
+    {
+     "source_name": "Jscrambler",
+     "url": "https://jscrambler.com/blog/card-skimming-off-the-record/",
+     "description": "retrieved 2026-12-25"
     }
    ]
   },
@@ -3161,6 +3180,11 @@
     {
      "source_name": "Ohey",
      "url": "https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/",
+     "description": "retrieved 2026-12-25"
+    },
+    {
+     "source_name": "Jscrambler",
+     "url": "https://jscrambler.com/blog/card-skimming-off-the-record/",
      "description": "retrieved 2026-12-25"
     }
    ]
@@ -3221,6 +3245,11 @@
     {
      "source_name": "Ohey",
      "url": "https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/",
+     "description": "retrieved 2026-12-25"
+    },
+    {
+     "source_name": "Jscrambler",
+     "url": "https://jscrambler.com/blog/card-skimming-off-the-record/",
      "description": "retrieved 2026-12-25"
     }
    ]
@@ -6667,6 +6696,11 @@
      "source_name": "Report URI",
      "url": "https://blog.report-uri.com/magecart-supply-chain-attack-userway-accessibility-widget-compromised/",
      "description": "retrieved 2026-12-24"
+    },
+    {
+     "source_name": "Jscrambler",
+     "url": "https://jscrambler.com/blog/card-skimming-off-the-record/",
+     "description": "retrieved 2026-12-25"
     }
    ]
   },
@@ -9017,6 +9051,11 @@
      "source_name": "Ohey",
      "url": "https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/",
      "description": "retrieved 2026-12-25"
+    },
+    {
+     "source_name": "Jscrambler",
+     "url": "https://jscrambler.com/blog/card-skimming-off-the-record/",
+     "description": "retrieved 2026-12-25"
     }
    ]
   },
@@ -9917,6 +9956,325 @@
    ],
    "relationship_type": "indicates",
    "source_ref": "indicator--86a8f42e-59c8-45e3-82eb-345f685ef86e",
+   "target_ref": "campaign--4aef53bc-fc6a-494f-bed7-af74ebefcc29"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--69165009-0eab-4d97-8bdd-3475b1be6ea7",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "sha256 b88c68f92c5c640492830af706ded355d9cdd231e365bd03b06d5b71ce1430d8",
+   "description": "sample of campaign CW-C-0007 (WebRTC card skimmer loader presented as a chat library, served from shared scripts and public code hosting). Confidence watch: one public source. Last seen 2026-11-29.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-256' = 'b88c68f92c5c640492830af706ded355d9cdd231e365bd03b06d5b71ce1430d8']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "valid_until": "2027-05-28T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Ohey",
+     "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--8a19a47f-66d6-4b61-b354-66b2f614e504",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--69165009-0eab-4d97-8bdd-3475b1be6ea7",
+   "target_ref": "campaign--4aef53bc-fc6a-494f-bed7-af74ebefcc29"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--6abf1dcf-99bc-48d6-8829-4471accb1ed5",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "sha256 3e4159794e6b2af2f53ef8737f7cd270f52be56a3da330afc9437a0f3c3a3e77",
+   "description": "sample of campaign CW-C-0007 (WebRTC card skimmer loader presented as a chat library, served from shared scripts and public code hosting). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-256' = '3e4159794e6b2af2f53ef8737f7cd270f52be56a3da330afc9437a0f3c3a3e77']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Ohey",
+     "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--13f29a41-e026-4e26-9014-843ed49d4253",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--6abf1dcf-99bc-48d6-8829-4471accb1ed5",
+   "target_ref": "campaign--4aef53bc-fc6a-494f-bed7-af74ebefcc29"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--a98b6462-5383-4783-8ff5-3e8262cb33ff",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "sha256 ae759b53e319f5254cf8e0d1bd7290f9211c33c58699328606d6f2327b178f56",
+   "description": "sample of campaign CW-C-0007 (WebRTC card skimmer loader presented as a chat library, served from shared scripts and public code hosting). Confidence watch: one public source. Last seen 2026-12-24.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-256' = 'ae759b53e319f5254cf8e0d1bd7290f9211c33c58699328606d6f2327b178f56']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "valid_until": "2027-06-22T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Ohey",
+     "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--359eab7e-992c-47ac-8721-bdd23a69475e",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--a98b6462-5383-4783-8ff5-3e8262cb33ff",
+   "target_ref": "campaign--4aef53bc-fc6a-494f-bed7-af74ebefcc29"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--33418beb-d1a0-40c5-9af5-ff147fe9517f",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "sha256 08886decaa61e7aafde667930e9f2ef7fa09859d65b2fef40e8bcf278294355f",
+   "description": "sample of campaign CW-C-0007 (WebRTC card skimmer loader presented as a chat library, served from shared scripts and public code hosting). Confidence watch: one public source. Last seen 2026-12-23.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-256' = '08886decaa61e7aafde667930e9f2ef7fa09859d65b2fef40e8bcf278294355f']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "valid_until": "2027-06-21T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Ohey",
+     "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--fe1ac385-c189-4852-8147-1ebd0becb900",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--33418beb-d1a0-40c5-9af5-ff147fe9517f",
+   "target_ref": "campaign--4aef53bc-fc6a-494f-bed7-af74ebefcc29"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--bc13da45-9ce1-490b-a836-a4726b63a926",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "sha256 680bfb216921e55e4447aaf0a3ec44184772dd2119089a7bcff4ca343c066883",
+   "description": "sample of campaign CW-C-0007 (WebRTC card skimmer loader presented as a chat library, served from shared scripts and public code hosting). Confidence watch: one public source. Last seen 2026-12-23.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-256' = '680bfb216921e55e4447aaf0a3ec44184772dd2119089a7bcff4ca343c066883']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "valid_until": "2027-06-21T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Ohey",
+     "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--e686a3ca-1c12-4197-ae9d-83fef50672ea",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--bc13da45-9ce1-490b-a836-a4726b63a926",
+   "target_ref": "campaign--4aef53bc-fc6a-494f-bed7-af74ebefcc29"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--275b80f1-b9cb-4783-83e1-7cacc8981b71",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "sha256 5bd4d5d1db57534b014e63a61d8c39ad862770513bc4cbde00a75775d5cbdbe3",
+   "description": "sample of campaign CW-C-0007 (WebRTC card skimmer loader presented as a chat library, served from shared scripts and public code hosting). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-256' = '5bd4d5d1db57534b014e63a61d8c39ad862770513bc4cbde00a75775d5cbdbe3']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Ohey",
+     "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--b41f154b-5ef1-4862-b886-61cd49f9ac9c",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--275b80f1-b9cb-4783-83e1-7cacc8981b71",
+   "target_ref": "campaign--4aef53bc-fc6a-494f-bed7-af74ebefcc29"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--edb67eb2-0a3d-4f2d-83bf-621a07245c84",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "sha256 ed47082fe6203ab144a75ce7b06b6123457bb7e9aa85918fc78599715f5e89a4",
+   "description": "sample of campaign CW-C-0007 (WebRTC card skimmer loader presented as a chat library, served from shared scripts and public code hosting). Confidence watch: one public source.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-256' = 'ed47082fe6203ab144a75ce7b06b6123457bb7e9aa85918fc78599715f5e89a4']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-25T00:00:00.000Z",
+   "confidence": 50,
+   "labels": [
+    "cairnwatch-watch",
+    "role-sample"
+   ],
+   "external_references": [
+    {
+     "source_name": "Ohey",
+     "url": "https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/",
+     "description": "retrieved 2026-12-25"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--299af5a1-3abe-4dd0-965a-a312e23800fc",
+   "created": "2026-12-25T00:00:00.000Z",
+   "modified": "2026-12-25T00:00:00.000Z",
+   "created_by_ref": "identity--2dd27040-a131-4d34-9e1d-a559de686395",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--edb67eb2-0a3d-4f2d-83bf-621a07245c84",
    "target_ref": "campaign--4aef53bc-fc6a-494f-bed7-af74ebefcc29"
   },
   {
@@ -12072,6 +12430,10 @@
     {
      "source_name": "Ohey",
      "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/"
+    },
+    {
+     "source_name": "Report URI",
+     "url": "https://report-uri.com/threat-intel/payment-element-lookalikes"
     }
    ],
    "extensions": {
@@ -12150,22 +12512,27 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "domain setativve.com",
-   "description": "attacker infra of campaign CW-C-0009 (Rogue tag manager containers that load a fake card box over the real payment form). Confidence watch: one public source.",
+   "description": "attacker infra of campaign CW-C-0009 (Rogue tag manager containers that load a fake card box over the real payment form). Confidence critical: two or more independent publishers or a held sample.",
    "indicator_types": [
     "malicious-activity"
    ],
    "pattern": "[domain-name:value = 'setativve.com']",
    "pattern_type": "stix",
    "valid_from": "2026-12-25T00:00:00.000Z",
-   "confidence": 50,
+   "confidence": 85,
    "labels": [
-    "cairnwatch-watch",
+    "cairnwatch-critical",
     "role-attacker_infra"
    ],
    "external_references": [
     {
      "source_name": "Ohey",
      "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+     "description": "retrieved 2026-12-25"
+    },
+    {
+     "source_name": "Report URI",
+     "url": "https://report-uri.com/threat-intel/payment-element-lookalikes",
      "description": "retrieved 2026-12-25"
     }
    ]
@@ -12195,22 +12562,27 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "domain suaelexy.com",
-   "description": "attacker infra of campaign CW-C-0009 (Rogue tag manager containers that load a fake card box over the real payment form). Confidence watch: one public source.",
+   "description": "attacker infra of campaign CW-C-0009 (Rogue tag manager containers that load a fake card box over the real payment form). Confidence critical: two or more independent publishers or a held sample.",
    "indicator_types": [
     "malicious-activity"
    ],
    "pattern": "[domain-name:value = 'suaelexy.com']",
    "pattern_type": "stix",
    "valid_from": "2026-12-25T00:00:00.000Z",
-   "confidence": 50,
+   "confidence": 85,
    "labels": [
-    "cairnwatch-watch",
+    "cairnwatch-critical",
     "role-attacker_infra"
    ],
    "external_references": [
     {
      "source_name": "Ohey",
      "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+     "description": "retrieved 2026-12-25"
+    },
+    {
+     "source_name": "Report URI",
+     "url": "https://report-uri.com/threat-intel/payment-element-lookalikes",
      "description": "retrieved 2026-12-25"
     }
    ]
@@ -12285,22 +12657,27 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "domain kalnapolis.com",
-   "description": "attacker infra of campaign CW-C-0009 (Rogue tag manager containers that load a fake card box over the real payment form). Confidence watch: one public source.",
+   "description": "attacker infra of campaign CW-C-0009 (Rogue tag manager containers that load a fake card box over the real payment form). Confidence critical: two or more independent publishers or a held sample.",
    "indicator_types": [
     "malicious-activity"
    ],
    "pattern": "[domain-name:value = 'kalnapolis.com']",
    "pattern_type": "stix",
    "valid_from": "2026-12-25T00:00:00.000Z",
-   "confidence": 50,
+   "confidence": 85,
    "labels": [
-    "cairnwatch-watch",
+    "cairnwatch-critical",
     "role-attacker_infra"
    ],
    "external_references": [
     {
      "source_name": "Ohey",
      "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+     "description": "retrieved 2026-12-25"
+    },
+    {
+     "source_name": "Report URI",
+     "url": "https://report-uri.com/threat-intel/payment-element-lookalikes",
      "description": "retrieved 2026-12-25"
     }
    ]
@@ -12330,22 +12707,27 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "domain sallexyhub.com",
-   "description": "attacker infra of campaign CW-C-0009 (Rogue tag manager containers that load a fake card box over the real payment form). Confidence watch: one public source.",
+   "description": "attacker infra of campaign CW-C-0009 (Rogue tag manager containers that load a fake card box over the real payment form). Confidence critical: two or more independent publishers or a held sample.",
    "indicator_types": [
     "malicious-activity"
    ],
    "pattern": "[domain-name:value = 'sallexyhub.com']",
    "pattern_type": "stix",
    "valid_from": "2026-12-25T00:00:00.000Z",
-   "confidence": 50,
+   "confidence": 85,
    "labels": [
-    "cairnwatch-watch",
+    "cairnwatch-critical",
     "role-attacker_infra"
    ],
    "external_references": [
     {
      "source_name": "Ohey",
      "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+     "description": "retrieved 2026-12-25"
+    },
+    {
+     "source_name": "Report URI",
+     "url": "https://report-uri.com/threat-intel/payment-element-lookalikes",
      "description": "retrieved 2026-12-25"
     }
    ]
@@ -12375,22 +12757,27 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "domain niinjapost.com",
-   "description": "attacker infra of campaign CW-C-0009 (Rogue tag manager containers that load a fake card box over the real payment form). Confidence watch: one public source.",
+   "description": "attacker infra of campaign CW-C-0009 (Rogue tag manager containers that load a fake card box over the real payment form). Confidence critical: two or more independent publishers or a held sample.",
    "indicator_types": [
     "malicious-activity"
    ],
    "pattern": "[domain-name:value = 'niinjapost.com']",
    "pattern_type": "stix",
    "valid_from": "2026-12-25T00:00:00.000Z",
-   "confidence": 50,
+   "confidence": 85,
    "labels": [
-    "cairnwatch-watch",
+    "cairnwatch-critical",
     "role-attacker_infra"
    ],
    "external_references": [
     {
      "source_name": "Ohey",
      "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+     "description": "retrieved 2026-12-25"
+    },
+    {
+     "source_name": "Report URI",
+     "url": "https://report-uri.com/threat-intel/payment-element-lookalikes",
      "description": "retrieved 2026-12-25"
     }
    ]
@@ -12420,22 +12807,27 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "domain aniolyzr.com",
-   "description": "attacker infra of campaign CW-C-0009 (Rogue tag manager containers that load a fake card box over the real payment form). Confidence watch: one public source.",
+   "description": "attacker infra of campaign CW-C-0009 (Rogue tag manager containers that load a fake card box over the real payment form). Confidence critical: two or more independent publishers or a held sample.",
    "indicator_types": [
     "malicious-activity"
    ],
    "pattern": "[domain-name:value = 'aniolyzr.com']",
    "pattern_type": "stix",
    "valid_from": "2026-12-25T00:00:00.000Z",
-   "confidence": 50,
+   "confidence": 85,
    "labels": [
-    "cairnwatch-watch",
+    "cairnwatch-critical",
     "role-attacker_infra"
    ],
    "external_references": [
     {
      "source_name": "Ohey",
      "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+     "description": "retrieved 2026-12-25"
+    },
+    {
+     "source_name": "Report URI",
+     "url": "https://report-uri.com/threat-intel/payment-element-lookalikes",
      "description": "retrieved 2026-12-25"
     }
    ]
@@ -12465,22 +12857,27 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "domain foxistog.com",
-   "description": "attacker infra of campaign CW-C-0009 (Rogue tag manager containers that load a fake card box over the real payment form). Confidence watch: one public source.",
+   "description": "attacker infra of campaign CW-C-0009 (Rogue tag manager containers that load a fake card box over the real payment form). Confidence critical: two or more independent publishers or a held sample.",
    "indicator_types": [
     "malicious-activity"
    ],
    "pattern": "[domain-name:value = 'foxistog.com']",
    "pattern_type": "stix",
    "valid_from": "2026-12-25T00:00:00.000Z",
-   "confidence": 50,
+   "confidence": 85,
    "labels": [
-    "cairnwatch-watch",
+    "cairnwatch-critical",
     "role-attacker_infra"
    ],
    "external_references": [
     {
      "source_name": "Ohey",
      "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+     "description": "retrieved 2026-12-25"
+    },
+    {
+     "source_name": "Report URI",
+     "url": "https://report-uri.com/threat-intel/payment-element-lookalikes",
      "description": "retrieved 2026-12-25"
     }
    ]
@@ -12510,22 +12907,27 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "domain synickspot.com",
-   "description": "attacker infra of campaign CW-C-0009 (Rogue tag manager containers that load a fake card box over the real payment form). Confidence watch: one public source.",
+   "description": "attacker infra of campaign CW-C-0009 (Rogue tag manager containers that load a fake card box over the real payment form). Confidence critical: two or more independent publishers or a held sample.",
    "indicator_types": [
     "malicious-activity"
    ],
    "pattern": "[domain-name:value = 'synickspot.com']",
    "pattern_type": "stix",
    "valid_from": "2026-12-25T00:00:00.000Z",
-   "confidence": 50,
+   "confidence": 85,
    "labels": [
-    "cairnwatch-watch",
+    "cairnwatch-critical",
     "role-attacker_infra"
    ],
    "external_references": [
     {
      "source_name": "Ohey",
      "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+     "description": "retrieved 2026-12-25"
+    },
+    {
+     "source_name": "Report URI",
+     "url": "https://report-uri.com/threat-intel/payment-element-lookalikes",
      "description": "retrieved 2026-12-25"
     }
    ]
@@ -12555,22 +12957,27 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "domain fontuse.com",
-   "description": "attacker infra of campaign CW-C-0009 (Rogue tag manager containers that load a fake card box over the real payment form). Confidence watch: one public source.",
+   "description": "attacker infra of campaign CW-C-0009 (Rogue tag manager containers that load a fake card box over the real payment form). Confidence critical: two or more independent publishers or a held sample.",
    "indicator_types": [
     "malicious-activity"
    ],
    "pattern": "[domain-name:value = 'fontuse.com']",
    "pattern_type": "stix",
    "valid_from": "2026-12-25T00:00:00.000Z",
-   "confidence": 50,
+   "confidence": 85,
    "labels": [
-    "cairnwatch-watch",
+    "cairnwatch-critical",
     "role-attacker_infra"
    ],
    "external_references": [
     {
      "source_name": "Ohey",
      "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+     "description": "retrieved 2026-12-25"
+    },
+    {
+     "source_name": "Report URI",
+     "url": "https://report-uri.com/threat-intel/payment-element-lookalikes",
      "description": "retrieved 2026-12-25"
     }
    ]
@@ -13245,6 +13652,10 @@
     {
      "source_name": "Ohey",
      "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/"
+    },
+    {
+     "source_name": "Report URI",
+     "url": "https://report-uri.com/threat-intel/hybridws-websocket-loader"
     }
    ],
    "extensions": {
@@ -13341,22 +13752,27 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "domain clarityws.org",
-   "description": "attacker infra of campaign CW-C-0010 (Inline loader that opens a WebSocket with a web fallback and runs the JavaScript it receives). Confidence watch: one public source.",
+   "description": "attacker infra of campaign CW-C-0010 (Inline loader that opens a WebSocket with a web fallback and runs the JavaScript it receives). Confidence critical: two or more independent publishers or a held sample.",
    "indicator_types": [
     "malicious-activity"
    ],
    "pattern": "[domain-name:value = 'clarityws.org']",
    "pattern_type": "stix",
    "valid_from": "2026-12-25T00:00:00.000Z",
-   "confidence": 50,
+   "confidence": 85,
    "labels": [
-    "cairnwatch-watch",
+    "cairnwatch-critical",
     "role-attacker_infra"
    ],
    "external_references": [
     {
      "source_name": "Ohey",
      "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+     "description": "retrieved 2026-12-25"
+    },
+    {
+     "source_name": "Report URI",
+     "url": "https://report-uri.com/threat-intel/hybridws-websocket-loader",
      "description": "retrieved 2026-12-25"
     }
    ]
@@ -13431,22 +13847,27 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "domain wiciauth.com",
-   "description": "attacker infra of campaign CW-C-0010 (Inline loader that opens a WebSocket with a web fallback and runs the JavaScript it receives). Confidence watch: one public source.",
+   "description": "attacker infra of campaign CW-C-0010 (Inline loader that opens a WebSocket with a web fallback and runs the JavaScript it receives). Confidence critical: two or more independent publishers or a held sample.",
    "indicator_types": [
     "malicious-activity"
    ],
    "pattern": "[domain-name:value = 'wiciauth.com']",
    "pattern_type": "stix",
    "valid_from": "2026-12-25T00:00:00.000Z",
-   "confidence": 50,
+   "confidence": 85,
    "labels": [
-    "cairnwatch-watch",
+    "cairnwatch-critical",
     "role-attacker_infra"
    ],
    "external_references": [
     {
      "source_name": "Ohey",
      "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+     "description": "retrieved 2026-12-25"
+    },
+    {
+     "source_name": "Report URI",
+     "url": "https://report-uri.com/threat-intel/hybridws-websocket-loader",
      "description": "retrieved 2026-12-25"
     }
    ]
@@ -13521,22 +13942,27 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "domain tawoauth.com",
-   "description": "attacker infra of campaign CW-C-0010 (Inline loader that opens a WebSocket with a web fallback and runs the JavaScript it receives). Confidence watch: one public source.",
+   "description": "attacker infra of campaign CW-C-0010 (Inline loader that opens a WebSocket with a web fallback and runs the JavaScript it receives). Confidence critical: two or more independent publishers or a held sample.",
    "indicator_types": [
     "malicious-activity"
    ],
    "pattern": "[domain-name:value = 'tawoauth.com']",
    "pattern_type": "stix",
    "valid_from": "2026-12-25T00:00:00.000Z",
-   "confidence": 50,
+   "confidence": 85,
    "labels": [
-    "cairnwatch-watch",
+    "cairnwatch-critical",
     "role-attacker_infra"
    ],
    "external_references": [
     {
      "source_name": "Ohey",
      "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+     "description": "retrieved 2026-12-25"
+    },
+    {
+     "source_name": "Report URI",
+     "url": "https://report-uri.com/threat-intel/hybridws-websocket-loader",
      "description": "retrieved 2026-12-25"
     }
    ]
@@ -13566,22 +13992,27 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "domain pogchatauth.com",
-   "description": "attacker infra of campaign CW-C-0010 (Inline loader that opens a WebSocket with a web fallback and runs the JavaScript it receives). Confidence watch: one public source.",
+   "description": "attacker infra of campaign CW-C-0010 (Inline loader that opens a WebSocket with a web fallback and runs the JavaScript it receives). Confidence critical: two or more independent publishers or a held sample.",
    "indicator_types": [
     "malicious-activity"
    ],
    "pattern": "[domain-name:value = 'pogchatauth.com']",
    "pattern_type": "stix",
    "valid_from": "2026-12-25T00:00:00.000Z",
-   "confidence": 50,
+   "confidence": 85,
    "labels": [
-    "cairnwatch-watch",
+    "cairnwatch-critical",
     "role-attacker_infra"
    ],
    "external_references": [
     {
      "source_name": "Ohey",
      "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+     "description": "retrieved 2026-12-25"
+    },
+    {
+     "source_name": "Report URI",
+     "url": "https://report-uri.com/threat-intel/hybridws-websocket-loader",
      "description": "retrieved 2026-12-25"
     }
    ]
@@ -13656,22 +14087,27 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "marker __hybridWs",
-   "description": "kit of campaign CW-C-0010 (Inline loader that opens a WebSocket with a web fallback and runs the JavaScript it receives). Confidence watch: one public source.",
+   "description": "kit of campaign CW-C-0010 (Inline loader that opens a WebSocket with a web fallback and runs the JavaScript it receives). Confidence critical: two or more independent publishers or a held sample.",
    "indicator_types": [
     "malicious-activity"
    ],
    "pattern": "[x-cairnwatch-code-marker:value = '__hybridWs']",
    "pattern_type": "stix",
    "valid_from": "2026-12-25T00:00:00.000Z",
-   "confidence": 50,
+   "confidence": 85,
    "labels": [
-    "cairnwatch-watch",
+    "cairnwatch-critical",
     "role-kit"
    ],
    "external_references": [
     {
      "source_name": "Ohey",
      "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+     "description": "retrieved 2026-12-25"
+    },
+    {
+     "source_name": "Report URI",
+     "url": "https://report-uri.com/threat-intel/hybridws-websocket-loader",
      "description": "retrieved 2026-12-25"
     }
    ]
@@ -13746,22 +14182,27 @@
     "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
    ],
    "name": "marker _gtag_ng",
-   "description": "kit of campaign CW-C-0010 (Inline loader that opens a WebSocket with a web fallback and runs the JavaScript it receives). Confidence watch: one public source.",
+   "description": "kit of campaign CW-C-0010 (Inline loader that opens a WebSocket with a web fallback and runs the JavaScript it receives). Confidence critical: two or more independent publishers or a held sample.",
    "indicator_types": [
     "malicious-activity"
    ],
    "pattern": "[x-cairnwatch-code-marker:value = '_gtag_ng']",
    "pattern_type": "stix",
    "valid_from": "2026-12-25T00:00:00.000Z",
-   "confidence": 50,
+   "confidence": 85,
    "labels": [
-    "cairnwatch-watch",
+    "cairnwatch-critical",
     "role-kit"
    ],
    "external_references": [
     {
      "source_name": "Ohey",
      "url": "https://ohey.ca/research/christmas-2026-checkout-skimmers/",
+     "description": "retrieved 2026-12-25"
+    },
+    {
+     "source_name": "Report URI",
+     "url": "https://report-uri.com/threat-intel/hybridws-websocket-loader",
      "description": "retrieved 2026-12-25"
     }
    ]

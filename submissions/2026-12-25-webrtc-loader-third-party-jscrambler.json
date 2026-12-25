@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "submitted": "2026-12-25",
+  "submitter": {
+    "kind": "agent",
+    "handle": "kirocrew-agent"
+  },
+  "campaign": {
+    "name": "WebRTC card skimmer loaded through third-party scripts and shop theme files",
+    "summary": "One group adds a short loader to scripts that vendors host for many shops, and to theme files on small shops. The loader acts only on chosen checkout pages, opens a WebRTC connection to the attacker, receives a card skimmer over it and returns the cards encrypted over the same connection. Request logs and Content Security Policy connect-src rules do not cover that traffic.",
+    "platforms": [
+      "opencart",
+      "prestashop",
+      "any"
+    ],
+    "entry_vector": "Changed third-party scripts and settings files hosted for many shops, or changed theme files on small shops. How access was gained is not established.",
+    "detection_hints": [
+      "A short block added at the end of an otherwise normal JavaScript file that loads another script from an unfamiliar six-letter host.",
+      "A page that opens a WebRTC peer connection with relay-only transport on checkout, in a shop with no video or call features.",
+      "Plain HTTPS requests to paths ending in _cf/ice and _cf/rel on a host you do not recognise.",
+      "A global object named quickfetch, or a message type named encrypted_form_data, in checkout JavaScript.",
+      "On small shops: theme files such as custom.js or theme.js that contain extra obfuscated code and post to a path beginning /pay/gateway/."
+    ],
+    "check_steps": [
+      "Compare every JavaScript file on the checkout path with a clean copy from the theme or vendor release, and look for appended code.",
+      "List every third-party script and settings file the checkout loads, and ask each vendor whether it changed one recently.",
+      "Search proxy, DNS and Content Security Policy logs for the listed domains and their subdomains.",
+      "In Chrome, open chrome://webrtc-internals on the payment page and look for connections the shop does not need."
+    ],
+    "fix_steps": [
+      "Close the way in first: rotate admin, hosting, deployment and cloud-storage credentials, and remove accounts and keys you do not recognise.",
+      "Restore the changed files from a clean source, then purge CDN and browser caches and change the file URL so cached copies are not reused.",
+      "Add Subresource Integrity to static scripts where the vendor allows it, and name script and connection hosts precisely in the Content Security Policy.",
+      "Block WebRTC on payment pages that do not need it, using the Content Security Policy where the browser supports it.",
+      "Tell your payment provider and follow their incident process if cards may have been exposed."
+    ],
+    "existing_id": "CW-C-0006"
+  },
+  "indicators": [
+    {
+      "type": "domain",
+      "value": "northbridgeads.com",
+      "role": "attacker_infra",
+      "source": {
+        "publisher": "Jscrambler",
+        "url": "https://jscrambler.com/blog/card-skimming-off-the-record/",
+        "retrieved": "2026-12-25",
+        "quote": "northbridgeads[.]com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "bigbullmarketing.com",
+      "role": "attacker_infra",
+      "source": {
+        "publisher": "Jscrambler",
+        "url": "https://jscrambler.com/blog/card-skimming-off-the-record/",
+        "retrieved": "2026-12-25",
+        "quote": "bigbullmarketing[.]com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "libgyjka.top",
+      "role": "attacker_infra",
+      "source": {
+        "publisher": "Jscrambler",
+        "url": "https://jscrambler.com/blog/card-skimming-off-the-record/",
+        "retrieved": "2026-12-25",
+        "quote": "libgyjka[.]top"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "liveghotbfg.top",
+      "role": "attacker_infra",
+      "source": {
+        "publisher": "Jscrambler",
+        "url": "https://jscrambler.com/blog/card-skimming-off-the-record/",
+        "retrieved": "2026-12-25",
+        "quote": "liveghotbfg[.]top"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "hgnklghtu.top",
+      "role": "attacker_infra",
+      "source": {
+        "publisher": "Jscrambler",
+        "url": "https://jscrambler.com/blog/card-skimming-off-the-record/",
+        "retrieved": "2026-12-25",
+        "quote": "hgnklghtu[.]top"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "topadi.com",
+      "role": "attacker_infra",
+      "source": {
+        "publisher": "Jscrambler",
+        "url": "https://jscrambler.com/blog/card-skimming-off-the-record/",
+        "retrieved": "2026-12-25",
+        "quote": "topadi[.]com"
+      }
+    },
+    {
+      "type": "sha256",
+      "value": "29dc89246a8c1037735d668a982816f4ca3524a5d24f73faa187ff5d0c610c5a",
+      "role": "sample",
+      "source": {
+        "publisher": "Jscrambler",
+        "url": "https://jscrambler.com/blog/card-skimming-off-the-record/",
+        "retrieved": "2026-12-25",
+        "quote": "29dc89246a8c1037735d668a982816f4ca3524a5d24f73faa187ff5d0c610c5a"
+      }
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "submitted": "2026-12-25",
+  "submitter": {
+    "kind": "agent",
+    "handle": "kirocrew-agent"
+  },
+  "campaign": {
+    "name": "Rogue tag manager containers that load a fake card box over the real payment form",
+    "summary": "Single-tag containers in a public tag manager are planted on shops. A container loads a first stage from one of several attacker domains, which checks a server-side target list. On matching checkout pages the script moves the real card box off screen, shows a look-alike payment frame, and sends the card and billing fields in the background to a collection host. The operator edits containers in place to swap loader domains.",
+    "platforms": [
+      "any"
+    ],
+    "entry_vector": "A rogue container added to the shop's tag manager setup. How the operator gained that access is not established.",
+    "detection_hints": [
+      "A tag manager container ID on a checkout page that your team did not create, or a container whose published version changed without a change request.",
+      "The real card payment box pushed far off screen with a large negative left offset while a look-alike frame sits in its place.",
+      "Captured fields scrambled with a fixed 62-character substitution and sent in the background with a beacon request to a collection host.",
+      "A global variable named MasB on the checkout page."
+    ],
+    "check_steps": [
+      "List every tag manager container loaded on payment pages and compare it with the containers your team owns.",
+      "Open the published version history of each container and look for custom HTML tags that load a script from an unknown domain.",
+      "Look for a payment frame that JavaScript creates, instead of the payment provider's own frame.",
+      "Match the domains and container IDs in this record against page source and Content Security Policy reports."
+    ],
+    "fix_steps": [
+      "Close the way in first: remove unknown users and change credentials for the tag manager account and the shop admin.",
+      "Delete or unpublish rogue containers and remove their tag from page templates.",
+      "Restrict script-src and connect-src on payment pages to hosts you approve.",
+      "Tell your payment provider and follow their incident process if cards may have been exposed."
+    ],
+    "existing_id": "CW-C-0009"
+  },
+  "indicators": [
+    {
+      "type": "domain",
+      "value": "setativve.com",
+      "role": "attacker_infra",
+      "source": {
+        "publisher": "Report URI",
+        "url": "https://report-uri.com/threat-intel/payment-element-lookalikes",
+        "retrieved": "2026-12-25",
+        "quote": "setativve.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "suaelexy.com",
+      "role": "attacker_infra",
+      "source": {
+        "publisher": "Report URI",
+        "url": "https://report-uri.com/threat-intel/payment-element-lookalikes",
+        "retrieved": "2026-12-25",
+        "quote": "suaelexy.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "kalnapolis.com",
+      "role": "attacker_infra",
+      "source": {
+        "publisher": "Report URI",
+        "url": "https://report-uri.com/threat-intel/payment-element-lookalikes",
+        "retrieved": "2026-12-25",
+        "quote": "kalnapolis.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "sallexyhub.com",
+      "role": "attacker_infra",
+      "source": {
+        "publisher": "Report URI",
+        "url": "https://report-uri.com/threat-intel/payment-element-lookalikes",
+        "retrieved": "2026-12-25",
+        "quote": "sallexyhub.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "niinjapost.com",
+      "role": "attacker_infra",
+      "source": {
+        "publisher": "Report URI",
+        "url": "https://report-uri.com/threat-intel/payment-element-lookalikes",
+        "retrieved": "2026-12-25",
+        "quote": "niinjapost.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "aniolyzr.com",
+      "role": "attacker_infra",
+      "source": {
+        "publisher": "Report URI",
+        "url": "https://report-uri.com/threat-intel/payment-element-lookalikes",
+        "retrieved": "2026-12-25",
+        "quote": "aniolyzr.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "foxistog.com",
+      "role": "attacker_infra",
+      "source": {
+        "publisher": "Report URI",
+        "url": "https://report-uri.com/threat-intel/payment-element-lookalikes",
+        "retrieved": "2026-12-25",
+        "quote": "foxistog.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "synickspot.com",
+      "role": "attacker_infra",
+      "source": {
+        "publisher": "Report URI",
+        "url": "https://report-uri.com/threat-intel/payment-element-lookalikes",
+        "retrieved": "2026-12-25",
+        "quote": "synickspot.com"
+      }
+    },
+    {
+      "type": "domain",
+      "value": "fontuse.com",
+      "role": "attacker_infra",
+      "source": {
+        "publisher": "Report URI",
+        "url": "https://report-uri.com/threat-intel/payment-element-lookalikes",
+        "retrieved": "2026-12-25",
+        "quote": "fontuse.com"
+      }
+    }
+  ]
+}

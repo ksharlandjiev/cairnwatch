@@ -125,7 +125,7 @@
    "uuid": "9255d0bb-1900-4bf2-80d6-b5f42be02fe8"
   },
   "analysis": "2",
-  "threat_level_id": "2",
+  "threat_level_id": "1",
   "timestamp": "1798156800",
   "date": "2026-02-01",
   "published": true,
@@ -142,7 +142,7 @@
    "uuid": "9255d0bb-1900-4bf2-80d6-b5f42be02fe8"
   },
   "analysis": "2",
-  "threat_level_id": "2",
+  "threat_level_id": "1",
   "timestamp": "1798156800",
   "date": "2026-04-01",
   "published": true,
