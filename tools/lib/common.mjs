@@ -182,6 +182,14 @@ export function suspendedKeys(removals) {
   return keys;
 }
 
+// Campaign records with every value that a removal request holds back (open, suspended or removed, which includes the
+// values flagged by tools/expire.mjs) taken out. Used by the exports that read campaigns directly, so no export lists a held value.
+export function withoutSuspended(campaigns, removals = []) {
+  const held = suspendedKeys(removals.map((r) => (r?.data ? r : { data: r })));
+  if (!held.size) return campaigns;
+  return campaigns.map((c) => ({ ...c, indicators: (c.indicators || []).filter((i) => !held.has(keyOf(i.type, i.value))) }));
+}
+
 // Indicator lifecycle. last_seen and valid_until are never guessed.
 //   last_seen: the indicator's own last_seen when a contributor set it from a public source, else the status_date of a
 //   removal request settled as "kept" with kept_basis re_verified_attacker_infrastructure (the removal checker's data).

@@ -15,7 +15,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { attackName } from './lib/attack-names.mjs';
 import { buildDetections } from './build-exports-detections.mjs';
-import { CASE_KEPT_TYPES, DEFAULT_ROOT, escapeRegex, isDate, TOOLS_DIR, deriveOutputs, lifecycleIndex, listJson, loadRoot, parseArgs, readJson, readLines } from './lib/common.mjs';
+import { CASE_KEPT_TYPES, DEFAULT_ROOT, escapeRegex, isDate, TOOLS_DIR, deriveOutputs, lifecycleIndex, listJson, loadRoot, withoutSuspended, parseArgs, readJson, readLines } from './lib/common.mjs';
 
 const args = parseArgs(process.argv.slice(2));
 const ROOT = path.resolve(args.root ?? DEFAULT_ROOT);
@@ -95,7 +95,8 @@ const srcRefs = (sources) => sources.map((s) => ({ source_name: s.publisher, ...
 const recordDate = (c) => [...c.references.map((r) => r.retrieved), ...c.indicators.flatMap((i) => i.sources.map((s) => s.retrieved))].filter(Boolean).sort().at(-1) ?? c.last_seen ?? c.first_seen;
 const active = (c) => c.status !== 'retired';
 
-export function buildStix(campaigns, removals = []) {
+export function buildStix(allCampaigns, removals = []) {
+  const campaigns = withoutSuspended(allCampaigns, removals);
   const life = lifecycleIndex(removals);
   const objects = [TLP, {
     type: 'identity', spec_version: '2.1', id: IDENTITY_ID, created: '2026-12-23T00:00:00.000Z', modified: '2026-12-23T00:00:00.000Z',
@@ -204,7 +205,8 @@ const MISP_MARKER_KIND = {
 export const mispTypeOf = (i) => (i.type === 'marker' && MISP_MARKER_KIND[i.kind]) || (i.type === 'host_artifact' && MISP_HOST_KIND[i.kind]) || (i.type === 'tls_fingerprint' && MISP_TLS_KIND[i.kind]) || MISP_TYPE[i.type];
 const ORGC = { name: 'Cairnwatch', uuid: uuid5('org:cairnwatch') };
 
-export function buildMisp(campaigns, removals = []) {
+export function buildMisp(allCampaigns, removals = []) {
+  const campaigns = withoutSuspended(allCampaigns, removals);
   const life = lifecycleIndex(removals);
   const manifest = {};
   const events = {};

@@ -118,6 +118,20 @@ await t('--out writes Markdown only when the list is not empty', () => {
   assert.doesNotMatch(md, /[\u2013\u2014]/);
 });
 
+await t('flagged values appear in no generated file: lists, CSV, STIX, MISP, TAXII, detections, blocklist, site', () => {
+  const root = layout();
+  exp(root, '2027-08-01', '--apply');
+  const run = (script, args) => { const r = node(script, ['--root', root, ...args]); assert.equal(r.status, 0, r.stdout + r.stderr); };
+  run('build-indicators.mjs', []);
+  run('build-exports.mjs', []);
+  run('build-site.mjs', []);
+  const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
+  const leaks = ['indicators', 'exports', '_site'].filter((d) => fs.existsSync(path.join(root, d))).flatMap((d) => walk(path.join(root, d)))
+    .filter((f) => /delivery-fixture\.test|0x1111111111111111111111111111111111111111/i.test(fs.readFileSync(f, 'utf8')));
+  assert.deepEqual(leaks, []);
+  assert.ok(fs.existsSync(path.join(root, 'exports', 'stix-2.1', 'cairnwatch.json')));
+});
+
 await t('the removal checker leaves requests with reason expired alone', async () => {
   const root = layout();
   exp(root, '2027-08-01', '--apply');
