@@ -45,6 +45,8 @@ const VALUE_FORMAT = {
   sha1: /^[0-9a-f]{40}$/,
   key_sha256: /^[0-9a-f]{64}$/,
   prompt_sha256: /^[0-9a-f]{64}$/,
+  cmdline_pattern: /^[\x21-\x7e](?:[\x20-\x7e]{6,126})[\x21-\x7e]$/,
+  user_agent: /^[\x21-\x7e](?:[\x20-\x7e]{6,198})[\x21-\x7e]$/,
   url: /^https?:\/\/[a-z0-9.-]+(?::\d{1,5})?\/[A-Za-z0-9._~%\/+@-]+$/,
   marker: /^[A-Za-z0-9_.:-]{8,64}$/,
   package: /^(?:npm|pypi|openvsx|vscode|rubygems|crates|composer|wordpress-plugin|wordpress-theme|skills-registry|mcp):[a-z0-9@][a-z0-9._~@/+-]{0,100}$/,
@@ -73,6 +75,13 @@ function valueProblem(ind) {
     if (ind.value !== ind.value.trim() || /\s{2,}/.test(ind.value)) return 'no leading, trailing or repeated spaces';
     if (/(^|[\\/])\.\.([\\/]|$)/.test(ind.value)) return 'must not contain ".." path segments';
     if (INSTRUCTION_PATTERNS.some((x) => x.test(ind.value))) return 'looks like an instruction aimed at a tool or agent';
+  }
+  if (ind.type === 'cmdline_pattern' || ind.type === 'user_agent') {
+    // A command line or a user agent is data. It is scanned like prose: no instructions, no markup, no domain, no URL, no IP.
+    if (/\s{2,}/.test(ind.value)) return 'no repeated spaces';
+    if (ind.value.includes('://')) return 'a URL does not belong in the value; record the host as a domain or the path as a url';
+    const bad = scanString(ind.value, { kind: 'text', allowDomain: isAllowlisted, versionSlash: ind.type === 'user_agent' });
+    if (bad.length) return bad[0];
   }
   if (ind.type === 'url') {
     let u;
@@ -107,6 +116,7 @@ const quotedPart = (ind) => (ind.type === 'package' ? ind.value.slice(ind.value.
 const FILE_LIKE_KINDS = new Set(['path', 'host_artifact']);
 const urlTokens = (v) => { try { const u = new URL(v); return [u.hostname, ...u.pathname.split('/')]; } catch { return []; } };
 const ownTokens = (ind) => {
+  if (ind.type === 'cmdline_pattern' || ind.type === 'user_agent') return [ind.value, ...ind.value.split(/[\s/;(),=]+/)].map((x) => x.toLowerCase()).filter(Boolean);
   if (ind.type === 'host_artifact') return [ind.value, ...ind.value.split(/[\\/ ]+/)].map((x) => x.toLowerCase()).filter(Boolean);
   if (ind.type === 'package' || (ind.type === 'marker' && FILE_LIKE_KINDS.has(ind.kind))) return [quotedPart(ind), ...quotedPart(ind).split('/')].map((x) => x.toLowerCase());
   if (ind.type === 'url') return [ind.value, ...urlTokens(ind.value)].map((x) => x.toLowerCase()).filter(Boolean);
@@ -153,6 +163,8 @@ function checkIndicator(file, label, ind, sources) {
     key_sha256: ['key'],
     marker: ['kit', 'persistence'],
     host_artifact: ['kit', 'persistence'],
+    cmdline_pattern: ['kit'],
+    user_agent: ['kit'],
     package: ['attacker_infra', 'kit'],
     prompt_sha256: ['kit'],
     url: ['attacker_infra', 'kit'],

@@ -159,6 +159,16 @@ t('host artifacts map to STIX objects and MISP types by kind', () => {
   const o = buildStix([{ ...campaigns[0], id: 'CW-C-9105', indicators: [{ type: 'host_artifact', kind: 'registry_key', value: 'HKCU\\Software\\X', role: 'persistence', confidence_level: 'watch', sources: pkgSrc }] }]).objects.find((x) => x.type === 'indicator');
   assert.ok(o.labels.includes('host-artifact-kind-registry-key') && o.labels.includes('role-persistence'));
 });
+// ---- cmdline_pattern and user_agent ----
+t('a command line pattern becomes an escaped STIX process pattern, a user agent a request header pattern; MISP and CSV keep the case', () => {
+  assert.equal(stixPattern({ type: 'cmdline_pattern', value: 'cmd /c a.b' }), "[process:command_line MATCHES '.*cmd /c a\\\\.b.*']");
+  assert.equal(stixPattern({ type: 'user_agent', value: 'Fixture/1.0' }), "[network-traffic:extensions.'http-request-ext'.request_header.'User-Agent' = 'Fixture/1.0']");
+  const one = (type, value) => ({ ...campaigns[0], id: 'CW-C-9106', indicators: [{ type, value, role: 'kit', confidence_level: 'watch', sources: pkgSrc }] });
+  assert.equal(Object.values(buildMisp([one('user_agent', 'Fixture/1.0')]).events)[0].Event.Attribute[0].type, 'user-agent');
+  assert.equal(Object.values(buildMisp([one('cmdline_pattern', 'cmd /c fixture')]).events)[0].Event.Attribute[0].type, 'text');
+  const row = { type: 'user_agent', value: 'FixtureBot/1.0 (X)', role: 'kit', campaign: 'C', confidence_level: 'watch', last_seen: null, valid_until: null, sources: [{ publisher: 'P', url: null }] };
+  assert.ok(buildCsv([row])['user-agents.csv'].includes('FixtureBot/1.0 (X),user_agent,kit'));
+});
 t('the site has a packages page, a package indicator page with ecosystem and versions, and no page name clash', () => {
   const c = withPkg({ version_range: '>=1.0.0' });
   c.indicators.push({ ...c.indicators[0], value: 'npm:fixture-loader' }, { ...c.indicators[0], value: 'npm:@fixture-loader' });

@@ -11,7 +11,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { CASE_KEPT_TYPES, DEFAULT_ROOT, TOOLS_DIR, deriveOutputs, lifecycleIndex, listJson, loadRoot, parseArgs, readJson, readLines } from './lib/common.mjs';
+import { CASE_KEPT_TYPES, DEFAULT_ROOT, escapeRegex, TOOLS_DIR, deriveOutputs, lifecycleIndex, listJson, loadRoot, parseArgs, readJson, readLines } from './lib/common.mjs';
 
 const args = parseArgs(process.argv.slice(2));
 const ROOT = path.resolve(args.root ?? DEFAULT_ROOT);
@@ -76,6 +76,9 @@ export function stixPattern(ind) {
     case 'marker': return `[x-cairnwatch-code-marker:value = '${esc(ind.value)}']`;
     // A package is a STIX software object (name) plus one custom property for the ecosystem.
     case 'host_artifact': return hostArtifactPattern(ind);
+    // A command line pattern is a literal piece of a command line: escaped, then matched anywhere in it.
+    case 'cmdline_pattern': return `[process:command_line MATCHES '${esc(`.*${escapeRegex(ind.value)}.*`)}']`;
+    case 'user_agent': return `[network-traffic:extensions.'http-request-ext'.request_header.'User-Agent' = '${esc(ind.value)}']`;
     case 'url': return `[url:value = '${esc(ind.value)}']`;
     case 'prompt_sha256': return `[x-cairnwatch-prompt-sha256:value = '${esc(ind.value.toLowerCase())}']`;
     case 'package': { const [eco, ...name] = ind.value.split(':'); return `[software:name = '${esc(name.join(':'))}' AND software:x_cairnwatch_ecosystem = '${esc(eco)}']`; }
@@ -150,6 +153,8 @@ const MISP_TYPE = {
   eth_address: { type: 'text', category: 'Other', comment: 'Smart-contract or wallet address used by the campaign (Ethereum or BNB chain).' },
   key_sha256: { type: 'text', category: 'Other', comment: 'SHA-256 of the DER encoding of an RSA public key the skimmer uses to encrypt stolen data.' },
   marker: { type: 'pattern-in-file', category: 'Artifacts dropped', comment: 'Text found inside the malicious code.' },
+  cmdline_pattern: { type: 'text', category: 'Artifacts dropped', comment: 'Literal part of a command line the campaign runs.' },
+  user_agent: { type: 'user-agent', category: 'Network activity', comment: 'User agent string the campaign sends.' },
   url: { type: 'url', category: 'Network activity', comment: 'Path level URL on a host the attacker controls.' },
   prompt_sha256: { type: 'text', category: 'Other', comment: 'SHA-256 of a normalised prompt string used by the campaign (NFKC, lower case, white space collapsed). The prompt text is never stored.' },
   package: { type: 'text', category: 'Payload delivery', comment: 'Malicious or abused software package, written ecosystem:name (for example npm:name).' },
@@ -198,7 +203,7 @@ export function buildMisp(campaigns, removals = []) {
 }
 
 // ---------- CSV, one file per indicator type ----------
-export const CSV_FILES = { 'domains.csv': 'domain', 'contracts.csv': 'eth_address', 'hashes.csv': 'sha256', 'md5.csv': 'md5', 'sha1.csv': 'sha1', 'keys.csv': 'key_sha256', 'markers.csv': 'marker', 'packages.csv': 'package', 'prompt-hashes.csv': 'prompt_sha256', 'urls.csv': 'url', 'host-artifacts.csv': 'host_artifact' };
+export const CSV_FILES = { 'domains.csv': 'domain', 'contracts.csv': 'eth_address', 'hashes.csv': 'sha256', 'md5.csv': 'md5', 'sha1.csv': 'sha1', 'keys.csv': 'key_sha256', 'markers.csv': 'marker', 'packages.csv': 'package', 'prompt-hashes.csv': 'prompt_sha256', 'urls.csv': 'url', 'host-artifacts.csv': 'host_artifact', 'cmdline-patterns.csv': 'cmdline_pattern', 'user-agents.csv': 'user_agent' };
 // Columns after the common ones, for the types that carry more. Added at the end so existing readers keep working.
 const CSV_EXTRA = { package: ['version_range'], marker: ['kind'], host_artifact: ['kind'], prompt_sha256: ['description'] };
 const CSV_HEADER = ['value', 'type', 'role', 'campaign', 'confidence_level', 'last_seen', 'valid_until', 'publishers', 'source_urls'];

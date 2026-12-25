@@ -101,14 +101,14 @@ export function makePopular(lines) {
 }
 
 // Rules for any free-text string. kind: 'text' (our own prose) or 'quote' (verbatim excerpt).
-export function scanString(s, { kind = 'text', allowDomain = () => false, own = [] } = {}) {
+export function scanString(s, { kind = 'text', allowDomain = () => false, own = [], versionSlash = false } = {}) {
   const errs = [];
   if (HIDDEN_CHARS.test(s)) errs.push('contains control or invisible characters');
   if (MARKUP.test(s)) errs.push('contains markup or links; plain text only');
   for (const p of INSTRUCTION_PATTERNS) if (p.test(s)) errs.push(`looks like an instruction aimed at a tool or agent (${p.source})`);
   if (EMAIL.test(refang(s))) errs.push('contains an email address (personal data)');
   if (PHONE.test(s)) errs.push('contains a phone-number-like string (personal data)');
-  if (kind === 'text' && ipLiterals(s).length) errs.push('contains an IP address; IP addresses are never recorded');
+  if (kind === 'text' && ipLiterals(s, { versionSlash }).length) errs.push('contains an IP address; IP addresses are never recorded');
   for (const p of VICTIM_MARKER) if (p.test(s)) errs.push(`contains a victim marker (${p.source})`);
   if (SAFE_CLAIM.test(s)) errs.push('claims a site is safe or clean; the database never does that');
   for (const tok of domainTokens(s)) {

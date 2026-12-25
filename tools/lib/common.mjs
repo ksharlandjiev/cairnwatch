@@ -150,6 +150,8 @@ const FILES = {
   'prompt-hashes.txt': (r) => r.type === 'prompt_sha256',
   'urls.txt': (r) => r.type === 'url',
   'host-artifacts.txt': (r) => r.type === 'host_artifact',
+  'cmdline-patterns.txt': (r) => r.type === 'cmdline_pattern',
+  'user-agents.txt': (r) => r.type === 'user_agent',
 };
 // Types whose value is kept exactly as written (the path of a URL, a marker, a command line are case sensitive).
 export const CASE_KEPT_TYPES = new Set(['marker', 'url', 'host_artifact', 'cmdline_pattern', 'user_agent']);

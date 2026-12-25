@@ -301,7 +301,9 @@
             "package",
             "prompt_sha256",
             "url",
-            "host_artifact"
+            "host_artifact",
+            "cmdline_pattern",
+            "user_agent"
           ]
         },
         "value": {
