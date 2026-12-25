@@ -11,6 +11,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { attackName } from './lib/attack-names.mjs';
 import { CASE_KEPT_TYPES, DEFAULT_ROOT, escapeRegex, TOOLS_DIR, deriveOutputs, lifecycleIndex, listJson, loadRoot, parseArgs, readJson, readLines } from './lib/common.mjs';
 
 const args = parseArgs(process.argv.slice(2));
@@ -114,15 +115,17 @@ export function buildStix(campaigns, removals = []) {
     // related campaigns: a STIX related-to relationship, only when the other record is in the same bundle
     for (const other of c.related ?? []) {
       if (!campaigns.some((x) => x.id === other && active(x))) continue;
+      // The link is symmetric: when both records name each other, one relationship is written (from the lower id).
+      if (other < c.id && campaigns.some((x) => x.id === other && active(x) && (x.related ?? []).includes(c.id))) continue;
       objects.push({ type: 'relationship', spec_version: '2.1', id: `relationship--${uuid5(`related:${c.id}:${other}`)}`, created: t, modified: t, created_by_ref: IDENTITY_ID, object_marking_refs: [TLP.id], relationship_type: 'related-to', source_ref: cid, target_ref: `campaign--${uuid5(`campaign:${other}`)}` });
     }
-    for (const a of [...(c.attack ?? []), ...(c.attack_techniques ?? []).filter((id) => !(c.attack ?? []).some((x) => x.id === id)).map((id) => ({ id, name: `MITRE ATT&CK technique ${id}` }))]) {
+    for (const a of [...(c.attack ?? []), ...(c.attack_techniques ?? []).filter((id) => !(c.attack ?? []).some((x) => x.id === id)).map((id) => ({ id, name: attackName(id) }))]) {
       const aid = `attack-pattern--${uuid5(`attack:${a.id}`)}`;
       if (!patterns.has(aid)) {
         patterns.set(aid, true);
         objects.push({
           type: 'attack-pattern', spec_version: '2.1', id: aid, created: '2026-12-23T00:00:00.000Z', modified: '2026-12-23T00:00:00.000Z', created_by_ref: IDENTITY_ID, object_marking_refs: [TLP.id],
-          name: a.name, external_references: [{ source_name: 'mitre-attack', external_id: a.id, url: `https://attack.mitre.org/techniques/${a.id.replace('.', '/')}/` }],
+          name: a.name, description: `MITRE ATT&CK technique ${a.id}. A reference object: the definition is on the ATT&CK page.`, external_references: [{ source_name: 'mitre-attack', external_id: a.id, url: `https://attack.mitre.org/techniques/${a.id.replace('.', '/')}/` }],
         });
       }
       objects.push({ type: 'relationship', spec_version: '2.1', id: `relationship--${uuid5(`uses:${c.id}:${a.id}`)}`, created: t, modified: t, created_by_ref: IDENTITY_ID, object_marking_refs: [TLP.id], relationship_type: 'uses', source_ref: cid, target_ref: aid });
