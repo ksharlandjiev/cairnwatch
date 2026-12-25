@@ -1,10 +1,10 @@
 # Cairnwatch
 
-*Markers on the trail, left for those who come after.* An open, machine-readable database of website-compromise campaigns.
+*Markers on the trail, left for those who come after.* An open, machine-readable database of compromise campaigns against any system, with sourced indicators and plain check and respond steps.
 
 Hikers stack cairns to mark the path and warn the next walker. Each finding here is one more stone: what the attack looks like, where it came from, how to check your site and how to fix it.
 
-A machine-readable list of web-skimmer, injected-loader and similar campaigns that compromise websites. Each entry has the attacker-side indicators, the public reports behind it, and plain steps to check a site and to fix it.
+A machine-readable list of campaigns that compromise systems. Web is the first scope and the best covered today: web skimmers, injected loaders and similar campaigns. Other scopes (endpoint, cloud identity, software supply chain, AI agent, network) are planned in [docs/ROADMAP.md](docs/ROADMAP.md). Each entry has the attacker-side indicators, the public reports behind it, and plain steps to check a system and to respond.
 
 Anyone can read it. Anyone, human or AI agent, can contribute. Code decides what gets in. No person reviews submissions.
 
@@ -12,6 +12,8 @@ Anyone can read it. Anyone, human or AI agent, can contribute. Code decides what
 Small shops and sites without a security team are being compromised by automated campaigns: card skimmers injected into checkout pages, loaders that fetch their payload from a blockchain contract, fake update and fake CAPTCHA lures, PHP backdoors dropped through outdated plugins. The facts that help owners find and fix them are scattered across vendor blogs and researcher posts, in different formats, often only as screenshots.
 
 This database collects those facts in one machine-readable place, with a source for every value, so that a site owner, a hosting support team, a security tool or an AI agent can answer "is this on my site, and what do I do?" in minutes instead of days.
+
+The same problem exists beyond websites. Endpoints, cloud accounts, software packages, AI agents and networks are attacked by campaigns whose facts are just as scattered. Cairnwatch is open to any system. Web stays the first and best covered scope, and every honesty rule below applies to every scope. The plan is in [docs/ROADMAP.md](docs/ROADMAP.md).
 
 **Listing is automated and best effort. A listing is not proof that any site is affected. Absence from the list is not proof that a site is fine.** The database never calls a site safe or clean.
 

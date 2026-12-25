@@ -1,7 +1,8 @@
 cff-version: 1.2.0
-title: "Cairnwatch: open database of website-compromise campaigns"
+title: "Cairnwatch: open database of compromise campaigns against any system"
 message: "If you use this data, please credit it as below (CC BY 4.0)."
 type: dataset
+abstract: "An open, machine-readable database of compromise campaigns against any system, with sourced indicators and plain check and respond steps. Web is the first scope."
 license: CC-BY-4.0
 repository-code: "https://github.com/ksharlandjiev/cairnwatch"
 authors:
