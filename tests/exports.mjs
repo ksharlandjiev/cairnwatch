@@ -36,6 +36,42 @@ t('STIX patterns escape quotes and backslashes', () => {
   assert.equal(stixPattern({ type: 'sha256', value: 'AB' }), "[file:hashes.'SHA-256' = 'ab']");
   assert.equal(stixPattern({ type: 'key_sha256', value: 'AB' }), "[x-cairnwatch-key-sha256:value = 'ab']");
 });
+// ---- package indicators ----
+const pkgSrc = [{ publisher: 'P', url: 'https://p.test/r', retrieved: '2027-01-01', quote: 'the package fixture-loader' }];
+const withPkg = (extra = {}) => ({ ...campaigns[0], id: 'CW-C-9100', indicators: [{ type: 'package', value: 'npm:@fixture/loader', role: 'attacker_infra', confidence_level: 'watch', sources: pkgSrc, ...extra }] });
+t('a package becomes a STIX software pattern with the ecosystem, and the versions go into the description', () => {
+  assert.equal(stixPattern({ type: 'package', value: 'npm:@fixture/loader' }), "[software:name = '@fixture/loader' AND software:x_cairnwatch_ecosystem = 'npm']");
+  const o = buildStix([withPkg({ version_range: '>=1.2.0 <1.4.1' })]).objects.find((x) => x.type === 'indicator');
+  assert.match(o.description, /Affected versions: >=1.2.0 <1.4.1\./);
+  assert.equal(o.name, 'package npm:@fixture/loader');
+});
+t('a package becomes a MISP text attribute that keeps ecosystem, name and versions', () => {
+  const a = Object.values(buildMisp([withPkg({ version_range: '1.0.0' })]).events)[0].Event.Attribute[0];
+  assert.equal(a.type, 'text');
+  assert.equal(a.value, 'npm:@fixture/loader');
+  assert.match(a.comment, /Affected versions: 1\.0\.0\./);
+});
+t('packages.csv has the version_range column and other CSV files keep their columns', () => {
+  const row = { type: 'package', value: 'npm:@fixture/loader', role: 'attacker_infra', campaign: 'CW-C-9100', confidence_level: 'watch', last_seen: null, valid_until: null, version_range: '>=1.0.0 <2.0.0', sources: [{ publisher: 'P', url: null }] };
+  const csv = buildCsv([row]);
+  const lines = csv['packages.csv'].split('\r\n');
+  assert.equal(lines[0], 'value,type,role,campaign,confidence_level,last_seen,valid_until,publishers,source_urls,version_range');
+  assert.equal(lines[1], 'npm:@fixture/loader,package,attacker_infra,CW-C-9100,watch,,,P,,>=1.0.0 <2.0.0');
+  assert.equal(csv['domains.csv'].split('\r\n')[0], 'value,type,role,campaign,confidence_level,last_seen,valid_until,publishers,source_urls');
+});
+t('the site has a packages page, a package indicator page with ecosystem and versions, and no page name clash', () => {
+  const c = withPkg({ version_range: '>=1.0.0' });
+  c.indicators.push({ ...c.indicators[0], value: 'npm:fixture-loader' }, { ...c.indicators[0], value: 'npm:@fixture-loader' });
+  const site = buildSite([c]);
+  assert.ok(site['packages.html'].includes('@fixture/loader') && site['packages.html'].includes('&gt;=1.0.0'));
+  const pages = Object.keys(site).filter((f) => f.startsWith('i/'));
+  assert.equal(pages.length, 3);
+  assert.equal(new Set(pages).size, 3);
+  const html = Object.values(site).join('\n');
+  assert.ok(html.includes('<b>Ecosystem:</b> npm'));
+  assert.ok(html.includes('Do not install or run this package'));
+  assert.ok(!buildSite([campaigns[0]])['packages.html'], 'no packages page when there is no package');
+});
 t('the MISP feed has one event per campaign with indicators, TLP:CLEAR, critical values marked for IDS', () => {
   const m = buildMisp(campaigns);
   const withInd = campaigns.filter((c) => c.status !== 'retired' && c.indicators.length);
@@ -116,7 +152,7 @@ t('CSV: one file per type, header first, CRLF, every row present, committed file
   for (const [name, text] of Object.entries(csv)) {
     const lines = text.split('\r\n');
     assert.equal(lines.at(-1), '');
-    assert.equal(lines[0], 'value,type,role,campaign,confidence_level,last_seen,valid_until,publishers,source_urls');
+    assert.ok(lines[0].startsWith('value,type,role,campaign,confidence_level,last_seen,valid_until,publishers,source_urls'));
     total += lines.length - 2;
     for (const l of lines.slice(1, -1)) assert.ok(l.split(',')[1] === CSV_FILES[name], `${name}: ${l}`);
     assert.equal(fs.readFileSync(path.join(ROOT, 'exports', 'csv', name), 'utf8'), text, `run: node tools/build-exports.mjs (${name})`);

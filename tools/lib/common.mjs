@@ -45,9 +45,12 @@ export function refang(s) {
 
 export const hasDefang = (s) => refang(s) !== String(s);
 
+// Types whose values are compared in lower case.
+const LOWER_TYPES = new Set(['domain', 'eth_address', 'sha256', 'key_sha256', 'package']);
+
 export function keyOf(type, value) {
   const v = String(value);
-  if (type === 'domain' || type === 'eth_address' || type === 'sha256' || type === 'key_sha256') return `${type}:${v.toLowerCase()}`;
+  if (LOWER_TYPES.has(type)) return `${type}:${v.toLowerCase()}`;
   return `${type}:${v}`;
 }
 
@@ -129,6 +132,7 @@ const FILES = {
   'hashes.txt': (r) => r.type === 'sha256',
   'keys.txt': (r) => r.type === 'key_sha256',
   'markers.txt': (r) => r.type === 'marker',
+  'packages.txt': (r) => r.type === 'package',
 };
 const FLAT_VALUE = (r) => (r.type === 'marker' ? r.value : r.value.toLowerCase());
 
@@ -148,6 +152,7 @@ export function deriveOutputs(campaigns, removals, heldSamples = new Set()) {
         confidence_level: deriveLevel(ind, heldSamples),
         campaign: c.id,
         ...life(ind),
+        ...(ind.version_range ? { version_range: ind.version_range } : {}),
         sources: (ind.sources || []).map((s) => ({ publisher: s.publisher, url: s.url ?? null })),
       });
     }

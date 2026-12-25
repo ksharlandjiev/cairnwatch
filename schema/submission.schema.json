@@ -42,9 +42,10 @@
         "additionalProperties": false,
         "required": ["type", "value", "role", "source"],
         "properties": {
-          "type": {"enum": ["domain", "eth_address", "sha256", "key_sha256", "marker"]},
+          "type": {"enum": ["domain", "eth_address", "sha256", "key_sha256", "marker", "package"]},
           "value": {"type": "string", "minLength": 3, "maxLength": 128},
           "role": {"enum": ["attacker_infra", "contract", "wallet", "kit", "sample", "key"]},
+          "version_range": {"type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[A-Za-z0-9<>=!~^*.,| _-]+$"},
           "source": {
             "type": "object",
             "additionalProperties": false,

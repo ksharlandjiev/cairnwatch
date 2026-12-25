@@ -43,7 +43,25 @@ const VALUE_FORMAT = {
   sha256: /^[0-9a-f]{64}$/,
   key_sha256: /^[0-9a-f]{64}$/,
   marker: /^[A-Za-z0-9_.:-]{8,64}$/,
+  package: /^(?:npm|pypi|openvsx|vscode|rubygems|crates|composer|wordpress-plugin|wordpress-theme|skills-registry|mcp):[a-z0-9@][a-z0-9._~@/+-]{0,100}$/,
 };
+const PACKAGE_HINT = 'ecosystem:name in lowercase, ecosystem one of npm, pypi, openvsx, vscode, rubygems, crates, composer, wordpress-plugin, wordpress-theme, skills-registry, mcp';
+
+// Extra shape rules that a single regular expression cannot state.
+function valueProblem(ind) {
+  if (ind.type === 'package') {
+    const name = ind.value.slice(ind.value.indexOf(':') + 1);
+    if (/^\d+\.\d+\.\d+\.\d+$/.test(name)) return 'a package name must not be an IP address';
+    if (name.includes('//') || name.split('/').length > 2) return 'a package name has at most one "/" (npm scope) and is never a URL';
+    if (name.includes('..')) return 'a package name must not contain ".."';
+    if (name.startsWith('@') && !name.includes('/')) return 'a scoped package name needs "/" after the scope';
+  }
+  return null;
+}
+// Text of the value that a source quote must contain. A package value is ecosystem:name; the quote names the package.
+const quotedPart = (ind) => (ind.type === 'package' ? ind.value.slice(ind.value.indexOf(':') + 1) : ind.value);
+// Dotted names (socket.io, foo.bar) are not domains. Tokens of the value itself are exempt from the domain rule in quotes.
+const ownTokens = (ind) => (ind.type === 'package' ? [quotedPart(ind), ...quotedPart(ind).split('/')].map((x) => x.toLowerCase()) : ind.type === 'domain' ? [ind.value.toLowerCase()] : []);
 
 function escapeForSearch(v) { return v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
 function quoteContains(quote, value) {
@@ -64,15 +82,18 @@ function checkIndicator(file, label, ind, sources) {
   const fmt = VALUE_FORMAT[ind.type];
   if (fmt && !fmt.test(ind.value)) {
     if (hasDefang(ind.value)) f(`value "${ind.value}" is defanged; store the normal form (defanging belongs only in quotes)`);
-    else f(`value "${ind.value}" is not a valid ${ind.type} (domains are lowercase, sha256 and key_sha256 are lowercase hex, addresses are 0x plus 40 hex)`);
+    else f(`value "${ind.value}" is not a valid ${ind.type} (domains are lowercase, sha256 and key_sha256 are lowercase hex, addresses are 0x plus 40 hex, packages are ${PACKAGE_HINT})`);
     return;
   }
+  const problem = valueProblem(ind);
+  if (problem) { f(`value "${ind.value}": ${problem}`); return; }
   const roleOk = {
     domain: ['attacker_infra'],
     eth_address: ['contract', 'wallet'],
     sha256: ['sample'],
     key_sha256: ['key'],
     marker: ['kit'],
+    package: ['attacker_infra', 'kit'],
   }[ind.type];
   if (roleOk && !roleOk.includes(ind.role)) f(`role "${ind.role}" does not fit type ${ind.type} (allowed: ${roleOk.join(', ')})`);
 
@@ -82,11 +103,12 @@ function checkIndicator(file, label, ind, sources) {
     if (hit) f(`domain ${ind.value} is in the popularity list (${hit}); popular domains are never indicators`);
     if (/^\d+\.\d+\.\d+\.\d+$/.test(ind.value)) f('IP addresses are not accepted');
   }
+  if (ind.version_range !== undefined && ind.type !== 'package') f('version_range is only for type package');
   sources.forEach((s, i) => {
     const sl = `${label} source[${i}]`;
     if (s.url === null || s.url === undefined) warn(file, `${sl}: url is null; the source needs a URL before it can be checked`);
-    if (!quoteContains(s.quote, ind.value)) err(file, `${sl}: the indicator value is not present in its quote (${ind.value})`);
-    for (const e of scanString(s.quote, { kind: 'quote', allowDomain: isAllowlisted, own: ind.type === 'domain' ? [ind.value.toLowerCase()] : [] })) err(file, `${sl} quote: ${e}`);
+    if (!quoteContains(s.quote, quotedPart(ind))) err(file, `${sl}: the indicator value is not present in its quote (${ind.value})`);
+    for (const e of scanString(s.quote, { kind: 'quote', allowDomain: isAllowlisted, own: ownTokens(ind) })) err(file, `${sl} quote: ${e}`);
     for (const e of scanString(s.publisher, { kind: 'text', allowDomain: () => false })) err(file, `${sl} publisher: ${e}`);
     if (s.url) {
       try {

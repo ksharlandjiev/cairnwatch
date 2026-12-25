@@ -266,7 +266,8 @@
             "eth_address",
             "sha256",
             "key_sha256",
-            "marker"
+            "marker",
+            "package"
           ]
         },
         "value": {
@@ -297,6 +298,13 @@
           "items": {
             "$ref": "#/$defs/source"
           }
+        },
+        "version_range": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9<>=!~^*.,| _-]+$",
+          "description": "Optional, type package only. The affected versions as the public source states them, for example >=1.2.0 <1.4.1. Absent means all versions or not stated."
         },
         "last_seen": {
           "$ref": "#/$defs/date",
