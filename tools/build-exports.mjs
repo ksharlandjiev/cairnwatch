@@ -9,7 +9,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { DEFAULT_ROOT, listJson, parseArgs, readJson } from './lib/common.mjs';
+import { DEFAULT_ROOT, listJson, lifecycleIndex, parseArgs, readJson } from './lib/common.mjs';
 
 const args = parseArgs(process.argv.slice(2));
 const ROOT = path.resolve(args.root ?? DEFAULT_ROOT);
@@ -60,7 +60,8 @@ const srcRefs = (sources) => sources.map((s) => ({ source_name: s.publisher, ...
 const recordDate = (c) => [...c.references.map((r) => r.retrieved), ...c.indicators.flatMap((i) => i.sources.map((s) => s.retrieved))].filter(Boolean).sort().at(-1) ?? c.last_seen ?? c.first_seen;
 const active = (c) => c.status !== 'retired';
 
-export function buildStix(campaigns) {
+export function buildStix(campaigns, removals = []) {
+  const life = lifecycleIndex(removals);
   const objects = [TLP, {
     type: 'identity', spec_version: '2.1', id: IDENTITY_ID, created: '2026-12-23T00:00:00.000Z', modified: '2026-12-23T00:00:00.000Z',
     name: 'Cairnwatch', identity_class: 'organization', description: 'Open database of website-compromise campaigns.', contact_information: PROJECT_URL,
@@ -92,11 +93,14 @@ export function buildStix(campaigns) {
     for (const ind of c.indicators) {
       const first = ind.sources.map((s) => s.retrieved).sort()[0] ?? recordDate(c);
       const iid = `indicator--${uuid5(`indicator:${c.id}:${ind.type}:${ind.value}`)}`;
+      const { last_seen, valid_until } = life(ind);
+      // STIX needs valid_until to be later than valid_from; a date that is not later is left out rather than changed.
+      const until = valid_until && ts(valid_until) > ts(first) ? { valid_until: ts(valid_until) } : {};
       objects.push({
         type: 'indicator', spec_version: '2.1', id: iid, created: ts(first), modified: ts(first), created_by_ref: IDENTITY_ID, object_marking_refs: [TLP.id],
         name: `${ind.type} ${ind.value}`,
-        description: `${ind.role.replace(/_/g, ' ')} of campaign ${c.id} (${c.name}). Confidence ${ind.confidence_level}: ${ind.confidence_level === 'critical' ? 'two or more independent publishers or a held sample' : 'one public source'}.`,
-        indicator_types: ['malicious-activity'], pattern: stixPattern(ind), pattern_type: 'stix', valid_from: ts(first),
+        description: `${ind.role.replace(/_/g, ' ')} of campaign ${c.id} (${c.name}). Confidence ${ind.confidence_level}: ${ind.confidence_level === 'critical' ? 'two or more independent publishers or a held sample' : 'one public source'}.${last_seen ? ` Last seen ${last_seen}.` : ''}`,
+        indicator_types: ['malicious-activity'], pattern: stixPattern(ind), pattern_type: 'stix', valid_from: ts(first), ...until,
         confidence: ind.confidence_level === 'critical' ? 85 : 50, labels: [`cairnwatch-${ind.confidence_level}`, `role-${ind.role}`],
         external_references: srcRefs(ind.sources),
       });
@@ -115,7 +119,8 @@ const MISP_TYPE = {
 };
 const ORGC = { name: 'Cairnwatch', uuid: uuid5('org:cairnwatch') };
 
-export function buildMisp(campaigns) {
+export function buildMisp(campaigns, removals = []) {
+  const life = lifecycleIndex(removals);
   const manifest = {};
   const events = {};
   // MISP events carry attributes; a campaign with no indicators (behaviour hints only) has nothing to put there.
@@ -131,7 +136,7 @@ export function buildMisp(campaigns) {
         uuid, ...head,
         Attribute: c.indicators.map((i) => ({
           uuid: uuid5(`misp-attr:${c.id}:${i.type}:${i.value}`), ...MISP_TYPE[i.type], value: i.value, to_ids: i.confidence_level === 'critical',
-          timestamp: epoch, comment: [MISP_TYPE[i.type].comment, `${i.confidence_level}; sources: ${i.sources.map((s) => s.publisher).join(', ')}`].filter(Boolean).join(' '),
+          ...(life(i).last_seen ? { last_seen: ts(life(i).last_seen) } : {}), timestamp: epoch, comment: [MISP_TYPE[i.type].comment, `${i.confidence_level}; sources: ${i.sources.map((s) => s.publisher).join(', ')}`].filter(Boolean).join(' '),
         })),
       },
     };
@@ -146,9 +151,10 @@ function write(file, data) {
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const campaigns = listJson(path.join(ROOT, 'campaigns')).map(readJson);
-  const stix = buildStix(campaigns);
+  const removals = listJson(path.join(ROOT, 'removals')).map(readJson);
+  const stix = buildStix(campaigns, removals);
   write(path.join(OUT, 'stix-2.1', 'cairnwatch.json'), stix);
-  const misp = buildMisp(campaigns);
+  const misp = buildMisp(campaigns, removals);
   fs.rmSync(path.join(OUT, 'misp'), { recursive: true, force: true });
   write(path.join(OUT, 'misp', 'manifest.json'), misp.manifest);
   for (const [u, e] of Object.entries(misp.events)) write(path.join(OUT, 'misp', `${u}.json`), e);

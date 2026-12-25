@@ -27,6 +27,8 @@ A submission is a JSON file in `submissions/` that matches `schema/submission.sc
 |---|---|
 | `type`, `value` | Normal form. Domains lowercase, no `[.]`, no `hxxp`. Addresses `0x` plus 40 hex. Hashes and key hashes lowercase hex, 64 characters. |
 | `role` | One of the roles in the table above. |
+| `last_seen` | Optional. Date (YYYY-MM-DD) a public source shows the value still in use. Never guess it. |
+| `valid_until` | Optional. Stale date after which the value needs review. Not before `last_seen`. |
 | `source.url` | `https` link to the public report. |
 | `source.publisher` | Name of the publisher (used for credit and for counting independent sources). |
 | `source.retrieved` | Date you read it, `YYYY-MM-DD`. |

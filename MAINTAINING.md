@@ -30,7 +30,7 @@ Options: `--root <dir>`, `--today YYYY-MM-DD`, `--popular <file>`, `--allowlist 
 What it decides, per request:
 - Domain on `tools/allowlist.txt` (or in the `--popular` list): `removed`, no lookup.
 - Proof found (DNS TXT `cw-removal=<token>` on the domain, or the token on a line of `https://<domain>/.well-known/cw-removal.txt`): `removed`. The value is deleted from `campaigns/`, and a campaign left without a critical indicator goes from `confirmed` to `watch`.
-- At least 7 days old, no proof, two or more independent publishers, and every lookup answered clearly: `kept` with `kept_basis` `two_independent_publishers_and_no_ownership_proof`. The checker never re-verifies a domain itself, so it never sets `re_verified_attacker_infrastructure`. Set that one by hand.
+- At least 7 days old, no proof, two or more independent publishers, and every lookup answered clearly: `kept` with `kept_basis` `two_independent_publishers_and_no_ownership_proof`. The checker never re-verifies a domain itself, so it never sets `re_verified_attacker_infrastructure`. Set that one by hand: its `status_date` then becomes the indicator's `last_seen` in the generated files, and `valid_until` follows 180 days later.
 - At least 14 days old and nothing else applied: `removed` (silence).
 - Otherwise it leaves the request as it is.
 

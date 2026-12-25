@@ -9,6 +9,8 @@ import { buildSite } from '../tools/build-site.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const campaigns = fs.readdirSync(path.join(ROOT, 'campaigns')).filter((f) => f.endsWith('.json')).sort().map((f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'campaigns', f), 'utf8')));
+const removalsDir = path.join(ROOT, 'removals');
+const removals = fs.readdirSync(removalsDir).filter((f) => f.endsWith('.json')).sort().map((f) => JSON.parse(fs.readFileSync(path.join(removalsDir, f), 'utf8')));
 let n = 0;
 const t = (name, fn) => { fn(); n++; console.log(`ok - ${name}`); };
 
@@ -53,7 +55,7 @@ t('a key hash becomes a MISP text attribute', () => {
 });
 t('the committed exports are up to date', () => {
   const committed = fs.readFileSync(path.join(ROOT, 'exports', 'stix-2.1', 'cairnwatch.json'), 'utf8');
-  assert.equal(committed, JSON.stringify(buildStix(campaigns), null, 1) + '\n', 'run: node tools/build-exports.mjs');
+  assert.equal(committed, JSON.stringify(buildStix(campaigns, removals), null, 1) + '\n', 'run: node tools/build-exports.mjs');
 });
 t('the website escapes every value and has a page per campaign and per indicator', () => {
   const evil = { ...campaigns[0], id: 'CW-C-9999', summary: '<script>alert(1)</script>', indicators: [{ ...campaigns[0].indicators[0], value: 'x"><img src=x>.top' }] };
@@ -67,5 +69,40 @@ t('the website escapes every value and has a page per campaign and per indicator
   assert.equal(Object.keys(site).filter((f) => f.startsWith('campaigns/')).length, live.length);
   assert.ok(Object.keys(site).filter((f) => f.startsWith('i/')).length >= 1);
   assert.ok(!Object.values(site).some((h) => /<script/i.test(h)), 'no scripts on the site');
+});
+// ---- lifecycle: last_seen and valid_until ----
+const sample = (extra) => ({ ...campaigns[0], indicators: [{ ...campaigns[0].indicators[0], ...extra }] });
+const stixInd = (c, rem = []) => buildStix([c], rem).objects.find((o) => o.type === 'indicator');
+t('no date is invented: an indicator with no last_seen has no valid_until in STIX', () => {
+  const o = stixInd(sample({ last_seen: undefined, valid_until: undefined }));
+  assert.equal(o.valid_until, undefined);
+  assert.ok(o.valid_from && o.confidence);
+});
+t('an explicit last_seen gives valid_until 180 days later, and valid_from and confidence stay', () => {
+  const o = stixInd(sample({ last_seen: '2027-01-10', valid_until: undefined }));
+  assert.equal(o.valid_until, '2027-07-09T00:00:00.000Z');
+  assert.ok(o.valid_from < o.valid_until);
+  assert.ok([50, 85].includes(o.confidence));
+  assert.match(o.description, /Last seen 2027-01-10/);
+});
+t('an explicit valid_until wins over the 180 day rule', () => {
+  assert.equal(stixInd(sample({ last_seen: '2027-01-10', valid_until: '2027-03-01' })).valid_until, '2027-03-01T00:00:00.000Z');
+});
+t('removal checker data: a kept request re-verified on a date sets last_seen', () => {
+  const ind = campaigns[0].indicators[0];
+  const rm = { schema_version: 1, id: 'RM-0001', type: ind.type, value: ind.value, reason: 'not_malicious', requested: '2027-01-01', status: 'kept', status_date: '2027-02-01', kept_basis: 're_verified_attacker_infrastructure' };
+  assert.equal(stixInd(sample({ last_seen: undefined }), [rm]).valid_until, '2027-07-31T00:00:00.000Z');
+  const other = { ...rm, kept_basis: 'two_independent_publishers_and_no_ownership_proof' };
+  assert.equal(stixInd(sample({ last_seen: undefined }), [other]).valid_until, undefined, 'only a re-verification counts as seen');
+});
+t('MISP attributes carry last_seen only when known', () => {
+  const a = Object.values(buildMisp([sample({ last_seen: '2027-01-10' })]).events)[0].Event.Attribute[0];
+  assert.equal(a.last_seen, '2027-01-10T00:00:00.000Z');
+  assert.equal(Object.values(buildMisp([sample({ last_seen: undefined })]).events)[0].Event.Attribute[0].last_seen, undefined);
+});
+t('the site shows last seen and review by dates, and says so when they are not recorded', () => {
+  const withDate = Object.values(buildSite([sample({ last_seen: '2027-01-10' })])).join('\n');
+  assert.ok(withDate.includes('2027-01-10') && withDate.includes('2027-07-09'));
+  assert.ok(Object.values(buildSite([sample({ last_seen: undefined })])).join('\n').includes('not recorded'));
 });
 console.log(`all ${n} export and site tests passed`);

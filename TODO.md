@@ -28,7 +28,7 @@
 ## Reddit feedback (2026-12-25)
 - [ ] Per-campaign field "survives a file restore" (yes or no, with the reason), shown on the campaign page and in the guide. Needs a schema change in `schema/campaign.schema.json` and the validator.
 - [ ] Indicator type or role for the way in on the site (modified template file, rogue plugin, injected script hash, database setting that holds code). Today only `marker` covers part of this. Public source required for each value.
-- [ ] STIX: set `valid_until` or a stale review date, and expose last seen per indicator (today `valid_from` and `confidence` are set). Depends on the removal checker data.
+- [x] (2026-12-25) STIX: set `valid_until` or a stale review date, and expose last seen per indicator (today `valid_from` and `confidence` are set). Depends on the removal checker data.
 - [ ] Export plain CSV per indicator type (domain, contract, hash, key, marker), and study a static TAXII 2.1 layout for Sentinel TI and OpenCTI.
 - [ ] YARA and short JS or DOM snippet patterns for injected loaders (extends the existing YARA item under "Next"; owner yes for any outside contact).
 - [ ] Document in README and CONTRIBUTING that public RPC endpoints are never listed and that contract and wallet addresses are a separate indicator type (`eth_address`), so a shared node is not blocked by mistake.

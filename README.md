@@ -42,8 +42,8 @@ This database collects those facts in one machine-readable place, with a source 
 | `tests/` | Tests that prove the validator rejects bad input. |
 
 ## How to read it
-- Look up a value: search `indicators/domains.txt` (or `contracts.txt`, `hashes.txt`, `keys.txt`, `markers.txt`). Each line is `value`, `campaign`, `confidence_level`, separated by tabs.
-- Use it from code: read `indicators/indicators.json`. Each row has `type`, `value`, `role`, `confidence_level`, `campaign` and the sources. Then open `campaigns/<id>.json` for steps and context.
+- Look up a value: search `indicators/domains.txt` (or `contracts.txt`, `hashes.txt`, `keys.txt`, `markers.txt`). Each line is `value`, `campaign`, `confidence_level`, `last_seen`, `valid_until`, separated by tabs. The last two are empty when no date is known.
+- Use it from code: read `indicators/indicators.json`. Each row has `type`, `value`, `role`, `confidence_level`, `campaign`, `last_seen`, `valid_until` (both `null` when not known) and the sources. Then open `campaigns/<id>.json` for steps and context.
 - Turn it into detection rules: `node tools/to-ruleset.mjs > rules.json`. The output has `ruleset_version` and `rules[]` with `id`, `title`, `severity`, `applies_to`, `match`, `patterns`, `campaign`, `confidence`, `reports`. Patterns are regular expressions, escaped for JavaScript and Python.
 
 ## Confidence
@@ -98,6 +98,8 @@ node tools/build-site.mjs               # build the website into _site/
 
 Standard vocabularies used inside the records: MITRE ATT&CK technique ids (`attack`), TLP 2.0 (`tlp`, always CLEAR), ISO 8601 dates.
 Known gaps: STIX has no object type for smart-contract addresses or code markers, so they use the custom types `x-cairnwatch-eth-address` and `x-cairnwatch-code-marker`; MISP gets them as `text` and `pattern-in-file` attributes. RSA key hashes use `x-cairnwatch-key-sha256` in STIX and a `text` attribute in MISP. In the rule pack a key hash is a plain pattern, for scanners that compute key hashes. Our extra campaign fields travel in a STIX property extension.
+
+`last_seen` and `valid_until` are optional per indicator and are never guessed. `last_seen` comes from a contributor's public source or from a removal request settled as `kept` with `re_verified_attacker_infrastructure` (the status date). `valid_until` is the stale date: the value set in the record, or `last_seen` plus 180 days when only `last_seen` is known. STIX sets `valid_until` (next to `valid_from` and `confidence`), MISP sets the attribute `last_seen`, and the website shows both. An empty date means not known, not "never expires".
 
 Every file in `indicators/` and `exports/` is generated (`node tools/build-indicators.mjs`, `node tools/build-exports.mjs`). CI fails when they are out of date.
 

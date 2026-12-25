@@ -84,7 +84,7 @@ const cases = [
     record: edit((r) => { r.indicators[0].role = 'victim'; }),
     expectExit: 1, expectText: 'must be one of attacker_infra' }],
   ['rejects a hand-edited indicators file', {
-    handEdit: (root) => fs.appendFileSync(path.join(root, 'indicators', 'domains.txt'), 'sneaked-in.test\tCW-C-9001\tcritical\n'),
+    handEdit: (root) => fs.appendFileSync(path.join(root, 'indicators', 'domains.txt'), 'sneaked-in.test\tCW-C-9001\tcritical\t\t\n'),
     expectExit: 1, expectText: 'does not match campaigns/' }],
   ['accepts a held sample hash as critical with one publisher', {
     record: edit((r) => {
@@ -110,6 +110,18 @@ const cases = [
   ['rejects a key hash that is not in its quote', {
     record: edit((r) => { const k = keyInd('c'.repeat(64)); k.sources[0].quote = 'RSA key, DER SHA-256 ' + 'd'.repeat(64); r.indicators.push(k); }),
     expectExit: 1, expectText: 'not present in its quote' }],
+  ['accepts last_seen and valid_until on an indicator', {
+    record: edit((r) => { r.indicators[0].last_seen = '2027-01-10'; r.indicators[0].valid_until = '2027-06-01'; }),
+    expectExit: 0, expectText: 'VALID' }],
+  ['rejects a last_seen that is not a real date', {
+    record: edit((r) => { r.indicators[0].last_seen = '2027-02-30'; }),
+    expectExit: 1, expectText: 'not a real date' }],
+  ['rejects a valid_until before last_seen', {
+    record: edit((r) => { r.indicators[0].last_seen = '2027-03-01'; r.indicators[0].valid_until = '2027-02-01'; }),
+    expectExit: 1, expectText: 'valid_until is before last_seen' }],
+  ['rejects a malformed valid_until', {
+    record: edit((r) => { r.indicators[0].valid_until = 'next year'; }),
+    expectExit: 1, expectText: 'does not match pattern' }],
   ['rejects a sample hash with role key', {
     record: edit((r) => { r.indicators.push({ ...keyInd('c'.repeat(64)), type: 'sha256' }); }),
     expectExit: 1, expectText: 'does not fit type sha256' }],
@@ -136,6 +148,23 @@ for (const [name, opts] of cases) {
   fs.rmSync(root, { recursive: true, force: true });
 }
 
+// last_seen and valid_until reach the .txt lists and indicators.json; unknown stays empty (never invented).
+{
+  const rec = base();
+  rec.indicators[0].last_seen = '2027-01-10';
+  const { root } = layout(rec);
+  node('build-indicators.mjs', ['--root', root]);
+  const dom = fs.readFileSync(path.join(root, 'indicators', 'domains.txt'), 'utf8');
+  const con = fs.readFileSync(path.join(root, 'indicators', 'contracts.txt'), 'utf8');
+  const json = JSON.parse(fs.readFileSync(path.join(root, 'indicators', 'indicators.json'), 'utf8'));
+  const d = json.indicators.find((x) => x.type === 'domain');
+  const c = json.indicators.find((x) => x.type === 'eth_address');
+  const ok = dom.includes('\t2027-01-10\t2027-07-09') && /0x1111\w*\tCW-C-9001\twatch\t\t\n/.test(con) && d.last_seen === '2027-01-10' && d.valid_until === '2027-07-09' && c.last_seen === null && c.valid_until === null;
+  console.log(`${ok ? 'PASS' : 'FAIL'}  last_seen and valid_until reach the .txt lists and indicators.json; unknown stays empty`);
+  if (!ok) { failed++; console.log(dom, con); }
+  fs.rmSync(root, { recursive: true, force: true });
+}
+
 // A key hash goes to keys.txt only, and into the rule pack.
 {
   const rec = base();
@@ -145,7 +174,7 @@ for (const [name, opts] of cases) {
   const keys = fs.readFileSync(path.join(root, 'indicators', 'keys.txt'), 'utf8');
   const hashes = fs.readFileSync(path.join(root, 'indicators', 'hashes.txt'), 'utf8');
   const pack = JSON.parse(node('to-ruleset.mjs', ['--root', root]).stdout);
-  const ok = keys.includes('c'.repeat(64) + '\tCW-C-9001\twatch') && !hashes.includes('c'.repeat(64)) && pack.rules.some((x) => x.patterns.includes('c'.repeat(64)));
+  const ok = keys.includes('c'.repeat(64) + '\tCW-C-9001\twatch\t\t') && !hashes.includes('c'.repeat(64)) && pack.rules.some((x) => x.patterns.includes('c'.repeat(64)));
   console.log(`${ok ? 'PASS' : 'FAIL'}  a key hash is listed in keys.txt, not hashes.txt, and in the rule pack`);
   if (!ok) { failed++; console.log(keys, hashes); }
   fs.rmSync(root, { recursive: true, force: true });
